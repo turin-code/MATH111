@@ -1,0 +1,396 @@
+\daybanner{5}{Parametric \& Polar Curves: Plane Area \& Arc Length}
+
+This module develops systematic curve-tracing tools in Cartesian, parametric, and polar coordinates and applies definite integration to two fundamental geometric measurements: \textbf{plane area} (including loops, intersecting polar curves, and regions bounded by asymptotes) and \textbf{arc length} (rectification and intrinsic equations).
+
+\begin{formulabox}[Day 5 Formula Reference — Curve Tracing, Plane Area \& Arc Length]
+\begin{itemize}
+  \item \textbf{Cartesian Symmetry Tests} for $F(x, y) = 0$:
+  \begin{itemize}
+    \item $x$-axis: $F(x, -y) = F(x, y)$ (only even powers of $y$); \quad
+          $y$-axis: $F(-x, y) = F(x, y)$ (only even powers of $x$);
+    \item Origin: $F(-x, -y) = F(x, y)$; \quad
+          Line $y = x$: $F(y, x) = F(x, y)$.
+  \end{itemize}
+  \item \textbf{Polar Symmetry Tests} for $F(r, \theta) = 0$:
+  \begin{itemize}
+    \item Initial line ($\theta = 0$): unchanged under $(r, -\theta)$ or $(-r, \pi - \theta)$;
+    \item Vertical line ($\theta = \pi/2$): unchanged under $(r, \pi - \theta)$ or $(-r, -\theta)$;
+    \item Pole (origin): unchanged under $(-r, \theta)$ or $(r, \pi + \theta)$.
+  \end{itemize}
+  \item \textbf{Curve-Tracing Checklist:} (1)~Symmetry $\to$ (2)~Origin/intercepts \& tangents at the origin (equate lowest-degree terms to $0$ in Cartesian; solve $r = 0$ in polar) $\to$ (3)~Asymptotes $\to$ (4)~Regions of real existence ($y^2 \ge 0$ or $r^2 \ge 0$) $\to$ (5)~Nodes, cusps, loops, and extrema.
+  \item \textbf{Plane Area Formulas:}
+  \begin{align*}
+    \text{Cartesian ($y$-strip): } &A = \int_a^b \bigl(y_{\text{top}} - y_{\text{bot}}\bigr)\dd x, \\
+    \text{Cartesian ($x$-strip): } &A = \int_c^d \bigl(x_{\text{right}} - x_{\text{left}}\bigr)\dd y, \\
+    \text{Parametric: } &A = \int_{t_1}^{t_2} y(t)x'(t)\dd t = -\int_{t_1}^{t_2} x(t)y'(t)\dd t, \\
+    \text{Closed loop (CCW): } &A = \frac{1}{2}\int_{t_1}^{t_2}\bigl(x y' - y x'\bigr)\dd t, \\
+    \text{Polar sector: } &A = \frac{1}{2}\int_\alpha^\beta r^2\dd\theta, \quad
+    \text{Polar annulus ($r_2 \ge r_1 \ge 0$): } A = \frac{1}{2}\int_\alpha^\beta \bigl(r_2^2 - r_1^2\bigr)\dd\theta.
+  \end{align*}
+  \item \textbf{Arc Length (Rectification) \& Intrinsic Equation $s = f(\psi)$:}
+  \begin{align*}
+    \text{Cartesian: } &s = \int_a^b \sqrt{1 + \left(\dv{y}{x}\right)^2}\dd x = \int_c^d \sqrt{1 + \left(\dv{x}{y}\right)^2}\dd y, \\
+    \text{Parametric: } &s = \int_{t_1}^{t_2} \sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2}\dd t, \qquad
+    \text{Polar: } s = \int_\alpha^\beta \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}\dd\theta.
+  \end{align*}
+  The \textbf{intrinsic equation} relates arc length $s$ (measured from a fixed reference point where $\psi = 0$) to the tangent inclination $\psi$, where $\tan\psi = \dv{y}{x}$ (or $\psi = \theta + \phi$ in polar).
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Master Reference Table of Classic BUET Curves:}
+\vspace{0.25em}
+
+\renewcommand{\arraystretch}{1.18}
+\noindent\footnotesize
+\begin{tabularx}{\linewidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\sffamily Curve & \sffamily Standard Equation(s) & \sffamily Key Exam Results ($a > 0$) \\
+\midrule
+Astroid & $x^{2/3} + y^{2/3} = a^{2/3}$; \; $x = a\cos^3 t,\, y = a\sin^3 t$ & Area $= \tfrac{3}{8}\pi a^2$; Perimeter $= 6a$; $S_x = \tfrac{12}{5}\pi a^2$. \\
+Cycloid & $x = a(\theta - \sin\theta),\, y = a(1 - \cos\theta)$ & 1-arch Area $= 3\pi a^2$; Length $= 8a$; $s = 4a\sin\psi$ (from apex). \\
+Cardioid & $r = a(1 \pm \cos\theta)$ or $a(1 \pm \sin\theta)$ & Area $= \tfrac{3}{2}\pi a^2$; Perimeter $= 8a$; $s = 4a\sin(\psi/3)$. \\
+Lemniscate & $r^2 = a^2\cos 2\theta$ or $r^2 = a^2\sin 2\theta$ & Two loops, $\theta \in [-\tfrac{\pi}{4}, \tfrac{\pi}{4}]$; Total area $= a^2$. \\
+Rose Curves & $r = a\sin n\theta$ or $r = a\cos n\theta$ & $n$ odd: $n$ petals, $A = \tfrac{\pi a^2}{4}$; \; $n$ even: $2n$ petals, $A = \tfrac{\pi a^2}{2}$. \\
+Cissoid of Diocles & $y^2(2a - x) = x^3$ & Cusp at $(0,0)$, asymptote $x = 2a$; Area $= 3\pi a^2$. \\
+Right Strophoid & $x(x^2 + y^2) = a(x^2 - y^2)$ & Loop $A = \tfrac{a^2}{2}(4 - \pi)$; Asymptote ($x = -a$) $A = \tfrac{a^2}{2}(4 + \pi)$. \\
+Folium of Descartes & $x^3 + y^3 = 3axy$ & Loop $A = \tfrac{3}{2}a^2$ (via $y = tx$); Asymptote $x + y + a = 0$. \\
+Nodal Cubics & $y^2 = x(x - 1)^2$; \; $3ay^2 = x(x - a)^2$ & Loop of $y^2 = x(x-1)^2$: $A = \tfrac{8}{15}$; $3ay^2 = x(x-a)^2$: $L = \tfrac{4\sqrt{3}}{3}a$. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\renewcommand{\arraystretch}{1.0}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{BUET Classic Curve Gallery}
+
+Accurate sketching is half the battle in area, arc-length, and volume problems: limits of integration are determined by symmetry, loop ranges, and pole tangents. Figure~\ref{fig:day5-gallery} displays the five most frequently tested curves in MATH~111.
+
+\begin{figure}[htbp]
+\centering
+% Row 1: Astroid, Cardioid, Lemniscate
+\begin{tikzpicture}[scale=0.92, >=stealth]
+  % Panel 1: Astroid
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, iamSlate] (-1.85,0) -- (1.85,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-1.75) -- (0,1.75) node[above, font=\scriptsize] {$y$};
+    \fill[iamTeal!15] plot[domain=0:360, samples=160, smooth] ({1.45*cos(\x)^3}, {1.45*sin(\x)^3});
+    \draw[very thick, iamNavy] plot[domain=0:360, samples=160, smooth] ({1.45*cos(\x)^3}, {1.45*sin(\x)^3});
+    \node[font=\scriptsize, below right, iamSlate] at (1.42, 0) {$a$};
+    \node[font=\scriptsize, above right, iamSlate] at (0, 1.42) {$a$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0, -2.15) {(a) Astroid};
+    \node[font=\scriptsize, iamSlate] at (0, -2.52) {$x^{2/3}+y^{2/3}=a^{2/3}$};
+  \end{scope}
+
+  % Panel 2: Cardioid
+  \begin{scope}[shift={(5.3,0)}]
+    \draw[->, iamSlate] (-1.2,0) -- (2.45,0) node[right, font=\scriptsize] {$\theta=0$};
+    \draw[->, iamSlate] (0,-1.75) -- (0,1.75) node[above, font=\scriptsize] {$\theta=\tfrac{\pi}{2}$};
+    \fill[iamTeal!15] plot[domain=0:360, samples=160, smooth] ({0.95*(1+cos(\x))*cos(\x)}, {0.95*(1+cos(\x))*sin(\x)});
+    \draw[very thick, iamNavy] plot[domain=0:360, samples=160, smooth] ({0.95*(1+cos(\x))*cos(\x)}, {0.95*(1+cos(\x))*sin(\x)});
+    \node[font=\scriptsize, below right, iamSlate] at (1.88, 0) {$2a$};
+    \node[font=\scriptsize, above left, iamSlate] at (0, 0.95) {$a$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0.55, -2.15) {(b) Cardioid};
+    \node[font=\scriptsize, iamSlate] at (0.55, -2.52) {$r = a(1+\cos\theta)$};
+  \end{scope}
+
+  % Panel 3: Lemniscate
+  \begin{scope}[shift={(11.3,0)}]
+    \draw[->, iamSlate] (-2.05,0) -- (2.05,0) node[right, font=\scriptsize] {$\theta=0$};
+    \draw[->, iamSlate] (0,-1.45) -- (0,1.45) node[above, font=\scriptsize] {$\theta=\tfrac{\pi}{2}$};
+    \draw[dashed, iamCrimson!70] (-1.15,-1.15) -- (1.15,1.15) node[right, font=\tiny] {$\theta=\tfrac{\pi}{4}$};
+    \draw[dashed, iamCrimson!70] (-1.15,1.15) -- (1.15,-1.15);
+    \fill[iamTeal!15] plot[domain=-44.8:44.8, samples=120, smooth] ({1.65*sqrt(cos(2*\x))*cos(\x)}, {1.65*sqrt(cos(2*\x))*sin(\x)}) -- (0,0) -- cycle;
+    \fill[iamTeal!15] plot[domain=135.2:224.8, samples=120, smooth] ({1.65*sqrt(cos(2*\x))*cos(\x)}, {1.65*sqrt(cos(2*\x))*sin(\x)}) -- (0,0) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=-44.8:44.8, samples=120, smooth] ({1.65*sqrt(cos(2*\x))*cos(\x)}, {1.65*sqrt(cos(2*\x))*sin(\x)}) -- (0,0);
+    \draw[very thick, iamNavy] plot[domain=135.2:224.8, samples=120, smooth] ({1.65*sqrt(cos(2*\x))*cos(\x)}, {1.65*sqrt(cos(2*\x))*sin(\x)}) -- (0,0);
+    \node[font=\scriptsize, below right, iamSlate] at (1.62, 0) {$a$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0, -2.15) {(c) Lemniscate};
+    \node[font=\scriptsize, iamSlate] at (0, -2.52) {$r^2 = a^2\cos 2\theta$};
+  \end{scope}
+
+  % Row 2: 4-Petal Rose and Cycloid
+  % Panel 4: 4-Petal Rose r = a cos(2theta)
+  \begin{scope}[shift={(2.1,-5.1)}]
+    \draw[->, iamSlate] (-1.95,0) -- (1.95,0) node[right, font=\scriptsize] {$\theta=0$};
+    \draw[->, iamSlate] (0,-1.85) -- (0,1.85) node[above, font=\scriptsize] {$\theta=\tfrac{\pi}{2}$};
+    \fill[iamTeal!15] plot[domain=0:360, samples=220, smooth] ({1.55*cos(2*\x)*cos(\x)}, {1.55*cos(2*\x)*sin(\x)});
+    \draw[very thick, iamNavy] plot[domain=0:360, samples=220, smooth] ({1.55*cos(2*\x)*cos(\x)}, {1.55*cos(2*\x)*sin(\x)});
+    \node[font=\scriptsize, below right, iamSlate] at (1.52, 0) {$a$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0, -2.2) {(d) Four-Petal Rose};
+    \node[font=\scriptsize, iamSlate] at (0, -2.57) {$r = a\cos 2\theta$};
+  \end{scope}
+
+  % Panel 5: Cycloid (1 arch)
+  \begin{scope}[shift={(6.7,-5.8)}]
+    \draw[->, iamSlate] (-0.35,0) -- (6.35,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.35) -- (0,2.35) node[above, font=\scriptsize] {$y$};
+    \fill[iamTeal!15] plot[domain=0:360, samples=140, smooth] ({0.9*(rad(\x) - sin(\x))}, {0.9*(1 - cos(\x))}) -- (5.655,0) -- (0,0) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=0:360, samples=140, smooth] ({0.9*(rad(\x) - sin(\x))}, {0.9*(1 - cos(\x))});
+    \draw[dashed, iamCrimson!75] (2.827, 0) -- (2.827, 1.80);
+    \fill[iamCrimson] (2.827, 1.80) circle (1.8pt) node[above, font=\scriptsize] {Apex $(\pi a, 2a)$};
+    \node[font=\scriptsize, below, iamSlate] at (2.827, -0.05) {$\pi a$};
+    \node[font=\scriptsize, below, iamSlate] at (5.655, -0.05) {$2\pi a$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.85, -1.5) {(e) Cycloid (One Arch)};
+    \node[font=\scriptsize, iamSlate] at (2.85, -1.87) {$x = a(\theta - \sin\theta),\; y = a(1 - \cos\theta)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Gallery of five iconic BUET curves showing symmetry axes, cusps, pole tangents, and characteristic dimensions.}
+\label{fig:day5-gallery}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Derivations: Polar Area Element \& Arc-Length Differentials}
+
+\begin{theorembox}[Theorem 5.1 — Polar Sector Area Formula]
+Let $r = f(\theta)$ be continuous and nonnegative on $[\alpha, \beta]$ with $0 \le \beta - \alpha \le 2\pi$. The area $A$ of the polar region bounded by the curve $r = f(\theta)$ and the rays $\theta = \alpha$, $\theta = \beta$ is
+\[
+  A = \frac{1}{2}\int_\alpha^\beta r^2\dd\theta.
+\]
+\end{theorembox}
+
+\begin{proof}
+Partition $[\alpha, \beta]$ into $n$ subintervals $\alpha = \theta_0 < \theta_1 < \dots < \theta_n = \beta$ of widths $\Delta\theta_i = \theta_i - \theta_{i-1}$. On each subinterval $[\theta_{i-1}, \theta_i]$, let $m_i = \min f(\theta)$ and $M_i = \max f(\theta)$. Since a circular sector of radius $R$ and central angle $\Delta\theta$ has area $\frac{1}{2}R^2\Delta\theta$, the true area $\Delta A_i$ of the $i$-th subsector satisfies
+\[
+  \frac{1}{2}m_i^2\Delta\theta_i \le \Delta A_i \le \frac{1}{2}M_i^2\Delta\theta_i.
+\]
+Summing from $i = 1$ to $n$ traps $A = \sum_{i=1}^n \Delta A_i$ between the lower and upper Riemann sums of $\frac{1}{2}[f(\theta)]^2$ on $[\alpha, \beta]$. Because $f$ is continuous, $f^2$ is Riemann integrable, so both sums converge to the same limit as $\max_i \Delta\theta_i \to 0$:
+\[
+  A = \lim_{\max\Delta\theta_i \to 0}\sum_{i=1}^n \frac{1}{2}\bigl[f(\theta_i^*)\bigr]^2\Delta\theta_i = \frac{1}{2}\int_\alpha^\beta r^2\dd\theta. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  % Left panel: Polar sector element
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, iamSlate] (-0.3,0) -- (4.6,0) node[right, font=\scriptsize] {$\theta = 0$};
+    % Rays alpha and beta
+    \draw[dashed, iamSlate] (0,0) -- (3.8, 1.02) node[right, font=\scriptsize] {$\theta = \alpha$};
+    \draw[dashed, iamSlate] (0,0) -- (1.85, 3.20) node[above right, font=\scriptsize] {$\theta = \beta$};
+    % Thin sector dtheta
+    \fill[iamTeal!28] (0,0) -- (34:3.55) arc (34:44:3.55) -- cycle;
+    \draw[thick, iamTeal] (0,0) -- (34:3.55);
+    \draw[thick, iamTeal] (0,0) -- (44:3.55);
+    % Curve r = f(theta)
+    \draw[very thick, iamNavy] plot[domain=15:60, samples=60, smooth] ({(3.2 + 0.65*sin(3*\x))*cos(\x)}, {(3.2 + 0.65*sin(3*\x))*sin(\x)});
+    \node[iamNavy, font=\small\sffamily\bfseries] at (3.75, 2.55) {$r = f(\theta)$};
+    % Angle labels
+    \draw[iamCrimson, thick] (1.45, 0) ++(34:0) (34:1.55) arc (34:44:1.55);
+    \node[iamCrimson, font=\scriptsize] at (39:1.95) {$\dd\theta$};
+    \node[iamTeal, font=\scriptsize, below right] at (34:2.1) {$r$};
+    \node[iamSlate, font=\scriptsize] at (39:4.1) {$\dd A \approx \tfrac{1}{2}r^2\dd\theta$};
+    \fill[iamNavy] (0,0) circle (1.8pt) node[below left, font=\scriptsize] {$O$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.1, -0.65) {(a) Polar Area Sector Element};
+  \end{scope}
+
+  % Right panel: Differential arc length triangle
+  \begin{scope}[shift={(7.5,0.2)}]
+    \draw[->, iamSlate] (-0.3,0) -- (4.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.3) -- (0,3.1) node[above, font=\scriptsize] {$y$};
+    % Smooth curve
+    \draw[very thick, iamNavy] plot[domain=0.4:4.0, samples=60, smooth] (\x, {0.35 + 0.16*\x*\x});
+    % Right triangle for dx, dy, ds
+    \coordinate (P) at (1.5, 0.71);
+    \coordinate (Q) at (3.1, 1.888);
+    \coordinate (R) at (3.1, 0.71);
+    \draw[thick, iamTeal] (P) -- (R) node[midway, below, font=\scriptsize] {$\dd x$};
+    \draw[thick, iamTeal] (R) -- (Q) node[midway, right, font=\scriptsize] {$\dd y$};
+    \draw[very thick, iamCrimson] (P) -- (Q) node[midway, above left, font=\scriptsize] {$\dd s$};
+    \draw[iamSlate] (2.92,0.71) -- (2.92,0.89) -- (3.1,0.89);
+    \draw[iamCrimson] (2.05,0.71) arc (0:36.4:0.55);
+    \node[iamCrimson, font=\scriptsize] at (2.25, 0.90) {$\psi$};
+    \fill[iamNavy] (P) circle (1.8pt) node[above left, font=\scriptsize] {$P$};
+    \fill[iamNavy] (Q) circle (1.8pt) node[above left, font=\scriptsize] {$Q$};
+    \node[iamSlate, font=\scriptsize] at (2.25, 2.55) {$\dd s = \sqrt{\dd x^2 + \dd y^2}$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.2, -0.85) {(b) Arc-Length Differential Triangle};
+  \end{scope}
+\end{tikzpicture}
+\caption{Infinitesimal elements for (a) polar area $\dd A = \frac{1}{2}r^2\dd\theta$ and (b) arc length $\dd s = \sqrt{\dd x^2 + \dd y^2}$.}
+\label{fig:day5-elements}
+\end{figure}
+
+\begin{theorembox}[Theorem 5.2 — Arc Length in Cartesian, Parametric, and Polar Forms]
+For a smooth curve $(x(t), y(t))$ with $t \in [t_1, t_2]$, the arc length is
+\[
+  s = \int_{t_1}^{t_2}\sqrt{\bigl(x'(t)\bigr)^2 + \bigl(y'(t)\bigr)^2}\dd t.
+\]
+Specializing to $x = t, y = f(x)$ gives $s = \int_a^b \sqrt{1 + [f'(x)]^2}\dd x$; specializing to polar coordinates $x = r(\theta)\cos\theta$, $y = r(\theta)\sin\theta$ gives $s = \int_\alpha^\beta \sqrt{r^2 + (r')^2}\dd\theta$.
+\end{theorembox}
+
+\begin{proof}
+Partition $[t_1, t_2]$ into $n$ subintervals $[t_{i-1}, t_i]$ and approximate the curve by the polygonal path joining $P_{i-1}(x(t_{i-1}), y(t_{i-1}))$ to $P_i(x(t_i), y(t_i))$. By the Mean Value Theorem applied separately to $x$ and $y$ on $[t_{i-1}, t_i]$, there exist $\xi_i, \eta_i \in (t_{i-1}, t_i)$ such that $\Delta x_i = x'(\xi_i)\Delta t_i$ and $\Delta y_i = y'(\eta_i)\Delta t_i$. Hence the polygonal length is
+\[
+  L_n = \sum_{i=1}^n \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2}
+      = \sum_{i=1}^n \sqrt{\bigl[x'(\xi_i)\bigr]^2 + \bigl[y'(\eta_i)\bigr]^2}\,\Delta t_i.
+\]
+Because $x'$ and $y'$ are continuous (hence uniformly continuous) on $[t_1, t_2]$, passing to the limit $\max\Delta t_i \to 0$ yields $s = \int_{t_1}^{t_2}\sqrt{(x')^2 + (y')^2}\dd t$. For polar curves, differentiating $x = r\cos\theta$ and $y = r\sin\theta$ with respect to $\theta$ gives
+\begin{align*}
+  (x')^2 + (y')^2 &= (r'\cos\theta - r\sin\theta)^2 + (r'\sin\theta + r\cos\theta)^2 \\
+  &= (r')^2(\cos^2\theta + \sin^2\theta) + r^2(\sin^2\theta + \cos^2\theta) = r^2 + (r')^2,
+\end{align*}
+from which $\dd s = \sqrt{r^2 + (r')^2}\dd\theta$ follows immediately.
+\end{proof}
+
+\begin{remarkbox}[Exam Trap — Sign of $\sqrt{\cdot}$ and Double-Counting Polar Loops]
+Two pitfalls account for most lost marks in Day~5 problems:
+\begin{itemize}
+  \item \emph{Square-root sign:} Always simplify $\sqrt{\sin^2(\theta/2)} = \abs{\sin(\theta/2)}$; split the interval if the expression inside the square changes sign (e.g., for the full cardioid $\theta \in [0, 2\pi]$, use symmetry $2\int_0^\pi$ so $\sin(\theta/2) \ge 0$).
+  \item \emph{Polar limits:} Never blindly integrate from $0$ to $2\pi$ without checking when $r = 0$ or when $r < 0$. For $r = a\sin 3\theta$, $\theta \in [0, \pi]$ already traces all three petals once; integrating over $[0, 2\pi]$ doubles the true area!
+\end{itemize}
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 5.1 — Loop Area of $x^4 + y^4 = 4a^2 xy$ via $y = xt$]
+Find the area of one loop of the algebraic curve $x^4 + y^4 = 4a^2 xy$ ($a > 0$).
+
+\solhead
+\textbf{Step 1 (Curve Analysis):} Since $x^4 + y^4 \ge 0$, we must have $xy \ge 0$, so the curve lies exclusively in Quadrants~I and~III. Replacing $(x, y)$ by $(-x, -y)$ leaves the equation unchanged, giving two congruent loops (one in Quadrant~I and one in Quadrant~III) meeting at the origin with tangents $xy = 0$ (the coordinate axes).
+
+\textbf{Step 2 (Rational Parameterization via $y = xt$):} Set $y = xt$. As the slope $t = y/x$ increases from $0$ to $\infty$, the ray $y = xt$ sweeps the Quadrant~I loop counterclockwise from the positive $x$-axis to the positive $y$-axis. Substituting $y = xt$ into the curve equation gives
+\[
+  x^4(1 + t^4) = 4a^2 x^2 t \implies x^2 = \frac{4a^2 t}{1 + t^4} \qquad (x \neq 0).
+\]
+
+\textbf{Step 3 (Parametric Loop Area):} For any positively oriented loop parameterized by $y = tx$, the quotient rule gives
+\[
+  x\dv{y}{t} - y\dv{x}{t} = x^2\dv{}{t}\!\left(\frac{y}{x}\right) = x^2\dv{t}{t} = x^2.
+\]
+Hence the area of the Quadrant~I loop is
+\[
+  A_{\text{loop}} = \frac{1}{2}\int_0^\infty \bigl(x y' - y x'\bigr)\dd t
+                  = \frac{1}{2}\int_0^\infty x^2\dd t
+                  = \frac{1}{2}\int_0^\infty \frac{4a^2 t}{1 + t^4}\dd t
+                  = 2a^2\int_0^\infty \frac{t}{1 + (t^2)^2}\dd t.
+\]
+Substituting $u = t^2$ ($\dd u = 2t\dd t$, with $u$ running from $0$ to $\infty$):
+\[
+  A_{\text{loop}} = a^2\int_0^\infty \frac{\dd u}{1 + u^2} = a^2\Bigl[\tan^{-1}u\Bigr]_0^\infty = a^2\left(\frac{\pi}{2} - 0\right) = \frac{\pi a^2}{2}.
+\]
+(Since there are two identical loops, the total area enclosed by the curve is $\pi a^2$.)
+\finalans{Area of one loop $= \dfrac{\pi a^2}{2}$ \quad (total area of both loops $= \pi a^2$).}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.2 — Area Between the Cissoid of Diocles and Its Asymptote]
+Find the total area between the Cissoid of Diocles $y^2(2a - x) = x^3$ ($a > 0$) and its asymptote $x = 2a$.
+
+\solhead
+Solving for $y^2$ gives $y^2 = \dfrac{x^3}{2a - x}$, which is real and nonnegative precisely on $0 \le x < 2a$. The curve is symmetric about the $x$-axis, has a cusp at the origin with tangent $y = 0$, and approaches the vertical asymptote $x = 2a$ as $x \to 2a^-$. By symmetry about the $x$-axis, the total area is twice the first-quadrant improper integral:
+\[
+  A = 2\int_0^{2a} y\dd x = 2\int_0^{2a} \frac{x^{3/2}}{\sqrt{2a - x}}\dd x.
+\]
+Substitute $x = 2a\sin^2\theta$, so $\dd x = 4a\sin\theta\cos\theta\dd\theta$, $2a - x = 2a\cos^2\theta$, and $\theta$ runs from $0$ to $\frac{\pi}{2}$:
+\begin{align*}
+  A &= 2\int_0^{\pi/2} \frac{(2a)^{3/2}\sin^3\theta}{(2a)^{1/2}\cos\theta}\cdot 4a\sin\theta\cos\theta\dd\theta \\
+    &= 16a^2\int_0^{\pi/2} \sin^4\theta\dd\theta.
+\end{align*}
+Applying Wallis's formula to $\int_0^{\pi/2}\sin^4\theta\dd\theta = \dfrac{3\cdot 1}{4\cdot 2}\cdot\dfrac{\pi}{2} = \dfrac{3\pi}{16}$:
+\[
+  A = 16a^2\cdot\frac{3\pi}{16} = 3\pi a^2.
+\]
+\finalans{$A = 3\pi a^2$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.3 — Common Area of Two Cardioids]
+Find the area of the region common to the two cardioids $r = a(1 + \cos\theta)$ and $r = a(1 - \cos\theta)$ ($a > 0$).
+
+\solhead
+\textbf{Step 1 (Intersections \& Symmetry):} Equating the radii gives
+\[
+  a(1 + \cos\theta) = a(1 - \cos\theta) \implies \cos\theta = 0 \implies \theta = \pm\frac{\pi}{2},
+\]
+in addition to the pole $r = 0$. Both cardioids are symmetric about the initial line $\theta = 0$, and replacing $\theta$ by $\pi - \theta$ swaps one cardioid with the other, so the common region is symmetric about both $\theta = 0$ and $\theta = \frac{\pi}{2}$.
+
+\textbf{Step 2 (Identifying the Inner Boundary):} In Quadrant~I ($0 \le \theta \le \frac{\pi}{2}$), $\cos\theta \ge 0$, so
+\[
+  a(1 - \cos\theta) \le a(1 + \cos\theta).
+\]
+Thus the common region in Quadrant~I is bounded by the inner curve $r = a(1 - \cos\theta)$ from $\theta = 0$ to $\theta = \frac{\pi}{2}$.
+
+\textbf{Step 3 (Integration):} By fourfold symmetry,
+\begin{align*}
+  A &= 4\cdot\frac{1}{2}\int_0^{\pi/2} \bigl[a(1 - \cos\theta)\bigr]^2\dd\theta
+     = 2a^2\int_0^{\pi/2} \bigl(1 - 2\cos\theta + \cos^2\theta\bigr)\dd\theta \\
+    &= 2a^2\left[\,\theta - 2\sin\theta + \frac{\theta}{2} + \frac{\sin 2\theta}{4}\,\right]_0^{\pi/2}
+     = 2a^2\left(\frac{\pi}{2} - 2 + \frac{\pi}{4}\right)
+     = \frac{a^2}{2}\bigl(3\pi - 8\bigr).
+\end{align*}
+\finalans{$A = \dfrac{a^2}{2}\bigl(3\pi - 8\bigr)$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.4 — Arc Length \& Intrinsic Equation of the Cycloid]
+For one arch of the cycloid $x = a(\theta - \sin\theta)$, $y = a(1 - \cos\theta)$ ($a > 0$, $\theta \in [0, 2\pi]$): (a)~compute its total arc length, and (b)~derive its intrinsic equation $s = 4a\sin\psi$ measured from the apex.
+
+\solhead
+\textbf{(a) Total Arc Length:} Differentiating with respect to $\theta$:
+\[
+  \dv{x}{\theta} = a(1 - \cos\theta), \qquad \dv{y}{\theta} = a\sin\theta.
+\]
+Hence the arc-length differential is
+\begin{align*}
+  \left(\dv{s}{\theta}\right)^2 &= a^2(1 - \cos\theta)^2 + a^2\sin^2\theta
+  = a^2\bigl(1 - 2\cos\theta + \cos^2\theta + \sin^2\theta\bigr) \\
+  &= 2a^2(1 - \cos\theta) = 4a^2\sin^2\frac{\theta}{2}.
+\end{align*}
+Since $0 \le \theta \le 2\pi$, we have $\sin\frac{\theta}{2} \ge 0$, so $\dv{s}{\theta} = 2a\sin\frac{\theta}{2}$. Integrating across one full arch:
+\[
+  L = \int_0^{2\pi} 2a\sin\frac{\theta}{2}\dd\theta
+    = \left[-4a\cos\frac{\theta}{2}\right]_0^{2\pi}
+    = -4a(\cos\pi - \cos 0) = 8a.
+\]
+
+\textbf{(b) Intrinsic Equation:} The tangent inclination $\psi$ satisfies
+\[
+  \tan\psi = \dv{y}{x} = \frac{a\sin\theta}{a(1 - \cos\theta)}
+  = \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)}
+  = \cot\frac{\theta}{2} = \tan\!\left(\frac{\pi - \theta}{2}\right).
+\]
+On the ascending half $\theta \in (0, \pi]$, we have $\psi = \dfrac{\pi - \theta}{2} \in \bigl[0, \frac{\pi}{2}\bigr)$, with $\psi = 0$ (horizontal tangent) at the apex $\theta = \pi$. Measuring arc length $s$ from the apex $\theta = \pi$ along the ascending half:
+\[
+  s = \int_\theta^\pi 2a\sin\frac{u}{2}\dd u
+    = \left[-4a\cos\frac{u}{2}\right]_\theta^\pi
+    = 4a\cos\frac{\theta}{2}
+    = 4a\sin\!\left(\frac{\pi - \theta}{2}\right)
+    = 4a\sin\psi.
+\]
+(Equivalently, in the vertex-at-origin form $x = a(t + \sin t),\, y = a(1 - \cos t)$, one has $\psi = t/2$ and $s = \int_0^t 2a\cos(u/2)\dd u = 4a\sin\psi$ directly.)
+\finalans{(a) $L = 8a$; \qquad (b) $s = 4a\sin\psi$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.5 — Perimeter of the Loop of the Nodal Cubic $3ay^2 = x(x - a)^2$]
+Find the total arc length (perimeter) of the loop of the curve $3ay^2 = x(x - a)^2$ ($a > 0$).
+
+\solhead
+\textbf{Step 1 (Locating the Loop):} Since $y^2 = \dfrac{x(x - a)^2}{3a} \ge 0$, the curve exists for $x \ge 0$, is symmetric about the $x$-axis, and meets the $x$-axis at $x = 0$ (vertical tangent) and at the node $x = a$. Hence the loop extends over $0 \le x \le a$.
+
+\textbf{Step 2 (Perfect-Square Radical Simplification):} On the upper branch for $0 \le x \le a$, note that $a - x \ge 0$, so
+\[
+  y = \frac{1}{\sqrt{3a}}\,x^{1/2}(a - x) = \frac{1}{\sqrt{3a}}\bigl(a x^{1/2} - x^{3/2}\bigr).
+\]
+Differentiating with respect to $x$:
+\[
+  \dv{y}{x} = \frac{1}{\sqrt{3a}}\left(\frac{a}{2}x^{-1/2} - \frac{3}{2}x^{1/2}\right) = \frac{a - 3x}{2\sqrt{3ax}}.
+\]
+Therefore,
+\[
+  1 + \left(\dv{y}{x}\right)^2 = 1 + \frac{(a - 3x)^2}{12ax}
+  = \frac{12ax + a^2 - 6ax + 9x^2}{12ax}
+  = \frac{(a + 3x)^2}{12ax},
+\]
+which is an exact square! Taking the positive square root on $(0, a]$:
+\[
+  \sqrt{1 + \left(\dv{y}{x}\right)^2} = \frac{a + 3x}{2\sqrt{3a}\,x^{1/2}} = \frac{1}{2\sqrt{3a}}\bigl(a x^{-1/2} + 3x^{1/2}\bigr).
+\]
+
+\textbf{Step 3 (Integration):} Accounting for both symmetric halves of the loop:
+\[
+  L = 2\int_0^a \frac{1}{2\sqrt{3a}}\bigl(a x^{-1/2} + 3x^{1/2}\bigr)\dd x
+    = \frac{1}{\sqrt{3a}}\Bigl[2a x^{1/2} + 2 x^{3/2}\Bigr]_0^a
+    = \frac{4a^{3/2}}{\sqrt{3a}}
+    = \frac{4a}{\sqrt{3}} = \frac{4\sqrt{3}}{3}a.
+\]
+\finalans{$L = \dfrac{4\sqrt{3}}{3}a$.}
+\end{examplebox}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../iam_notes}
+\usetikzlibrary{arrows.meta, calc}
+
+\setcounter{tocdepth}{1}
+
+\begin{document}
+
+\iamtitle{Integral Calculus}{7-Day Comprehensive Academic Notes}
+
+\begin{center}
+  \small\color{iamSlate}
+  Complete 7-day lecture notes for \textbf{MATH 111} covering foundational indefinite integration techniques and Riemann sums through reduction formulas, improper integrals, Beta--Gamma theory, geometric applications, and multiple integrals. Each module includes a formula reference, full proofs, geometric diagrams, and five worked problems.
+\end{center}
+
+\vspace{0.3em}
+{\large\sffamily\bfseries\color{iamNavy}7-Day Curriculum Overview}
+\vspace{0.35em}
+
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\sffamily\bfseries Day & \sffamily\bfseries Module Title & \sffamily\bfseries Core Topics \& Key Theorems \\
+\midrule
+\textbf{1} & Techniques of Indefinite Integration &
+Standard antiderivatives, trig/hyperbolic \& biquadratic substitutions, Weierstrass $t = \tan(x/2)$, linear-over-quadratic/surd, partial fractions, irrational algebraic reductions, IBP \& $e^x[f+f']$. \\
+\textbf{2} & Definite Integrals, Properties \& Limit of a Sum &
+Left/right/midpoint Riemann sums, sum-to-integral \& log-product limits, 7 symmetry properties (King's property), MVT for integrals, FTC I--II, Leibniz integral rule. \\
+\textbf{3} & Reduction Formulas \& Wallis's Formula &
+All 6 single trig power reductions, $\sin^m x\cos^n x$, $(x^2+a^2)^{-n}$ (IBP \& $a\tan\theta$), $x^n e^{ax}$, $x^n\sin mx$, $x\sin^n x$, $e^{ax}\sin^n bx$, $\sin(nx)\sec x$, Wallis's formula. \\
+\textbf{4} & Improper Integrals, Beta \& Gamma Functions &
+Types~I--III, PV vs.\ convergence, $p$-test, $\mu$-test (Type~I vs.\ II), Abel \& Dirichlet (Fresnel), Eulerian integrals, 2D polar Jacobian $\Gamma(1/2)=\sqrt{\pi}$, Duplication \& Reflection. \\
+\textbf{5} & Parametric \& Polar Curves: Plane Area \& Arc Length &
+Cartesian/polar symmetry \& curve tracing, classic BUET curves (astroid, cycloid, cardioid, lemniscate, roses, cissoid, strophoid, folium), loop areas, arc length \& intrinsic eq. \\
+\textbf{6} & Volumes \& Surface Areas of Solids of Revolution &
+Cross-section slicing, disk/washer (incl.\ shifted axes), cylindrical shells, parametric \& polar volumes ($\frac{2\pi}{3}\int r^3\sin\theta\dd\theta$), lateral surface area via frustums. \\
+\textbf{7} & Multiple Integrals &
+Double integrals over Type~I \& Type~II regions, Fubini's theorem, change of order, 2D Jacobian \& polar coordinates, Cartesian, cylindrical \& spherical triple integrals. \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\tableofcontents
+
+\input{day1}
+\input{day2}
+\input{day3}
+\input{day4}
+\input{day5}
+\input{day6}
+\input{day7}
+
+\end{document}

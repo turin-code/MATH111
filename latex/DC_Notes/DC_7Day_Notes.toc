@@ -1,0 +1,50 @@
+\contentsline {section}{Day 1: Limits, Continuity, Differentiability \& Indeterminate Forms}{3}{section*.1}%
+\contentsline {subsection}{\numberline {1.1}Formula Reference}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Limits: Rigorous Definition and Existence Criteria}{3}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}The $\varepsilon $--$\delta $ Framework}{4}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Non-Existence via One-Sided Limits}{4}{subsubsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.3}Continuity and Classification of Discontinuities}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Differentiability and Its Relationship to Continuity}{5}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Why the Converse Fails: Geometric \& Analytic Counterexamples}{5}{subsubsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.5}Indeterminate Forms, L'H\^opital's Rule \& Series Limits}{5}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Worked Examples}{6}{subsection.1.6}%
+\contentsline {section}{Day 2: Successive Differentiation \& Leibniz's Theorem}{10}{section*.2}%
+\contentsline {subsection}{\numberline {2.1}Formula Reference}{10}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Algebraic, Complex (De Moivre), and Trigonometric Techniques}{10}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Method 1: Partial Fractions for Rational Functions}{10}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Method 2: De Moivre's Theorem for Irreducible Quadratics \& Trig Powers}{11}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Leibniz's Theorem: Proof by Mathematical Induction}{11}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}The 4-Step BUET Recipe for 2nd-Order ODEs and $(y_n)_0$}{12}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Worked Examples}{12}{subsection.2.5}%
+\contentsline {section}{Day 3: Mean Value Theorems \& Series Expansions (Taylor \& Maclaurin)}{17}{section*.3}%
+\contentsline {subsection}{\numberline {3.1}Formula Reference}{17}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}The Three Mean Value Theorems: Complete Proofs}{18}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Taylor's Theorem with Lagrange and Cauchy Remainders: Unified Proof}{20}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Worked Examples}{21}{subsection.3.4}%
+\contentsline {section}{Day 4: Partial Differentiation, Chain Rule \& Euler's Theorem}{25}{section*.6}%
+\contentsline {subsection}{\numberline {4.1}Formula Reference}{25}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Partial Derivatives, Clairaut's Theorem \& Multivariable Chain Rule}{26}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Geometric Meaning and Symmetry of Mixed Partials}{26}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Total Differential and Chain Rule}{27}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Euler's Theorem for Homogeneous Functions: Complete Proofs}{27}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Harmonic Functions and Canonical Engineering PDEs}{29}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Worked Examples}{29}{subsection.4.5}%
+\contentsline {section}{Day 5: Extrema, Concavity, Inflection Points \& Applied Optimization}{34}{section*.12}%
+\contentsline {subsection}{\numberline {5.1}Local Extrema and Fermat's Necessary Condition}{34}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Higher-Order Derivative Test via Taylor's Theorem}{35}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Concavity, Inflection Points, and the Cubic Symmetry Theorem}{36}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Independence of Inflection Points from $f'(c)$}{36}{subsubsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.4}Systematic Curve-Sketching Checklist}{37}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Worked Examples}{37}{subsection.5.5}%
+\contentsline {section}{Day 6: Tangents, Normals, Subtangent, Subnormal \& Pedal Equations}{41}{section*.13}%
+\contentsline {subsection}{\numberline {6.1}Geometric Derivation of Cartesian Lengths}{42}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Polar Angle $\phi $, Arc-Length Differential, and Polar Pedal Equation}{42}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Polar Subtangent, Polar Subnormal, and Polar Pedal Formula}{43}{subsubsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.3}Worked Examples}{43}{subsection.6.3}%
+\contentsline {section}{Day 7: Curvature, Asymptotes \& Envelopes}{48}{section*.14}%
+\contentsline {subsection}{\numberline {7.1}Derivations of the Curvature and Centre-of-Curvature Formulas}{49}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}Explicit, Parametric, Polar, and Pedal Curvature Derivations}{49}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}Centre and Circle of Curvature}{50}{subsubsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.2}Algebraic Theory of Asymptotes}{50}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Differential Theory of Envelopes}{51}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Worked Examples}{51}{subsection.7.4}%

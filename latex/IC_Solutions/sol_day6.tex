@@ -1,0 +1,583 @@
+\daybanner{6}{Volumes \& Surface Areas of Solids}
+
+\subsection*{Part A: Volumes by Known Cross-Sections (Slicing)}
+
+%======================================================================
+% Problem 6.1
+%======================================================================
+\begin{probbox}{Problem 6.1}{BUET 2023--24 Q5(a)}
+Find the volume of the solid whose base is the region enclosed between the curve $x = 1 - y^2$ and the $y$-axis and whose cross sections perpendicular to the $y$-axis are squares.
+\end{probbox}
+\solhead
+\textbf{Step 1: Identify the base region and limits of integration.}
+The parabola $x = 1 - y^2$ opens to the left with vertex at $(1, 0)$ and meets the $y$-axis ($x = 0$) where
+\[
+  1 - y^2 = 0 \implies y = \pm 1.
+\]
+Hence the base region is
+\[
+  R = \bigl\{(x, y) : -1 \le y \le 1,\; 0 \le x \le 1 - y^2\bigr\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35, >=stealth]
+  % Left panel: Base region in xy-plane
+  \begin{scope}
+    \fill[iamBgTeal] plot[domain=-1:1, samples=60] ({1 - \x*\x}, \x) -- (0, 1) -- (0, -1) -- cycle;
+    \draw[->, iamSlate] (-0.35, 0) -- (1.6, 0) node[right] {$x$};
+    \draw[->, iamSlate] (0, -1.45) -- (0, 1.45) node[above] {$y$};
+    \draw[thick, iamNavy] plot[domain=-1.15:1.15, samples=60] ({1 - \x*\x}, \x);
+    \draw[thick, iamNavy] (0, -1) -- (0, 1);
+    % Typical slice at y = 0.45
+    \draw[very thick, iamCrimson] (0, 0.45) -- ({1 - 0.45*0.45}, 0.45);
+    \fill[iamCrimson] (0, 0.45) circle (1.2pt) ({1 - 0.45*0.45}, 0.45) circle (1.2pt);
+    \node[iamCrimson, above, font=\footnotesize] at (0.42, 0.47) {$s(y) = 1 - y^2$};
+    \node[iamNavy, right, font=\footnotesize] at (0.88, -0.58) {$x = 1 - y^2$};
+    \node[iamSlate, left, font=\footnotesize] at (0, 1) {$1$};
+    \node[iamSlate, left, font=\footnotesize] at (0, -1) {$-1$};
+    \node[iamSlate, below right, font=\footnotesize] at (1, 0) {$1$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0.55, -1.68) {(a) Base in the $xy$-plane};
+  \end{scope}
+
+  % Right panel: Typical square cross-section at y
+  \begin{scope}[xshift=3.4cm, yshift=-0.15cm]
+    % Oblique 3D axes: y right, x down-left, z up
+    \draw[->, iamSlate] (0, 0) -- (2.1, 0) node[right] {$y$};
+    \draw[->, iamSlate] (0, 0) -- (-0.9, -0.7) node[below left] {$x$};
+    \draw[->, iamSlate] (0, 0) -- (0, 1.45) node[above] {$z$};
+    % Base parabola projected
+    \draw[thick, iamNavy] plot[domain=-1:1, samples=50] ({0.9 + 0.75*\x}, {0.0}) ;
+    \draw[thick, iamNavy] plot[domain=-1:1, samples=50] ({0.9 + 0.75*\x - 0.85*(1 - \x*\x)}, {-0.62*(1 - \x*\x)});
+    % Square cross-section at y_0 = 0.35 -> u = 0.9 + 0.75*0.35 = 1.1625, s = 1 - 0.35^2 = 0.8775
+    \coordinate (A) at (1.16, 0);
+    \coordinate (B) at ({1.16 - 0.85*0.8775}, {-0.62*0.8775});
+    \coordinate (C) at ({1.16 - 0.85*0.8775}, {-0.62*0.8775 + 0.95*0.8775});
+    \coordinate (D) at (1.16, {0.95*0.8775});
+    \fill[iamBgWarm, opacity=0.85] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[thick, iamCrimson] (A) -- (B) -- (C) -- (D) -- cycle;
+    \node[iamCrimson, right, font=\footnotesize] at (1.20, 0.45) {$s(y)$};
+    \node[iamCrimson, below, font=\footnotesize] at (0.72, -0.38) {$s(y)$};
+    \node[iamSlate, font=\footnotesize] at (0.72, 0.20) {$A(y) = s(y)^2$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0.65, -1.53) {(b) Square cross section $\perp$ $y$-axis};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Set up the cross-sectional area $A(y)$.}
+At any $y \in [-1, 1]$, the slice perpendicular to the $y$-axis spans from $x = 0$ to $x = 1 - y^2$, so the side length of the square cross section is
+\[
+  s(y) = (1 - y^2) - 0 = 1 - y^2,
+\]
+and its cross-sectional area is
+\[
+  A(y) = \bigl[s(y)\bigr]^2 = (1 - y^2)^2 = 1 - 2y^2 + y^4.
+\]
+
+\textbf{Step 3: Integrate to find the volume.}
+Using the symmetry of the even integrand over $[-1, 1]$,
+\begin{align*}
+  V &= \int_{-1}^{1} A(y)\dd y = \int_{-1}^{1} (1 - y^2)^2\dd y = 2\int_{0}^{1} (1 - 2y^2 + y^4)\dd y \\
+    &= 2\left[y - \frac{2}{3}y^3 + \frac{1}{5}y^5\right]_{0}^{1} = 2\left(1 - \frac{2}{3} + \frac{1}{5}\right) = 2\left(\frac{15 - 10 + 3}{15}\right) = \frac{16}{15}.
+\end{align*}
+\finalans{$V = \dfrac{16}{15}$ cubic units.}
+
+%======================================================================
+% Problem 6.2
+%======================================================================
+\begin{probbox}{Problem 6.2}{BUET 2024--25 Q5(a)}
+A solid has, as its base, the circular region in the $xy$-plane bounded by the graph of $x^2 + y^2 = r^2$ with $r > 0$. Find the volume of the solid if every cross section by a plane perpendicular to the $x$-axis is an equilateral triangle with one side in the base.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the base chord length at a fixed $x$.}
+For any $x \in [-r, r]$, the boundary circle $x^2 + y^2 = r^2$ gives
+\[
+  y = \pm\sqrt{r^2 - x^2}.
+\]
+Thus the chord perpendicular to the $x$-axis at abscissa $x$ has length
+\[
+  s(x) = \sqrt{r^2 - x^2} - \bigl(-\sqrt{r^2 - x^2}\bigr) = 2\sqrt{r^2 - x^2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25, >=stealth]
+  % Left: Circular base
+  \begin{scope}
+    \fill[iamBgTeal] (0, 0) circle (1.2);
+    \draw[thick, iamNavy] (0, 0) circle (1.2);
+    \draw[->, iamSlate] (-1.55, 0) -- (1.6, 0) node[right] {$x$};
+    \draw[->, iamSlate] (0, -1.5) -- (0, 1.55) node[above] {$y$};
+    % Chord at x = 0.55 -> y = sqrt(1.44 - 0.3025) = 1.0665
+    \draw[very thick, iamCrimson] (0.55, -1.0665) -- (0.55, 1.0665);
+    \fill[iamCrimson] (0.55, -1.0665) circle (1.2pt) (0.55, 1.0665) circle (1.2pt);
+    \node[iamCrimson, right, font=\footnotesize] at (0.58, 0.38) {$s(x)$};
+    \node[iamSlate, below right, font=\footnotesize] at (1.2, 0) {$r$};
+    \node[iamSlate, below left, font=\footnotesize] at (-1.2, 0) {$-r$};
+    \node[iamNavy, above left, font=\footnotesize] at (-0.75, 0.92) {$x^2 + y^2 = r^2$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0, -1.8) {(a) Circular base ($-r \le x \le r$)};
+  \end{scope}
+
+  % Right: Equilateral triangle cross-section
+  \begin{scope}[xshift=4.2cm, yshift=-0.85cm]
+    \fill[iamBgWarm] (-1.15, 0) -- (1.15, 0) -- (0, 1.99) -- cycle;
+    \draw[thick, iamCrimson] (-1.15, 0) -- (1.15, 0) -- (0, 1.99) -- cycle;
+    \draw[dashed, iamSlate] (0, 0) -- (0, 1.99);
+    \draw[iamSlate] (0, 0.16) -- (0.16, 0.16) -- (0.16, 0);
+    \node[iamCrimson, below, font=\footnotesize] at (0, -0.05) {$s(x) = 2\sqrt{r^2 - x^2}$};
+    \node[iamSlate, right, font=\footnotesize] at (0.04, 0.92) {$h = \dfrac{\sqrt{3}}{2}s(x)$};
+    \node[iamNavy, left, font=\footnotesize] at (-0.62, 1.05) {$s(x)$};
+    \node[iamNavy, right, font=\footnotesize] at (0.62, 1.05) {$s(x)$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0, -0.95) {(b) Equilateral triangle cross section};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Express the cross-sectional area $A(x)$.}
+An equilateral triangle of side $s$ has altitude $h = \dfrac{\sqrt{3}}{2}s$ and area $\dfrac{\sqrt{3}}{4}s^2$. Hence
+\[
+  A(x) = \frac{\sqrt{3}}{4}\bigl[s(x)\bigr]^2 = \frac{\sqrt{3}}{4}\bigl(2\sqrt{r^2 - x^2}\bigr)^2 = \sqrt{3}\,(r^2 - x^2).
+\]
+
+\textbf{Step 3: Integrate over $[-r, r]$.}
+Since $A(x)$ is an even function of $x$,
+\begin{align*}
+  V &= \int_{-r}^{r} A(x)\dd x = 2\sqrt{3}\int_{0}^{r} (r^2 - x^2)\dd x \\
+    &= 2\sqrt{3}\left[r^2 x - \frac{x^3}{3}\right]_{0}^{r} = 2\sqrt{3}\left(r^3 - \frac{r^3}{3}\right) = \frac{4\sqrt{3}}{3}r^3.
+\end{align*}
+\finalans{$V = \dfrac{4\sqrt{3}}{3}r^3$ cubic units.}
+
+\subsection*{Part B: Volumes of Solids of Revolution (Disk/Washer, Shells \& Polar)}
+
+%======================================================================
+% Problem 6.3
+%======================================================================
+\begin{probbox}{Problem 6.3}{BUET 2022--23 Q5(c)}
+Find the volume of the solid generated when the region between the graphs of the equations $f(x) = \frac{1}{2} + x^2$ and $g(x) = x$ over the interval $[0, 2]$ is revolved about the $x$-axis.
+\end{probbox}
+\solhead
+\textbf{Step 1: Verify the relative position of the two curves on $[0, 2]$.}
+Completing the square on $f(x) - g(x)$ gives
+\[
+  f(x) - g(x) = x^2 - x + \frac{1}{2} = \left(x - \frac{1}{2}\right)^2 + \frac{1}{4} > 0 \qquad \text{for all } x \in [0, 2].
+\]
+Moreover, $g(x) = x \ge 0$ on $[0, 2]$, so both graphs lie on or above the $x$-axis with $f(x) > g(x) \ge 0$ everywhere on $[0, 2]$.
+
+\textbf{Step 2: Apply the washer method about the $x$-axis.}
+At each $x \in [0, 2]$, the outer radius is $R(x) = f(x) = \frac{1}{2} + x^2$ and the inner radius is $r(x) = g(x) = x$. Therefore,
+\begin{align*}
+  V &= \pi\int_{0}^{2} \Bigl(\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\Bigr)\dd x \\
+    &= \pi\int_{0}^{2} \left[\left(\frac{1}{2} + x^2\right)^2 - x^2\right]\dd x \\
+    &= \pi\int_{0}^{2} \left(\frac{1}{4} + x^2 + x^4 - x^2\right)\dd x \\
+    &= \pi\int_{0}^{2} \left(\frac{1}{4} + x^4\right)\dd x \\
+    &= \pi\left[\frac{x}{4} + \frac{x^5}{5}\right]_{0}^{2} = \pi\left(\frac{2}{4} + \frac{32}{5}\right) = \pi\left(\frac{1}{2} + \frac{32}{5}\right) = \frac{69\pi}{10}.
+\end{align*}
+\finalans{$V = \dfrac{69\pi}{10}$ cubic units.}
+
+%======================================================================
+% Problem 6.4
+%======================================================================
+\begin{probbox}{Problem 6.4}{BUET 2018--19 Q6(c)}
+Find the volume of the solid formed by revolving the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($a > b > 0$) about its minor axis.
+\end{probbox}
+\solhead
+\textbf{Step 1: Identify the minor axis and express $x^2$ in terms of $y$.}
+Because $a > b > 0$, the major axis lies along the $x$-axis (semi-major length $a$) and the minor axis lies along the $y$-axis (semi-minor length $b$, with $-b \le y \le b$). Revolving the right half of the ellipse ($x \ge 0$) about the $y$-axis generates an oblate spheroid. From the ellipse equation,
+\[
+  \frac{x^2}{a^2} = 1 - \frac{y^2}{b^2} \implies x^2 = a^2\left(1 - \frac{y^2}{b^2}\right).
+\]
+
+\textbf{Step 2: Apply the disk method about the $y$-axis.}
+Each horizontal cross section at height $y \in [-b, b]$ is a circular disk of radius $x$ and area $\pi x^2$. Using symmetry about the $x$-axis,
+\begin{align*}
+  V &= \pi\int_{-b}^{b} x^2\dd y = 2\pi\int_{0}^{b} a^2\left(1 - \frac{y^2}{b^2}\right)\dd y \\
+    &= 2\pi a^2\left[y - \frac{y^3}{3b^2}\right]_{0}^{b} = 2\pi a^2\left(b - \frac{b}{3}\right) = \frac{4}{3}\pi a^2 b.
+\end{align*}
+*(Check: when $a = b = R$, the ellipse becomes a circle of radius $R$ and $V = \frac{4}{3}\pi R^3$, the volume of a sphere.)*
+\finalans{$V = \dfrac{4}{3}\pi a^2 b$ cubic units.}
+
+%======================================================================
+% Problem 6.5
+%======================================================================
+\begin{probbox}{Problem 6.5}{BUET 2017--18 Q6(c)}
+Find the volume of the solid formed by the revolution about the $x$-axis of a loop of the curve $(x - 4a)y^2 = ax(x - 3a)$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Locate the loop of the curve.}
+Assume $a > 0$ (by reflection $x \mapsto -x$, the case $a < 0$ yields the identical volume with $a^3$ replaced by $\abs{a}^3$). Solving for $y^2$ gives
+\[
+  y^2 = \frac{ax(x - 3a)}{x - 4a}.
+\]
+The curve is symmetric about the $x$-axis and exists only where $y^2 \ge 0$. Checking the sign of $\dfrac{x(x - 3a)}{x - 4a}$ across the critical points $x = 0, 3a, 4a$:
+\begin{itemize}
+  \item $x < 0$: numerator $> 0$, denominator $< 0 \implies y^2 < 0$ (no real curve).
+  \item $0 \le x \le 3a$: numerator $\le 0$, denominator $< 0 \implies y^2 \ge 0$, with $y = 0$ at both $x = 0$ and $x = 3a$. This forms a closed \textbf{loop} on $[0, 3a]$.
+  \item $3a < x < 4a$: numerator $> 0$, denominator $< 0 \implies y^2 < 0$ (no real curve).
+  \item $x > 4a$: numerator $> 0$, denominator $> 0 \implies y^2 > 0$ (unbounded branches approaching the vertical asymptote $x = 4a$).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=stealth]
+  % Scale with a = 1
+  \draw[->, iamSlate] (-0.5, 0) -- (5.5, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -2.0) -- (0, 2.05) node[above] {$y$};
+  % Asymptote x = 4a
+  \draw[dashed, iamCrimson, thick] (4, -1.9) -- (4, 1.9);
+  \node[iamCrimson, right, font=\footnotesize] at (4.02, 1.65) {$x = 4a$};
+  % Fill loop on [0, 3]
+  \fill[iamBgTeal] plot[domain=0:3, samples=120] (\x, {sqrt(\x*(\x - 3)/(\x - 4))})
+    -- plot[domain=3:0, samples=120] (\x, {-sqrt(\x*(\x - 3)/(\x - 4))}) -- cycle;
+  % Draw loop
+  \draw[thick, iamNavy] plot[domain=0:3, samples=120] (\x, {sqrt(\x*(\x - 3)/(\x - 4))});
+  \draw[thick, iamNavy] plot[domain=0:3, samples=120] (\x, {-sqrt(\x*(\x - 3)/(\x - 4))});
+  % Infinite branches for x > 4 (plot x in [4.28, 5.35] so y <= 1.85)
+  \draw[thick, iamSlate!75] plot[domain=4.35:5.3, samples=60] (\x, {sqrt(\x*(\x - 3)/(\x - 4))});
+  \draw[thick, iamSlate!75] plot[domain=4.35:5.3, samples=60] (\x, {-sqrt(\x*(\x - 3)/(\x - 4))});
+  % Axis markers
+  \fill[iamNavy] (0, 0) circle (1.4pt) (3, 0) circle (1.4pt);
+  \node[iamSlate, below left, font=\footnotesize] at (0, 0) {$0$};
+  \node[iamSlate, below right, font=\footnotesize] at (3, 0) {$3a$};
+  \node[iamNavy, font=\footnotesize\bfseries] at (1.55, 0.35) {Loop};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Apply the disk method about the $x$-axis.}
+Revolving the upper half of the loop ($0 \le x \le 3a$) about the $x$-axis generates the solid of volume
+\[
+  V = \pi\int_{0}^{3a} y^2\dd x = \pi a\int_{0}^{3a} \frac{x^2 - 3ax}{x - 4a}\dd x.
+\]
+Perform polynomial long division on the rational integrand:
+\[
+  x^2 - 3ax = (x - 4a)(x + a) + 4a^2 \implies \frac{x^2 - 3ax}{x - 4a} = x + a + \frac{4a^2}{x - 4a}.
+\]
+Note that on $[0, 3a]$, $x - 4a < 0$, so $\abs{x - 4a} = 4a - x$. Integrating term by term:
+\begin{align*}
+  V &= \pi a\int_{0}^{3a} \left(x + a + \frac{4a^2}{x - 4a}\right)\dd x \\
+    &= \pi a\left[\frac{x^2}{2} + ax + 4a^2\ln\abs{x - 4a}\right]_{0}^{3a} \\
+    &= \pi a\Bigl[\left(\frac{9a^2}{2} + 3a^2 + 4a^2\ln a\right) - \bigl(0 + 0 + 4a^2\ln(4a)\bigr)\Bigr] \\
+    &= \pi a^3\left(\frac{15}{2} + 4\ln\frac{a}{4a}\right) = \pi a^3\left(\frac{15}{2} - 4\ln 4\right) = \pi a^3\left(\frac{15}{2} - 8\ln 2\right).
+\end{align*}
+\finalans{$V = \pi a^3\!\left(\dfrac{15}{2} - 8\ln 2\right) = \dfrac{\pi a^3}{2}(15 - 16\ln 2)$ cubic units \quad $(a > 0)$.}
+
+%======================================================================
+% Problem 6.6
+%======================================================================
+\begin{probbox}{Problem 6.6}{BUET 2024--25 Q6(b)}
+Use cylindrical shells to find the volume of the solid generated when the region $R$ under $y = x^2$ over the interval $[0, 2]$ is revolved about the line $y = -1$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Describe the region $R$ for horizontal cylindrical shells.}
+The region under $y = x^2$ over $[0, 2]$ is
+\[
+  R = \bigl\{(x, y) : 0 \le x \le 2,\; 0 \le y \le x^2\bigr\}.
+\]
+Since the axis of revolution is the \emph{horizontal} line $y = -1$, cylindrical shells must be formed by revolving \emph{horizontal} strips (parallel to the axis $y = -1$) of thickness $\dd y$. Expressing the boundary curve as $x = \sqrt{y}$ (since $x \ge 0$), the $y$-coordinate ranges from $y = 0$ to $y = 2^2 = 4$, and at each height $y \in [0, 4]$:
+\begin{itemize}
+  \item \textbf{Shell radius} (distance from the strip at $y$ to the axis $y = -1$): $\rho(y) = y - (-1) = y + 1$.
+  \item \textbf{Shell height} (horizontal length of the strip from $x = \sqrt{y}$ to $x = 2$): $h(y) = 2 - \sqrt{y}$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Fill region R under y = x^2 on [0, 2]
+  \fill[iamBgTeal] plot[domain=0:2, samples=60] (\x, {\x*\x}) -- (2, 0) -- (0, 0) -- cycle;
+  % Axes
+  \draw[->, iamSlate] (-0.5, 0) -- (3.0, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -1.55) -- (0, 4.55) node[above] {$y$};
+  % Axis of revolution y = -1
+  \draw[dashed, very thick, iamCrimson] (-0.45, -1) -- (2.8, -1) node[right, font=\footnotesize] {$y = -1$ (axis)};
+  % Curve y = x^2 and vertical line x = 2
+  \draw[thick, iamNavy] plot[domain=0:2.05, samples=60] (\x, {\x*\x});
+  \draw[thick, iamNavy] (2, 0) -- (2, 4);
+  \draw[thick, iamNavy] (0, 0) -- (2, 0);
+  % Horizontal strip at y = 1.96 (sqrt(y) = 1.4)
+  \fill[iamCrimson!25] (1.4, 1.84) rectangle (2, 2.08);
+  \draw[thick, iamCrimson] (1.4, 1.84) rectangle (2, 2.08);
+  % Shell height annotation
+  \draw[<->, iamTeal, thick] (1.4, 2.32) -- (2, 2.32) node[midway, above, font=\footnotesize] {$h = 2 - \sqrt{y}$};
+  % Shell radius annotation
+  \draw[<->, iamCrimson, thick] (2.42, -1) -- (2.42, 1.96) node[midway, right, font=\footnotesize] {$\rho = y + 1$};
+  \draw[dotted, iamSlate] (2, 1.96) -- (2.46, 1.96);
+  % Labels
+  \node[iamNavy, above left, font=\footnotesize] at (1.55, 2.75) {$y = x^2 \iff x = \sqrt{y}$};
+  \node[iamSlate, below, font=\footnotesize] at (2, 0) {$2$};
+  \node[iamSlate, left, font=\footnotesize] at (0, 4) {$4$};
+  \node[iamSlate, left, font=\footnotesize] at (0, -1) {$-1$};
+  \node[iamNavy, font=\footnotesize\bfseries] at (1.35, 0.72) {$R$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Evaluate the shell integral.}
+\begin{align*}
+  V &= 2\pi\int_{0}^{4} \rho(y)\,h(y)\dd y = 2\pi\int_{0}^{4} (y + 1)\bigl(2 - y^{1/2}\bigr)\dd y \\
+    &= 2\pi\int_{0}^{4} \left(2 + 2y - y^{1/2} - y^{3/2}\right)\dd y \\
+    &= 2\pi\left[2y + y^2 - \frac{2}{3}y^{3/2} - \frac{2}{5}y^{5/2}\right]_{0}^{4}.
+\end{align*}
+Since $4^{3/2} = 8$ and $4^{5/2} = 32$,
+\[
+  V = 2\pi\left(8 + 16 - \frac{16}{3} - \frac{64}{5}\right) = 2\pi\left(\frac{360 - 80 - 192}{15}\right) = 2\pi\left(\frac{88}{15}\right) = \frac{176\pi}{15}.
+\]
+*(Cross-check via washers: $\pi\int_0^2 \bigl[(x^2 + 1)^2 - 1^2\bigr]\dd x = \pi\int_0^2 (x^4 + 2x^2)\dd x = \pi\bigl(\frac{32}{5} + \frac{16}{3}\bigr) = \frac{176\pi}{15}$. Matches exactly.)*
+\finalans{$V = \dfrac{176\pi}{15}$ cubic units.}
+
+%======================================================================
+% Problem 6.7
+%======================================================================
+\begin{probbox}{Problem 6.7}{BUET 2019--20 Q6(b)}
+Find the volume of the solid generated by revolving the cardioid $r = a(1 - \cos\theta)$ about the initial line.
+\end{probbox}
+\solhead
+\textbf{Step 1: Recall the volume formula for polar revolution about the initial line.}
+Assume $a > 0$. The cardioid $r = a(1 - \cos\theta)$ is symmetric about the initial line ($\theta = 0$), so revolving the upper half ($0 \le \theta \le \pi$) about the initial line generates the entire solid. Taking spherical coordinates $(\rho, \theta, \psi)$ with the initial line as polar axis (so $0 \le \rho \le r(\theta)$, $0 \le \theta \le \pi$, $0 \le \psi \le 2\pi$), the volume of revolution of any polar curve $r = f(\theta)$ about the initial line is
+\[
+  V = \int_{0}^{2\pi}\dd\psi\int_{\theta_1}^{\theta_2}\int_{0}^{r(\theta)} \rho^2\sin\theta\dd\rho\dd\theta = \frac{2\pi}{3}\int_{\theta_1}^{\theta_2} r^3\sin\theta\dd\theta.
+\]
+
+\textbf{Step 2: Evaluate the integral for $r = a(1 - \cos\theta)$ on $[0, \pi]$.}
+\[
+  V = \frac{2\pi}{3}\int_{0}^{\pi} a^3(1 - \cos\theta)^3\sin\theta\dd\theta.
+\]
+Substitute $u = 1 - \cos\theta$, so $\dd u = \sin\theta\dd\theta$. When $\theta = 0$, $u = 0$; when $\theta = \pi$, $u = 2$. Hence
+\[
+  V = \frac{2\pi a^3}{3}\int_{0}^{2} u^3\dd u = \frac{2\pi a^3}{3}\left[\frac{u^4}{4}\right]_{0}^{2} = \frac{2\pi a^3}{3}\cdot\frac{16}{4} = \frac{8}{3}\pi a^3.
+\]
+\finalans{$V = \dfrac{8}{3}\pi a^3$ cubic units.}
+
+%======================================================================
+% Problem 6.8
+%======================================================================
+\begin{probbox}{Problem 6.8}{BUET 2012--13 Q2(b)}
+Find the volume and the surface area of the solid generated by revolving the cardioid $r = a(1 + \cos\theta)$ about the initial line.
+\end{probbox}
+\solhead
+Assume $a > 0$. Because $r(-\theta) = r(\theta)$, the cardioid $r = a(1 + \cos\theta)$ is symmetric about the initial line ($\theta = 0$); revolving the upper half $0 \le \theta \le \pi$ sweeps out the entire solid.
+
+\textbf{Part 1: Volume of the solid.}
+Using the polar volume formula $V = \dfrac{2\pi}{3}\displaystyle\int_{0}^{\pi} r^3\sin\theta\dd\theta$:
+\[
+  V = \frac{2\pi a^3}{3}\int_{0}^{\pi} (1 + \cos\theta)^3\sin\theta\dd\theta.
+\]
+Let $u = 1 + \cos\theta$, so $\dd u = -\sin\theta\dd\theta$. At $\theta = 0$, $u = 2$; at $\theta = \pi$, $u = 0$. Therefore,
+\[
+  V = \frac{2\pi a^3}{3}\int_{2}^{0} u^3(-\dd u) = \frac{2\pi a^3}{3}\int_{0}^{2} u^3\dd u = \frac{2\pi a^3}{3}\left[\frac{u^4}{4}\right]_{0}^{2} = \frac{8}{3}\pi a^3.
+\]
+
+\textbf{Part 2: Surface area of the solid.}
+For a polar curve revolved about the initial line ($x$-axis), each arc element $\dd s = \sqrt{r^2 + \bigl(\dv{r}{\theta}\bigr)^2}\dd\theta$ is at perpendicular distance $y = r\sin\theta$ from the axis, giving
+\[
+  S = 2\pi\int_{0}^{\pi} y\dd s = 2\pi\int_{0}^{\pi} r\sin\theta\sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}\dd\theta.
+\]
+Compute the arc-length differential for $r = a(1 + \cos\theta)$:
+\begin{align*}
+  \dv{r}{\theta} &= -a\sin\theta, \\
+  \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2} &= a\sqrt{(1 + \cos\theta)^2 + \sin^2\theta} = a\sqrt{2 + 2\cos\theta} = a\sqrt{4\cos^2\frac{\theta}{2}} = 2a\cos\frac{\theta}{2},
+\end{align*}
+where $\cos\frac{\theta}{2} \ge 0$ for $\theta \in [0, \pi]$. Next, rewrite $r\sin\theta$ in half-angles:
+\[
+  r\sin\theta = a\left(2\cos^2\frac{\theta}{2}\right)\left(2\sin\frac{\theta}{2}\cos\frac{\theta}{2}\right) = 4a\cos^3\frac{\theta}{2}\sin\frac{\theta}{2}.
+\]
+Substituting into the surface area integral:
+\[
+  S = 2\pi\int_{0}^{\pi} \left(4a\cos^3\frac{\theta}{2}\sin\frac{\theta}{2}\right)\left(2a\cos\frac{\theta}{2}\right)\dd\theta = 16\pi a^2\int_{0}^{\pi} \cos^4\frac{\theta}{2}\sin\frac{\theta}{2}\dd\theta.
+\]
+Let $w = \cos\frac{\theta}{2}$, so $\dd w = -\frac{1}{2}\sin\frac{\theta}{2}\dd\theta \implies \sin\frac{\theta}{2}\dd\theta = -2\dd w$. When $\theta = 0$, $w = 1$; when $\theta = \pi$, $w = 0$. Hence
+\[
+  S = 16\pi a^2\int_{1}^{0} w^4(-2\dd w) = 32\pi a^2\int_{0}^{1} w^4\dd w = 32\pi a^2\left[\frac{w^5}{5}\right]_{0}^{1} = \frac{32}{5}\pi a^2.
+\]
+\finalans{$V = \dfrac{8}{3}\pi a^3$ cubic units, \qquad $S = \dfrac{32}{5}\pi a^2$ square units.}
+
+\subsection*{Part C: Surface Areas of Solids of Revolution (Cartesian \& Parametric)}
+
+%======================================================================
+% Problem 6.9
+%======================================================================
+\begin{probbox}{Problem 6.9}{BUET 2023--24 Q5(c)}
+The line segment $y = 1 - x$, $0 \le y \le 1$, is revolved about the $y$-axis to generate a cone. Find its lateral surface area (excluding the base area).
+\end{probbox}
+\solhead
+\textbf{Step 1: Express $x$ as a function of $y$ and compute the arc-length element.}
+From $y = 1 - x$ we have $x = 1 - y \ge 0$ for $0 \le y \le 1$. Differentiating with respect to $y$:
+\[
+  \dv{x}{y} = -1 \implies \sqrt{1 + \left(\dv{x}{y}\right)^2} = \sqrt{1 + (-1)^2} = \sqrt{2}.
+\]
+
+\textbf{Step 2: Apply the surface area formula for revolution about the $y$-axis.}
+\begin{align*}
+  S &= 2\pi\int_{0}^{1} x\sqrt{1 + \left(\dv{x}{y}\right)^2}\dd y = 2\pi\int_{0}^{1} (1 - y)\sqrt{2}\dd y \\
+    &= 2\sqrt{2}\,\pi\left[y - \frac{y^2}{2}\right]_{0}^{1} = 2\sqrt{2}\,\pi\left(1 - \frac{1}{2}\right) = \sqrt{2}\,\pi.
+\end{align*}
+*(Geometric check: the cone has base radius $R = 1$, height $h = 1$, and slant height $\ell = \sqrt{1^2 + 1^2} = \sqrt{2}$, so its lateral area is $\pi R\ell = \sqrt{2}\,\pi$.)*
+\finalans{$S = \sqrt{2}\,\pi$ square units.}
+
+%======================================================================
+% Problem 6.10
+%======================================================================
+\begin{probbox}{Problem 6.10}{BUET 2021--22 Q5(a)}
+Find the area of the surface generated by revolving the curve $x^2 + y^2 = 9$ about the $y$-axis for $-2 \le y \le 2$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Parametrize the generating arc and compute $\dd s$.}
+Revolving the right-hand arc $x = \sqrt{9 - y^2}$ ($-2 \le y \le 2$) about the $y$-axis generates a spherical zone of radius $R = 3$ and height $h = 2 - (-2) = 4$. Differentiating $x = (9 - y^2)^{1/2}$ with respect to $y$:
+\[
+  \dv{x}{y} = \frac{-y}{\sqrt{9 - y^2}},
+\]
+so
+\[
+  \sqrt{1 + \left(\dv{x}{y}\right)^2} = \sqrt{1 + \frac{y^2}{9 - y^2}} = \sqrt{\frac{9}{9 - y^2}} = \frac{3}{\sqrt{9 - y^2}}.
+\]
+Notice that the product $x\sqrt{1 + (\dv{x}{y})^2}$ simplifies to a constant:
+\[
+  x\sqrt{1 + \left(\dv{x}{y}\right)^2} = \sqrt{9 - y^2}\cdot\frac{3}{\sqrt{9 - y^2}} = 3.
+\]
+
+\textbf{Step 2: Integrate over $-2 \le y \le 2$.}
+\[
+  S = 2\pi\int_{-2}^{2} x\sqrt{1 + \left(\dv{x}{y}\right)^2}\dd y = 2\pi\int_{-2}^{2} 3\dd y = 6\pi\bigl[y\bigr]_{-2}^{2} = 6\pi(4) = 24\pi.
+\]
+*(Geometric check: Archimedes' hat-box theorem gives $S = 2\pi Rh = 2\pi(3)(4) = 24\pi$.)*
+\finalans{$S = 24\pi$ square units.}
+
+%======================================================================
+% Problem 6.11
+%======================================================================
+\begin{probbox}{Problem 6.11}{BUET 2022--23 Q5(b)}
+Find the area of the surface generated by revolving the curve $x = 2\sqrt{1 - y}$, $0 \le y \le 1$, about the $y$-axis.
+\end{probbox}
+\begin{remarkbox}[Exam Paper Misprint Note]
+The original examination paper prints the interval as $0 \le y \le 2$. However, for $x = 2\sqrt{1 - y}$ to be real-valued we require $1 - y \ge 0$, i.e., $y \le 1$. Thus the valid real domain starting at $y = 0$ is $0 \le y \le 1$, over which we evaluate the surface area below.
+\end{remarkbox}
+\solhead
+\textbf{Step 1: Compute $\dv{x}{y}$ and simplify the integrand.}
+For $x = 2(1 - y)^{1/2}$ on $0 \le y < 1$:
+\[
+  \dv{x}{y} = 2\cdot\frac{1}{2}(1 - y)^{-1/2}(-1) = -\frac{1}{\sqrt{1 - y}},
+\]
+so
+\[
+  1 + \left(\dv{x}{y}\right)^2 = 1 + \frac{1}{1 - y} = \frac{2 - y}{1 - y}.
+\]
+Multiplying by $x = 2\sqrt{1 - y}$ cancels the denominator $\sqrt{1 - y}$ cleanly (removing the vertical-tangent singularity at $y = 1$):
+\[
+  x\sqrt{1 + \left(\dv{x}{y}\right)^2} = 2\sqrt{1 - y}\cdot\sqrt{\frac{2 - y}{1 - y}} = 2\sqrt{2 - y}.
+\]
+
+\textbf{Step 2: Evaluate the surface area integral on $[0, 1]$.}
+\[
+  S = 2\pi\int_{0}^{1} 2\sqrt{2 - y}\dd y = 4\pi\int_{0}^{1} (2 - y)^{1/2}\dd y.
+\]
+Let $u = 2 - y$, so $\dd u = -\dd y$; at $y = 0$, $u = 2$, and at $y = 1$, $u = 1$:
+\begin{align*}
+  S &= 4\pi\int_{2}^{1} u^{1/2}(-\dd u) = 4\pi\int_{1}^{2} u^{1/2}\dd u \\
+    &= 4\pi\left[\frac{2}{3}u^{3/2}\right]_{1}^{2} = \frac{8\pi}{3}\bigl(2^{3/2} - 1^{3/2}\bigr) = \frac{8\pi}{3}\bigl(2\sqrt{2} - 1\bigr).
+\end{align*}
+\finalans{$S = \dfrac{8\pi}{3}\bigl(2\sqrt{2} - 1\bigr)$ square units.}
+
+%======================================================================
+% Problem 6.12
+%======================================================================
+\begin{probbox}{Problem 6.12}{BUET 2020--21 Q6(b)}
+Find the surface area of the solid generated by revolving the portion of the catenary
+\[
+  y = \frac{a}{2}\left(e^{\frac{x}{a}} + e^{-\frac{x}{a}}\right)
+\]
+between $x = 0$ and $x = a$ about $OY$.
+\end{probbox}
+\begin{remarkbox}[Exam Paper Misprint Note]
+The original examination paper calls the curve a \emph{catenary} but prints a minus sign, $y = \frac{a}{2}(e^{x/a} - e^{-x/a}) = a\sinh(x/a)$. The standard catenary is $y = \frac{a}{2}(e^{x/a} + e^{-x/a}) = a\cosh(x/a)$, which satisfies $\sqrt{1 + (y')^2} = \cosh(x/a)$. By contrast, the literal $\sinh$ expression produces $S_{\text{lit}} = 2\pi\int_0^a x\sqrt{1 + \cosh^2(x/a)}\dd x$, which has \emph{no elementary antiderivative} (with $t = \sinh(x/a)$ it leads to a non-elementary elliptic-type integral, evaluating numerically to $\approx 5.07327\,a^2$). We therefore solve the intended standard catenary $y = a\cosh(x/a)$ below.
+\end{remarkbox}
+\solhead
+\textbf{Step 1: Compute the arc-length element of $y = a\cosh(x/a)$.}
+Assume $a > 0$. Writing $y = \dfrac{a}{2}\bigl(e^{x/a} + e^{-x/a}\bigr) = a\cosh\!\left(\dfrac{x}{a}\right)$, we differentiate with respect to $x$:
+\[
+  \dv{y}{x} = \sinh\!\left(\frac{x}{a}\right),
+\]
+so by the hyperbolic identity $1 + \sinh^2 u = \cosh^2 u$,
+\[
+  \sqrt{1 + \left(\dv{y}{x}\right)^2} = \sqrt{1 + \sinh^2\!\left(\frac{x}{a}\right)} = \cosh\!\left(\frac{x}{a}\right) > 0.
+\]
+
+\textbf{Step 2: Set up and evaluate the surface area integral about $OY$ (the $y$-axis).}
+\[
+  S = 2\pi\int_{0}^{a} x\sqrt{1 + \left(\dv{y}{x}\right)^2}\dd x = 2\pi\int_{0}^{a} x\cosh\!\left(\frac{x}{a}\right)\dd x.
+\]
+Substitute $u = \dfrac{x}{a}$, so $x = au$ and $\dd x = a\dd u$; as $x$ runs from $0$ to $a$, $u$ runs from $0$ to $1$:
+\[
+  S = 2\pi a^2\int_{0}^{1} u\cosh u\dd u.
+\]
+Integrate by parts with $U = u$ ($\dd U = \dd u$) and $\dd V = \cosh u\dd u$ ($V = \sinh u$):
+\begin{align*}
+  S &= 2\pi a^2\left[\bigl(u\sinh u\bigr)_{0}^{1} - \int_{0}^{1} \sinh u\dd u\right] \\
+    &= 2\pi a^2\bigl[u\sinh u - \cosh u\bigr]_{0}^{1} \\
+    &= 2\pi a^2\bigl[(\sinh 1 - \cosh 1) - (0 - \cosh 0)\bigr] \\
+    &= 2\pi a^2\left[\left(\frac{e - e^{-1}}{2} - \frac{e + e^{-1}}{2}\right) + 1\right] \\
+    &= 2\pi a^2\bigl(1 - e^{-1}\bigr) = 2\pi a^2\left(1 - \frac{1}{e}\right).
+\end{align*}
+\finalans{$S = 2\pi a^2\!\left(1 - \dfrac{1}{e}\right)$ square units.}
+
+%======================================================================
+% Problem 6.13
+%======================================================================
+\begin{probbox}{Problem 6.13}{BUET 2024--25 Q5(c)}
+Find the surface area of the object formed by revolving the astroid $x^{\frac{2}{3}} + y^{\frac{2}{3}} = a^{\frac{2}{3}}$ about the $y$-axis.
+\end{probbox}
+\solhead
+\textbf{Step 1: Parametrize the astroid and exploit symmetry.}
+Assume $a > 0$. The astroid $x^{2/3} + y^{2/3} = a^{2/3}$ is parametrized by
+\[
+  x = a\cos^3 t, \qquad y = a\sin^3 t.
+\]
+Revolving the right half of the astroid ($x \ge 0$, corresponding to $-\frac{\pi}{2} \le t \le \frac{\pi}{2}$) about the $y$-axis generates the entire solid. By symmetry about the $x$-axis ($y \mapsto -y$), the total surface area is twice the surface area generated by the first-quadrant arc $0 \le t \le \frac{\pi}{2}$:
+\[
+  S = 2\cdot 2\pi\int_{0}^{\pi/2} x\sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2}\dd t.
+\]
+*(Using the parametric representation also neatly avoids the vertical-tangent singularity at $y = 0$ present in the Cartesian derivative $\dv{x}{y} = -(x/y)^{1/3}$.)*
+
+\textbf{Step 2: Compute the parametric arc-length element on $[0, \frac{\pi}{2}]$.}
+\begin{align*}
+  \dv{x}{t} &= -3a\cos^2 t\sin t, \qquad \dv{y}{t} = 3a\sin^2 t\cos t, \\
+  \sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2} &= \sqrt{9a^2\cos^4 t\sin^2 t + 9a^2\sin^4 t\cos^2 t} \\
+  &= 3a\sin t\cos t\sqrt{\cos^2 t + \sin^2 t} = 3a\sin t\cos t,
+\end{align*}
+since $\sin t \ge 0$ and $\cos t \ge 0$ on $\bigl[0, \frac{\pi}{2}\bigr]$.
+
+\textbf{Step 3: Evaluate the surface area integral.}
+\begin{align*}
+  S &= 4\pi\int_{0}^{\pi/2} \bigl(a\cos^3 t\bigr)\bigl(3a\sin t\cos t\bigr)\dd t \\
+    &= 12\pi a^2\int_{0}^{\pi/2} \cos^4 t\sin t\dd t.
+\end{align*}
+Let $u = \cos t$, so $\dd u = -\sin t\dd t$; at $t = 0$, $u = 1$, and at $t = \frac{\pi}{2}$, $u = 0$:
+\[
+  S = 12\pi a^2\int_{1}^{0} u^4(-\dd u) = 12\pi a^2\left[\frac{u^5}{5}\right]_{0}^{1} = \frac{12}{5}\pi a^2.
+\]
+\finalans{$S = \dfrac{12}{5}\pi a^2$ square units.}
+
+%======================================================================
+% Problem 6.14
+%======================================================================
+\begin{probbox}{Problem 6.14}{BUET 2014--15 Q2(b)}
+Find the surface area of the solid generated by revolution of $x = a(\theta + \sin\theta)$ and $y = a(1 + \cos\theta)$ about the $x$-axis.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the parameter range for one complete arch of the cycloid.}
+Assume $a > 0$. Here $y = a(1 + \cos\theta) \ge 0$ meets the $x$-axis ($y = 0$) at $\theta = -\pi$ (where $x = -\pi a$) and at $\theta = \pi$ (where $x = \pi a$), reaching its maximum height $y = 2a$ at $\theta = 0$ ($x = 0$). Because $x(-\theta) = -x(\theta)$ and $y(-\theta) = y(\theta)$, one complete arch ($-\pi \le \theta \le \pi$) is symmetric about the $y$-axis. Thus the surface area generated by revolving the full arch about the $x$-axis is twice the area generated by the right half $0 \le \theta \le \pi$:
+\[
+  S = 2\cdot 2\pi\int_{0}^{\pi} y\sqrt{\left(\dv{x}{\theta}\right)^2 + \left(\dv{y}{\theta}\right)^2}\dd\theta.
+\]
+
+\textbf{Step 2: Compute the arc-length element.}
+\begin{align*}
+  \dv{x}{\theta} &= a(1 + \cos\theta), \qquad \dv{y}{\theta} = -a\sin\theta, \\
+  \sqrt{\left(\dv{x}{\theta}\right)^2 + \left(\dv{y}{\theta}\right)^2} &= a\sqrt{(1 + \cos\theta)^2 + \sin^2\theta} = a\sqrt{2 + 2\cos\theta} = a\sqrt{4\cos^2\frac{\theta}{2}} = 2a\cos\frac{\theta}{2},
+\end{align*}
+since $\cos\frac{\theta}{2} \ge 0$ on $[0, \pi]$.
+
+\textbf{Step 3: Evaluate the surface area integral.}
+Using $y = a(1 + \cos\theta) = 2a\cos^2\frac{\theta}{2}$:
+\begin{align*}
+  S &= 4\pi\int_{0}^{\pi} \left(2a\cos^2\frac{\theta}{2}\right)\left(2a\cos\frac{\theta}{2}\right)\dd\theta \\
+    &= 16\pi a^2\int_{0}^{\pi} \cos^3\frac{\theta}{2}\dd\theta.
+\end{align*}
+Substitute $u = \dfrac{\theta}{2}$, so $\dd\theta = 2\dd u$, and $u$ runs from $0$ to $\dfrac{\pi}{2}$:
+\begin{align*}
+  S &= 32\pi a^2\int_{0}^{\pi/2} \cos^3 u\dd u = 32\pi a^2\int_{0}^{\pi/2} (1 - \sin^2 u)\cos u\dd u \\
+    &= 32\pi a^2\left[\sin u - \frac{\sin^3 u}{3}\right]_{0}^{\pi/2} = 32\pi a^2\left(1 - \frac{1}{3}\right) = \frac{64}{3}\pi a^2.
+\end{align*}
+\finalans{$S = \dfrac{64}{3}\pi a^2$ square units.}

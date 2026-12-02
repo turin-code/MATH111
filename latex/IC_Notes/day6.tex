@@ -1,0 +1,338 @@
+\daybanner{6}{Volumes \& Surface Areas of Solids of Revolution}
+
+This module extends single-variable integration into three-dimensional geometry: computing volumes by general cross-sectional slicing, disk/washer and cylindrical shell methods (including shifted axes), parametric and polar revolution formulas, and lateral surface areas of revolution via conical frustum elements.
+
+\begin{formulabox}[Day 6 Formula Reference — Volumes \& Surface Areas of Revolution]
+\begin{itemize}
+  \item \textbf{Volume by Known Cross-Sections (Slicing):}
+  \[
+    V = \int_a^b A(x)\dd x \qquad \text{or} \qquad V = \int_c^d A(y)\dd y,
+  \]
+  where $A(x)$ is the cross-sectional area perpendicular to the $x$-axis at coordinate $x$.
+  \item \textbf{Disk \& Washer Methods} (slices \emph{perpendicular} to the axis of revolution):
+  \begin{align*}
+    \text{About $x$-axis: } &V = \pi\int_a^b y^2\dd x \;(\text{disk}), \qquad
+    V = \pi\int_a^b \bigl(R(x)^2 - r(x)^2\bigr)\dd x \;(\text{washer}), \\
+    \text{About $y$-axis: } &V = \pi\int_c^d x^2\dd y \;(\text{disk}), \qquad
+    V = \pi\int_c^d \bigl(R(y)^2 - r(y)^2\bigr)\dd y \;(\text{washer}), \\
+    \text{About shifted $y = c$: } &V = \pi\int_a^b \bigl(R(x)^2 - r(x)^2\bigr)\dd x, \quad
+    R(x) = \abs{y_{\text{far}} - c},\; r(x) = \abs{y_{\text{near}} - c}, \\
+    \text{About shifted $x = c$: } &V = \pi\int_{y_1}^{y_2} \bigl(R(y)^2 - r(y)^2\bigr)\dd y, \quad
+    R(y) = \abs{x_{\text{far}} - c},\; r(y) = \abs{x_{\text{near}} - c}.
+  \end{align*}
+  \item \textbf{Cylindrical Shells Method} (strips \emph{parallel} to the axis of revolution):
+  \begin{align*}
+    \text{About $y$-axis ($x \ge 0$): } &V = 2\pi\int_a^b x\bigl(y_{\text{top}} - y_{\text{bot}}\bigr)\dd x, \\
+    \text{About $x = c$: } &V = 2\pi\int_a^b \abs{x - c}\bigl(y_{\text{top}} - y_{\text{bot}}\bigr)\dd x, \\
+    \text{About $x$-axis ($y \ge 0$): } &V = 2\pi\int_c^d y\bigl(x_{\text{right}} - x_{\text{left}}\bigr)\dd y, \\
+    \text{About $y = c$: } &V = 2\pi\int_c^d \abs{y - c}\bigl(x_{\text{right}} - x_{\text{left}}\bigr)\dd y.
+  \end{align*}
+  \item \textbf{Parametric \& Polar Volume Formulas:}
+  \begin{align*}
+    \text{Parametric (about $x$-axis): } &V = \pi\int_{t_1}^{t_2} y(t)^2\,x'(t)\dd t \quad (x'(t) \ge 0), \\
+    \text{Polar (about initial line $\theta = 0$): } &V = \frac{2\pi}{3}\int_\alpha^\beta r^3\sin\theta\dd\theta \quad (0 \le \alpha \le \beta \le \pi), \\
+    \text{Polar (about line $\theta = \pi/2$): } &V = \frac{2\pi}{3}\int_\alpha^\beta r^3\cos\theta\dd\theta \quad (-\tfrac{\pi}{2} \le \alpha \le \beta \le \tfrac{\pi}{2}).
+  \end{align*}
+  \item \textbf{Lateral Surface Area of Revolution} (general element $\dd S = 2\pi\rho\,\dd s$, $\rho =$ distance to axis):
+  \begin{align*}
+    \text{Cartesian (about $x$-axis, $y \ge 0$): } &S = \int_a^b 2\pi y\sqrt{1 + (y')^2}\dd x, \\
+    \text{Cartesian (about $y$-axis, $x \ge 0$): } &S = \int_c^d 2\pi x\sqrt{1 + (x')^2}\dd y, \\
+    \text{Parametric (about $x$-axis): } &S = \int_{t_1}^{t_2} 2\pi y(t)\sqrt{(x')^2 + (y')^2}\dd t, \\
+    \text{Polar (about $\theta = 0$): } &S = \int_\alpha^\beta 2\pi r\sin\theta\sqrt{r^2 + (r')^2}\dd\theta, \\
+    \text{Polar (about $\theta = \pi/2$): } &S = \int_\alpha^\beta 2\pi r\cos\theta\sqrt{r^2 + (r')^2}\dd\theta.
+  \end{align*}
+\end{itemize}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Geometric Intuition: Washers, Shells, and Shifted Axes}
+
+Choosing between the \textbf{washer} and \textbf{cylindrical shell} methods comes down to strip orientation relative to the axis of revolution (Figure~\ref{fig:day6-washer-shell}):
+\begin{itemize}
+  \item \emph{Perpendicular strip $\implies$ Disk/Washer:} A thin strip of width $\dd x$ perpendicular to a horizontal axis $y = c$ sweeps an annulus of outer radius $R(x) = \abs{y_{\text{far}} - c}$ and inner radius $r(x) = \abs{y_{\text{near}} - c}$, yielding $\dd V = \pi\bigl(R^2 - r^2\bigr)\dd x$.
+  \item \emph{Parallel strip $\implies$ Cylindrical Shell:} A thin strip of height $h(x)$ and width $\dd x$ parallel to a vertical axis $x = c$ sweeps a thin-walled cylinder of radius $\rho = \abs{x - c}$, circumference $2\pi\rho$, height $h$, and thickness $\dd x$, yielding $\dd V = 2\pi\rho h\dd x$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth]
+  % Panel (a): Washer about shifted axis y = c
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, iamSlate] (-0.3,0) -- (6.1,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.3) -- (0,4.0) node[above, font=\scriptsize] {$y$};
+    % Shifted axis y = c
+    \draw[thick, dashed, iamCrimson] (-0.2, 3.0) -- (5.8, 3.0) node[right, font=\scriptsize] {$y = c$};
+    % Shaded region between y = f(x) (lower/far) and y = g(x) (upper/near)
+    \fill[iamBgTeal] plot[domain=0.8:4.4, samples=40] (\x, {0.35 + 0.14*(\x-0.6)*(\x-0.6)})
+      -- (4.4, 2.37) -- plot[domain=4.4:0.8, samples=40] (\x, {1.75 + 0.17*(\x-0.8)}) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=0.8:4.4, samples=50] (\x, {0.35 + 0.14*(\x-0.6)*(\x-0.6)});
+    \draw[very thick, iamTeal] plot[domain=0.8:4.4, samples=50] (\x, {1.75 + 0.17*(\x-0.8)});
+    \node[iamNavy, font=\scriptsize, below right] at (3.5, 1.35) {$y = f(x)$};
+    \node[iamTeal, font=\scriptsize, above left] at (2.1, 2.02) {$y = g(x)$};
+
+    % Vertical strip at x = 2.6
+    % f(2.6) = 0.35 + 0.14*4 = 0.91; g(2.6) = 1.75 + 0.17*1.8 = 2.056
+    \fill[iamCrimson!22] (2.52, 0.91) rectangle (2.72, 2.06);
+    \draw[thick, iamCrimson] (2.52, 0.91) rectangle (2.72, 2.06);
+
+    % Revolved 3D washer ellipses centered at (2.62, 3.0)
+    \draw[thick, iamNavy!75, densely dotted] (2.62, 3.0) ellipse (0.42 and 2.09);
+    \draw[thick, iamTeal!85, densely dotted] (2.62, 3.0) ellipse (0.20 and 0.94);
+
+    % Radius arrows R(x) and r(x)
+    \draw[<->, thick, iamNavy] (2.20, 0.91) -- (2.20, 3.0) node[midway, left, font=\scriptsize] {$R(x)$};
+    \draw[<->, thick, iamTeal] (2.96, 2.06) -- (2.96, 3.0) node[midway, right, font=\scriptsize] {$r(x)$};
+
+    % Rotation arrow around y = c
+    \draw[->, iamCrimson, thick] (5.15, 3.32) arc (65:295:0.18 and 0.35);
+    \node[font=\scriptsize, iamSlate] at (2.62, -0.3) {$\dd x$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.8, -0.85) {(a) Washer About Shifted Axis $y = c$};
+  \end{scope}
+
+  % Panel (b): Cylindrical shell about y-axis
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[->, iamSlate] (-2.6,0) -- (3.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.3) -- (0,4.0) node[above, font=\scriptsize] {$y$};
+    % Curve on right
+    \fill[iamBgTeal] (0.7,0) -- plot[domain=0.7:3.1, samples=50] (\x, {2.8*sin(52*(\x-0.3))}) -- (3.1,0) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=0.7:3.1, samples=50] (\x, {2.8*sin(52*(\x-0.3))});
+    \node[iamNavy, font=\scriptsize, above right] at (2.25, 2.65) {$y = f(x)$};
+
+    % Cylindrical shell at radius x = 1.65, height h = 2.8*sin(52*1.35) = 2.8*sin(70.2) = 2.63
+    \fill[iamTeal!22] (-1.65, 0) -- (-1.65, 2.63) arc (180:360:1.65 and 0.30) -- (1.65, 0) arc (360:180:1.65 and 0.30);
+    \draw[thick, iamTeal] (0, 2.63) ellipse (1.65 and 0.30);
+    \draw[thick, iamTeal] (-1.65, 0) -- (-1.65, 2.63);
+    \draw[thick, iamTeal] (1.65, 0) -- (1.65, 2.63);
+    \draw[thick, iamTeal] (-1.65, 0) arc (180:360:1.65 and 0.30);
+    \draw[thick, iamTeal, dashed] (-1.65, 0) arc (180:0:1.65 and 0.30);
+
+    % Highlighted strip on right
+    \fill[iamCrimson!35] (1.58, 0) rectangle (1.72, 2.63);
+    \draw[thick, iamCrimson] (1.58, 0) rectangle (1.72, 2.63);
+
+    % Labels: radius x, height h(x), thickness dx
+    \draw[<->, thick, iamCrimson] (0, 1.35) -- (1.58, 1.35) node[midway, above, font=\scriptsize] {$x$};
+    \draw[<->, thick, iamNavy] (1.92, 0) -- (1.92, 2.63) node[midway, right, font=\scriptsize] {$h(x)$};
+    \node[font=\scriptsize, iamCrimson, below] at (1.65, -0.30) {$\dd x$};
+    % Rotation arrow around y-axis
+    \draw[->, iamCrimson, thick] (-0.30, 3.55) arc (160:380:0.32 and 0.14);
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0.6, -0.85) {(b) Cylindrical Shell About $y$-Axis};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric elements of revolution: (a) a vertical strip revolved about a shifted axis $y = c$ forms a washer of radii $R(x) = c - f(x)$ and $r(x) = c - g(x)$; (b) a vertical strip revolved about the $y$-axis forms a cylindrical shell of volume $2\pi x\,h(x)\dd x$.}
+\label{fig:day6-washer-shell}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Derivations: Polar Cone-Shell Volume \& Surface Frustum Element}
+
+\begin{theorembox}[Theorem 6.1 — Polar Volume of Revolution About the Initial Line]
+Let $r = f(\theta) \ge 0$ be continuous on $[\alpha, \beta] \subseteq [0, \pi]$. Revolving the polar sector bounded by $r = f(\theta)$ and the rays $\theta = \alpha$, $\theta = \beta$ about the initial line $\theta = 0$ generates a solid of volume
+\[
+  V = \frac{2\pi}{3}\int_\alpha^\beta r^3\sin\theta\dd\theta.
+\]
+\end{theorembox}
+
+\begin{proof}
+First recall the volume of a solid spherical sector of radius $r$ and semi-vertical angle $\theta \in [0, \pi]$ about the polar axis. It consists of a right circular cone (height $r\cos\theta$, base radius $r\sin\theta$) plus a spherical cap ($x \in [r\cos\theta, r]$):
+\begin{align*}
+  V_{\text{sector}}(\theta)
+  &= \frac{1}{3}\pi(r\sin\theta)^2(r\cos\theta) + \pi\int_{r\cos\theta}^{r}\bigl(r^2 - x^2\bigr)\dd x \\
+  &= \frac{\pi r^3}{3}\sin^2\theta\cos\theta + \frac{\pi r^3}{3}\bigl(2 - 3\cos\theta + \cos^3\theta\bigr)
+   = \frac{2\pi}{3}r^3\bigl(1 - \cos\theta\bigr),
+\end{align*}
+since $\sin^2\theta\cos\theta + \cos^3\theta = \cos\theta$. Now consider the elementary polar sector between rays $\theta$ and $\theta + \Delta\theta$ of radius $r = f(\theta)$. Revolving it about the initial line sweeps a thin conical shell equal to the difference of two spherical sectors of radius $r$:
+\[
+  \Delta V \approx V_{\text{sector}}(\theta + \Delta\theta) - V_{\text{sector}}(\theta)
+           = \frac{2\pi}{3}r^3\bigl[\cos\theta - \cos(\theta + \Delta\theta)\bigr].
+\]
+By the Mean Value Theorem, $\cos\theta - \cos(\theta + \Delta\theta) = \sin(\theta^*)\Delta\theta$ for some $\theta^* \in (\theta, \theta + \Delta\theta)$. Summing over a partition of $[\alpha, \beta]$ and taking the limit as $\max\Delta\theta_i \to 0$ yields
+\[
+  V = \frac{2\pi}{3}\int_\alpha^\beta r^3\sin\theta\dd\theta.
+\]
+\emph{Pappus check:} The infinitesimal circular sector has area $\dd A = \frac{1}{2}r^2\dd\theta$ and centroid at distance $\frac{2}{3}r$ from the pole, hence at distance $\bar{y} = \frac{2}{3}r\sin\theta$ from the initial line; multiplying gives $\dd V = 2\pi\bar{y}\,\dd A = \frac{2\pi}{3}r^3\sin\theta\dd\theta$.
+\end{proof}
+
+\begin{theorembox}[Theorem 6.2 — Lateral Surface Area of Revolution (Frustum Element)]
+Let $y = f(x) \ge 0$ have a continuous derivative on $[a, b]$. Revolving the graph of $f$ about the $x$-axis generates a surface of lateral area
+\[
+  S = \int_a^b 2\pi y\sqrt{1 + \left(\dv{y}{x}\right)^2}\dd x = \int_{s_1}^{s_2} 2\pi y\,\dd s.
+\]
+\end{theorembox}
+
+\begin{proof}
+Partition $[a, b]$ by $a = x_0 < x_1 < \dots < x_n = b$ and approximate the curve on $[x_{i-1}, x_i]$ by the chord joining $P_{i-1}(x_{i-1}, y_{i-1})$ to $P_i(x_i, y_i)$ of length $\Delta s_i = \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2}$. Revolving this chord about the $x$-axis produces a \textbf{conical frustum} with end radii $y_{i-1}, y_i$ and slant height $\Delta s_i$, whose lateral area is
+\[
+  \Delta S_i = \pi(y_{i-1} + y_i)\Delta s_i = 2\pi\left(\frac{y_{i-1} + y_i}{2}\right)\Delta s_i.
+\]
+By the Mean Value Theorem, $\Delta s_i = \sqrt{1 + [f'(c_i)]^2}\,\Delta x_i$ for some $c_i \in (x_{i-1}, x_i)$, and by continuity of $f$, $\frac{1}{2}(y_{i-1} + y_i) = f(d_i)$ for some $d_i \in [x_{i-1}, x_i]$. Summing and letting $\max\Delta x_i \to 0$ gives
+\[
+  S = \lim_{\max\Delta x_i \to 0}\sum_{i=1}^n 2\pi f(d_i)\sqrt{1 + \bigl[f'(c_i)\bigr]^2}\,\Delta x_i
+    = \int_a^b 2\pi y\sqrt{1 + \left(\dv{y}{x}\right)^2}\dd x. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \draw[->, iamSlate] (-0.3,0) -- (6.2,0) node[right, font=\scriptsize] {$x$ (axis of revolution)};
+  \draw[->, iamSlate] (0,-1.85) -- (0,2.2) node[above, font=\scriptsize] {$y$};
+
+  % Curve y = f(x) and its reflection
+  \draw[very thick, iamNavy] plot[domain=0.6:5.2, samples=60] (\x, {0.65 + 0.28*\x - 0.015*\x*\x});
+  \draw[thick, dashed, iamNavy!55] plot[domain=0.6:5.2, samples=60] (\x, {-(0.65 + 0.28*\x - 0.015*\x*\x)});
+
+  % Frustum slice between x1 = 2.0 (y1 = 1.15) and x2 = 3.5 (y2 = 1.446)
+  \fill[iamTeal!22] (2.0, 1.15) -- (3.5, 1.45) arc (90:-90:0.32 and 1.45) -- (2.0, -1.15) arc (-90:90:0.25 and 1.15);
+  \draw[thick, iamTeal] (2.0, 0) ellipse (0.25 and 1.15);
+  \draw[thick, iamTeal] (3.5, 1.45) arc (90:-90:0.32 and 1.45);
+  \draw[thick, iamTeal, dashed] (3.5, 1.45) arc (90:270:0.32 and 1.45);
+  \draw[very thick, iamCrimson] (2.0, 1.15) -- (3.5, 1.45) node[midway, above, font=\scriptsize] {$\dd s$};
+  \draw[thick, iamTeal] (2.0, -1.15) -- (3.5, -1.45);
+
+  % Radius labels
+  \draw[<->, iamNavy] (2.0, 0) -- (2.0, 1.15) node[midway, left, font=\scriptsize] {$y_1$};
+  \draw[<->, iamNavy] (3.5, 0) -- (3.5, 1.45) node[midway, right, font=\scriptsize] {$y_2$};
+  \node[iamSlate, font=\scriptsize] at (4.9, 2.05) {$\dd S = 2\pi y\,\dd s$};
+  \node[iamCrimson, font=\scriptsize] at (4.9, 1.65) {(slant height $\dd s$, NOT $\dd x$!)};
+\end{tikzpicture}
+\caption{Conical frustum element of lateral surface area $\dd S = \pi(y_1 + y_2)\dd s \to 2\pi y\,\dd s$. Replacing $\dd s$ by $\dd x$ underestimates sloped surfaces (e.g., yielding $\pi Rh$ instead of $\pi R\ell$ for a cone).}
+\label{fig:day6-frustum}
+\end{figure}
+
+\begin{remarkbox}[Why Cylindrical Bands Fail for Surface Area]
+Unlike volume (where cylindrical slices $\pi y^2\dd x$ converge to the exact volume), approximating a surface of revolution by cylindrical bands $2\pi y\dd x$ ignores the slope $\dv{y}{x}$ and gives the \emph{wrong} limit! Always include the full arc-length factor $\dd s = \sqrt{1 + (y')^2}\dd x$.
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 6.1 — Known Cross-Section Slicing (Circular Base with Equilateral Triangles)]
+The base of a solid is the circular disk $x^2 + y^2 \le a^2$ ($a > 0$). Every cross-section perpendicular to the $x$-axis is an equilateral triangle with one side lying on the base. Find the volume of the solid.
+
+\solhead
+At any abscissa $x \in [-a, a]$, the chord of the circle $x^2 + y^2 = a^2$ perpendicular to the $x$-axis runs from $y = -\sqrt{a^2 - x^2}$ to $y = +\sqrt{a^2 - x^2}$, so the side length of the equilateral-triangle cross-section is
+\[
+  b(x) = 2\sqrt{a^2 - x^2}.
+\]
+The area of an equilateral triangle of side $b$ is $\dfrac{\sqrt{3}}{4}b^2$, hence
+\[
+  A(x) = \frac{\sqrt{3}}{4}\Bigl(2\sqrt{a^2 - x^2}\Bigr)^2 = \sqrt{3}\bigl(a^2 - x^2\bigr).
+\]
+Integrating from $x = -a$ to $x = a$ (and using even symmetry):
+\[
+  V = \int_{-a}^{a} \sqrt{3}\bigl(a^2 - x^2\bigr)\dd x
+    = 2\sqrt{3}\left[\,a^2 x - \frac{x^3}{3}\,\right]_0^a
+    = 2\sqrt{3}\left(a^3 - \frac{a^3}{3}\right)
+    = \frac{4\sqrt{3}}{3}a^3.
+\]
+\finalans{$V = \dfrac{4\sqrt{3}}{3}a^3$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.2 — Disk \& Washer About a Shifted Axis ($y = 2$ for $y = x^2/4$)]
+Find the volume generated by revolving about the horizontal line $y = 2$:
+\begin{enumerate}[label=(\alph*)]
+  \item the region bounded by the parabola $y = \dfrac{x^2}{4}$ and the line $y = 2$ \emph{(disk method)};
+  \item the region bounded by the parabola $y = \dfrac{x^2}{4}$ and the line $y = 1$ \emph{(washer method)}.
+\end{enumerate}
+
+\solhead
+\textbf{(a) Disk About $y = 2$:} The parabola $y = \frac{x^2}{4}$ intersects $y = 2$ at $x^2 = 8$, i.e., $x = \pm 2\sqrt{2}$. Because the axis of revolution $y = 2$ forms the upper boundary of the region, each vertical slice sweeps a solid disk of radius $R(x) = 2 - \frac{x^2}{4}$. By symmetry about the $y$-axis:
+\begin{align*}
+  V_a &= \pi\int_{-2\sqrt{2}}^{2\sqrt{2}} \left(2 - \frac{x^2}{4}\right)^2\dd x
+       = 2\pi\int_0^{2\sqrt{2}} \left(4 - x^2 + \frac{x^4}{16}\right)\dd x \\
+      &= 2\pi\left[\,4x - \frac{x^3}{3} + \frac{x^5}{80}\,\right]_0^{2\sqrt{2}}
+       = 2\pi\left(8\sqrt{2} - \frac{16\sqrt{2}}{3} + \frac{128\sqrt{2}}{80}\right) \\
+      &= 2\pi\sqrt{2}\left(8 - \frac{16}{3} + \frac{8}{5}\right)
+       = 2\pi\sqrt{2}\cdot\frac{120 - 80 + 24}{15}
+       = \frac{128\sqrt{2}}{15}\pi.
+\end{align*}
+
+\textbf{(b) Washer About $y = 2$:} Here $y = \frac{x^2}{4}$ meets $y = 1$ at $x = \pm 2$. Since there is a gap between $y = 1$ and the axis $y = 2$, each vertical slice sweeps a washer with outer radius $R(x) = 2 - \frac{x^2}{4}$ and inner radius $r(x) = 2 - 1 = 1$:
+\begin{align*}
+  V_b &= \pi\int_{-2}^{2} \left[\left(2 - \frac{x^2}{4}\right)^2 - 1^2\right]\dd x
+       = 2\pi\int_0^2 \left(3 - x^2 + \frac{x^4}{16}\right)\dd x \\
+      &= 2\pi\left[\,3x - \frac{x^3}{3} + \frac{x^5}{80}\,\right]_0^2
+       = 2\pi\left(6 - \frac{8}{3} + \frac{32}{80}\right)
+       = 2\pi\cdot\frac{90 - 40 + 6}{15}
+       = \frac{112}{15}\pi.
+\end{align*}
+\finalans{(a) $V_a = \dfrac{128\sqrt{2}}{15}\pi$; \qquad (b) $V_b = \dfrac{112}{15}\pi$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.3 — Cylindrical Shells Method ($xy = 4$ and $x + y = 5$)]
+Use the method of cylindrical shells to find the volume of the solid generated by revolving the region bounded by the hyperbola $xy = 4$ and the line $x + y = 5$ about the $x$-axis.
+
+\solhead
+\textbf{Step 1 (Intersections):} Substituting $y = 5 - x$ into $xy = 4$ gives $x^2 - 5x + 4 = (x - 1)(x - 4) = 0$, yielding intersection points $(1, 4)$ and $(4, 1)$.
+
+\textbf{Step 2 (Setting Up Horizontal Shells):} For revolution about the $x$-axis, cylindrical shells use \emph{horizontal} strips (parallel to the $x$-axis) at height $y \in [1, 4]$. At each $y$:
+\begin{itemize}
+  \item Shell radius $= y$;
+  \item Shell length (width of strip) $= x_{\text{right}} - x_{\text{left}} = (5 - y) - \dfrac{4}{y}$.
+\end{itemize}
+
+\textbf{Step 3 (Integration):}
+\begin{align*}
+  V &= 2\pi\int_1^4 y\left(5 - y - \frac{4}{y}\right)\dd y
+     = 2\pi\int_1^4 \bigl(5y - y^2 - 4\bigr)\dd y \\
+    &= 2\pi\left[\,\frac{5}{2}y^2 - \frac{y^3}{3} - 4y\,\right]_1^4
+     = 2\pi\left[\left(40 - \frac{64}{3} - 16\right) - \left(\frac{5}{2} - \frac{1}{3} - 4\right)\right] \\
+    &= 2\pi\left(\frac{8}{3} + \frac{11}{6}\right)
+     = 2\pi\cdot\frac{27}{6} = 9\pi.
+\end{align*}
+\emph{Verification (Washer Method):} $V = \pi\int_1^4\bigl[(5 - x)^2 - (4/x)^2\bigr]\dd x = \pi\bigl[-\frac{1}{3}(5-x)^3 + \frac{16}{x}\bigr]_1^4 = \pi(21 - 12) = 9\pi$.
+\finalans{$V = 9\pi$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.4 — Volume of One Arch of the Cycloid Revolved About the $x$-Axis]
+Find the volume of the solid formed by revolving one complete arch of the cycloid $x = a(\theta - \sin\theta)$, $y = a(1 - \cos\theta)$ ($a > 0$, $\theta \in [0, 2\pi]$) about its base (the $x$-axis).
+
+\solhead
+Differentiating $x = a(\theta - \sin\theta)$ gives $\dd x = a(1 - \cos\theta)\dd\theta \ge 0$, so $x$ increases strictly from $0$ to $2\pi a$ as $\theta$ runs from $0$ to $2\pi$. Using the parametric disk formula:
+\begin{align*}
+  V &= \pi\int_0^{2\pi a} y^2\dd x
+     = \pi\int_0^{2\pi} \bigl[a(1 - \cos\theta)\bigr]^2 \cdot a(1 - \cos\theta)\dd\theta \\
+    &= \pi a^3\int_0^{2\pi} (1 - \cos\theta)^3\dd\theta.
+\end{align*}
+Apply the half-angle identity $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$:
+\[
+  V = 8\pi a^3\int_0^{2\pi} \sin^6\frac{\theta}{2}\dd\theta.
+\]
+Substitute $u = \frac{\theta}{2}$ ($\dd\theta = 2\dd u$, $u \in [0, \pi]$) and use symmetry of $\sin^6 u$ about $u = \frac{\pi}{2}$:
+\[
+  V = 16\pi a^3\int_0^\pi \sin^6 u\dd u
+    = 32\pi a^3\int_0^{\pi/2} \sin^6 u\dd u.
+\]
+By Wallis's formula, $\int_0^{\pi/2}\sin^6 u\dd u = \dfrac{5\cdot 3\cdot 1}{6\cdot 4\cdot 2}\cdot\dfrac{\pi}{2} = \dfrac{5\pi}{32}$. Therefore,
+\[
+  V = 32\pi a^3\cdot\frac{5\pi}{32} = 5\pi^2 a^3.
+\]
+\finalans{$V = 5\pi^2 a^3$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.5 — Surface Area of the Cycloid Revolved About the $x$-Axis]
+Find the surface area generated by revolving one complete arch of the cycloid $x = a(\theta - \sin\theta)$, $y = a(1 - \cos\theta)$ ($a > 0$, $\theta \in [0, 2\pi]$) about the $x$-axis.
+
+\solhead
+From Example~5.4, on $\theta \in [0, 2\pi]$ we have
+\[
+  y = a(1 - \cos\theta) = 2a\sin^2\frac{\theta}{2}, \qquad
+  \dd s = \sqrt{(x')^2 + (y')^2}\dd\theta = 2a\sin\frac{\theta}{2}\dd\theta.
+\]
+Substituting into the parametric surface-area formula $S = \int_0^{2\pi} 2\pi y\,\dd s$:
+\begin{align*}
+  S &= \int_0^{2\pi} 2\pi\left(2a\sin^2\frac{\theta}{2}\right)\left(2a\sin\frac{\theta}{2}\right)\dd\theta
+     = 8\pi a^2\int_0^{2\pi} \sin^3\frac{\theta}{2}\dd\theta.
+\end{align*}
+Set $u = \frac{\theta}{2}$ ($\dd\theta = 2\dd u$, $u \in [0, \pi]$) and use symmetry about $u = \frac{\pi}{2}$:
+\[
+  S = 16\pi a^2\int_0^\pi \sin^3 u\dd u
+    = 32\pi a^2\int_0^{\pi/2} \sin^3 u\dd u.
+\]
+Evaluating via Wallis's formula (or $\sin^3 u = (1 - \cos^2 u)\sin u$), $\int_0^{\pi/2}\sin^3 u\dd u = \dfrac{2}{3}$. Hence
+\[
+  S = 32\pi a^2\cdot\frac{2}{3} = \frac{64}{3}\pi a^2.
+\]
+\finalans{$S = \dfrac{64}{3}\pi a^2$.}
+\end{examplebox}

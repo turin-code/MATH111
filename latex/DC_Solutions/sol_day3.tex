@@ -1,0 +1,929 @@
+\daybanner{3}{Mean Value Theorems \& Series Expansions}
+
+\subsection*{Part A --- Rolle's Theorem}
+
+% =====================================================================
+% Problem 3.1
+% =====================================================================
+\begin{probbox}{Problem 3.1}{BUET 2023--24 Q2(a)}
+State and prove Rolle's theorem.
+\end{probbox}
+\solhead
+\textbf{Statement (Rolle's Theorem).} Let $f : [a, b] \to \R$ be a real-valued function satisfying the following three conditions:
+\begin{enumerate}
+  \item $f$ is continuous on the closed interval $[a, b]$,
+  \item $f$ is differentiable on the open interval $(a, b)$, and
+  \item $f(a) = f(b)$.
+\end{enumerate}
+Then there exists at least one point $c \in (a, b)$ such that $f'(c) = 0$.
+
+\textbf{Proof.} Since $f$ is continuous on the closed and bounded interval $[a, b]$, by the Extreme Value Theorem $f$ attains an absolute maximum value $M$ and an absolute minimum value $m$ on $[a, b]$. We consider two cases:
+
+\textit{Case 1: $M = m$.} Then $f(x) = M$ is constant for every $x \in [a, b]$. Consequently, $f'(x) = 0$ for all $x \in (a, b)$, so any $c \in (a, b)$ satisfies $f'(c) = 0$.
+
+\textit{Case 2: $M > m$.} Since $f(a) = f(b)$, at least one of $M$ or $m$ must differ from the common endpoint value $f(a) = f(b)$.
+\begin{itemize}
+  \item Suppose $M \ne f(a)$. Then $M$ is attained at some interior point $c \in (a, b)$, so $f(c) = M \ge f(x)$ for all $x \in [a, b]$.
+  For any small $h > 0$ such that $c + h \in (a, b)$, we have $f(c + h) - f(c) \le 0$, hence
+  \[
+    \frac{f(c + h) - f(c)}{h} \le 0 \implies R f'(c) = \lim_{h \to 0^+} \frac{f(c + h) - f(c)}{h} \le 0.
+  \]
+  Similarly, for any small $h < 0$ such that $c + h \in (a, b)$, we have $f(c + h) - f(c) \le 0$ and $h < 0$, hence
+  \[
+    \frac{f(c + h) - f(c)}{h} \ge 0 \implies L f'(c) = \lim_{h \to 0^-} \frac{f(c + h) - f(c)}{h} \ge 0.
+  \]
+  Since $f$ is differentiable at $c \in (a, b)$, we have $L f'(c) = R f'(c) = f'(c)$. Combining $f'(c) \ge 0$ and $f'(c) \le 0$ yields $f'(c) = 0$.
+  \item If instead $M = f(a)$, then $m < M = f(a) = f(b)$, so the absolute minimum $m$ is attained at an interior point $c \in (a, b)$, giving $f(c + h) - f(c) \ge 0$ for small $h$. Dividing by $h > 0$ gives $R f'(c) \ge 0$ and dividing by $h < 0$ gives $L f'(c) \le 0$. Since $f'(c)$ exists, $f'(c) = 0$.
+\end{itemize}
+In all cases, there exists at least one $c \in (a, b)$ such that $f'(c) = 0$. \hfill $\square$
+\finalans{Rolle's theorem stated and proved: $\exists\, c \in (a, b)$ such that $f'(c) = 0$.}
+
+% =====================================================================
+% Problem 3.2
+% =====================================================================
+\begin{probbox}{Problem 3.2}{BUET 2020--21 Q3(a)}
+\begin{enumerate}[label=(\roman*)]
+  \item State and prove Rolle's theorem.
+  \item Find the two $x$-intercepts of the function $f(x) = x^2 - 5x + 4$ and confirm that $f'(c) = 0$ at some point $c$ between those intercepts. Sketch the graph.
+\end{enumerate}
+\end{probbox}
+\solhead
+\textbf{(i) Statement and Proof of Rolle's Theorem.}
+
+\textit{Statement:} If $f : [a, b] \to \R$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then there exists at least one $c \in (a, b)$ such that $f'(c) = 0$.
+
+\textit{Proof:} By continuity on the compact interval $[a, b]$, $f$ attains its absolute maximum $M$ and absolute minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant on $[a, b]$ and $f'(c) = 0$ for every $c \in (a, b)$. If $M > m$, since $f(a) = f(b)$, at least one extremum differs from $f(a)$ and is attained at an interior point $c \in (a, b)$. If $f(c) = M$, then $f(c+h) - f(c) \le 0$ for sufficiently small $|h|$, whence
+\[
+  R f'(c) = \lim_{h \to 0^+} \frac{f(c+h) - f(c)}{h} \le 0 \quad \text{and} \quad L f'(c) = \lim_{h \to 0^-} \frac{f(c+h) - f(c)}{h} \ge 0.
+\]
+Differentiability at $c$ forces $f'(c) = L f'(c) = R f'(c) = 0$. The case $f(c) = m$ follows identically with reversed inequalities. \hfill $\square$
+
+\textbf{(ii) Application to $f(x) = x^2 - 5x + 4$.}
+
+\textit{Step 1 ($x$-intercepts):} Setting $f(x) = 0$:
+\[
+  x^2 - 5x + 4 = (x - 1)(x - 4) = 0 \implies x = 1 \text{ and } x = 4.
+\]
+Hence the two $x$-intercepts are $(1, 0)$ and $(4, 0)$.
+
+\textit{Step 2 (Verification of Rolle's theorem on $[1, 4]$):}
+\begin{enumerate}
+  \item $f(x) = x^2 - 5x + 4$ is a polynomial, so it is continuous on $[1, 4]$ and differentiable on $(1, 4)$.
+  \item $f(1) = 1 - 5 + 4 = 0$ and $f(4) = 16 - 20 + 4 = 0$, so $f(1) = f(4)$.
+\end{enumerate}
+Differentiating $f(x)$ gives $f'(x) = 2x - 5$. Setting $f'(c) = 0$:
+\[
+  2c - 5 = 0 \implies c = \frac{5}{2} = 2.5.
+\]
+Since $1 < \dfrac{5}{2} < 4$, the point $c = \dfrac{5}{2}$ lies strictly between the two $x$-intercepts, with minimum value
+\[
+  f\!\left(\frac{5}{2}\right) = \frac{25}{4} - \frac{25}{2} + 4 = -\frac{9}{4} = -2.25.
+\]
+
+\textit{Step 3 (Graph sketch):} The graph is an upward-opening parabola with $y$-intercept $(0, 4)$, $x$-intercepts $(1, 0)$ and $(4, 0)$, vertex at $\left(\frac{5}{2}, -\frac{9}{4}\right)$, and a horizontal tangent line $y = -\frac{9}{4}$ at $x = \frac{5}{2}$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.5cm, height=5.8cm,
+  axis lines=middle,
+  xlabel={$x$}, ylabel={$y$},
+  xmin=-0.6, xmax=5.4,
+  ymin=-3.2, ymax=4.8,
+  xtick={1, 2.5, 4},
+  xticklabels={$1$, $\frac{5}{2}$, $4$},
+  ytick={-2.25, 4},
+  yticklabels={$-\frac{9}{4}$, $4$},
+  grid=major,
+  grid style={dashed, gray!30},
+  samples=120,
+  every axis x label/.style={at={(ticklabel* cs:1.01)}, anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1.01)}, anchor=south}
+]
+  \addplot[iamNavy, very thick, domain=-0.2:5.2] {x^2 - 5*x + 4};
+  \addplot[iamCrimson, thick, dashed, domain=1.1:3.9] {-2.25};
+  \draw[iamSlate, dotted, thick] (axis cs:2.5, 0) -- (axis cs:2.5, -2.25);
+  \fill[iamTeal] (axis cs:1, 0) circle (2.2pt) node[above right, font=\footnotesize] {$(1,0)$};
+  \fill[iamTeal] (axis cs:4, 0) circle (2.2pt) node[above left, font=\footnotesize] {$(4,0)$};
+  \fill[iamCrimson] (axis cs:2.5, -2.25) circle (2.4pt) node[below, font=\footnotesize] {$\left(\tfrac{5}{2}, -\tfrac{9}{4}\right)$};
+  \node[iamCrimson, font=\footnotesize, anchor=west] at (axis cs:3.95, -2.25) {$f'\!\left(\tfrac{5}{2}\right)=0$};
+  \node[iamNavy, font=\footnotesize, anchor=west] at (axis cs:4.45, 3.6) {$y = x^2 - 5x + 4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\finalans{$x$-intercepts: $x = 1, 4$;\quad $f'(c) = 0$ at $c = \dfrac{5}{2} \in (1, 4)$ with vertex $\left(\dfrac{5}{2}, -\dfrac{9}{4}\right)$.}
+
+% =====================================================================
+% Problem 3.3
+% =====================================================================
+\begin{probbox}{Problem 3.3}{BUET 2010--11 Q3(a)}
+State and prove Rolle's theorem and verify it for the function $f(x) = x^3 - x^2 - 4x + 4$ in the interval $(-2, 2)$.
+\end{probbox}
+\solhead
+\textbf{Statement and Proof of Rolle's Theorem.}
+
+\textit{Statement:} Let $f$ be continuous on $[a, b]$, differentiable on $(a, b)$, and satisfy $f(a) = f(b)$. Then there exists at least one $c \in (a, b)$ with $f'(c) = 0$.
+
+\textit{Proof:} By the Extreme Value Theorem, $f$ attains its global maximum $M$ and global minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant on $[a, b]$ and $f'(c) = 0$ for all $c \in (a, b)$. If $M > m$, since $f(a) = f(b)$, at least one of $M, m$ is attained at an interior point $c \in (a, b)$. If $f(c) = M$, then for small $h > 0$, $\frac{f(c+h)-f(c)}{h} \le 0 \implies R f'(c) \le 0$, while for small $h < 0$, $\frac{f(c+h)-f(c)}{h} \ge 0 \implies L f'(c) \ge 0$. Since $f$ is differentiable at $c$, $f'(c) = L f'(c) = R f'(c) = 0$. The case $f(c) = m$ follows analogously. \hfill $\square$
+
+\textbf{Verification for $f(x) = x^3 - x^2 - 4x + 4$ on $[-2, 2]$.}
+\begin{enumerate}
+  \item \textit{Continuity and Differentiability:} Being a cubic polynomial, $f(x)$ is continuous on $[-2, 2]$ and differentiable on $(-2, 2)$.
+  \item \textit{Endpoint values:}
+  \begin{align*}
+    f(-2) &= (-2)^3 - (-2)^2 - 4(-2) + 4 = -8 - 4 + 8 + 4 = 0, \\
+    f(2)  &= 2^3 - 2^2 - 4(2) + 4 = 8 - 4 - 8 + 4 = 0.
+  \end{align*}
+  Thus $f(-2) = f(2) = 0$, and all hypotheses of Rolle's theorem hold.
+  \item \textit{Finding $c \in (-2, 2)$:} Differentiating gives
+  \[
+    f'(x) = 3x^2 - 2x - 4.
+  \]
+  Setting $f'(c) = 0$:
+  \[
+    3c^2 - 2c - 4 = 0 \implies c = \frac{2 \pm \sqrt{(-2)^2 - 4(3)(-4)}}{2(3)} = \frac{2 \pm \sqrt{52}}{6} = \frac{1 \pm \sqrt{13}}{3}.
+  \]
+  Since $\sqrt{13} \approx 3.6056$, the two roots are
+  \[
+    c_1 = \frac{1 - \sqrt{13}}{3} \approx -0.8685 \in (-2, 2), \qquad c_2 = \frac{1 + \sqrt{13}}{3} \approx 1.5352 \in (-2, 2).
+  \]
+\end{enumerate}
+Both values $c_1, c_2$ lie strictly inside $(-2, 2)$, verifying Rolle's theorem.
+\finalans{Verified: $c = \dfrac{1 - \sqrt{13}}{3} \approx -0.8685$ and $c = \dfrac{1 + \sqrt{13}}{3} \approx 1.5352$, both in $(-2, 2)$.}
+
+% =====================================================================
+% Problem 3.4
+% =====================================================================
+\begin{probbox}{Problem 3.4}{BUET 2011--12 Q3(a)}
+State and prove Rolle's theorem. A function is defined as follows:
+\[
+  f(x) = \begin{cases} x, & 0 \le x \le 1 \\ -x, & -1 \le x \le 0 \end{cases}
+\]
+Is Rolle's theorem applicable to the function $f(x)$ in $-1 \le x \le 1$?
+\end{probbox}
+\solhead
+\textbf{Statement and Proof of Rolle's Theorem.}
+
+\textit{Statement:} If $f : [a, b] \to \R$ is continuous on $[a, b]$, differentiable on $(a, b)$, and $f(a) = f(b)$, then $\exists\, c \in (a, b)$ such that $f'(c) = 0$.
+
+\textit{Proof:} Since $f$ is continuous on $[a, b]$, it attains its absolute maximum $M$ and absolute minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant and $f'(c) = 0$ for all $c \in (a, b)$. If $M > m$, then since $f(a) = f(b)$, at least one extremum is attained at an interior point $c \in (a, b)$. If $f(c) = M$, then $f(c+h) - f(c) \le 0$ for small $h$, giving $R f'(c) \le 0$ and $L f'(c) \ge 0$; differentiability at $c$ implies $f'(c) = 0$. If $f(c) = m$, the inequalities reverse and again $f'(c) = 0$. \hfill $\square$
+
+\textbf{Applicability to $f(x) = |x|$ on $[-1, 1]$.}
+
+Note that the given piecewise function is simply $f(x) = |x|$ on $[-1, 1]$. We check the three hypotheses of Rolle's theorem:
+\begin{enumerate}
+  \item \textit{Continuity on $[-1, 1]$:} On $[-1, 0)$ and $(0, 1]$, $f$ is linear and hence continuous. At $x = 0$,
+  \[
+    \lim_{x \to 0^-} f(x) = \lim_{x \to 0^-} (-x) = 0, \qquad \lim_{x \to 0^+} f(x) = \lim_{x \to 0^+} x = 0, \qquad f(0) = 0.
+  \]
+  Thus $f$ is continuous on $[-1, 1]$.
+  \item \textit{Equal endpoint values:} $f(-1) = -(-1) = 1$ and $f(1) = 1$, so $f(-1) = f(1)$.
+  \item \textit{Differentiability on $(-1, 1)$:} Testing differentiability at the interior point $x = 0$:
+  \begin{align*}
+    L f'(0) &= \lim_{h \to 0^-} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0^-} \frac{-h - 0}{h} = -1, \\
+    R f'(0) &= \lim_{h \to 0^+} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0^+} \frac{h - 0}{h} = +1.
+  \end{align*}
+  Since $L f'(0) = -1 \ne 1 = R f'(0)$, $f'(0)$ does not exist, so $f$ is \emph{not} differentiable on $(-1, 1)$.
+\end{enumerate}
+Therefore, the second hypothesis fails at $x = 0 \in (-1, 1)$, and Rolle's theorem is \textbf{not applicable}. (Indeed, $f'(x) = -1$ for $x \in (-1, 0)$ and $f'(x) = 1$ for $x \in (0, 1)$, so $f'(c) = 0$ has no solution in $(-1, 1)$.)
+\finalans{\begin{minipage}[t]{0.84\linewidth}No --- Rolle's theorem is not applicable on $[-1, 1]$ because $f$ is not differentiable at $x = 0$ ($L f'(0) = -1 \ne 1 = R f'(0)$).\end{minipage}}
+
+% =====================================================================
+% Problem 3.5
+% =====================================================================
+\begin{probbox}{Problem 3.5}{BUET 2022--23 Q2(a)}
+Discuss the applicability of Rolle's theorem to $f(x) = \ln\!\left(\dfrac{x^2 + ab}{x(a + b)}\right)$ in the interval $[a, b]$.
+\end{probbox}
+\solhead
+Let $[a, b]$ be a non-degenerate closed interval ($a < b$). For $f(x)$ to be real-valued and continuous on $[a, b]$, we require both $x(a + b) \ne 0$ and $\dfrac{x^2 + ab}{x(a + b)} > 0$ for every $x \in [a, b]$. We analyze the two cases depending on whether $0 \in [a, b]$.
+
+\textbf{Case 1: $0 \in [a, b]$ (i.e., $a \le 0 \le b$).}
+\begin{itemize}
+  \item At $x = 0 \in [a, b]$, the denominator $x(a + b)$ vanishes, so $f(0)$ is undefined (and if $a + b = 0$, $f$ is undefined everywhere).
+  \item Consequently, $f$ fails to be continuous on $[a, b]$, so Rolle's theorem is \textbf{not applicable} whenever $0 \in [a, b]$.
+\end{itemize}
+
+\textbf{Case 2: $0 \notin [a, b]$ (i.e., either $0 < a < b$ or $a < b < 0$).}
+
+In either subcase, $a$ and $b$ have the same sign, so $ab > 0$ and for every $x \in [a, b]$, $x$ has the same sign as $a + b$. Therefore,
+\[
+  x^2 + ab > 0 \quad \text{and} \quad x(a + b) > 0 \implies \frac{x^2 + ab}{x(a + b)} > 0 \quad \forall\, x \in [a, b].
+\]
+We now verify the three conditions of Rolle's theorem:
+\begin{enumerate}
+  \item \textit{Continuity on $[a, b]$:} Since $\dfrac{x^2 + ab}{x(a+b)}$ is a strictly positive rational function on $[a, b]$, its composition with $\ln$ is continuous on $[a, b]$.
+  \item \textit{Differentiability on $(a, b)$:} Rewriting $f(x) = \ln(x^2 + ab) - \ln|x| - \ln|a + b|$, differentiation yields
+  \[
+    f'(x) = \frac{2x}{x^2 + ab} - \frac{1}{x} = \frac{2x^2 - (x^2 + ab)}{x(x^2 + ab)} = \frac{x^2 - ab}{x(x^2 + ab)},
+  \]
+  which exists and is finite for all $x \in (a, b)$ (as $x \ne 0$ and $x^2 + ab > 0$).
+  \item \textit{Equal endpoint values:}
+  \[
+    f(a) = \ln\!\left(\frac{a^2 + ab}{a(a + b)}\right) = \ln 1 = 0, \qquad f(b) = \ln\!\left(\frac{b^2 + ab}{b(a + b)}\right) = \ln 1 = 0.
+  \]
+\end{enumerate}
+Hence all three hypotheses hold, and Rolle's theorem is \textbf{applicable}. Solving $f'(c) = 0$:
+\[
+  \frac{c^2 - ab}{c(c^2 + ab)} = 0 \implies c^2 = ab \implies c = \pm\sqrt{ab}.
+\]
+\begin{itemize}
+  \item If $0 < a < b$, then $a = \sqrt{a^2} < \sqrt{ab} < \sqrt{b^2} = b$, so $c = \sqrt{ab} \in (a, b)$.
+  \item If $a < b < 0$, then $a = -\sqrt{a^2} < -\sqrt{ab} < -\sqrt{b^2} = b$, so $c = -\sqrt{ab} \in (a, b)$.
+\end{itemize}
+\finalans{\begin{minipage}[t]{0.84\linewidth}Applicable iff $0 \notin [a, b]$ (i.e., $0 < a < b$ with $c = \sqrt{ab}$, or $a < b < 0$ with $c = -\sqrt{ab}$); not applicable if $0 \in [a, b]$.\end{minipage}}
+
+% =====================================================================
+% Problem 3.6
+% =====================================================================
+\begin{probbox}{Problem 3.6}{BUET 2018--19 Q2(a)}
+State and prove Rolle's theorem. Suppose that two runners in a $100\text{ m}$ dash finish in a tie. Check whether they had the same velocity at least once during the race or not. Justify your answer.
+\end{probbox}
+\solhead
+\textbf{Statement and Proof of Rolle's Theorem.}
+
+\textit{Statement:} Let $f : [a, b] \to \R$ be continuous on $[a, b]$, differentiable on $(a, b)$, and satisfy $f(a) = f(b)$. Then there exists at least one $c \in (a, b)$ such that $f'(c) = 0$.
+
+\textit{Proof:} By continuity on $[a, b]$, $f$ achieves a maximum $M$ and a minimum $m$ on $[a, b]$. If $M = m$, $f$ is constant and $f'(c) = 0$ for all $c \in (a, b)$. If $M > m$, because $f(a) = f(b)$, at least one of $M, m$ is achieved at an interior point $c \in (a, b)$. If $f(c) = M$, then $\frac{f(c+h)-f(c)}{h} \le 0$ for $h > 0$ gives $R f'(c) \le 0$, and $\frac{f(c+h)-f(c)}{h} \ge 0$ for $h < 0$ gives $L f'(c) \ge 0$; since $f'(c)$ exists, $f'(c) = 0$. If $f(c) = m$, the signs reverse and again $f'(c) = 0$. \hfill $\square$
+
+\textbf{Application to the Two Runners.}
+
+Let $t = 0$ be the start time of the race and $t = T > 0$ be the common finishing time (since they finish in a tie). Let $s_1(t)$ and $s_2(t)$ denote the distances covered by Runner 1 and Runner 2, respectively, at time $t \in [0, T]$. Physically, the position functions $s_1, s_2$ are continuous on $[0, T]$ and differentiable on $(0, T)$, with instantaneous velocities $v_1(t) = s_1'(t)$ and $v_2(t) = s_2'(t)$.
+
+Define the difference function
+\[
+  h(t) = s_1(t) - s_2(t), \qquad t \in [0, T].
+\]
+Checking the hypotheses of Rolle's theorem for $h$ on $[0, T]$:
+\begin{enumerate}
+  \item $h$ is continuous on $[0, T]$ (as the difference of two continuous functions).
+  \item $h$ is differentiable on $(0, T)$, with $h'(t) = s_1'(t) - s_2'(t) = v_1(t) - v_2(t)$.
+  \item At the start and finish:
+  \[
+    h(0) = s_1(0) - s_2(0) = 0 - 0 = 0, \qquad h(T) = s_1(T) - s_2(T) = 100 - 100 = 0,
+  \]
+  so $h(0) = h(T)$.
+\end{enumerate}
+By Rolle's theorem, there exists at least one instant $c \in (0, T)$ such that
+\[
+  h'(c) = 0 \implies v_1(c) - v_2(c) = 0 \implies v_1(c) = v_2(c).
+\]
+Therefore, \textbf{yes} --- the two runners must have had the exact same velocity at least once during the race.
+\finalans{\begin{minipage}[t]{0.84\linewidth}Yes; applying Rolle's theorem to $h(t) = s_1(t) - s_2(t)$ on $[0, T]$ gives $c \in (0, T)$ with $v_1(c) = v_2(c)$.\end{minipage}}
+
+% =====================================================================
+\subsection*{Part B --- Lagrange's \& Cauchy's Mean Value Theorems}
+% =====================================================================
+
+% =====================================================================
+% Problem 3.7
+% =====================================================================
+\begin{probbox}{Problem 3.7}{BUET 2011--12 Q3(b)}
+Verify the Mean Value Theorem for the function $f(x) = Ax^2 + Bx + C$ in the interval $(a, b)$.
+\end{probbox}
+\solhead
+Let $a < b$. We check the hypotheses of Lagrange's Mean Value Theorem for $f(x) = Ax^2 + Bx + C$ on $[a, b]$:
+\begin{enumerate}
+  \item Being a polynomial, $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, with $f'(x) = 2Ax + B$.
+  \item Computing the average rate of change over $[a, b]$:
+  \begin{align*}
+    \frac{f(b) - f(a)}{b - a}
+    &= \frac{(Ab^2 + Bb + C) - (Aa^2 + Ba + C)}{b - a} \\
+    &= \frac{A(b^2 - a^2) + B(b - a)}{b - a} \\
+    &= \frac{A(b - a)(b + a) + B(b - a)}{b - a} = A(a + b) + B.
+  \end{align*}
+  \item Setting $f'(c) = \dfrac{f(b) - f(a)}{b - a}$:
+  \[
+    2Ac + B = A(a + b) + B \implies 2Ac = A(a + b).
+  \]
+\end{enumerate}
+\begin{itemize}
+  \item If $A \ne 0$, dividing by $2A$ gives the unique value $c = \dfrac{a + b}{2}$. Since $a < b$, we have $a < \dfrac{a + b}{2} < b$, so $c \in (a, b)$.
+  \item If $A = 0$, then $f(x) = Bx + C$ is linear and $f'(c) = B = \dfrac{f(b) - f(a)}{b - a}$ holds for \emph{every} $c \in (a, b)$ (in particular, $c = \dfrac{a + b}{2}$).
+\end{itemize}
+Thus the Mean Value Theorem is verified for $f(x) = Ax^2 + Bx + C$ on $(a, b)$.
+\finalans{MVT verified: $c = \dfrac{a + b}{2} \in (a, b)$ for $A \ne 0$ (and any $c \in (a, b)$ if $A = 0$).}
+
+% =====================================================================
+% Problem 3.8
+% =====================================================================
+\begin{probbox}{Problem 3.8}{BUET 2017--18 Q2(b)}
+If the Mean Value Theorem is $f(b) - f(a) = (b - a) f'(x_1)$, find $x_1$, where $f(x) = x^2 - 3x - 1$, $a = \dfrac{11}{7}$, and $b = \dfrac{13}{7}$.
+\end{probbox}
+\solhead
+Since $f(x) = x^2 - 3x - 1$ is a polynomial, it is continuous on $\left[\frac{11}{7}, \frac{13}{7}\right]$ and differentiable on $\left(\frac{11}{7}, \frac{13}{7}\right)$, with $f'(x) = 2x - 3$.
+
+Evaluate $f(a)$ and $f(b)$:
+\begin{align*}
+  f(a) &= f\!\left(\frac{11}{7}\right) = \frac{121}{49} - \frac{33}{7} - 1 = \frac{121 - 231 - 49}{49} = -\frac{159}{49}, \\
+  f(b) &= f\!\left(\frac{13}{7}\right) = \frac{169}{49} - \frac{39}{7} - 1 = \frac{169 - 273 - 49}{49} = -\frac{153}{49}.
+\end{align*}
+Hence $f(b) - f(a) = -\dfrac{153}{49} - \left(-\dfrac{159}{49}\right) = \dfrac{6}{49}$, and $b - a = \dfrac{13}{7} - \dfrac{11}{7} = \dfrac{2}{7}$.
+
+Substituting into $f(b) - f(a) = (b - a) f'(x_1)$:
+\[
+  \frac{6}{49} = \frac{2}{7}(2x_1 - 3) \implies 2x_1 - 3 = \frac{6}{49} \cdot \frac{7}{2} = \frac{3}{7} \implies 2x_1 = 3 + \frac{3}{7} = \frac{24}{7} \implies x_1 = \frac{12}{7}.
+\]
+Clearly $\dfrac{11}{7} < \dfrac{12}{7} < \dfrac{13}{7}$, so $x_1 = \dfrac{12}{7} \in (a, b)$ (the midpoint of the interval, as expected for a quadratic function).
+\finalans{$x_1 = \dfrac{12}{7} \in \left(\dfrac{11}{7}, \dfrac{13}{7}\right)$.}
+
+% =====================================================================
+% Problem 3.9
+% =====================================================================
+\begin{probbox}{Problem 3.9}{BUET 2013--14 Q3(b); 2022--23 Q2(b)}
+In the Mean Value Theorem $f(a + h) - f(a) = h f'(a + \theta h)$, $0 < \theta < 1$, if
+\[
+  f(x) = \frac{1}{3}x^3 - \frac{3}{2}x^2 + 2x \quad \text{and } a = 0,\; h = 3,
+\]
+show that $\theta$ has two values and find them.
+\end{probbox}
+\solhead
+The polynomial $f(x) = \frac{1}{3}x^3 - \frac{3}{2}x^2 + 2x$ is continuous on $[0, 3]$ and differentiable on $(0, 3)$, with derivative
+\[
+  f'(x) = x^2 - 3x + 2.
+\]
+With $a = 0$ and $h = 3$, we have $a + h = 3$ and $a + \theta h = 3\theta$. Computing the endpoint values:
+\begin{align*}
+  f(0) &= 0, \\
+  f(3) &= \frac{1}{3}(27) - \frac{3}{2}(9) + 2(3) = 9 - \frac{27}{2} + 6 = 15 - \frac{27}{2} = \frac{3}{2},
+\end{align*}
+and
+\[
+  f'(3\theta) = (3\theta)^2 - 3(3\theta) + 2 = 9\theta^2 - 9\theta + 2.
+\]
+Substituting into $f(a + h) - f(a) = h f'(a + \theta h)$:
+\[
+  \frac{3}{2} - 0 = 3(9\theta^2 - 9\theta + 2) \implies \frac{1}{2} = 9\theta^2 - 9\theta + 2 \implies 18\theta^2 - 18\theta + 3 = 0 \implies 6\theta^2 - 6\theta + 1 = 0.
+\]
+Solving by the quadratic formula:
+\[
+  \theta = \frac{6 \pm \sqrt{(-6)^2 - 4(6)(1)}}{2(6)} = \frac{6 \pm \sqrt{12}}{12} = \frac{6 \pm 2\sqrt{3}}{12} = \frac{3 \pm \sqrt{3}}{6} = \frac{1}{2} \pm \frac{\sqrt{3}}{6}.
+\]
+Checking that both roots lie in $(0, 1)$: since $1 < \sqrt{3} \approx 1.7321 < 3$,
+\[
+  \theta_1 = \frac{3 - \sqrt{3}}{6} \approx 0.2113 \in (0, 1), \qquad \theta_2 = \frac{3 + \sqrt{3}}{6} \approx 0.7887 \in (0, 1).
+\]
+Hence $\theta$ has \textbf{two} distinct valid values in $(0, 1)$.
+\finalans{$\theta = \dfrac{3 - \sqrt{3}}{6} \approx 0.2113$ and $\theta = \dfrac{3 + \sqrt{3}}{6} \approx 0.7887$ (both in $(0, 1)$).}
+
+% =====================================================================
+% Problem 3.10
+% =====================================================================
+\begin{probbox}{Problem 3.10}{BUET 2021--22 Q2(b)}
+State the Mean Value Theorem. Verify the Mean Value Theorem for $f(x) = x^{2/3}$ on the interval $[-2, 3]$.
+\end{probbox}
+\solhead
+\textbf{Statement (Lagrange's Mean Value Theorem).} If $f : [a, b] \to \R$ is continuous on the closed interval $[a, b]$ and differentiable on the open interval $(a, b)$, then there exists at least one $c \in (a, b)$ such that
+\[
+  f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+
+\textbf{Testing $f(x) = x^{2/3}$ on $[-2, 3]$.}
+\begin{enumerate}
+  \item \textit{Continuity on $[-2, 3]$:} $f(x) = (x^2)^{1/3} = \sqrt[3]{x^2}$ is continuous for all $x \in \R$, hence continuous on $[-2, 3]$.
+  \item \textit{Differentiability on $(-2, 3)$:} For $x \ne 0$, $f'(x) = \dfrac{2}{3} x^{-1/3} = \dfrac{2}{3\sqrt[3]{x}}$. At the interior point $x = 0 \in (-2, 3)$,
+  \[
+    \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0} \frac{h^{2/3}}{h} = \lim_{h \to 0} \frac{1}{h^{1/3}},
+  \]
+  which approaches $+\infty$ as $h \to 0^+$ and $-\infty$ as $h \to 0^-$ (vertical cusp at the origin). Thus $f'(0)$ does not exist, so $f$ is \textbf{not differentiable} on $(-2, 3)$, and the hypotheses of the Mean Value Theorem fail.
+  \item \textit{Checking whether the conclusion holds anyway:} Compute the secant slope on $[-2, 3]$:
+  \[
+    \frac{f(3) - f(-2)}{3 - (-2)} = \frac{3^{2/3} - (-2)^{2/3}}{5} = \frac{\sqrt[3]{9} - \sqrt[3]{4}}{5} \approx \frac{2.08008 - 1.58740}{5} \approx 0.098537.
+  \]
+  Solving $f'(c) = \dfrac{2}{3c^{1/3}} = \dfrac{\sqrt[3]{9} - \sqrt[3]{4}}{5}$ gives
+  \[
+    c^{1/3} = \frac{10}{3(\sqrt[3]{9} - \sqrt[3]{4})} \approx 6.76568 \implies c \approx 309.69 \notin (-2, 3).
+  \]
+\end{enumerate}
+Hence not only does the differentiability hypothesis fail at $x = 0$, but the conclusion of the Mean Value Theorem also fails: there is no $c \in (-2, 3)$ with $f'(c) = \frac{f(3) - f(-2)}{5}$.
+\finalans{\begin{minipage}[t]{0.84\linewidth}MVT is not applicable ($f'(0)$ does not exist), and its conclusion fails (the only solution $c \approx 309.69 \notin (-2, 3)$).\end{minipage}}
+
+% =====================================================================
+% Problem 3.11
+% =====================================================================
+\begin{probbox}{Problem 3.11}{BUET 2024--25 Q2(a)}
+Explain the velocity interpretation of the Mean Value Theorem. Verify the Mean Value Theorem for the function $f(x) = \tan x$ on the interval $[0, \pi]$.
+\end{probbox}
+\solhead
+\textbf{Velocity Interpretation of the Mean Value Theorem.}
+
+Suppose a particle moves along a straight line so that its position at time $t$ is given by $s = s(t)$, where $s$ is continuous on $[a, b]$ and differentiable on $(a, b)$. Then:
+\begin{itemize}
+  \item $\dfrac{s(b) - s(a)}{b - a}$ is the \textbf{average velocity} of the particle over the time interval $[a, b]$.
+  \item $s'(c)$ is the \textbf{instantaneous velocity} of the particle at time $t = c$.
+\end{itemize}
+The Mean Value Theorem guarantees that there is at least one instant $c \in (a, b)$ at which the \emph{instantaneous velocity equals the average velocity} over the entire journey:
+\[
+  s'(c) = \frac{s(b) - s(a)}{b - a}.
+\]
+(For example, if a car travels $120\text{ km}$ in $2\text{ hours}$, its average velocity is $60\text{ km/h}$, so at some instant during the trip its speedometer must have read exactly $60\text{ km/h}$.)
+
+\textbf{Testing the Mean Value Theorem for $f(x) = \tan x$ on $[0, \pi]$.}
+\begin{enumerate}
+  \item \textit{Continuity on $[0, \pi]$:} At $x = \dfrac{\pi}{2} \in (0, \pi)$, $\cos\!\left(\frac{\pi}{2}\right) = 0$, so $f(x) = \tan x = \dfrac{\sin x}{\cos x}$ is undefined and has an infinite discontinuity ($\lim_{x \to (\pi/2)^-} \tan x = +\infty$, $\lim_{x \to (\pi/2)^+} \tan x = -\infty$). Hence $f$ is \textbf{not continuous} on $[0, \pi]$ and \textbf{not differentiable} on $(0, \pi)$.
+  \item \textit{Failure of the conclusion:} Even though $f(0) = \tan 0 = 0$ and $f(\pi) = \tan \pi = 0$, giving
+  \[
+    \frac{f(\pi) - f(0)}{\pi - 0} = 0,
+  \]
+  the derivative $f'(x) = \sec^2 x = \dfrac{1}{\cos^2 x} \ge 1 > 0$ for all $x \in (0, \pi) \setminus \left\{\frac{\pi}{2}\right\}$. Therefore, $f'(c) = 0$ has \emph{no solution} in $(0, \pi)$.
+\end{enumerate}
+Thus the Mean Value Theorem is \textbf{not applicable} to $f(x) = \tan x$ on $[0, \pi]$ (and its conclusion fails) due to the discontinuity at $x = \frac{\pi}{2}$.
+\finalans{\begin{minipage}[t]{0.84\linewidth}MVT is not applicable on $[0, \pi]$ ($\tan x$ is discontinuous at $x = \frac{\pi}{2}$); $f'(c) = \sec^2 c \ge 1 \ne 0 = \frac{f(\pi)-f(0)}{\pi-0}$.\end{minipage}}
+
+% =====================================================================
+% Problem 3.12
+% =====================================================================
+\begin{probbox}{Problem 3.12}{BUET 2012--13 Q3(b)}
+State and prove the First Mean Value Theorem. Find the value of $c$ using Cauchy's Mean Value Theorem for the functions $f(x) = e^x$ and $g(x) = e^{-x}$ in the interval $(3, 5)$.
+\end{probbox}
+\solhead
+\textbf{Part 1: Statement and Proof of the First (Lagrange's) Mean Value Theorem.}
+
+\textit{Statement:} If $f : [a, b] \to \R$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists at least one $c \in (a, b)$ such that
+\[
+  f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+
+\textit{Proof:} Define the auxiliary function $\phi : [a, b] \to \R$ by
+\[
+  \phi(x) = f(x) - f(a) - A(x - a), \qquad \text{where } A = \frac{f(b) - f(a)}{b - a}.
+\]
+We verify the hypotheses of Rolle's theorem for $\phi$ on $[a, b]$:
+\begin{enumerate}
+  \item Since $f$ and the linear function $A(x - a)$ are continuous on $[a, b]$ and differentiable on $(a, b)$, so is $\phi$, with $\phi'(x) = f'(x) - A$.
+  \item At the endpoints:
+  \[
+    \phi(a) = f(a) - f(a) - 0 = 0, \qquad \phi(b) = f(b) - f(a) - \frac{f(b) - f(a)}{b - a}(b - a) = 0,
+  \]
+  so $\phi(a) = \phi(b) = 0$.
+\end{enumerate}
+By Rolle's theorem, there exists $c \in (a, b)$ such that $\phi'(c) = 0$, i.e.,
+\[
+  f'(c) - A = 0 \implies f'(c) = \frac{f(b) - f(a)}{b - a}. \tag*{$\square$}
+\]
+
+\textbf{Part 2: Cauchy's Mean Value Theorem for $f(x) = e^x$ and $g(x) = e^{-x}$ on $[3, 5]$.}
+
+Both $f(x) = e^x$ and $g(x) = e^{-x}$ are continuous on $[3, 5]$ and differentiable on $(3, 5)$, with $f'(x) = e^x$ and $g'(x) = -e^{-x} \ne 0$ for all $x \in (3, 5)$. Hence Cauchy's Mean Value Theorem guarantees $c \in (3, 5)$ such that
+\[
+  \frac{f'(c)}{g'(c)} = \frac{f(5) - f(3)}{g(5) - g(3)}.
+\]
+Evaluating both sides:
+\[
+  \frac{e^c}{-e^{-c}} = \frac{e^5 - e^3}{e^{-5} - e^{-3}}.
+\]
+The left-hand side simplifies to $-e^{2c}$. For the right-hand side, factor $e^{-8}$ from the denominator:
+\[
+  \frac{e^5 - e^3}{e^{-5} - e^{-3}} = \frac{e^5 - e^3}{e^{-8}(e^3 - e^5)} = -e^8.
+\]
+Equating the two sides:
+\[
+  -e^{2c} = -e^8 \implies e^{2c} = e^8 \implies 2c = 8 \implies c = 4.
+\]
+Since $4 \in (3, 5)$, the required value is $c = 4$.
+\finalans{First MVT proved; by Cauchy's MVT on $(3, 5)$, $c = 4$.}
+
+% =====================================================================
+% Problem 3.13
+% =====================================================================
+\begin{probbox}{Problem 3.13}{BUET 2014--15 Q2(c)}
+State the Mean Value Theorem. If $f(x + h) = f(x) + h f'(x) + \dfrac{h^2}{2!} f''(x + \theta h)$ ($0 < \theta < 1$), find the value of $\theta$ for $x = a$ when $f(x) = (x - a)^{5/2}$.
+\end{probbox}
+\solhead
+\textbf{Statement (Lagrange's Mean Value Theorem).} If a function $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists at least one $c \in (a, b)$ such that $f'(c) = \dfrac{f(b) - f(a)}{b - a}$ (equivalently, writing $b = a + h$ and $c = a + \theta h$, $f(a + h) - f(a) = h f'(a + \theta h)$ for some $0 < \theta < 1$).
+
+\textbf{Finding $\theta$ for $f(x) = (x - a)^{5/2}$ at $x = a$ (with $h > 0$).}
+
+Differentiating $f(x) = (x - a)^{5/2}$ twice (defined for $x \ge a$, so we take $h > 0$):
+\begin{align*}
+  f(x)   &= (x - a)^{5/2}, \\
+  f'(x)  &= \frac{5}{2}(x - a)^{3/2}, \\
+  f''(x) &= \frac{15}{4}(x - a)^{1/2}.
+\end{align*}
+Evaluating at $x = a$, $x + h = a + h$, and $x + \theta h = a + \theta h$:
+\[
+  f(a) = 0, \qquad f'(a) = 0, \qquad f(a + h) = h^{5/2}, \qquad f''(a + \theta h) = \frac{15}{4}(\theta h)^{1/2}.
+\]
+Substituting into the Taylor formula $f(a + h) = f(a) + h f'(a) + \dfrac{h^2}{2!} f''(a + \theta h)$:
+\[
+  h^{5/2} = 0 + 0 + \frac{h^2}{2} \cdot \frac{15}{4} \theta^{1/2} h^{1/2} = \frac{15}{8} \theta^{1/2} h^{5/2}.
+\]
+Since $h > 0$, dividing both sides by $h^{5/2}$ gives
+\[
+  1 = \frac{15}{8}\sqrt{\theta} \implies \sqrt{\theta} = \frac{8}{15} \implies \theta = \frac{64}{225}.
+\]
+Clearly $0 < \dfrac{64}{225} < 1$, which satisfies the condition $0 < \theta < 1$ independently of $h > 0$.
+\finalans{$\theta = \dfrac{64}{225} \in (0, 1)$.}
+
+% =====================================================================
+\subsection*{Part C --- Taylor / Maclaurin Series, Remainders \& Numerical Approximation}
+% =====================================================================
+
+% =====================================================================
+% Problem 3.14
+% =====================================================================
+\begin{probbox}{Problem 3.14}{BUET 2013--14 Q2(b)}
+Expand $y = e^x \log_e(1 + x)$ in a series of ascending powers of $x$.
+\end{probbox}
+\solhead
+We expand $y = e^x \ln(1 + x)$ using Maclaurin's series,
+\[
+  y(x) = y(0) + x y_1(0) + \frac{x^2}{2!} y_2(0) + \frac{x^3}{3!} y_3(0) + \frac{x^4}{4!} y_4(0) + \frac{x^5}{5!} y_5(0) + \frac{x^6}{6!} y_6(0) + \cdots.
+\]
+\textbf{Method 1 (Successive Differentiation via Differential Relation).}
+
+Differentiating $y = e^x \ln(1 + x)$ gives
+\[
+  y_1 = e^x \ln(1 + x) + \frac{e^x}{1 + x} = y + \frac{e^x}{1 + x} \implies (1 + x)(y_1 - y) = e^x.
+\]
+Differentiating both sides $n$ times ($n \ge 1$) by Leibniz's theorem (since $\ndv{(1+x)}{x}{k} = 0$ for $k \ge 2$):
+\[
+  (1 + x)(y_{n+1} - y_n) + n(y_n - y_{n-1}) = e^x.
+\]
+Evaluating at $x = 0$:
+\begin{align*}
+  y(0) &= e^0 \ln 1 = 0, \\
+  y_1(0) &= y(0) + e^0 = 1, \\
+  n = 1:\quad y_2(0) - y_1(0) + 1\bigl(y_1(0) - y(0)\bigr) &= 1 \implies y_2(0) = 1, \\
+  n = 2:\quad y_3(0) - y_2(0) + 2\bigl(y_2(0) - y_1(0)\bigr) &= 1 \implies y_3(0) - 1 + 0 = 1 \implies y_3(0) = 2, \\
+  n = 3:\quad y_4(0) - y_3(0) + 3\bigl(y_3(0) - y_2(0)\bigr) &= 1 \implies y_4(0) - 2 + 3(1) = 1 \implies y_4(0) = 0, \\
+  n = 4:\quad y_5(0) - y_4(0) + 4\bigl(y_4(0) - y_3(0)\bigr) &= 1 \implies y_5(0) - 0 + 4(-2) = 1 \implies y_5(0) = 9, \\
+  n = 5:\quad y_6(0) - y_5(0) + 5\bigl(y_5(0) - y_4(0)\bigr) &= 1 \implies y_6(0) - 9 + 5(9) = 1 \implies y_6(0) = -35.
+\end{align*}
+Substituting these values into Maclaurin's series:
+\begin{align*}
+  e^x \ln(1 + x)
+  &= 0 + x + \frac{1}{2!}x^2 + \frac{2}{3!}x^3 + \frac{0}{4!}x^4 + \frac{9}{5!}x^5 - \frac{35}{6!}x^6 + \cdots \\
+  &= x + \frac{x^2}{2} + \frac{x^3}{3} + \frac{3}{40}x^5 - \frac{7}{144}x^6 + \cdots.
+\end{align*}
+
+\textbf{Method 2 (Verification via Cauchy Product and General Term).}
+
+Using $e^x = \sum_{k=0}^{\infty} \dfrac{x^k}{k!}$ (valid for all $x$) and $\ln(1 + x) = \sum_{j=1}^{\infty} \dfrac{(-1)^{j-1}}{j} x^j$ (valid for $-1 < x \le 1$):
+\[
+  e^x \ln(1 + x) = \sum_{m=1}^{\infty} \left(\sum_{k=0}^{m-1} \frac{(-1)^{m - k - 1}}{k!\,(m - k)}\right) x^m.
+\]
+Checking $m = 4$ and $m = 5$:
+\[
+  c_4 = -\frac{1}{4} + \frac{1}{3} - \frac{1}{4} + \frac{1}{6} = 0, \qquad
+  c_5 = \frac{1}{5} - \frac{1}{4} + \frac{1}{6} - \frac{1}{12} + \frac{1}{24} = \frac{24 - 30 + 20 - 10 + 5}{120} = \frac{9}{120} = \frac{3}{40}.
+\]
+The expansion converges for $-1 < x \le 1$.
+\finalans{$e^x \ln(1 + x) = x + \dfrac{x^2}{2} + \dfrac{x^3}{3} + \dfrac{3}{40}x^5 - \dfrac{7}{144}x^6 + \cdots \quad (-1 < x \le 1)$.}
+
+% =====================================================================
+% Problem 3.15
+% =====================================================================
+\begin{probbox}{Problem 3.15}{BUET 2014--15 Q2(b)}
+Expand $y = \log \sec x$ in a series of ascending powers of $x$ up to the sixth power of $x$ inclusive.
+\end{probbox}
+\solhead
+Let $y = \ln(\sec x)$ (defined for $|x| < \frac{\pi}{2}$). We apply Maclaurin's series up to $x^6$:
+\[
+  y(x) = y(0) + x y_1(0) + \frac{x^2}{2!} y_2(0) + \frac{x^3}{3!} y_3(0) + \frac{x^4}{4!} y_4(0) + \frac{x^5}{5!} y_5(0) + \frac{x^6}{6!} y_6(0) + \cdots.
+\]
+Compute successive derivatives systematically using the identity $\dv{}{x}(\tan x) = \sec^2 x = 1 + \tan^2 x$:
+\begin{align*}
+  y   &= \ln(\sec x) && \implies y(0) = \ln 1 = 0, \\
+  y_1 &= \frac{\sec x \tan x}{\sec x} = \tan x && \implies y_1(0) = 0, \\
+  y_2 &= \sec^2 x = 1 + \tan^2 x = 1 + y_1^2 && \implies y_2(0) = 1 + 0 = 1, \\
+  y_3 &= 2 y_1 y_2 && \implies y_3(0) = 2(0)(1) = 0, \\
+  y_4 &= 2\bigl(y_2^2 + y_1 y_3\bigr) && \implies y_4(0) = 2(1^2 + 0) = 2, \\
+  y_5 &= 2\bigl(2 y_2 y_3 + y_2 y_3 + y_1 y_4\bigr) = 2\bigl(3 y_2 y_3 + y_1 y_4\bigr) && \implies y_5(0) = 2(0 + 0) = 0, \\
+  y_6 &= 2\bigl(3 y_3^2 + 4 y_2 y_4 + y_1 y_5\bigr) && \implies y_6(0) = 2\bigl(0 + 4(1)(2) + 0\bigr) = 16.
+\end{align*}
+Substituting into Maclaurin's expansion:
+\begin{align*}
+  \ln(\sec x)
+  &= 0 + 0 + \frac{1}{2!}x^2 + 0 + \frac{2}{4!}x^4 + 0 + \frac{16}{6!}x^6 + \cdots \\
+  &= \frac{x^2}{2} + \frac{2}{24}x^4 + \frac{16}{720}x^6 + \cdots \\
+  &= \frac{x^2}{2} + \frac{x^4}{12} + \frac{x^6}{45} + \cdots \qquad \left(|x| < \frac{\pi}{2}\right).
+\end{align*}
+\finalans{$\ln(\sec x) = \dfrac{x^2}{2} + \dfrac{x^4}{12} + \dfrac{x^6}{45} + \cdots$ (up to $x^6$ inclusive, for $|x| < \dfrac{\pi}{2}$).}
+
+% =====================================================================
+% Problem 3.16
+% =====================================================================
+\begin{probbox}{Problem 3.16}{BUET 2012--13 Q4(b)}
+Find the infinite series of $y = \log(1 + \cos 3x)$ and also state the condition under which the expansion is valid.
+\end{probbox}
+\solhead
+Using the half-angle identity $1 + \cos 3x = 2\cos^2\!\left(\dfrac{3x}{2}\right)$, for $\cos\!\left(\dfrac{3x}{2}\right) > 0$ (i.e., $|x| < \dfrac{\pi}{3}$) we have
+\[
+  y = \ln(1 + \cos 3x) = \ln 2 + 2\ln\!\left(\cos\frac{3x}{2}\right) = \ln 2 - 2\ln\!\left(\sec\frac{3x}{2}\right).
+\]
+\textbf{Step 1 (Maclaurin Coefficients by Successive Differentiation).}
+
+Set $t = \tan\!\left(\dfrac{3x}{2}\right)$, so that $\dv{t}{x} = \dfrac{3}{2}\sec^2\!\left(\dfrac{3x}{2}\right) = \dfrac{3}{2}(1 + t^2)$ and $t(0) = 0$. Differentiating $y$ repeatedly:
+\begin{align*}
+  y   &= \ln(1 + \cos 3x) && \implies y(0) = \ln 2, \\
+  y_1 &= \frac{-3\sin 3x}{1 + \cos 3x} = -3\tan\!\left(\frac{3x}{2}\right) = -3t && \implies y_1(0) = 0, \\
+  y_2 &= -3\cdot\frac{3}{2}(1 + t^2) = -\frac{9}{2}(1 + t^2) && \implies y_2(0) = -\frac{9}{2}, \\
+  y_3 &= -\frac{9}{2}(2t)\cdot\frac{3}{2}(1 + t^2) = -\frac{27}{2}(t + t^3) && \implies y_3(0) = 0, \\
+  y_4 &= -\frac{27}{2}(1 + 3t^2)\cdot\frac{3}{2}(1 + t^2) = -\frac{81}{4}(1 + 4t^2 + 3t^4) && \implies y_4(0) = -\frac{81}{4}, \\
+  y_5 &= -\frac{81}{4}(8t + 12t^3)\cdot\frac{3}{2}(1 + t^2) = -\frac{243}{2}(2t + 5t^3 + 3t^5) && \implies y_5(0) = 0, \\
+  y_6 &= -\frac{243}{2}(2 + 15t^2 + 15t^4)\cdot\frac{3}{2}(1 + t^2) = -\frac{729}{4}(2 + 17t^2 + 30t^4 + 15t^6) && \implies y_6(0) = -\frac{729}{2}.
+\end{align*}
+Substituting into Maclaurin's series:
+\begin{align*}
+  \ln(1 + \cos 3x)
+  &= \ln 2 + \frac{-9/2}{2!}x^2 + \frac{-81/4}{4!}x^4 + \frac{-729/2}{6!}x^6 + \cdots \\
+  &= \ln 2 - \frac{9}{4}x^2 - \frac{27}{32}x^4 - \frac{81}{160}x^6 - \frac{12393}{35840}x^8 - \cdots.
+\end{align*}
+\textit{Cross-check via Problem 3.15:} Substituting $u = \dfrac{3x}{2}$ into $\ln(\sec u) = \dfrac{u^2}{2} + \dfrac{u^4}{12} + \dfrac{u^6}{45} + \dfrac{17u^8}{2520} + \cdots$ and multiplying by $-2$:
+\[
+  -2\left[\frac{9x^2}{8} + \frac{81x^4}{192} + \frac{729x^6}{2880} + \cdots\right] = -\frac{9}{4}x^2 - \frac{27}{32}x^4 - \frac{81}{160}x^6 - \cdots,
+\]
+confirming every coefficient. In closed form (using the Bernoulli numbers $B_{2n}$),
+\[
+  \ln(1 + \cos 3x) = \ln 2 - \sum_{n=1}^{\infty} \frac{3^{2n}(2^{2n} - 1)|B_{2n}|}{n\,(2n)!}\, x^{2n}.
+\]
+
+\textbf{Step 2 (Conditions for Validity of the Expansion).}
+\begin{enumerate}
+  \item \textit{Maclaurin's theorem conditions:} $y(x)$ must possess finite derivatives of all orders on an interval containing $0$, and the remainder after $n$ terms must satisfy $\lim_{n \to \infty} R_n(x) = 0$.
+  \item \textit{Interval of convergence:} The function $\ln(1 + \cos 3x)$ has logarithmic singularities nearest the origin where $1 + \cos 3x = 0$, i.e., $\cos 3x = -1 \iff 3x = \pm\pi \iff x = \pm\dfrac{\pi}{3}$. Hence the radius of convergence of the Maclaurin series is $R = \dfrac{\pi}{3}$, and the expansion is valid for
+  \[
+    |x| < \frac{\pi}{3} \qquad \left(\text{i.e., } -\frac{\pi}{3} < x < \frac{\pi}{3}\right).
+  \]
+\end{enumerate}
+\finalans{$\ln(1 + \cos 3x) = \ln 2 - \dfrac{9}{4}x^2 - \dfrac{27}{32}x^4 - \dfrac{81}{160}x^6 - \cdots$, valid for $|x| < \dfrac{\pi}{3}$ (with $R_n(x) \to 0$).}
+
+% =====================================================================
+% Problem 3.17
+% =====================================================================
+\begin{probbox}{Problem 3.17}{BUET 2017--18 Q2(a)}
+Expand $(\sin^{-1} x)^2$ in a series of ascending powers of $x$.
+\end{probbox}
+\solhead
+Let $y = (\sin^{-1} x)^2$ for $|x| < 1$. Differentiating with respect to $x$:
+\[
+  y_1 = \frac{2\sin^{-1} x}{\sqrt{1 - x^2}} \implies \sqrt{1 - x^2}\, y_1 = 2\sin^{-1} x.
+\]
+Squaring both sides yields $(1 - x^2) y_1^2 = 4(\sin^{-1} x)^2 = 4y$. Differentiating again with respect to $x$:
+\[
+  (1 - x^2)\cdot 2y_1 y_2 - 2x y_1^2 = 4y_1.
+\]
+Dividing by $2y_1$ (valid on $(-1, 1) \setminus \{0\}$, and by continuity at $x = 0$):
+\[
+  (1 - x^2) y_2 - x y_1 = 2.
+\]
+Applying Leibniz's theorem to differentiate this identity $n$ times ($n \ge 1$) with respect to $x$:
+\begin{align*}
+  \bigl[(1 - x^2) y_{n+2} + \binom{n}{1}(-2x) y_{n+1} + \binom{n}{2}(-2) y_n\bigr] - \bigl[x y_{n+1} + \binom{n}{1}(1) y_n\bigr] &= 0 \\
+  \implies (1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - n^2 y_n &= 0.
+\end{align*}
+Setting $x = 0$ in the initial formulas and the recurrence gives:
+\[
+  y(0) = 0, \qquad y_1(0) = 0, \qquad y_2(0) = 2, \qquad y_{n+2}(0) = n^2 y_n(0) \quad (n \ge 1).
+\]
+\begin{itemize}
+  \item \textit{Odd derivatives:} Since $y_1(0) = 0$, the recurrence yields $y_3(0) = 1^2 y_1(0) = 0$, $y_5(0) = 3^2 y_3(0) = 0$, and by induction $y_{2k+1}(0) = 0$ for all $k \ge 0$.
+  \item \textit{Even derivatives:}
+  \begin{align*}
+    y_2(0) &= 2, \\
+    y_4(0) &= 2^2 \cdot 2, \\
+    y_6(0) &= 4^2 \cdot 2^2 \cdot 2, \\
+    y_8(0) &= 6^2 \cdot 4^2 \cdot 2^2 \cdot 2, \\
+    &\;\;\vdots \\
+    y_{2m}(0) &= 2 \cdot \bigl[2 \cdot 4 \cdot 6 \cdots (2m - 2)\bigr]^2 = 2 \cdot \bigl[2^{m-1}(m - 1)!\bigr]^2 = 2^{2m-1}\bigl[(m - 1)!\bigr]^2 \quad (m \ge 1).
+  \end{align*}
+\end{itemize}
+Substituting into Maclaurin's series $y(x) = \sum_{k=0}^{\infty} \dfrac{y_k(0)}{k!} x^k$:
+\begin{align*}
+  (\sin^{-1} x)^2
+  &= \frac{2}{2!}x^2 + \frac{2 \cdot 2^2}{4!}x^4 + \frac{2 \cdot 2^2 \cdot 4^2}{6!}x^6 + \frac{2 \cdot 2^2 \cdot 4^2 \cdot 6^2}{8!}x^8 + \cdots \\
+  &= x^2 + \frac{1}{3}x^4 + \frac{8}{45}x^6 + \frac{4}{35}x^8 + \cdots = \sum_{m=1}^{\infty} \frac{2^{2m-1}\bigl[(m - 1)!\bigr]^2}{(2m)!}\, x^{2m},
+\end{align*}
+which converges for $|x| \le 1$.
+\finalans{$(\sin^{-1} x)^2 = x^2 + \dfrac{1}{3}x^4 + \dfrac{8}{45}x^6 + \dfrac{4}{35}x^8 + \cdots = \displaystyle\sum_{m=1}^{\infty} \frac{2^{2m-1}[(m-1)!]^2}{(2m)!}x^{2m} \quad (|x| \le 1)$.}
+
+% =====================================================================
+% Problem 3.18
+% =====================================================================
+\begin{probbox}{Problem 3.18}{BUET 2018--19 Q2(b)}
+Find Lagrange's form of remainder after $n$ terms in the expansion of $e^{ax} \cos bx$ in powers of $x$.
+\end{probbox}
+\solhead
+Let $f(x) = e^{ax}\cos bx$. In Maclaurin's expansion of $f(x)$ after $n$ terms (up to the $x^{n-1}$ term),
+\[
+  f(x) = f(0) + x f'(0) + \frac{x^2}{2!} f''(0) + \cdots + \frac{x^{n-1}}{(n - 1)!} f^{(n-1)}(0) + R_n,
+\]
+Lagrange's form of the remainder is
+\[
+  R_n = \frac{x^n}{n!} f^{(n)}(\theta x), \qquad 0 < \theta < 1.
+\]
+We first determine the $n$-th derivative $f^{(n)}(x)$. Differentiating once:
+\[
+  f'(x) = a e^{ax}\cos bx - b e^{ax}\sin bx = e^{ax}(a\cos bx - b\sin bx).
+\]
+Set $a = r\cos\phi$ and $b = r\sin\phi$, where $r = \sqrt{a^2 + b^2}$ and $\phi = \tan^{-1}\!\left(\dfrac{b}{a}\right)$ (for $a > 0$; in general $\cos\phi = \frac{a}{r}$, $\sin\phi = \frac{b}{r}$). Then
+\[
+  f'(x) = r e^{ax}(\cos\phi\cos bx - \sin\phi\sin bx) = r e^{ax}\cos(bx + \phi).
+\]
+We claim by mathematical induction that for every integer $n \ge 1$,
+\[
+  f^{(n)}(x) = r^n e^{ax}\cos(bx + n\phi) = (a^2 + b^2)^{n/2} e^{ax}\cos(bx + n\phi).
+\]
+The base case $n = 1$ holds above. Assuming the formula holds for $n = k$, differentiating once more gives
+\begin{align*}
+  f^{(k+1)}(x)
+  &= r^k e^{ax}\bigl[a\cos(bx + k\phi) - b\sin(bx + k\phi)\bigr] \\
+  &= r^{k+1} e^{ax}\bigl[\cos\phi\cos(bx + k\phi) - \sin\phi\sin(bx + k\phi)\bigr] \\
+  &= r^{k+1} e^{ax}\cos\bigl(bx + (k + 1)\phi\bigr),
+\end{align*}
+completing the induction.
+
+Evaluating $f^{(n)}$ at $\theta x$ ($0 < \theta < 1$) and substituting into $R_n$:
+\[
+  R_n = \frac{x^n}{n!} (a^2 + b^2)^{n/2} e^{a\theta x} \cos\!\left(b\theta x + n\tan^{-1}\frac{b}{a}\right), \qquad 0 < \theta < 1.
+\]
+\finalans{$R_n = \dfrac{x^n}{n!}(a^2 + b^2)^{n/2} e^{a\theta x} \cos(b\theta x + n\phi)$, where $\phi = \tan^{-1}\!\left(\dfrac{b}{a}\right)$ and $0 < \theta < 1$.}
+
+% =====================================================================
+% Problem 3.19
+% =====================================================================
+\begin{probbox}{Problem 3.19}{BUET 2021--22 Q2(c)}
+Consider the function $f(x) = e^x$ at $x = 0$. Find a Taylor polynomial $P_n(x)$ for $f(x)$. Hence compute $P_5(0.1)$ and compare this result with $f(0.1)$. Also, compute the error bound for $P_5(0.1)$ using Lagrange's form of remainder.
+\end{probbox}
+\solhead
+\textbf{Step 1 (Taylor Polynomial $P_n(x)$ at $x = 0$).}
+
+For $f(x) = e^x$, every derivative is $f^{(k)}(x) = e^x$, so $f^{(k)}(0) = e^0 = 1$ for all $k \ge 0$. Hence the $n$-th degree Taylor (Maclaurin) polynomial is
+\[
+  P_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!} x^k = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots + \frac{x^n}{n!}.
+\]
+
+\textbf{Step 2 (Computing $P_5(0.1)$ and Comparing with $f(0.1)$).}
+
+For $n = 5$ and $x = 0.1$:
+\begin{align*}
+  P_5(0.1)
+  &= 1 + 0.1 + \frac{(0.1)^2}{2} + \frac{(0.1)^3}{6} + \frac{(0.1)^4}{24} + \frac{(0.1)^5}{120} \\
+  &= 1 + 0.1 + 0.005 + 0.000166666667 + 0.000004166667 + 0.000000083333 \\
+  &= \frac{13\,262\,051}{12\,000\,000} \approx 1.105170916667.
+\end{align*}
+The exact value of $f(0.1) = e^{0.1}$ to $12$ decimal places is
+\[
+  f(0.1) = e^{0.1} \approx 1.105170918076.
+\]
+Comparing the two values, the actual error is
+\[
+  \abs{f(0.1) - P_5(0.1)} \approx 1.105170918076 - 1.105170916667 = 1.409 \times 10^{-9},
+\]
+so $P_5(0.1)$ agrees with $e^{0.1}$ to \textbf{8 decimal places}.
+
+\textbf{Step 3 (Error Bound via Lagrange's Remainder).}
+
+By Taylor's theorem, the error in approximating $f(x)$ by $P_5(x)$ is
+\[
+  R_5(x) = \frac{f^{(6)}(c)}{6!} x^6 = \frac{e^c}{720} x^6, \qquad \text{for some } c \text{ between } 0 \text{ and } x.
+\]
+At $x = 0.1$, we have $0 < c < 0.1$. Since $e^t$ is strictly increasing and $e^c < e^{0.1} < e^1 < 3$ (even more tightly, $e^{0.1} < 1.2$ since $e^{0.1} \approx 1.1052$):
+\begin{itemize}
+  \item Using the elementary upper bound $e^c < 3$:
+  \[
+    \abs{R_5(0.1)} = \frac{e^c (0.1)^6}{720} < \frac{3 \times 10^{-6}}{720} = \frac{10^{-6}}{240} \approx 4.167 \times 10^{-9}.
+  \]
+  \item Using the sharper upper bound $e^c < e^{0.1} < 1.11$:
+  \[
+    \abs{R_5(0.1)} < \frac{1.11 \times 10^{-6}}{720} \approx 1.542 \times 10^{-9} \qquad \left(\text{with } \frac{e^{0.1}\cdot 10^{-6}}{720} \approx 1.535 \times 10^{-9}\right).
+  \]
+\end{itemize}
+Notice that the actual error $1.409 \times 10^{-9}$ lies strictly below both bounds, confirming the Lagrange remainder estimate.
+\finalans{\begin{minipage}[t]{0.84\linewidth}$P_n(x) = \sum_{k=0}^{n} \frac{x^k}{k!}$; $P_5(0.1) \approx 1.1051709167$ vs.\ $e^{0.1} \approx 1.1051709181$ (actual error $1.409 \times 10^{-9}$); Lagrange bound $|R_5(0.1)| < 4.167 \times 10^{-9}$ (or $< 1.535 \times 10^{-9}$ using $e^c < e^{0.1}$).\end{minipage}}
+
+% =====================================================================
+% Problem 3.20
+% =====================================================================
+\begin{probbox}{Problem 3.20}{BUET 2024--25 Q2(c)}
+Determine the Taylor series of $f(x) = \sin x$ around $x = \dfrac{\pi}{2}$ with Lagrange's form of remainder after $n$ terms, and calculate its radius of convergence.
+\end{probbox}
+\solhead
+\textbf{Step 1 (Derivatives at $a = \dfrac{\pi}{2}$).}
+
+For $f(x) = \sin x$, the $k$-th derivative is given by the standard formula
+\[
+  f^{(k)}(x) = \sin\!\left(x + \frac{k\pi}{2}\right), \qquad k = 0, 1, 2, \dots
+\]
+Evaluating at $x = \dfrac{\pi}{2}$:
+\[
+  f^{(k)}\!\left(\frac{\pi}{2}\right) = \sin\!\left(\frac{\pi}{2} + \frac{k\pi}{2}\right) = \cos\!\left(\frac{k\pi}{2}\right) =
+  \begin{cases}
+    (-1)^m, & k = 2m \text{ (even)}, \\
+    0,      & k = 2m + 1 \text{ (odd)}.
+  \end{cases}
+\]
+Explicitly: $f(\frac{\pi}{2}) = 1$, $f'(\frac{\pi}{2}) = 0$, $f''(\frac{\pi}{2}) = -1$, $f'''(\frac{\pi}{2}) = 0$, $f^{(4)}(\frac{\pi}{2}) = 1$, and so on.
+
+\textbf{Step 2 (Taylor Series with Lagrange's Form of Remainder).}
+
+By Taylor's theorem around $a = \dfrac{\pi}{2}$, the expansion after $n$ terms (up to $\left(x - \frac{\pi}{2}\right)^{n-1}$) with Lagrange's remainder $R_n(x)$ is
+\[
+  \sin x = \sum_{k=0}^{n-1} \frac{\cos\!\left(\frac{k\pi}{2}\right)}{k!}\left(x - \frac{\pi}{2}\right)^k + R_n(x),
+\]
+where
+\[
+  R_n(x) = \frac{f^{(n)}(c)}{n!}\left(x - \frac{\pi}{2}\right)^n = \frac{1}{n!}\left(x - \frac{\pi}{2}\right)^n \sin\!\left(c + \frac{n\pi}{2}\right)
+\]
+for some $c$ strictly between $\dfrac{\pi}{2}$ and $x$ (equivalently $c = \frac{\pi}{2} + \theta(x - \frac{\pi}{2})$, $0 < \theta < 1$).
+
+(Note: If written in terms of the first $n$ \emph{non-zero} terms, up to degree $2n - 2$, then
+\[
+  \sin x = \sum_{m=0}^{n-1} \frac{(-1)^m}{(2m)!}\left(x - \frac{\pi}{2}\right)^{2m} + R_{2n}(x), \qquad R_{2n}(x) = \frac{(-1)^n}{(2n)!}\left(x - \frac{\pi}{2}\right)^{2n}\sin c,
+\]
+since the $(2n - 1)$-th term vanishes identically.)
+
+Since $\abs{R_n(x)} \le \dfrac{\abs{x - \pi/2}^n}{n!} \to 0$ as $n \to \infty$ for every $x \in \R$, the infinite Taylor series represents $\sin x$ for all $x \in \R$:
+\[
+  \sin x = 1 - \frac{1}{2!}\left(x - \frac{\pi}{2}\right)^2 + \frac{1}{4!}\left(x - \frac{\pi}{2}\right)^4 - \frac{1}{6!}\left(x - \frac{\pi}{2}\right)^6 + \cdots = \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m)!}\left(x - \frac{\pi}{2}\right)^{2m}.
+\]
+
+\textbf{Step 3 (Radius of Convergence).}
+
+Applying the Ratio Test to the general non-zero term $u_m = \dfrac{(-1)^m}{(2m)!}\left(x - \dfrac{\pi}{2}\right)^{2m}$:
+\[
+  \lim_{m \to \infty} \abs{\frac{u_{m+1}}{u_m}}
+  = \lim_{m \to \infty} \frac{\left(x - \frac{\pi}{2}\right)^2}{(2m + 2)(2m + 1)} = 0 < 1 \quad \text{for all } x \in \R.
+\]
+Hence the series converges absolutely for all $x \in \R$, so the radius of convergence is $R = \infty$.
+\finalans{$\sin x = \displaystyle\sum_{m=0}^{\infty} \frac{(-1)^m}{(2m)!}\!\left(x - \frac{\pi}{2}\right)^{2m}$,\quad $R_n(x) = \dfrac{(x - \pi/2)^n}{n!}\sin\!\left(c + \dfrac{n\pi}{2}\right)$,\quad $R = \infty$.}
+
+% =====================================================================
+% Problem 3.21
+% =====================================================================
+\begin{probbox}{Problem 3.21}{BUET 2023--24 Q2(b)}
+Expand $\cos x$ in powers of $\left(x - \dfrac{\pi}{3}\right)$ with Lagrange's form of remainder and then approximate the value of $\cos 61^\circ$ using the expanded series by taking the first seven terms and the remainder term of the series. Also estimate the accuracy of your approximation.
+\end{probbox}
+\solhead
+\textbf{Step 1 (Taylor Expansion of $f(x) = \cos x$ around $a = \dfrac{\pi}{3}$).}
+
+For $f(x) = \cos x$, the $k$-th derivative is $f^{(k)}(x) = \cos\!\left(x + \dfrac{k\pi}{2}\right)$. Evaluating the first seven derivatives ($k = 0, 1, \dots, 6$) at $a = \dfrac{\pi}{3}$ (using $\cos\frac{\pi}{3} = \frac{1}{2}$ and $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$):
+\begin{align*}
+  f\!\left(\frac{\pi}{3}\right)     &= \cos\frac{\pi}{3}  = \frac{1}{2}, &
+  f^{(4)}\!\left(\frac{\pi}{3}\right) &= \cos\frac{\pi}{3}  = \frac{1}{2}, \\
+  f'\!\left(\frac{\pi}{3}\right)    &= -\sin\frac{\pi}{3} = -\frac{\sqrt{3}}{2}, &
+  f^{(5)}\!\left(\frac{\pi}{3}\right) &= -\sin\frac{\pi}{3} = -\frac{\sqrt{3}}{2}, \\
+  f''\!\left(\frac{\pi}{3}\right)   &= -\cos\frac{\pi}{3} = -\frac{1}{2}, &
+  f^{(6)}\!\left(\frac{\pi}{3}\right) &= -\cos\frac{\pi}{3} = -\frac{1}{2}, \\
+  f'''\!\left(\frac{\pi}{3}\right)  &= \sin\frac{\pi}{3}  = \frac{\sqrt{3}}{2}, &
+  f^{(7)}(c)                          &= \cos\!\left(c + \frac{7\pi}{2}\right) = \sin c.
+\end{align*}
+Hence the Taylor expansion of $\cos x$ in powers of $h = x - \dfrac{\pi}{3}$ with the first seven terms ($k = 0, 1, \dots, 6$) and Lagrange's remainder $R_7(x)$ is
+\[
+  \cos x = \frac{1}{2} - \frac{\sqrt{3}}{2}h - \frac{1}{2\cdot 2!}h^2 + \frac{\sqrt{3}}{2\cdot 3!}h^3 + \frac{1}{2\cdot 4!}h^4 - \frac{\sqrt{3}}{2\cdot 5!}h^5 - \frac{1}{2\cdot 6!}h^6 + R_7(x),
+\]
+where (in general, after $n$ terms, $R_n(x) = \dfrac{h^n}{n!}\cos\!\left(c + \dfrac{n\pi}{2}\right)$), and specifically for $n = 7$:
+\[
+  R_7(x) = \frac{h^7}{7!}\cos\!\left(c + \frac{7\pi}{2}\right) = \frac{h^7}{7!}\sin c, \qquad c \text{ between } \frac{\pi}{3} \text{ and } x.
+\]
+
+\textbf{Step 2 (Approximation of $\cos 61^\circ$).}
+
+Convert $61^\circ$ to radians: $60^\circ = \dfrac{\pi}{3}$ and
+\[
+  h = x - \frac{\pi}{3} = 61^\circ - 60^\circ = 1^\circ = \frac{\pi}{180}\text{ rad} \approx 0.0174532925199433\text{ rad}.
+\]
+Evaluating each of the first seven terms with $\sqrt{3} \approx 1.7320508075688772$:
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$k$ & Term $\dfrac{f^{(k)}(\pi/3)}{k!} h^k$ & Exact Coefficient & Numerical Value \\
+\midrule
+$0$ & $\dfrac{1}{2}$ & $0.5$ & $+0.500000000000000000$ \\
+$1$ & $-\dfrac{\sqrt{3}}{2} h$ & $-\dfrac{\sqrt{3}}{2}$ & $-0.015114994701951816$ \\
+$2$ & $-\dfrac{1}{4} h^2$ & $-\dfrac{1}{4}$ & $-0.000076154354946677$ \\
+$3$ & $+\dfrac{\sqrt{3}}{12} h^3$ & $+\dfrac{\sqrt{3}}{12}$ & $+0.000000767381781033$ \\
+$4$ & $+\dfrac{1}{48} h^4$ & $+\dfrac{1}{48}$ & $+0.000000001933161926$ \\
+$5$ & $-\dfrac{\sqrt{3}}{240} h^5$ & $-\dfrac{\sqrt{3}}{240}$ & $-0.000000000011687893$ \\
+$6$ & $-\dfrac{1}{1440} h^6$ & $-\dfrac{1}{1440}$ & $-0.000000000000019629$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Summing these seven terms yields the degree-$6$ Taylor approximation:
+\[
+  P_6\!\left(\frac{61\pi}{180}\right) \approx 0.484809620246336944.
+\]
+
+\textbf{Step 3 (Remainder Term and Accuracy Estimate).}
+
+For $x = \dfrac{61\pi}{180}$, the Lagrange remainder is
+\[
+  R_7 = \frac{(\pi/180)^7}{7!}\sin c, \qquad \frac{\pi}{3} < c < \frac{61\pi}{180}.
+\]
+Since $7! = 5040$ and $h^7 = \left(\dfrac{\pi}{180}\right)^7 \approx 4.933346 \times 10^{-13}$, we have:
+\begin{itemize}
+  \item \textit{Conservative error bound} (using $|\sin c| \le 1$):
+  \[
+    \abs{R_7} \le \frac{(\pi/180)^7}{5040} \approx 9.788 \times 10^{-17} < 10^{-16}.
+  \]
+  \item \textit{Tight two-sided enclosure} (since $\sin$ is increasing on $[60^\circ, 61^\circ]$, $\frac{\sqrt{3}}{2} = \sin 60^\circ < \sin c < \sin 61^\circ < 0.875$):
+  \[
+    8.477 \times 10^{-17} < R_7 < 8.561 \times 10^{-17}.
+  \]
+\end{itemize}
+Adding the remainder enclosure to $P_6$ gives
+\[
+  0.484809620246337029 < \cos 61^\circ < 0.484809620246337030,
+\]
+which matches the exact value $\cos 61^\circ \approx 0.484809620246337029$ (actual error $R_7 \approx 8.488 \times 10^{-17}$). Therefore, the seven-term Taylor approximation is accurate to \textbf{16 decimal places} (error $< 10^{-16}$).
+\finalans{\begin{minipage}[t]{0.84\linewidth}$\cos 61^\circ \approx 0.4848096202463369$ (seven terms); $|R_7| \le 9.788 \times 10^{-17} < 10^{-16}$ (accurate to $16$ decimal places).\end{minipage}}

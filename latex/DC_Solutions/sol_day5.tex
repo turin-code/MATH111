@@ -1,0 +1,764 @@
+\daybanner{5}{Extrema, Concavity, Inflection Points \& Applied Optimization}
+
+\subsection*{Part A: Theory, Stationary Points, Concavity \& Inflection Points}
+
+%======================================================================
+% Problem 5.1
+%======================================================================
+\begin{probbox}{Problem 5.1}{BUET 2023--24 Q3(a)}
+State and prove the necessary conditions for the existence of extremum values.
+\end{probbox}
+\solhead
+\textbf{Statement (Fermat's Theorem / Necessary Condition for Local Extrema):}
+Let $f$ be a real-valued function defined on an open interval $(a, b)$ and suppose $f$ attains a local (relative) extremum---either a local maximum or a local minimum---at an interior point $c \in (a, b)$. Then either $f'(c) = 0$ or $f'(c)$ does not exist. Equivalently, if $f$ is differentiable at $c$, then necessarily
+\[
+  f'(c) = 0.
+\]
+
+\textbf{Proof:}
+Assume that $f$ is differentiable at the interior point $c \in (a, b)$ (otherwise $f'(c)$ does not exist, and the conclusion already holds). Since $f$ has a local extremum at $c$, there exists $\delta > 0$ such that $(c - \delta, c + \delta) \subseteq (a, b)$ and one of the following two cases holds.
+
+\emph{Case 1: $f$ has a local maximum at $c$.}
+For all $h$ satisfying $0 < |h| < \delta$, we have $f(c + h) \le f(c)$, i.e., $f(c + h) - f(c) \le 0$.
+\begin{itemize}
+  \item For $0 < h < \delta$: dividing by $h > 0$ gives
+  \[
+    \frac{f(c + h) - f(c)}{h} \le 0 \implies R f'(c) = \lim_{h \to 0^+} \frac{f(c + h) - f(c)}{h} \le 0.
+  \]
+  \item For $-\delta < h < 0$: dividing by $h < 0$ reverses the inequality, giving
+  \[
+    \frac{f(c + h) - f(c)}{h} \ge 0 \implies L f'(c) = \lim_{h \to 0^-} \frac{f(c + h) - f(c)}{h} \ge 0.
+  \]
+\end{itemize}
+Since $f$ is differentiable at $c$, both one-sided limits exist and are equal to $f'(c)$. Thus $0 \le f'(c) \le 0$, which forces $f'(c) = 0$.
+
+\emph{Case 2: $f$ has a local minimum at $c$.}
+For all $0 < |h| < \delta$, we have $f(c + h) - f(c) \ge 0$.
+\begin{itemize}
+  \item For $0 < h < \delta$: $\dfrac{f(c + h) - f(c)}{h} \ge 0 \implies R f'(c) \ge 0$.
+  \item For $-\delta < h < 0$: $\dfrac{f(c + h) - f(c)}{h} \le 0 \implies L f'(c) \le 0$.
+\end{itemize}
+Since $L f'(c) = R f'(c) = f'(c)$, it follows that $f'(c) = 0$.
+
+\begin{remarkbox}[Necessity vs.\ Sufficiency]
+The condition $f'(c) = 0$ (or $f'(c)$ undefined) is \emph{necessary} but not \emph{sufficient} for an extremum. For example, $f(x) = x^3$ satisfies $f'(0) = 0$, yet $x = 0$ is an inflection point rather than an extremum. Conversely, $f(x) = |x|$ has a local minimum at $x = 0$ where $f'(0)$ does not exist.
+\end{remarkbox}
+\finalans{At an interior local extremum $c$, either $f'(c) = 0$ or $f'(c)$ does not exist (proved above).}
+
+%======================================================================
+% Problem 5.2
+%======================================================================
+\begin{probbox}{Problem 5.2}{BUET 2024--25 Q3(a)}
+``The point of inflection is independent of the first derivative'' --- justify your answer with an example.
+\end{probbox}
+\solhead
+\textbf{Justification:}
+A point $(c, f(c))$ on the graph of a continuous function $f$ is a \emph{point of inflection} if the concavity of $f$ changes at $x = c$ (from concave up to concave down, or vice versa). For a twice-differentiable function, concavity is determined solely by the sign of the \emph{second derivative} $f''(x)$:
+\begin{itemize}
+  \item $f''(x) > 0 \implies$ concave up; \qquad $f''(x) < 0 \implies$ concave down.
+\end{itemize}
+The first derivative $f'(c)$ only gives the \emph{slope} of the tangent line at $(c, f(c))$; it places no restriction on whether $f''(x)$ changes sign at $x = c$. In fact, adding any linear term $kx$ ($k \in \R$) to a function $g(x)$ produces $f_k(x) = g(x) + kx$, which shifts the first derivative by an arbitrary constant ($f_k'(x) = g'(x) + k$) while leaving the second derivative completely unchanged ($f_k''(x) = g''(x)$). Consequently, at an inflection point $x = c$, $f'(c)$ may be positive, zero, negative, or even infinite (a vertical tangent, as in $f(x) = x^{1/3}$ at $x = 0$).
+
+\textbf{Illustrative Example:}
+Consider the one-parameter family of cubic functions
+\[
+  f_k(x) = x^3 + kx, \qquad k \in \R.
+\]
+Differentiating twice gives
+\[
+  f_k'(x) = 3x^2 + k, \qquad f_k''(x) = 6x.
+\]
+For \emph{every} real value of $k$:
+\begin{itemize}
+  \item $f_k''(x) < 0$ for $x < 0$ (concave down), and $f_k''(x) > 0$ for $x > 0$ (concave up).
+  \item Thus $(0, 0)$ is \emph{always} a point of inflection.
+\end{itemize}
+Yet the first derivative at the inflection point is $f_k'(0) = k$, which can take any value:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cccc}
+\toprule
+Function & $f'(0)$ & Tangent Slope at $(0,0)$ & Inflection Point \\
+\midrule
+$f_1(x) = x^3 + x$ & $+1 > 0$ & Positive (increasing) & $(0, 0)$ \\
+$f_0(x) = x^3$ & $0$ & Horizontal (stationary) & $(0, 0)$ \\
+$f_{-1}(x) = x^3 - x$ & $-1 < 0$ & Negative (decreasing) & $(0, 0)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence, the existence and location of an inflection point depend on a sign change of $f''(x)$, not on the value of $f'(c)$.
+\finalans{\begin{tabular}[t]{@{}l@{}}Justified: $f_k(x) = x^3 + kx$ has inflection point $(0, 0)$ for all $k \in \R$,\\ while $f_k'(0) = k$ is completely arbitrary.\end{tabular}}
+
+%======================================================================
+% Problem 5.3
+%======================================================================
+\begin{probbox}{Problem 5.3}{BUET 2011--12 Q4(c)}
+Find the intervals on which the function $f(x) = x^3 - 12x + 4$ is concave up and concave down.
+\end{probbox}
+\solhead
+Given $f(x) = x^3 - 12x + 4$, differentiate twice with respect to $x$:
+\[
+  f'(x) = 3x^2 - 12, \qquad f''(x) = 6x.
+\]
+Setting $f''(x) = 0$ gives $6x = 0 \implies x = 0$. Testing the sign of $f''(x)$ on the two subintervals determined by $x = 0$:
+\begin{itemize}
+  \item On $(-\infty, 0)$: $x < 0 \implies f''(x) = 6x < 0$, so $f(x)$ is \textbf{concave down}.
+  \item On $(0, \infty)$: $x > 0 \implies f''(x) = 6x > 0$, so $f(x)$ is \textbf{concave up}.
+\end{itemize}
+(Moreover, $(0, 4)$ is the unique point of inflection.)
+\finalans{Concave up on $(0, \infty)$; concave down on $(-\infty, 0)$.}
+
+%======================================================================
+% Problem 5.4
+%======================================================================
+\begin{probbox}{Problem 5.4}{BUET 2011--12 Q4(b)}
+If $y = (2x + 3)^2 (3x - 1)^2$, determine the nature of the stationary points.
+\end{probbox}
+\solhead
+Differentiating $y = (2x + 3)^2 (3x - 1)^2$ by the product and chain rules:
+\begin{align*}
+  \dv{y}{x} &= 2(2x + 3)(2)\,(3x - 1)^2 + (2x + 3)^2 \cdot 2(3x - 1)(3) \\
+            &= 2(2x + 3)(3x - 1)\bigl[2(3x - 1) + 3(2x + 3)\bigr] \\
+            &= 2(2x + 3)(3x - 1)(12x + 7).
+\end{align*}
+For stationary points, set $\dv{y}{x} = 0$:
+\[
+  2(2x + 3)(3x - 1)(12x + 7) = 0 \implies x = -\frac{3}{2}, \quad x = -\frac{7}{12}, \quad x = \frac{1}{3}.
+\]
+To classify each stationary point, compute the second derivative. First expand the product:
+\[
+  \dv{y}{x} = 2(6x^2 + 7x - 3)(12x + 7) = 2(72x^3 + 126x^2 + 13x - 21).
+\]
+Differentiating again:
+\[
+  \ddv{y}{x} = 2(216x^2 + 252x + 13).
+\]
+Now evaluate $y$ and $\ddv{y}{x}$ at each stationary point:
+\begin{enumerate}
+  \item \textbf{At $x = -\dfrac{3}{2}$:}
+  \[
+    y = 0, \qquad \ddv{y}{x}\bigg|_{x=-3/2} = 2\!\left(216\cdot\frac{9}{4} - 252\cdot\frac{3}{2} + 13\right) = 2(486 - 378 + 13) = 242 > 0.
+  \]
+  Hence $\left(-\dfrac{3}{2},\, 0\right)$ is a \textbf{local (and global) minimum}.
+
+  \item \textbf{At $x = -\dfrac{7}{12}$:}
+  \[
+    2x + 3 = -\frac{7}{6} + 3 = \frac{11}{6}, \qquad 3x - 1 = -\frac{7}{4} - 1 = -\frac{11}{4},
+  \]
+  so
+  \[
+    y = \left(\frac{11}{6}\right)^2\!\left(-\frac{11}{4}\right)^2 = \frac{14641}{576},
+  \]
+  and
+  \[
+    \ddv{y}{x}\bigg|_{x=-7/12} = 2\!\left(216\cdot\frac{49}{144} - 252\cdot\frac{7}{12} + 13\right) = 2\!\left(\frac{147}{2} - 147 + 13\right) = -121 < 0.
+  \]
+  Hence $\left(-\dfrac{7}{12},\, \dfrac{14641}{576}\right)$ is a \textbf{local maximum}.
+
+  \item \textbf{At $x = \dfrac{1}{3}$:}
+  \[
+    y = 0, \qquad \ddv{y}{x}\bigg|_{x=1/3} = 2\!\left(216\cdot\frac{1}{9} + 252\cdot\frac{1}{3} + 13\right) = 2(24 + 84 + 13) = 242 > 0.
+  \]
+  Hence $\left(\dfrac{1}{3},\, 0\right)$ is a \textbf{local (and global) minimum}.
+\end{enumerate}
+\finalans{\begin{tabular}[t]{@{}l@{}}Local minima at $x = -\frac{3}{2}$ ($y = 0$) and $x = \frac{1}{3}$ ($y = 0$);\\ local maximum at $x = -\frac{7}{12}$ ($y = \frac{14641}{576}$).\end{tabular}}
+
+%======================================================================
+% Problem 5.5
+%======================================================================
+\begin{probbox}{Problem 5.5}{BUET 2024--25 Q3(b)}
+Locate the relative maximum and minimum of $f(x) = \dfrac{4}{x} + \dfrac{36}{2 - x}$. Also, find the extremum values.
+\end{probbox}
+\solhead
+The domain of $f$ is $\R \setminus \{0, 2\}$. Differentiating $f(x) = 4x^{-1} + 36(2 - x)^{-1}$ twice gives
+\begin{align*}
+  f'(x) &= -\frac{4}{x^2} + \frac{36}{(2 - x)^2}, \\
+  f''(x) &= \frac{8}{x^3} + \frac{72}{(2 - x)^3}.
+\end{align*}
+To find critical points in the domain, set $f'(x) = 0$:
+\[
+  \frac{36}{(2 - x)^2} = \frac{4}{x^2} \implies \frac{9}{(2 - x)^2} = \frac{1}{x^2} \implies 9x^2 = (2 - x)^2.
+\]
+Taking square roots yields $3x = \pm(2 - x)$:
+\begin{itemize}
+  \item $3x = 2 - x \implies 4x = 2 \implies x = \dfrac{1}{2}$.
+  \item $3x = -(2 - x) \implies 2x = -2 \implies x = -1$.
+\end{itemize}
+Now apply the second derivative test:
+\begin{enumerate}
+  \item \textbf{At $x = -1$:}
+  \[
+    f''(-1) = \frac{8}{(-1)^3} + \frac{72}{3^3} = -8 + \frac{72}{27} = -8 + \frac{8}{3} = -\frac{16}{3} < 0.
+  \]
+  Thus $f$ has a \textbf{relative maximum} at $x = -1$, with value
+  \[
+    f(-1) = \frac{4}{-1} + \frac{36}{2 - (-1)} = -4 + 12 = 8.
+  \]
+
+  \item \textbf{At $x = \dfrac{1}{2}$:}
+  \[
+    f''\!\left(\frac{1}{2}\right) = \frac{8}{(1/2)^3} + \frac{72}{(3/2)^3} = 64 + \frac{72}{27/8} = 64 + \frac{64}{3} = \frac{256}{3} > 0.
+  \]
+  Thus $f$ has a \textbf{relative minimum} at $x = \dfrac{1}{2}$, with value
+  \[
+    f\!\left(\frac{1}{2}\right) = \frac{4}{1/2} + \frac{36}{3/2} = 8 + 24 = 32.
+  \]
+\end{enumerate}
+\begin{remarkbox}[Why the Relative Maximum Is Smaller Than the Relative Minimum]
+Because $f$ has vertical asymptotes at $x = 0$ and $x = 2$, its graph splits into three disconnected branches. The local maximum $8$ lies on the left branch $(-\infty, 0)$, whereas the local minimum $32$ lies on the middle branch $(0, 2)$.
+\end{remarkbox}
+\finalans{Relative maximum $f(-1) = 8$ at $x = -1$; relative minimum $f\!\left(\tfrac{1}{2}\right) = 32$ at $x = \tfrac{1}{2}$.}
+
+%======================================================================
+% Problem 5.6
+%======================================================================
+\begin{probbox}{Problem 5.6}{BUET 2010--11 Q4(a); 2020--21 Q4(a)}
+For the function $f(x) = x^4 - 8x^3 + 22x^2 - 24x + 5$, find the maximum and minimum values, discuss its concavity, and sketch the graph of $f(x)$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Derivatives and Symmetry.}
+Differentiating $f(x) = x^4 - 8x^3 + 22x^2 - 24x + 5$:
+\begin{align*}
+  f'(x) &= 4x^3 - 24x^2 + 44x - 24 = 4(x^3 - 6x^2 + 11x - 6) = 4(x - 1)(x - 2)(x - 3), \\
+  f''(x) &= 12x^2 - 48x + 44 = 4(3x^2 - 12x + 11).
+\end{align*}
+Notice that substituting $u = x - 2$ gives $f(x) = (x - 2)^4 - 2(x - 2)^2 - 3$, which shows the graph is symmetric about the vertical line $x = 2$.
+
+\textbf{Step 2: Local Maximum and Minimum Values.}
+Setting $f'(x) = 0$ gives the critical points $x = 1, 2, 3$. Using the second derivative test:
+\begin{itemize}
+  \item \textbf{At $x = 1$:} $f''(1) = 12 - 48 + 44 = 8 > 0 \implies$ \textbf{local (and global) minimum}, $f(1) = 1 - 8 + 22 - 24 + 5 = -4$.
+  \item \textbf{At $x = 2$:} $f''(2) = 48 - 96 + 44 = -4 < 0 \implies$ \textbf{local maximum}, $f(2) = 16 - 64 + 88 - 48 + 5 = -3$.
+  \item \textbf{At $x = 3$:} $f''(3) = 108 - 144 + 44 = 8 > 0 \implies$ \textbf{local (and global) minimum}, $f(3) = 81 - 216 + 198 - 72 + 5 = -4$.
+\end{itemize}
+Since $\lim_{x \to \pm\infty} f(x) = +\infty$, there is no global maximum, and the global minimum is $-4$.
+
+\textbf{Step 3: Concavity and Points of Inflection.}
+Setting $f''(x) = 0$:
+\[
+  3x^2 - 12x + 11 = 0 \implies x = \frac{12 \pm \sqrt{144 - 132}}{6} = 2 \pm \frac{1}{\sqrt{3}} \approx 1.423,\; 2.577.
+\]
+Using $f(x) = (x - 2)^4 - 2(x - 2)^2 - 3$ at $x - 2 = \pm\dfrac{1}{\sqrt{3}}$:
+\[
+  f\!\left(2 \pm \frac{1}{\sqrt{3}}\right) = \frac{1}{9} - \frac{2}{3} - 3 = -\frac{32}{9} \approx -3.556.
+\]
+Since $f''(x) = 12\bigl(x - (2 - \tfrac{1}{\sqrt{3}})\bigr)\bigl(x - (2 + \tfrac{1}{\sqrt{3}})\bigr)$:
+\begin{itemize}
+  \item \textbf{Concave up} ($f''(x) > 0$) on $\left(-\infty,\, 2 - \dfrac{1}{\sqrt{3}}\right) \cup \left(2 + \dfrac{1}{\sqrt{3}},\, \infty\right)$.
+  \item \textbf{Concave down} ($f''(x) < 0$) on $\left(2 - \dfrac{1}{\sqrt{3}},\, 2 + \dfrac{1}{\sqrt{3}}\right)$.
+  \item \textbf{Inflection points:} $\left(2 - \dfrac{1}{\sqrt{3}},\, -\dfrac{32}{9}\right)$ and $\left(2 + \dfrac{1}{\sqrt{3}},\, -\dfrac{32}{9}\right)$.
+\end{itemize}
+
+\textbf{Step 4: Graph Sketch.}
+Additional key points: $f(0) = 5$, $f(4) = 5$, and $f(x) = 0 \iff (x - 2)^2 = 1 + 2 = 3 \implies x = 2 \pm \sqrt{3} \approx 0.268,\; 3.732$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=6.4cm,
+  axis lines=middle,
+  xlabel={$x$}, ylabel={$y$},
+  xmin=-0.4, xmax=4.4,
+  ymin=-5.0, ymax=6.2,
+  xtick={0,1,2,3,4},
+  ytick={-4,-3,0,5},
+  grid=both,
+  grid style={dashed, iamRule!60},
+  samples=150,
+  domain=-0.15:4.15,
+  clip=true
+]
+  \addplot[iamNavy, very thick] {(x-2)^4 - 2*(x-2)^2 - 3};
+  % Extrema
+  \addplot[only marks, mark=*, mark size=2.3pt, iamCrimson] coordinates {(1,-4) (2,-3) (3,-4)};
+  % Inflection points
+  \addplot[only marks, mark=square*, mark size=2.1pt, iamTeal] coordinates {(1.4226,-3.5556) (2.5774,-3.5556)};
+  % Labels
+  \node[below, font=\scriptsize, iamCrimson] at (axis cs:1,-4.15) {Min $(1,-4)$};
+  \node[above, font=\scriptsize, iamCrimson] at (axis cs:2,-2.85) {Max $(2,-3)$};
+  \node[below, font=\scriptsize, iamCrimson] at (axis cs:3,-4.15) {Min $(3,-4)$};
+  \node[left, font=\scriptsize, iamTeal] at (axis cs:1.35,-3.3) {$I_1$};
+  \node[right, font=\scriptsize, iamTeal] at (axis cs:2.65,-3.3) {$I_2$};
+  \node[right, font=\scriptsize, iamNavy] at (axis cs:0.05,5.1) {$(0,5)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\finalans{\begin{tabular}[t]{@{}l@{}}Local max: $-3$ at $x=2$; local/global min: $-4$ at $x=1, 3$.\\ Concave up on $(-\infty, 2 - \frac{1}{\sqrt{3}}) \cup (2 + \frac{1}{\sqrt{3}}, \infty)$, concave down on $(2 - \frac{1}{\sqrt{3}}, 2 + \frac{1}{\sqrt{3}})$.\end{tabular}}
+
+%======================================================================
+% Problem 5.7
+%======================================================================
+\begin{probbox}{Problem 5.7}{BUET 2021--22 Q2(a)}
+If $f(x) = ax^3 + bx^2 + cx + d$ ($a \ne 0$), then:
+\begin{enumerate}[label=(\roman*)]
+  \item Prove that the cubic polynomial $f(x)$ has exactly one inflection point.
+  \item Prove that if a cubic polynomial has three $x$-intercepts, then the inflection point occurs at the average value of the intercepts.
+  \item Use the result in part (ii) to find the inflection point of $f(x) = x^3 - 3x^2 + 2x$, and check your result by using $f''$ to determine where $f(x)$ is concave up and concave down.
+\end{enumerate}
+\end{probbox}
+\solhead
+\textbf{(i) Uniqueness of the inflection point:}
+Differentiating $f(x) = ax^3 + bx^2 + cx + d$ ($a \ne 0$) twice gives
+\[
+  f'(x) = 3ax^2 + 2bx + c, \qquad f''(x) = 6ax + 2b = 6a\!\left(x + \frac{b}{3a}\right).
+\]
+Since $a \ne 0$, $f''(x)$ is a non-constant linear function with the unique zero
+\[
+  x_0 = -\frac{b}{3a}.
+\]
+Because $6a \ne 0$, the factor $\left(x + \dfrac{b}{3a}\right)$ strictly changes sign from negative to positive as $x$ crosses $x_0$:
+\begin{itemize}
+  \item If $a > 0$, $f''(x) < 0$ for $x < x_0$ and $f''(x) > 0$ for $x > x_0$.
+  \item If $a < 0$, $f''(x) > 0$ for $x < x_0$ and $f''(x) < 0$ for $x > x_0$.
+\end{itemize}
+Since $f''$ changes sign at $x_0 = -\dfrac{b}{3a}$ and nowhere else, $f(x)$ has \textbf{exactly one} point of inflection, at $\left(-\dfrac{b}{3a},\, f\!\left(-\dfrac{b}{3a}\right)\right)$.
+
+\textbf{(ii) Inflection point as the average of three $x$-intercepts:}
+Suppose $f(x)$ has three real $x$-intercepts $r_1, r_2, r_3$. Then we can factor $f(x)$ as
+\[
+  f(x) = a(x - r_1)(x - r_2)(x - r_3) = a\bigl[x^3 - (r_1 + r_2 + r_3)x^2 + (r_1 r_2 + r_2 r_3 + r_3 r_1)x - r_1 r_2 r_3\bigr].
+\]
+Comparing the coefficient of $x^2$ with $f(x) = ax^3 + bx^2 + cx + d$ (Vieta's formula) gives
+\[
+  b = -a(r_1 + r_2 + r_3) \implies -\frac{b}{a} = r_1 + r_2 + r_3.
+\]
+Substituting into $x_0 = -\dfrac{b}{3a}$ from part (i),
+\[
+  x_0 = -\frac{b}{3a} = \frac{r_1 + r_2 + r_3}{3},
+\]
+which is precisely the arithmetic mean (average value) of the three $x$-intercepts.
+
+\textbf{(iii) Application to $f(x) = x^3 - 3x^2 + 2x$:}
+Factor $f(x)$ to find its $x$-intercepts:
+\[
+  f(x) = x(x^2 - 3x + 2) = x(x - 1)(x - 2) = 0 \implies r_1 = 0,\; r_2 = 1,\; r_3 = 2.
+\]
+By part (ii), the $x$-coordinate of the inflection point is
+\[
+  x_0 = \frac{0 + 1 + 2}{3} = 1, \qquad f(1) = 1 - 3 + 2 = 0,
+\]
+so the inflection point is $(1, 0)$.
+
+\emph{Check using $f''(x)$:}
+\[
+  f'(x) = 3x^2 - 6x + 2, \qquad f''(x) = 6x - 6 = 6(x - 1).
+\]
+\begin{itemize}
+  \item For $x < 1$: $f''(x) = 6(x - 1) < 0 \implies f$ is \textbf{concave down} on $(-\infty, 1)$.
+  \item For $x > 1$: $f''(x) = 6(x - 1) > 0 \implies f$ is \textbf{concave up} on $(1, \infty)$.
+\end{itemize}
+Since concavity changes at $x = 1$, $(1, 0)$ is indeed the unique inflection point, confirming part (ii).
+\finalans{\begin{tabular}[t]{@{}l@{}}(i)--(ii) Proved ($x_0 = -\frac{b}{3a} = \frac{r_1+r_2+r_3}{3}$);\\ (iii) Inflection point $(1, 0)$, concave down on $(-\infty, 1)$, concave up on $(1, \infty)$.\end{tabular}}
+
+%======================================================================
+% Problem 5.8
+%======================================================================
+\begin{probbox}{Problem 5.8}{BUET 2022--23 Q3(c)}
+Find the equation of the tangent lines at the inflection points of the function
+\[
+  y = x^4 - 6x^3 + 12x^2 - 8x.
+\]
+\end{probbox}
+\solhead
+Differentiating $y = x^4 - 6x^3 + 12x^2 - 8x$ twice:
+\begin{align*}
+  \dv{y}{x} &= 4x^3 - 18x^2 + 24x - 8 = 2(x - 2)^2(2x - 1), \\
+  \ddv{y}{x} &= 12x^2 - 36x + 24 = 12(x - 1)(x - 2).
+\end{align*}
+Setting $\ddv{y}{x} = 0$ yields $x = 1$ and $x = 2$. Checking the sign of $y'' = 12(x - 1)(x - 2)$:
+\begin{itemize}
+  \item $x < 1$: $y'' > 0$ (concave up);
+  \item $1 < x < 2$: $y'' < 0$ (concave down);
+  \item $x > 2$: $y'' > 0$ (concave up).
+\end{itemize}
+Since $y''$ changes sign at both $x = 1$ and $x = 2$, both give genuine inflection points.
+
+\begin{enumerate}
+  \item \textbf{At $x = 1$:}
+  \[
+    y(1) = 1 - 6 + 12 - 8 = -1, \qquad m_1 = y'(1) = 4 - 18 + 24 - 8 = 2.
+  \]
+  The tangent line at $(1, -1)$ is
+  \[
+    y - (-1) = 2(x - 1) \implies y = 2x - 3 \quad (\text{or } 2x - y - 3 = 0).
+  \]
+
+  \item \textbf{At $x = 2$:}
+  \[
+    y(2) = 16 - 48 + 48 - 16 = 0, \qquad m_2 = y'(2) = 2(2 - 2)^2(3) = 0.
+  \]
+  The tangent line at $(2, 0)$ is
+  \[
+    y - 0 = 0(x - 2) \implies y = 0 \quad (\text{the } x\text{-axis}).
+  \]
+\end{enumerate}
+\finalans{At $(1, -1)$: $y = 2x - 3$; \quad at $(2, 0)$: $y = 0$.}
+
+%======================================================================
+% Problem 5.9
+%======================================================================
+\begin{probbox}{Problem 5.9}{BUET 2023--24 Q3(c)}
+Find the equation of the normal lines at the inflection points of the function
+\[
+  y = x^4 - 8x^3 + 22x^2 - 24x + 5.
+\]
+\end{probbox}
+\solhead
+Differentiating twice (as in Problem~5.6, and noting $y = (x - 2)^4 - 2(x - 2)^2 - 3$):
+\begin{align*}
+  y' &= 4x^3 - 24x^2 + 44x - 24 = 4(x - 2)\bigl[(x - 2)^2 - 1\bigr], \\
+  y'' &= 12x^2 - 48x + 44 = 4(3x^2 - 12x + 11) = 12(x - 2)^2 - 4.
+\end{align*}
+Setting $y'' = 0$ gives $(x - 2)^2 = \dfrac{1}{3}$, so $x = 2 \pm \dfrac{1}{\sqrt{3}}$. Since $y''$ changes sign at both roots (from $+$ to $-$ at $2 - \frac{1}{\sqrt{3}}$ and from $-$ to $+$ at $2 + \frac{1}{\sqrt{3}}$), the two inflection points are:
+\[
+  P_1 = \left(2 - \frac{1}{\sqrt{3}},\; -\frac{32}{9}\right), \qquad P_2 = \left(2 + \frac{1}{\sqrt{3}},\; -\frac{32}{9}\right),
+\]
+where we used $y = \left(\pm\dfrac{1}{\sqrt{3}}\right)^4 - 2\left(\pm\dfrac{1}{\sqrt{3}}\right)^2 - 3 = \dfrac{1}{9} - \dfrac{2}{3} - 3 = -\dfrac{32}{9}$.
+
+\begin{enumerate}
+  \item \textbf{Normal line at $P_1\!\left(2 - \dfrac{1}{\sqrt{3}},\, -\dfrac{32}{9}\right)$:}
+  Here $x - 2 = -\dfrac{1}{\sqrt{3}}$, so the tangent slope is
+  \[
+    m_{T,1} = 4\!\left(-\frac{1}{\sqrt{3}}\right)\!\left(\frac{1}{3} - 1\right) = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}.
+  \]
+  Hence the normal slope is $m_{N,1} = -\dfrac{1}{m_{T,1}} = -\dfrac{3\sqrt{3}}{8}$, and the normal equation is
+  \begin{align*}
+    y + \frac{32}{9} &= -\frac{3\sqrt{3}}{8}\!\left(x - 2 + \frac{1}{\sqrt{3}}\right) = -\frac{3\sqrt{3}}{8}x + \frac{3\sqrt{3}}{4} - \frac{3}{8}, \\
+    y &= -\frac{3\sqrt{3}}{8}x + \frac{3\sqrt{3}}{4} - \frac{283}{72},
+  \end{align*}
+  or, clearing denominators,
+  \[
+    27\sqrt{3}\,x + 72y + 283 - 54\sqrt{3} = 0.
+  \]
+
+  \item \textbf{Normal line at $P_2\!\left(2 + \dfrac{1}{\sqrt{3}},\, -\dfrac{32}{9}\right)$:}
+  Here $x - 2 = +\dfrac{1}{\sqrt{3}}$, so the tangent slope is
+  \[
+    m_{T,2} = 4\!\left(\frac{1}{\sqrt{3}}\right)\!\left(\frac{1}{3} - 1\right) = -\frac{8\sqrt{3}}{9},
+  \]
+  giving normal slope $m_{N,2} = \dfrac{3\sqrt{3}}{8}$. The normal equation is
+  \begin{align*}
+    y + \frac{32}{9} &= \frac{3\sqrt{3}}{8}\!\left(x - 2 - \frac{1}{\sqrt{3}}\right) = \frac{3\sqrt{3}}{8}x - \frac{3\sqrt{3}}{4} - \frac{3}{8}, \\
+    y &= \frac{3\sqrt{3}}{8}x - \frac{3\sqrt{3}}{4} - \frac{283}{72},
+  \end{align*}
+  or, clearing denominators,
+  \[
+    27\sqrt{3}\,x - 72y - 283 - 54\sqrt{3} = 0.
+  \]
+\end{enumerate}
+\finalans{\begin{tabular}[t]{@{}l@{}}At $\bigl(2 - \frac{1}{\sqrt{3}}, -\frac{32}{9}\bigr)$: $27\sqrt{3}\,x + 72y + 283 - 54\sqrt{3} = 0$;\\ At $\bigl(2 + \frac{1}{\sqrt{3}}, -\frac{32}{9}\bigr)$: $27\sqrt{3}\,x - 72y - 283 - 54\sqrt{3} = 0$.\end{tabular}}
+
+\subsection*{Part B: Applied Optimization \& Growth Models}
+
+%======================================================================
+% Problem 5.10
+%======================================================================
+\begin{probbox}{Problem 5.10}{BUET 2018--19 Q3(a)}
+Show that of all rectangles of given area, the square has the smallest perimeter.
+\end{probbox}
+\begin{remarkbox}[Original Exam Typo]
+The printed exam question wrote ``smallest \emph{area}'' in place of ``smallest \emph{perimeter}''. Since the area is fixed, the intended problem is to prove that the square minimizes the \textbf{perimeter}.
+\end{remarkbox}
+\solhead
+Let the rectangle have side lengths $x > 0$ and $y > 0$, and let its fixed area be $A > 0$. Then
+\[
+  xy = A \implies y = \frac{A}{x}.
+\]
+The perimeter $P$ expressed as a function of $x \in (0, \infty)$ is
+\[
+  P(x) = 2(x + y) = 2\!\left(x + \frac{A}{x}\right).
+\]
+Differentiating twice with respect to $x$:
+\[
+  P'(x) = 2\!\left(1 - \frac{A}{x^2}\right), \qquad P''(x) = \frac{4A}{x^3}.
+\]
+Setting $P'(x) = 0$ for $x > 0$:
+\[
+  1 - \frac{A}{x^2} = 0 \implies x^2 = A \implies x = \sqrt{A}.
+\]
+Since $A > 0$, we have $P''(x) = \dfrac{4A}{x^3} > 0$ for \emph{all} $x > 0$ (in particular, $P''(\sqrt{A}) = \dfrac{4}{\sqrt{A}} > 0$). Thus $P(x)$ is strictly convex on $(0, \infty)$, so $x = \sqrt{A}$ yields the unique \textbf{global minimum} of $P$.
+
+The corresponding value of $y$ is
+\[
+  y = \frac{A}{\sqrt{A}} = \sqrt{A} = x.
+\]
+Hence the rectangle of minimum perimeter is a \textbf{square} of side $\sqrt{A}$ (with minimum perimeter $P_{\min} = 4\sqrt{A}$).
+\finalans{\begin{tabular}[t]{@{}l@{}}Proved: $P(x)$ is globally minimized uniquely when $x = y = \sqrt{A}$ (a square),\\ with minimum perimeter $P_{\min} = 4\sqrt{A}$.\end{tabular}}
+
+%======================================================================
+% Problem 5.11
+%======================================================================
+\begin{probbox}{Problem 5.11}{BUET 2012--13 Q3(a)}
+A rectangular warehouse with a flat roof is to have a floor area of $9600\text{ square feet}$. The interior is to be divided into a store room and office space by an interior wall parallel to one pair of the sides of the warehouse. The roof and the floor area are the same. Find the dimensions that minimize the total length of the wall.
+\end{probbox}
+\solhead
+Let $x > 0$ (in feet) be the length of the pair of sides parallel to the interior dividing wall, and let $y > 0$ (in feet) be the length of the perpendicular pair of sides.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[iamNavy, very thick, fill=iamBgNavy] (0,0) rectangle (4.5,2.4);
+  \draw[iamCrimson, very thick, dashed] (2.6,0) -- (2.6,2.4);
+  \node[iamSlate, font=\scriptsize] at (1.3,1.2) {Store Room};
+  \node[iamSlate, font=\scriptsize] at (3.55,1.2) {Office};
+  \draw[<->, iamTeal] (0,-0.35) -- (4.5,-0.35) node[midway, below, font=\footnotesize] {$y$};
+  \draw[<->, iamTeal] (-0.35,0) -- (-0.35,2.4) node[midway, left, font=\footnotesize] {$x$};
+  \node[above, font=\scriptsize, iamCrimson] at (2.6,2.45) {interior wall ($x$)};
+\end{tikzpicture}
+\end{center}
+The floor area constraint is
+\[
+  xy = 9600 \implies y = \frac{9600}{x}.
+\]
+The total wall length (four exterior walls plus one interior wall of length $x$) is
+\[
+  L(x) = 3x + 2y = 3x + \frac{19200}{x}, \qquad x > 0.
+\]
+Differentiating twice with respect to $x$:
+\[
+  L'(x) = 3 - \frac{19200}{x^2}, \qquad L''(x) = \frac{38400}{x^3}.
+\]
+Setting $L'(x) = 0$:
+\[
+  3 = \frac{19200}{x^2} \implies x^2 = 6400 \implies x = 80\text{ ft} \quad (\text{since } x > 0).
+\]
+Since $L''(x) = \dfrac{38400}{x^3} > 0$ for all $x > 0$, $x = 80\text{ ft}$ gives the unique global minimum of $L$. Then
+\[
+  y = \frac{9600}{80} = 120\text{ ft}, \qquad L_{\min} = 3(80) + 2(120) = 480\text{ ft}.
+\]
+\finalans{\begin{tabular}[t]{@{}l@{}}Dimensions: $80\text{ ft} \times 120\text{ ft}$ (interior wall parallel to the $80\text{ ft}$ sides);\\ minimum total wall length $= 480\text{ ft}$.\end{tabular}}
+
+%======================================================================
+% Problem 5.12
+%======================================================================
+\begin{probbox}{Problem 5.12}{BUET 2017--18 Q3(b)}
+Find the largest rectangle that can be inscribed within the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$.
+\end{probbox}
+\solhead
+By symmetry of the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($a, b > 0$), any inscribed rectangle with sides parallel to the coordinate axes has vertices $(\pm x, \pm y)$ with $x > 0, y > 0$ on the ellipse. Using the parametric representation
+\[
+  x = a\cos\theta, \qquad y = b\sin\theta, \qquad 0 < \theta < \frac{\pi}{2},
+\]
+the dimensions of the rectangle are $2x$ by $2y$, and its area is
+\[
+  A(\theta) = (2x)(2y) = 4xy = 4ab\cos\theta\sin\theta = 2ab\sin 2\theta.
+\]
+Differentiating with respect to $\theta \in (0, \pi/2)$:
+\[
+  A'(\theta) = 4ab\cos 2\theta, \qquad A''(\theta) = -8ab\sin 2\theta.
+\]
+Setting $A'(\theta) = 0$ gives
+\[
+  \cos 2\theta = 0 \implies 2\theta = \frac{\pi}{2} \implies \theta = \frac{\pi}{4}.
+\]
+At $\theta = \dfrac{\pi}{4}$, $A''\!\left(\dfrac{\pi}{4}\right) = -8ab\sin\dfrac{\pi}{2} = -8ab < 0$, confirming a strict global maximum on $(0, \pi/2)$ (as $A \to 0$ at the endpoints $\theta \to 0^+$ and $\theta \to (\pi/2)^-$).
+
+The optimal coordinates, dimensions, and maximum area are:
+\[
+  x = \frac{a}{\sqrt{2}}, \quad y = \frac{b}{\sqrt{2}} \implies \text{length} = 2x = \sqrt{2}\,a, \quad \text{width} = 2y = \sqrt{2}\,b, \quad A_{\max} = 2ab.
+\]
+\finalans{Largest inscribed rectangle has dimensions $\sqrt{2}\,a \times \sqrt{2}\,b$ and maximum area $2ab$.}
+
+%======================================================================
+% Problem 5.13
+%======================================================================
+\begin{probbox}{Problem 5.13}{BUET 2013--14 Q3(c)}
+Find the radius and height of the right circular cylinder of largest volume that can be inscribed in a sphere with radius $6\text{ inches}$.
+\end{probbox}
+\solhead
+Let the inscribed cylinder have base radius $r > 0$ and height $h > 0$, centered at the center of the sphere of radius $R = 6\text{ in}$. By the Pythagorean theorem in the right triangle formed by the sphere's center, the center of the top base, and a point on the top rim:
+\[
+  r^2 + \left(\frac{h}{2}\right)^2 = R^2 = 36 \implies r^2 = 36 - \frac{h^2}{4}, \qquad 0 < h < 12.
+\]
+The volume of the cylinder as a function of $h$ is
+\[
+  V(h) = \pi r^2 h = \pi\!\left(36h - \frac{h^3}{4}\right).
+\]
+Differentiating twice with respect to $h$:
+\[
+  V'(h) = \pi\!\left(36 - \frac{3h^2}{4}\right), \qquad V''(h) = -\frac{3\pi h}{2}.
+\]
+Setting $V'(h) = 0$:
+\[
+  \frac{3h^2}{4} = 36 \implies h^2 = 48 \implies h = \sqrt{48} = 4\sqrt{3}\text{ in} \quad (\text{since } h > 0).
+\]
+Since $V''(4\sqrt{3}) = -6\sqrt{3}\,\pi < 0$ (and $V(0) = V(12) = 0$), $h = 4\sqrt{3}\text{ in}$ gives the unique global maximum volume. The corresponding radius and maximum volume are:
+\[
+  r = \sqrt{36 - \frac{48}{4}} = \sqrt{24} = 2\sqrt{6}\text{ in}, \qquad V_{\max} = \pi(24)(4\sqrt{3}) = 96\sqrt{3}\,\pi\text{ in}^3.
+\]
+\finalans{Radius $r = 2\sqrt{6}\text{ in}$, height $h = 4\sqrt{3}\text{ in}$ (maximum volume $V_{\max} = 96\sqrt{3}\,\pi\text{ in}^3$).}
+
+%======================================================================
+% Problem 5.14
+%======================================================================
+\begin{probbox}{Problem 5.14}{BUET 2014--15 Q3(c)}
+Find the volume of the greatest cylinder that can be inscribed in a right circular cone of height $h$ and semi-vertical angle $\alpha$.
+\end{probbox}
+\solhead
+Let the inscribed right circular cylinder have radius $r > 0$ and height $y > 0$, resting coaxially on the base of the cone. Consider an axial cross-section of the cone: the small cone above the top face of the cylinder has height $h - y$ and base radius $r$, with the same semi-vertical angle $\alpha \in (0, \pi/2)$. Hence
+\[
+  \tan\alpha = \frac{r}{h - y} \implies h - y = r\cot\alpha \implies y = h - r\cot\alpha,
+\]
+where $0 < r < h\tan\alpha$. The volume of the cylinder is
+\[
+  V(r) = \pi r^2 y = \pi r^2(h - r\cot\alpha) = \pi\!\left(h r^2 - r^3\cot\alpha\right).
+\]
+Differentiating twice with respect to $r$:
+\[
+  V'(r) = \pi\!\left(2hr - 3r^2\cot\alpha\right) = \pi r(2h - 3r\cot\alpha), \qquad V''(r) = \pi(2h - 6r\cot\alpha).
+\]
+Setting $V'(r) = 0$ for $r \in (0, h\tan\alpha)$ gives
+\[
+  2h - 3r\cot\alpha = 0 \implies r = \frac{2}{3}h\tan\alpha.
+\]
+At $r = \dfrac{2}{3}h\tan\alpha$:
+\[
+  V''\!\left(\frac{2}{3}h\tan\alpha\right) = \pi(2h - 4h) = -2\pi h < 0,
+\]
+confirming a global maximum on $(0, h\tan\alpha)$ (with $V = 0$ at both endpoints). The corresponding cylinder height is $y = h - \frac{2}{3}h = \frac{h}{3}$, and the greatest volume is
+\[
+  V_{\max} = \pi\left(\frac{2}{3}h\tan\alpha\right)^2\!\left(\frac{h}{3}\right) = \frac{4}{27}\pi h^3 \tan^2\alpha.
+\]
+\finalans{Maximum volume $V_{\max} = \dfrac{4}{27}\pi h^3 \tan^2\alpha$ (attained at $r = \frac{2}{3}h\tan\alpha$, height $= \frac{h}{3}$).}
+
+%======================================================================
+% Problem 5.15
+%======================================================================
+\begin{probbox}{Problem 5.15}{BUET 2022--23 Q3(a)}
+A metal can with a volume of $60\text{ in}^3$ is to be constructed in the shape of a right circular cylinder. If the cost of the material for the side is $\$0.05/\text{in}^2$ and the cost for the top and bottom is $\$0.03/\text{in}^2$, find the dimensions of the can that will minimize the cost.
+\end{probbox}
+\solhead
+Let $r > 0$ and $h > 0$ (in inches) be the base radius and height of the cylindrical can. The fixed volume $V = 60\text{ in}^3$ gives
+\[
+  \pi r^2 h = 60 \implies h = \frac{60}{\pi r^2}.
+\]
+The lateral (side) surface area is $2\pi rh$ and the combined area of the top and bottom is $2\pi r^2$. Thus the total material cost (in dollars) is
+\[
+  C(r) = 0.05(2\pi rh) + 0.03(2\pi r^2) = 0.05\!\left(\frac{120}{r}\right) + 0.06\pi r^2 = \frac{6}{r} + 0.06\pi r^2, \qquad r > 0.
+\]
+Differentiating twice with respect to $r$:
+\[
+  C'(r) = -\frac{6}{r^2} + 0.12\pi r, \qquad C''(r) = \frac{12}{r^3} + 0.12\pi.
+\]
+Setting $C'(r) = 0$:
+\[
+  0.12\pi r = \frac{6}{r^2} \implies r^3 = \frac{6}{0.12\pi} = \frac{50}{\pi} \implies r = \left(\frac{50}{\pi}\right)^{1/3} \approx 2.5154\text{ in}.
+\]
+Since $C''(r) = \dfrac{12}{r^3} + 0.12\pi > 0$ for all $r > 0$, $C(r)$ is strictly convex on $(0, \infty)$ and attains its unique global minimum at $r = \left(\dfrac{50}{\pi}\right)^{1/3}$. The corresponding height is
+\[
+  h = \frac{60}{\pi r^2} = \frac{60}{\pi r^3}\cdot r = \frac{60}{\pi(50/\pi)}\cdot r = \frac{6}{5}r = \frac{6}{5}\left(\frac{50}{\pi}\right)^{1/3} \approx 3.0185\text{ in}.
+\]
+(The minimum cost is $C_{\min} = \dfrac{6}{r} + 0.06\pi r^2 = \dfrac{9}{r} \approx \$3.58$.)
+\finalans{$r = \left(\dfrac{50}{\pi}\right)^{1/3} \approx 2.52\text{ in}$, \quad $h = \dfrac{6}{5}\left(\dfrac{50}{\pi}\right)^{1/3} \approx 3.02\text{ in}$.}
+
+%======================================================================
+% Problem 5.16
+%======================================================================
+\begin{probbox}{Problem 5.16}{BUET 2019--20 Q3(a)}
+A man is floating in a rowboat $1\text{ mile}$ from the (straight) shoreline of a large lake. A town is located on the shoreline $1\text{ mile}$ from the point on the shoreline closest to the man. He intends to row in a straight line to some point $P$ on the shoreline and then walk the remaining distance to the town. To what point should he row in order to reach his destination in the least time if he can walk $4\text{ mi/h}$ and row $2\text{ mi/h}$?
+\end{probbox}
+\solhead
+Let $B$ denote the rowboat's initial position, $A$ the point on the shoreline closest to $B$ (so $AB = 1\text{ mi}$ perpendicular to the shore), and $Q$ the town on the shoreline (so $AQ = 1\text{ mi}$). Let $P$ be the landing point on the segment $AQ$ at distance $x$ miles from $A$, where $0 \le x \le 1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  % Lake & shoreline
+  \fill[iamBgNavy] (-0.35,0) rectangle (2.15,1.25);
+  \draw[iamNavy, very thick] (-0.35,0) -- (2.15,0) node[right, font=\footnotesize] {Shoreline};
+  % Key points
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,1);
+  \coordinate (P) at (1.0,0);
+  \coordinate (Q) at (1.732,0);
+  % Paths
+  \draw[dashed, iamSlate] (B) -- (A) node[midway, left, font=\footnotesize] {$1\text{ mi}$};
+  \draw[iamCrimson, very thick, ->] (B) -- (P) node[midway, above right, font=\footnotesize] {Row: $\sqrt{1+x^2}$ ($2\text{ mi/h}$)};
+  \draw[iamTeal, very thick, ->] (P) -- (Q) node[midway, above, font=\footnotesize] {Walk: $1-x$};
+  % Right angle mark
+  \draw[iamSlate] (0,0.12) -- (0.12,0.12) -- (0.12,0);
+  % Dimension braces
+  \draw[<->, iamSlate] (0,-0.22) -- (1.0,-0.22) node[midway, below, font=\footnotesize] {$x$};
+  \draw[<->, iamSlate] (1.0,-0.22) -- (1.732,-0.22) node[midway, below, font=\footnotesize] {$1-x$};
+  % Nodes
+  \fill[iamNavy] (A) circle (1.1pt) node[below left, font=\footnotesize] {$A$};
+  \fill[iamCrimson] (B) circle (1.2pt) node[above, font=\footnotesize] {$B$ (Boat)};
+  \fill[iamTeal] (P) circle (1.2pt) node[below, font=\footnotesize] {$P$};
+  \fill[iamNavy] (Q) circle (1.2pt) node[below right, font=\footnotesize] {$Q$ (Town)};
+\end{tikzpicture}
+\end{center}
+
+The distance rowed is $BP = \sqrt{1 + x^2}$ at $2\text{ mi/h}$, and the distance walked is $PQ = 1 - x$ at $4\text{ mi/h}$. Hence the total travel time (in hours) is
+\[
+  T(x) = \frac{\sqrt{1 + x^2}}{2} + \frac{1 - x}{4}, \qquad 0 \le x \le 1.
+\]
+Differentiating twice with respect to $x$:
+\[
+  T'(x) = \frac{x}{2\sqrt{1 + x^2}} - \frac{1}{4}, \qquad T''(x) = \frac{1}{2(1 + x^2)^{3/2}}.
+\]
+Setting $T'(x) = 0$:
+\[
+  \frac{x}{2\sqrt{1 + x^2}} = \frac{1}{4} \implies 2x = \sqrt{1 + x^2} \implies 4x^2 = 1 + x^2 \implies 3x^2 = 1 \implies x = \frac{1}{\sqrt{3}} \approx 0.5774\text{ mi}.
+\]
+(We reject $x = -1/\sqrt{3}$ since $2x = \sqrt{1+x^2} > 0$ requires $x > 0$.) Note that $x = \dfrac{1}{\sqrt{3}} \in (0, 1)$, and $T''(x) = \dfrac{1}{2(1 + x^2)^{3/2}} > 0$ for all $x \in [0, 1]$. Thus $x = \dfrac{1}{\sqrt{3}}$ yields the unique global minimum time:
+\[
+  T\!\left(\frac{1}{\sqrt{3}}\right) = \frac{\sqrt{4/3}}{2} + \frac{1 - 1/\sqrt{3}}{4} = \frac{1 + \sqrt{3}}{4} \approx 0.6830\text{ h} \approx 41.0\text{ min}.
+\]
+(Check endpoints: $T(0) = \frac{3}{4} = 0.75\text{ h}$ and $T(1) = \frac{\sqrt{2}}{2} \approx 0.7071\text{ h}$, both strictly larger.)
+\finalans{\begin{tabular}[t]{@{}l@{}}Row to $P$ located $x = \dfrac{1}{\sqrt{3}} \approx 0.577\text{ miles}$ from $A$ toward the town\\ (minimum time $T_{\min} = \dfrac{1+\sqrt{3}}{4}\text{ h}$).\end{tabular}}
+
+%======================================================================
+% Problem 5.17
+%======================================================================
+\begin{probbox}{Problem 5.17}{BUET 2023--24 Q3(b)}
+The population of bacteria is governed by the function
+\[
+  p(t) = \frac{p_0 k e^{rt}}{k - p_0 + p_0 e^{rt}},
+\]
+where $p_0$ is the initial amount of bacteria present in the medium. Find the maximum amount of bacteria in the medium. Also, find the time at which the bacteria population is growing fastest.
+\end{probbox}
+\solhead
+This is the standard logistic growth model with growth rate $r > 0$, carrying capacity $k > 0$, and initial population $0 < p_0 < k$ (at $t = 0$, $p(0) = p_0$).
+
+\textbf{Part 1: Maximum amount of bacteria in the medium.}
+Rewrite $p(t)$ by dividing numerator and denominator by $e^{rt}$:
+\[
+  p(t) = \frac{p_0 k}{(k - p_0)e^{-rt} + p_0}.
+\]
+Differentiating with respect to $t$:
+\[
+  p'(t) = \frac{p_0 k r (k - p_0) e^{-rt}}{\bigl[(k - p_0)e^{-rt} + p_0\bigr]^2} = \frac{p_0 k r (k - p_0) e^{rt}}{\bigl(k - p_0 + p_0 e^{rt}\bigr)^2}.
+\]
+For $0 < p_0 < k$ and $r > 0$, we have $p'(t) > 0$ for all $t \ge 0$, so $p(t)$ is strictly increasing and approaches its upper bound (asymptotic maximum / carrying capacity) as $t \to \infty$:
+\[
+  \lim_{t \to \infty} p(t) = \lim_{t \to \infty} \frac{p_0 k}{(k - p_0)e^{-rt} + p_0} = \frac{p_0 k}{0 + p_0} = k.
+\]
+Hence the maximum sustainable amount of bacteria in the medium is $k$.
+
+\textbf{Part 2: Time at which the population is growing fastest.}
+The rate of growth is $g(t) = p'(t)$. To maximize $p'(t)$, note that $p(t)$ satisfies the logistic differential equation
+\[
+  p'(t) = r\, p(t)\!\left(1 - \frac{p(t)}{k}\right).
+\]
+(Indeed, $1 - \dfrac{p}{k} = \dfrac{k - p_0}{k - p_0 + p_0 e^{rt}}$, so $r p(1 - p/k) = \dfrac{r p_0 k(k - p_0)e^{rt}}{(k - p_0 + p_0 e^{rt})^2} = p'(t)$.)
+
+Differentiating with respect to $t$ gives the second derivative:
+\[
+  p''(t) = r\, p'(t)\!\left(1 - \frac{2p(t)}{k}\right).
+\]
+Equivalently, differentiating $p'(t)$ directly yields
+\[
+  p''(t) = \frac{p_0 k r^2 (k - p_0) e^{rt}\bigl(k - p_0 - p_0 e^{rt}\bigr)}{\bigl(k - p_0 + p_0 e^{rt}\bigr)^3}.
+\]
+Since $p'(t) > 0$, setting $p''(t) = 0$ gives
+\[
+  1 - \frac{2p(t)}{k} = 0 \iff p(t) = \frac{k}{2} \iff k - p_0 - p_0 e^{rt} = 0.
+\]
+Solving for $t$:
+\[
+  e^{rt} = \frac{k - p_0}{p_0} \implies t = \frac{1}{r}\ln\!\left(\frac{k - p_0}{p_0}\right).
+\]
+Checking the sign of $p''(t)$:
+\begin{itemize}
+  \item For $t < \dfrac{1}{r}\ln\!\left(\dfrac{k - p_0}{p_0}\right)$: $p(t) < \dfrac{k}{2} \implies p''(t) > 0$ (growth rate $p'(t)$ is increasing).
+  \item For $t > \dfrac{1}{r}\ln\!\left(\dfrac{k - p_0}{p_0}\right)$: $p(t) > \dfrac{k}{2} \implies p''(t) < 0$ (growth rate $p'(t)$ is decreasing).
+\end{itemize}
+Thus $p'(t)$ attains its unique global maximum at $t = \dfrac{1}{r}\ln\!\left(\dfrac{k - p_0}{p_0}\right)$ (provided $0 < p_0 < k/2$, so $t > 0$; if $k/2 \le p_0 < k$, then $p''(t) \le 0$ for all $t \ge 0$, so the fastest growth occurs immediately at $t = 0$).
+\finalans{\begin{tabular}[t]{@{}l@{}}Maximum bacteria amount $= k$ (as $t \to \infty$);\\ fastest growth at $t = \dfrac{1}{r}\ln\!\left(\dfrac{k - p_0}{p_0}\right)$ (for $0 < p_0 < \tfrac{k}{2}$).\end{tabular}}

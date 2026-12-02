@@ -1,0 +1,405 @@
+\daybanner{7}{Multiple Integrals}
+
+Extending definite integration from one dimension to two and three dimensions yields \textbf{double integrals} $\iint_R f(x,y)\dd A$ (for plane areas, masses, and volumes under surfaces) and \textbf{triple integrals} $\iiint_E f(x,y,z)\dd V$ (for solid volumes, masses, and centroids). Matching the official \textsf{MATH~111} / \textsf{MATH~141} syllabus and A.~K.~Hazra Part~II (Ch.~15--16), this final module covers Fubini's theorem over Type~I and Type~II regions, changing the order of integration, 2D Jacobians and polar coordinates, and triple integrals in Cartesian, cylindrical, and spherical coordinates.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 7 Essential Formulas: Double \& Triple Integrals]
+\textbf{1. Double Integrals over Type~I ($y$-Simple) and Type~II ($x$-Simple) Regions}
+\begin{align*}
+  \text{Type~I } \bigl(a \le x \le b,\; g_1(x) \le y \le g_2(x)\bigr): \qquad
+  \iint_R f(x,y)\dd A &= \int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\dd y\dd x, \\
+  \text{Type~II } \bigl(c \le y \le d,\; h_1(y) \le x \le h_2(y)\bigr): \qquad
+  \iint_R f(x,y)\dd A &= \int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\dd x\dd y.
+\end{align*}
+Setting $f(x,y) \equiv 1$ yields the area $A(R) = \iint_R \dd A$; for $f \ge 0$, $\iint_R f(x,y)\dd A$ is the volume under $z = f(x,y)$.
+
+\medskip
+\textbf{2. 2D Change of Variables, Jacobian \& Polar Coordinates}
+\begin{itemize}
+  \item Under a $C^1$ bijection $x = x(u,v)$, $y = y(u,v)$ mapping region $S$ in the $uv$-plane onto $R$ in the $xy$-plane:
+  \[
+    \iint_R f(x,y)\dd x\dd y = \iint_S f\bigl(x(u,v), y(u,v)\bigr)\,\abs{J(u,v)}\dd u\dd v,
+    \qquad J(u,v) = \pdv{(x,y)}{(u,v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix}.
+  \]
+  (Useful reciprocal shortcut when $(u,v)$ are given in terms of $(x,y)$: $\pdv{(x,y)}{(u,v)} = \left[\pdv{(u,v)}{(x,y)}\right]^{-1}$.)
+  \item \textbf{Polar Coordinates} ($x = r\cos\theta$, $y = r\sin\theta$, $r \ge 0$): $J = r$, so $\dd A = r\dd r\dd\theta$ and
+  \[
+    \iint_R f(x,y)\dd A = \int_\alpha^\beta \int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\dd r\dd\theta.
+  \]
+\end{itemize}
+
+\textbf{3. Triple Integrals: Cartesian, Cylindrical \& Spherical Coordinates}
+\begin{itemize}
+  \item \textbf{Cartesian ($z$-simple over $xy$-projection $D$):} $E = \{(x,y,z) : (x,y)\in D,\; u_1(x,y) \le z \le u_2(x,y)\}$,
+  \[
+    \iiint_E f(x,y,z)\dd V = \iint_D \left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\dd z\right]\dd A, \qquad V(E) = \iiint_E \dd V.
+  \]
+  \item \textbf{Cylindrical Coordinates} ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$, $r \ge 0$, $\theta \in [0, 2\pi]$):
+  \[
+    \abs{\pdv{(x,y,z)}{(r,\theta,z)}} = r \implies \dd V = r\dd z\dd r\dd\theta, \qquad x^2 + y^2 = r^2.
+  \]
+  \item \textbf{Spherical Coordinates} (physics/mathematics standard: $\rho \ge 0$ radial distance, $\phi \in [0, \pi]$ colatitude from $+z$-axis, $\theta \in [0, 2\pi]$ azimuth in $xy$-plane):
+  \begin{align*}
+    x &= \rho\sin\phi\cos\theta, \quad y = \rho\sin\phi\sin\theta, \quad z = \rho\cos\phi, \\
+    x^2+y^2+z^2 &= \rho^2, \quad \sqrt{x^2+y^2} = \rho\sin\phi,
+  \end{align*}
+  \[
+    \abs{\pdv{(x,y,z)}{(\rho,\phi,\theta)}} = \rho^2\sin\phi \implies \dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta.
+  \]
+\end{itemize}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Double Integrals, Fubini's Theorem, and Order Reversal}
+
+Let $R$ be a bounded closed region in $\R^2$ and $f: R \to \R$ be continuous (or bounded with discontinuities along finitely many smooth curves). Partitioning an enclosing rectangle into subrectangles $\Delta A_{ij} = \Delta x_i\,\Delta y_j$ and summing $f(x_{ij}^*, y_{ij}^*)\,\Delta A_{ij}$ over cells inside $R$ defines $\iint_R f(x,y)\dd A$ in the limit as the mesh vanishes.
+
+\begin{theorembox}[Theorem 7.1 — Fubini's Theorem on Type~I and Type~II Regions]
+If $f(x,y)$ is continuous on $R$, then:
+\begin{enumerate}[label=(\alph*)]
+  \item If $R$ is \textbf{Type~I} ($y$-simple: $a \le x \le b$ and $g_1(x) \le y \le g_2(x)$ with $g_1, g_2$ continuous), then $\iint_R f(x,y)\dd A = \int_a^b \left[\int_{g_1(x)}^{g_2(x)} f(x,y)\dd y\right]\dd x$.
+  \item If $R$ is \textbf{Type~II} ($x$-simple: $c \le y \le d$ and $h_1(y) \le x \le h_2(y)$ with $h_1, h_2$ continuous), then $\iint_R f(x,y)\dd A = \int_c^d \left[\int_{h_1(y)}^{h_2(y)} f(x,y)\dd x\right]\dd y$.
+\end{enumerate}
+\end{theorembox}
+
+When an inner integral has no elementary antiderivative (such as $\int e^{y^2}\dd y$ or $\int \frac{\sin y}{y}\dd y$) or requires splitting into multiple pieces, \textbf{changing the order of integration} converts a Type~I description into Type~II (or vice versa):
+\begin{enumerate}
+  \item Read the boundary inequalities directly from the given limits of the iterated integral.
+  \item Sketch the region $R$ in the $xy$-plane and identify all corner/intersection points.
+  \item Sweep $R$ in the orthogonal direction (horizontal arrows for $\dd x\dd y$; vertical arrows for $\dd y\dd x$) to write the new limits.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth]
+  % Panel (a): Type I (y-simple)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, iamSlate] (-0.3,0) -- (5.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.3) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+    % Shaded region between g1(x) and g2(x) on [1, 4]
+    \fill[iamTeal!16] plot[domain=1.0:4.0, samples=40] (\x, {0.55 + 0.16*(\x-1.0)*(\x-1.0)})
+      -- plot[domain=4.0:1.0, samples=40] (\x, {2.85 - 0.14*(\x-2.3)*(\x-2.3)}) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=1.0:4.0, samples=50] (\x, {0.55 + 0.16*(\x-1.0)*(\x-1.0)});
+    \draw[very thick, iamTeal] plot[domain=1.0:4.0, samples=50] (\x, {2.85 - 0.14*(\x-2.3)*(\x-2.3)});
+    \draw[thick, iamNavy] (1.0, 0.55) -- (1.0, 2.61);
+    \draw[thick, iamNavy] (4.0, 1.99) -- (4.0, 2.45);
+    \draw[dashed, iamSlate] (1.0, 0) -- (1.0, 0.55);
+    \draw[dashed, iamSlate] (4.0, 0) -- (4.0, 1.99);
+    \node[below, font=\scriptsize, iamSlate] at (1.0, 0) {$a$};
+    \node[below, font=\scriptsize, iamSlate] at (4.0, 0) {$b$};
+    % Vertical strip
+    \fill[iamCrimson!25] (2.42, 0.87) rectangle (2.58, 2.84);
+    \draw[thick, iamCrimson] (2.42, 0.87) rectangle (2.58, 2.84);
+    \draw[->, thick, iamCrimson] (2.50, 0.92) -- (2.50, 2.79);
+    \node[iamNavy, font=\scriptsize, below right] at (2.85, 1.05) {$y = g_1(x)$};
+    \node[iamTeal, font=\scriptsize, above] at (2.55, 2.88) {$y = g_2(x)$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.5, -0.75) {(a) Type~I ($y$-Simple): $\dd y\dd x$};
+  \end{scope}
+
+  % Panel (b): Type II (x-simple)
+  \begin{scope}[shift={(7.5,0)}]
+    \draw[->, iamSlate] (-0.3,0) -- (5.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.3) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+    % Shaded region between h1(y) and h2(y) on y in [0.7, 2.9]
+    \fill[iamTeal!16] plot[domain=0.7:2.9, samples=40] ({0.85 + 0.25*(\x-1.7)*(\x-1.7)}, \x)
+      -- plot[domain=2.9:0.7, samples=40] ({4.15 - 0.22*(\x-1.8)*(\x-1.8)}, \x) -- cycle;
+    \draw[very thick, iamNavy] plot[domain=0.7:2.9, samples=50] ({0.85 + 0.25*(\x-1.7)*(\x-1.7)}, \x);
+    \draw[very thick, iamTeal] plot[domain=0.7:2.9, samples=50] ({4.15 - 0.22*(\x-1.8)*(\x-1.8)}, \x);
+    \draw[thick, iamNavy] (1.10, 0.7) -- (3.88, 0.7);
+    \draw[thick, iamNavy] (1.21, 2.9) -- (3.88, 2.9);
+    \draw[dashed, iamSlate] (0, 0.7) -- (1.10, 0.7);
+    \draw[dashed, iamSlate] (0, 2.9) -- (1.21, 2.9);
+    \node[left, font=\scriptsize, iamSlate] at (0, 0.7) {$c$};
+    \node[left, font=\scriptsize, iamSlate] at (0, 2.9) {$d$};
+    % Horizontal strip
+    \fill[iamCrimson!25] (0.85, 1.72) rectangle (4.15, 1.88);
+    \draw[thick, iamCrimson] (0.85, 1.72) rectangle (4.15, 1.88);
+    \draw[->, thick, iamCrimson] (0.90, 1.80) -- (4.10, 1.80);
+    \node[iamNavy, font=\scriptsize, left] at (0.90, 1.35) {$x = h_1(y)$};
+    \node[iamTeal, font=\scriptsize, right] at (4.12, 2.15) {$x = h_2(y)$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (2.5, -0.75) {(b) Type~II ($x$-Simple): $\dd x\dd y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric interpretation of Fubini's theorem: (a) vertical slicing fixes $x \in [a,b]$ and integrates $y$ from $g_1(x)$ to $g_2(x)$; (b) horizontal slicing fixes $y \in [c,d]$ and integrates $x$ from $h_1(y)$ to $h_2(y)$.}
+\label{fig:day7-type12}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Change of Variables via the 2D Jacobian}
+
+Suppose a $C^1$ transformation $\mathbf{r}(u,v) = \bigl(x(u,v), y(u,v)\bigr)$ maps a small rectangle $[u, u+\Delta u] \times [v, v+\Delta v]$ in the $uv$-plane to a curvilinear parallelogram in the $xy$-plane. To first order, the two sides of the image parallelogram are the tangent vectors
+\[
+  \mathbf{t}_u = \pdv{\mathbf{r}}{u}\,\Delta u = \left(\pdv{x}{u}\mathbf{i} + \pdv{y}{u}\mathbf{j}\right)\Delta u,
+  \qquad
+  \mathbf{t}_v = \pdv{\mathbf{r}}{v}\,\Delta v = \left(\pdv{x}{v}\mathbf{i} + \pdv{y}{v}\mathbf{j}\right)\Delta v.
+\]
+The area of this infinitesimal parallelogram equals the magnitude of their cross product:
+\[
+  \Delta A \approx \abs{\mathbf{t}_u \times \mathbf{t}_v}
+  = \abs{\begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ x_u & y_u & 0 \\ x_v & y_v & 0 \end{vmatrix}}\Delta u\Delta v
+  = \abs{\pdv{x}{u}\pdv{y}{v} - \pdv{x}{v}\pdv{y}{u}}\Delta u\Delta v
+  = \abs{\pdv{(x,y)}{(u,v)}}\Delta u\Delta v.
+\]
+For polar coordinates $x = r\cos\theta$, $y = r\sin\theta$ ($r \ge 0$),
+\[
+  \pdv{(x,y)}{(r,\theta)}
+  = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix}
+  = r(\cos^2\theta + \sin^2\theta) = r \implies \dd A = r\dd r\dd\theta,
+\]
+recovering the polar area element derived geometrically in Day~5 and used in Day~4 to prove $\Gamma(1/2) = \sqrt{\pi}$.
+
+%----------------------------------------------------------------------
+\subsection{Triple Integrals: Cartesian, Cylindrical, and Spherical Coordinates}
+
+\subsubsection{Cartesian Triple Integrals}
+For a $z$-simple solid $E = \{(x,y,z) : (x,y)\in D,\; u_1(x,y) \le z \le u_2(x,y)\}$, we integrate along vertical lines first from the bottom surface $z = u_1(x,y)$ to the top surface $z = u_2(x,y)$, and then integrate over the 2D projection ("shadow") $D$ in the $xy$-plane. Analogously, $x$-simple solids project onto the $yz$-plane and $y$-simple solids project onto the $xz$-plane.
+
+\subsubsection{Cylindrical and Spherical Volume Elements}
+\begin{enumerate}
+  \item \textbf{Cylindrical Coordinates $(r, \theta, z)$:} Keeping $z$ unchanged and replacing $(x,y)$ by polar coordinates $(r,\theta)$ gives
+  \[
+    \pdv{(x,y,z)}{(r,\theta,z)}
+    = \begin{vmatrix}
+        \cos\theta & -r\sin\theta & 0 \\
+        \sin\theta & r\cos\theta & 0 \\
+        0 & 0 & 1
+      \end{vmatrix}
+    = r \implies \dd V = r\dd z\dd r\dd\theta.
+  \]
+  Use cylindrical coordinates whenever a solid has rotational symmetry around the $z$-axis (circular cylinders, cones, paraboloids $z = x^2+y^2$).
+
+  \item \textbf{Spherical Coordinates $(\rho, \phi, \theta)$:} With $\rho \ge 0$ (distance from origin), $\phi \in [0,\pi]$ (colatitude measured down from the $+z$-axis), and $\theta \in [0,2\pi]$ (azimuth measured counterclockwise from the $+x$-axis in the $xy$-plane), the horizontal projection is $r = \rho\sin\phi$, giving $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$. Computing the 3D Jacobian:
+  \[
+    \pdv{(x,y,z)}{(\rho,\phi,\theta)}
+    = \begin{vmatrix}
+        \sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\
+        \sin\phi\sin\theta & \rho\cos\phi\sin\theta & \rho\sin\phi\cos\theta \\
+        \cos\phi & -\rho\sin\phi & 0
+      \end{vmatrix}
+    = \rho^2\sin\phi(\cos^2\phi + \sin^2\phi) = \rho^2\sin\phi \ge 0
+  \]
+  for $\phi \in [0,\pi]$, hence $\dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta$. Use spherical coordinates for spheres ($\rho = a$), cones ($\phi = \phi_0$), and radially symmetric integrands $\sqrt{x^2+y^2+z^2} = \rho$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Panel (a): Cylindrical Coordinates (r, theta, z)
+  \begin{scope}[shift={(0,0)}]
+    % 3D axes
+    \draw[->, iamSlate] (0,0) -- (-1.65,-1.25) node[below left, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,0) -- (3.1,0) node[right, font=\scriptsize] {$y$};
+    \draw[->, iamSlate] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$z$};
+    % Point P and projection Q on xy-plane
+    \coordinate (O) at (0,0);
+    \coordinate (Q) at (1.55,-0.95);
+    \coordinate (P) at (1.55,1.85);
+    \draw[thick, iamNavy] (O) -- (Q) node[midway, above right, font=\scriptsize] {$r$};
+    \draw[thick, iamTeal] (Q) -- (P) node[midway, right, font=\scriptsize] {$z$};
+    \draw[dashed, iamSlate] (0,2.80) -- (P);
+    % Angle theta arc from +x axis (-143 deg) to OQ (-31.5 deg)
+    \draw[->, thick, iamCrimson] (-0.58,-0.44) arc (-143:-31.5:0.73);
+    \node[iamCrimson, font=\scriptsize] at (0.25,-0.88) {$\theta$};
+    % Cylinder outline hint
+    \draw[dashed, iamTeal!55] (Q) -- (2.15,-0.95);
+    \draw[dashed, iamTeal!55] (-1.55,-0.95) arc (-180:0:1.82 and 0.45);
+    \fill[iamCrimson] (P) circle (2.0pt) node[above right, font=\scriptsize] {$P(r,\theta,z)$};
+    \fill[iamNavy] (Q) circle (1.6pt) node[below right, font=\scriptsize] {$(r\cos\theta, r\sin\theta, 0)$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0.5, -1.85) {(a) Cylindrical: $\dd V = r\dd z\dd r\dd\theta$};
+  \end{scope}
+
+  % Panel (b): Spherical Coordinates (rho, phi, theta)
+  \begin{scope}[shift={(7.4,0)}]
+    \draw[->, iamSlate] (0,0) -- (-1.65,-1.25) node[below left, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,0) -- (3.1,0) node[right, font=\scriptsize] {$y$};
+    \draw[->, iamSlate] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$z$};
+    \coordinate (O) at (0,0);
+    \coordinate (Q) at (1.55,-0.95);
+    \coordinate (P) at (1.55,1.85);
+    \draw[thick, iamNavy] (O) -- (P) node[midway, above left, font=\scriptsize] {$\rho$};
+    \draw[dashed, iamTeal] (O) -- (Q) node[midway, below left, font=\scriptsize] {$r=\rho\sin\phi$};
+    \draw[dashed, iamTeal] (Q) -- (P);
+    \draw[dashed, iamSlate] (0,1.85) -- (P);
+    % Angle phi from +z axis (90 deg) to OP (50 deg)
+    \draw[->, thick, iamCrimson] (0,0.95) arc (90:50:0.95);
+    \node[iamCrimson, font=\scriptsize] at (0.36, 1.15) {$\phi \in [0,\pi]$};
+    % Angle theta in xy-plane
+    \draw[->, thick, iamTeal] (-0.58,-0.44) arc (-143:-31.5:0.73);
+    \node[iamTeal, font=\scriptsize] at (0.25,-0.88) {$\theta \in [0,2\pi]$};
+    \fill[iamCrimson] (P) circle (2.0pt) node[above right, font=\scriptsize] {$P(\rho,\phi,\theta)$};
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (0.6, -1.85) {(b) Spherical: $\dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Three-dimensional coordinate conventions: (a) cylindrical $(r,\theta,z)$ with radial distance $r$ from the $z$-axis; (b) spherical $(\rho,\phi,\theta)$ with colatitude $\phi \in [0,\pi]$ measured from the positive $z$-axis and azimuth $\theta \in [0,2\pi]$ in the $xy$-plane.}
+\label{fig:day7-cyl-sph}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 7.1: Double Integral over a General Region (Type~I vs.\ Type~II)]
+Evaluate $\displaystyle I = \iint_R xy\dd A$, where $R$ is the finite region in the $xy$-plane bounded by the parabola $y = x^2$ and the line $y = 2 - x$.
+\solhead
+\textbf{Step 1 (Intersections):} Setting $x^2 = 2 - x$ gives $x^2 + x - 2 = (x + 2)(x - 1) = 0$, so the curves intersect at $(-2, 4)$ and $(1, 1)$.
+
+\textbf{Step 2 (Type~I Setup):} For every $x \in [-2, 1]$, the parabola $y = x^2$ lies below the line $y = 2 - x$, so $R$ is a single Type~I region: $-2 \le x \le 1$, $x^2 \le y \le 2 - x$. (By contrast, a Type~II setup would require splitting at $y = 1$ into $[0,1]$ and $[1,4]$.) Integrating with respect to $y$ first:
+\begin{align*}
+  I &= \int_{-2}^{1}\int_{x^2}^{2-x} xy\dd y\dd x
+     = \int_{-2}^{1} x\left[\frac{y^2}{2}\right]_{x^2}^{2-x}\dd x
+     = \frac{1}{2}\int_{-2}^{1} x\bigl[(2-x)^2 - x^4\bigr]\dd x \\
+    &= \frac{1}{2}\int_{-2}^{1} \bigl(4x - 4x^2 + x^3 - x^5\bigr)\dd x \\
+    &= \frac{1}{2}\left[2x^2 - \frac{4}{3}x^3 + \frac{1}{4}x^4 - \frac{1}{6}x^6\right]_{-2}^{1}.
+\end{align*}
+Evaluating at the endpoints:
+\begin{align*}
+  \text{At } x = 1:\quad & 2 - \frac{4}{3} + \frac{1}{4} - \frac{1}{6} = \frac{24 - 16 + 3 - 2}{12} = \frac{9}{12} = \frac{3}{4}, \\
+  \text{At } x = -2:\quad & 8 + \frac{32}{3} + 4 - \frac{64}{6} = 12 + \frac{32}{3} - \frac{32}{3} = 12.
+\end{align*}
+Therefore, $I = \frac{1}{2}\left(\frac{3}{4} - 12\right) = \frac{1}{2}\left(-\frac{45}{4}\right) = -\frac{45}{8}$.
+\finalans{$-\dfrac{45}{8}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.2: Changing the Order of Integration]
+Evaluate each iterated integral by sketching the region and reversing the order of integration:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int_0^1 \int_x^1 e^{y^2}\dd y\dd x$, \qquad
+  \item $\displaystyle I_2 = \int_0^a \int_y^a \frac{x}{x^2 + y^2}\dd x\dd y \quad (a > 0)$.
+\end{enumerate}
+\solhead
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Region for (a)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, iamSlate] (-0.25,0) -- (2.7,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.25) -- (0,2.7) node[above, font=\scriptsize] {$y$};
+    \fill[iamTeal!18] (0,0) -- (2.0,2.0) -- (0,2.0) -- cycle;
+    \draw[very thick, iamNavy] (0,0) -- (2.0,2.0) node[midway, below right, font=\scriptsize] {$y = x$};
+    \draw[very thick, iamNavy] (0,2.0) -- (2.0,2.0);
+    \draw[very thick, iamNavy] (0,0) -- (0,2.0);
+    \draw[->, thick, iamCrimson] (0.05, 1.35) -- (1.30, 1.35);
+    \node[below, font=\scriptsize, iamSlate] at (2.0,0) {$1$};
+    \node[left, font=\scriptsize, iamSlate] at (0,2.0) {$1$};
+    \draw[dashed, iamSlate] (2.0,0) -- (2.0,2.0);
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (1.1,-0.65) {(a) $0 \le y \le 1,\; 0 \le x \le y$};
+  \end{scope}
+
+  % Region for (b)
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[->, iamSlate] (-0.25,0) -- (2.7,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, iamSlate] (0,-0.25) -- (0,2.7) node[above, font=\scriptsize] {$y$};
+    \fill[iamTeal!18] (0,0) -- (2.0,0) -- (2.0,2.0) -- cycle;
+    \draw[very thick, iamNavy] (0,0) -- (2.0,2.0) node[midway, above left, font=\scriptsize] {$y = x$};
+    \draw[very thick, iamNavy] (0,0) -- (2.0,0);
+    \draw[very thick, iamNavy] (2.0,0) -- (2.0,2.0);
+    \draw[->, thick, iamCrimson] (1.35, 0.05) -- (1.35, 1.30);
+    \node[below, font=\scriptsize, iamSlate] at (2.0,0) {$a$};
+    \node[left, font=\scriptsize, iamSlate] at (0,2.0) {$a$};
+    \draw[dashed, iamSlate] (0,2.0) -- (2.0,2.0);
+    \node[font=\footnotesize\sffamily\bfseries, iamNavy] at (1.1,-0.65) {(b) $0 \le x \le a,\; 0 \le y \le x$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{(a)} The original limits describe the triangle $0 \le x \le 1$, $x \le y \le 1$ (above the diagonal $y = x$). Reversing to horizontal strips gives $0 \le y \le 1$, $0 \le x \le y$:
+\[
+  I_1 = \int_0^1 \int_0^y e^{y^2}\dd x\dd y
+      = \int_0^1 y e^{y^2}\dd y
+      = \left[\frac{1}{2}e^{y^2}\right]_0^1
+      = \frac{e - 1}{2}.
+\]
+
+\textbf{(b)} The original limits describe the lower triangle $0 \le y \le a$, $y \le x \le a$. Reversing to vertical strips gives $0 \le x \le a$, $0 \le y \le x$:
+\[
+  I_2 = \int_0^a \int_0^x \frac{x}{x^2 + y^2}\dd y\dd x
+      = \int_0^a x\left[\frac{1}{x}\tan^{-1}\!\left(\frac{y}{x}\right)\right]_{y=0}^{y=x}\dd x
+      = \int_0^a \tan^{-1}(1)\dd x
+      = \frac{\pi a}{4}.
+\]
+\finalans{(a) $\dfrac{e - 1}{2}$, \qquad (b) $\dfrac{\pi a}{4}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.3: 2D Jacobian Change of Variables and Polar Double Integrals]
+\begin{enumerate}[label=(\alph*)]
+  \item Evaluate $\displaystyle I_1 = \iint_R (x + y)^2 e^{x - y}\dd A$, where $R$ is the parallelogram bounded by $x + y = 1$, $x + y = 3$, $x - y = -1$, and $x - y = 1$.
+  \item Evaluate $\displaystyle I_2 = \iint_{D_a} e^{-(x^2 + y^2)}\dd A$ over the disk $D_a = \{(x,y) : x^2 + y^2 \le a^2\}$ ($a > 0$).
+\end{enumerate}
+\solhead
+\textbf{(a)} Set $u = x + y$ and $v = x - y$, which maps $R$ onto the rectangle $S = [1, 3] \times [-1, 1]$ in the $uv$-plane. Solving for $(x,y)$ gives $x = \frac{u+v}{2}$, $y = \frac{u-v}{2}$, so the Jacobian is
+\[
+  J = \pdv{(x,y)}{(u,v)}
+    = \begin{vmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{vmatrix}
+    = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2} \implies \abs{J} = \frac{1}{2}.
+\]
+Transforming the integral onto $S$:
+\[
+  I_1 = \int_{-1}^{1}\int_1^3 u^2 e^v \cdot \frac{1}{2}\dd u\dd v
+      = \frac{1}{2}\left[\frac{u^3}{3}\right]_1^3 \Big[e^v\Big]_{-1}^{1}
+      = \frac{1}{2}\cdot\frac{27 - 1}{3}\bigl(e - e^{-1}\bigr)
+      = \frac{13}{3}\bigl(e - e^{-1}\bigr) = \frac{26}{3}\sinh 1.
+\]
+
+\textbf{(b)} In polar coordinates $x = r\cos\theta$, $y = r\sin\theta$, $\dd A = r\dd r\dd\theta$, the disk $D_a$ is $0 \le r \le a$, $0 \le \theta \le 2\pi$:
+\[
+  I_2 = \int_0^{2\pi}\int_0^a e^{-r^2} r\dd r\dd\theta
+      = 2\pi\left[-\frac{1}{2}e^{-r^2}\right]_0^a
+      = \pi\bigl(1 - e^{-a^2}\bigr).
+\]
+(Note that letting $a \to \infty$ gives $\iint_{\R^2} e^{-(x^2+y^2)}\dd A = \pi$, matching $\left[\int_{-\infty}^\infty e^{-x^2}\dd x\right]^2 = \pi$ from Day~4.)
+\finalans{(a) $\dfrac{13}{3}(e - e^{-1})$, \qquad (b) $\pi(1 - e^{-a^2})$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.4: Triple Integrals in Cartesian and Cylindrical Coordinates]
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{(Cartesian)} Find the volume of the tetrahedron $E$ in the first octant bounded by the coordinate planes and the plane $\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 1$ ($a, b, c > 0$).
+  \item \textbf{(Cylindrical)} Find the volume of the solid $E$ bounded below by the paraboloid $z = x^2 + y^2$ and above by the tilted plane $z = 2x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Solving for $z$ gives the upper boundary $z = c\left(1 - \frac{x}{a} - \frac{y}{b}\right)$ above the base triangle $D$ in the $xy$-plane ($z = 0$), bounded by $x = 0$, $y = 0$, and $\frac{x}{a} + \frac{y}{b} = 1$, i.e., $0 \le x \le a$, $0 \le y \le b\left(1 - \frac{x}{a}\right)$. Thus
+\begin{align*}
+  V &= \int_0^a \int_0^{b(1 - x/a)} \int_0^{c(1 - x/a - y/b)} \dd z\dd y\dd x
+     = c\int_0^a \int_0^{b(1 - x/a)} \left(1 - \frac{x}{a} - \frac{y}{b}\right)\dd y\dd x \\
+    &= c\int_0^a \left[\left(1 - \frac{x}{a}\right)y - \frac{y^2}{2b}\right]_{y=0}^{y=b(1 - x/a)}\dd x
+     = \frac{bc}{2}\int_0^a \left(1 - \frac{x}{a}\right)^2\dd x \\
+    &= \frac{bc}{2}\left[-\frac{a}{3}\left(1 - \frac{x}{a}\right)^3\right]_0^a
+     = \frac{abc}{6}.
+\end{align*}
+
+\textbf{(b)} In cylindrical coordinates, $z = r^2$ and $z = 2r\cos\theta$. They intersect where $r^2 = 2r\cos\theta$, i.e., $r = 2\cos\theta$ (a circle of radius $1$ centered at $(1,0)$ in the $xy$-plane, traced for $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$). Hence $E$ is described by $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, $0 \le r \le 2\cos\theta$, $r^2 \le z \le 2r\cos\theta$:
+\begin{align*}
+  V &= \int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}\int_{r^2}^{2r\cos\theta} r\dd z\dd r\dd\theta
+     = \int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta} \bigl(2r^2\cos\theta - r^3\bigr)\dd r\dd\theta \\
+    &= \int_{-\pi/2}^{\pi/2} \left[\frac{2}{3}r^3\cos\theta - \frac{r^4}{4}\right]_0^{2\cos\theta}\dd\theta
+     = \int_{-\pi/2}^{\pi/2} \left(\frac{16}{3}\cos^4\theta - 4\cos^4\theta\right)\dd\theta \\
+    &= \frac{4}{3}\cdot 2\int_0^{\pi/2}\cos^4\theta\dd\theta
+     = \frac{8}{3}\cdot\frac{3\cdot 1}{4\cdot 2}\cdot\frac{\pi}{2}
+     = \frac{\pi}{2},
+\end{align*}
+using even symmetry on $[-\pi/2, \pi/2]$ and Wallis's formula (Day~3).
+\finalans{(a) $\dfrac{abc}{6}$, \qquad (b) $\dfrac{\pi}{2}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.5: Triple Integrals in Spherical Coordinates]
+\begin{enumerate}[label=(\alph*)]
+  \item Find the volume of the ``ice-cream cone'' solid $E$ bounded below by the cone $z = \sqrt{x^2 + y^2}$ and above by the sphere $x^2 + y^2 + z^2 = a^2$ ($a > 0$).
+  \item Evaluate $\displaystyle I = \iiint_B \sqrt{x^2 + y^2 + z^2}\dd V$ over the solid ball $B: x^2 + y^2 + z^2 \le a^2$.
+\end{enumerate}
+\solhead
+\textbf{(a)} In spherical coordinates, the sphere is $\rho = a$. On the cone $z = \sqrt{x^2 + y^2}$, we have $\rho\cos\phi = \rho\sin\phi$, so $\tan\phi = 1 \implies \phi = \frac{\pi}{4}$. Because $E$ lies inside the cone (above $z = \sqrt{x^2+y^2}$) and inside the sphere, the spherical bounds are $0 \le \theta \le 2\pi$, $0 \le \phi \le \frac{\pi}{4}$, and $0 \le \rho \le a$. With $\dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta$:
+\begin{align*}
+  V &= \int_0^{2\pi}\int_0^{\pi/4}\int_0^a \rho^2\sin\phi\dd\rho\dd\phi\dd\theta \\
+    &= \left(\int_0^{2\pi}\dd\theta\right)\left(\int_0^{\pi/4}\sin\phi\dd\phi\right)\left(\int_0^a \rho^2\dd\rho\right) \\
+    &= 2\pi\Big[-\cos\phi\Big]_0^{\pi/4}\left[\frac{\rho^3}{3}\right]_0^a
+     = 2\pi\left(1 - \frac{\sqrt{2}}{2}\right)\frac{a^3}{3}
+     = \frac{\pi a^3}{3}\bigl(2 - \sqrt{2}\bigr).
+\end{align*}
+
+\textbf{(b)} Over the full ball $B$, $0 \le \rho \le a$, $0 \le \phi \le \pi$, $0 \le \theta \le 2\pi$, and the integrand is $\sqrt{x^2+y^2+z^2} = \rho$:
+\begin{align*}
+  I &= \int_0^{2\pi}\int_0^{\pi}\int_0^a \rho\cdot\rho^2\sin\phi\dd\rho\dd\phi\dd\theta \\
+    &= \left(\int_0^{2\pi}\dd\theta\right)\left(\int_0^{\pi}\sin\phi\dd\phi\right)\left(\int_0^a \rho^3\dd\rho\right)
+     = (2\pi)(2)\left(\frac{a^4}{4}\right)
+     = \pi a^4.
+\end{align*}
+\finalans{(a) $\dfrac{\pi a^3}{3}(2 - \sqrt{2})$, \qquad (b) $\pi a^4$.}
+\end{examplebox}

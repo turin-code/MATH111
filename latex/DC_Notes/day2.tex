@@ -1,0 +1,345 @@
+\daybanner{2}{Successive Differentiation \& Leibniz's Theorem}
+
+Successive differentiation studies the $n$-th derivative $y_n = \ndv{y}{x}{n}$ of explicit, rational, trigonometric, and implicit functions. Its centerpiece is \textbf{Leibniz's Theorem} for differentiating products $n$ times—the primary tool for deriving higher-order recurrence relations and computing $(y_n)_0 = \left.\ndv{y}{x}{n}\right|_{x=0}$.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 2 Essential Formulas: Standard $n$-th Derivatives \& Leibniz's Theorem]
+Throughout, $y_n = \ndv{y}{x}{n} = D^n y$, with $n \in \N$ and $a,b,c \in \R$ ($a \neq 0$ where needed).
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{} l X @{}}
+  \toprule
+  \textbf{Function $y = f(x)$} & \textbf{$n$-th Derivative $y_n = f^{(n)}(x)$} \\
+  \midrule
+  $(ax + b)^m$ & $m(m-1)\cdots(m-n+1)\,a^n\,(ax+b)^{m-n}$ \quad ($x^n \mapsto n!$; $0$ if $m \in \N_0,\, n > m$) \\
+  $(ax + b)^{-1}$ & $\dfrac{(-1)^n n!\,a^n}{(ax+b)^{n+1}}$ \\
+  $(ax + b)^{-m}$ ($m \in \N$) & $(-1)^n \dfrac{(m+n-1)!}{(m-1)!}\,a^n\,(ax+b)^{-m-n}$ \\
+  $\ln(ax + b)$ & $\dfrac{(-1)^{n-1}(n-1)!\,a^n}{(ax+b)^n}$ \quad ($n \ge 1$) \\
+  $e^{ax}$ \quad / \quad $b^{ax}$ ($b>0$) & $a^n e^{ax}$ \quad / \quad $(a\ln b)^n\,b^{ax}$ \\
+  $\sin(ax + b)$ & $a^n \sin\!\left(ax + b + \dfrac{n\pi}{2}\right)$ \\
+  $\cos(ax + b)$ & $a^n \cos\!\left(ax + b + \dfrac{n\pi}{2}\right)$ \\
+  $e^{ax}\sin(bx + c)$ & $(a^2+b^2)^{n/2}\,e^{ax}\sin(bx + c + n\phi)$, \quad $r=\sqrt{a^2+b^2},\; \cos\phi = \frac{a}{r},\; \sin\phi = \frac{b}{r}$ \\
+  $e^{ax}\cos(bx + c)$ & $(a^2+b^2)^{n/2}\,e^{ax}\cos(bx + c + n\phi)$, \quad ($\phi = \tan^{-1}(b/a)$ for $a > 0$) \\
+  $\dfrac{1}{x^2 + a^2}$ ($a > 0$) & $\dfrac{(-1)^n n!}{a^{n+2}}\,\sin^{n+1}\theta\,\sin\bigl((n+1)\theta\bigr)$, \quad where $\theta = \tan^{-1}\!\left(\dfrac{a}{x}\right)$ ($x = a\cot\theta$) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\medskip
+\textbf{Leibniz's Theorem for Products ($u, v$ are $n$-times differentiable):}
+\[
+  (uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r
+         = u_n v + n\,u_{n-1} v_1 + \frac{n(n-1)}{2!}\,u_{n-2} v_2 + \cdots + \binom{n}{r} u_{n-r} v_r + \cdots + u\,v_n,
+\]
+with convention $u_0 = u$, $v_0 = v$.
+\end{formulabox}
+
+\subsection{Algebraic, Complex (De Moivre), and Trigonometric Techniques}
+
+\subsubsection{Method 1: Partial Fractions for Rational Functions}
+To find $y_n$ for a rational function $P(x)/Q(x)$:
+\begin{enumerate}
+  \item If $\deg P \ge \deg Q$, perform polynomial long division first (the polynomial quotient vanishes once $n$ exceeds its degree).
+  \item Decompose the proper fraction into linear terms $\frac{A}{(ax+b)^k}$.
+  \item Differentiate each term $n$ times using $D^n[(ax+b)^{-k}] = (-1)^n \frac{(k+n-1)!}{(k-1)!}\,a^n (ax+b)^{-k-n}$.
+\end{enumerate}
+
+\subsubsection{Method 2: De Moivre's Theorem for Irreducible Quadratics \& Trig Powers}
+When $Q(x)$ has complex conjugate roots (such as $x^2 + a^2$) or when $y$ involves powers of $\sin x$ and $\cos x$, complex exponentials via Euler's and De Moivre's identities
+\[
+  z = e^{ix} = \cos x + i\sin x, \qquad z^k + z^{-k} = 2\cos kx, \qquad z^k - z^{-k} = 2i\sin kx
+\]
+convert the expression into a linear combination of elementary functions:
+\begin{itemize}
+  \item \textbf{Rational functions with $x^2 + a^2$:} Factor $x^2 + a^2 = (x - ia)(x + ia)$ over $\mathbb{C}$, split into partial fractions, differentiate $n$ times, and substitute $x = r\cos\theta$, $a = r\sin\theta$ (so $x \pm ia = r e^{\pm i\theta}$ and $r = a/\sin\theta$) to collapse the complex conjugates back into a real sine/cosine formula (worked in full in Example~2.2).
+  \item \textbf{Powers $\cos^m x$ and $\sin^m x$:} Write $(2\cos x)^m = (z + z^{-1})^m$ or $(2i\sin x)^m = (z - z^{-1})^m$, expand by the Binomial Theorem, pair $z^k \pm z^{-k}$, and apply the standard $n$-th derivative of $\cos kx$ or $\sin kx$.
+  \item \textbf{Products of sines/cosines (e.g.\ $\cos x\cos 2x\cos 3x$):} Apply product-to-sum identities $2\cos A\cos B = \cos(A+B) + \cos(A-B)$ repeatedly to linearize before differentiating.
+  \item \textbf{Damped sinusoids $y = e^{ax}\sin(bx+c)$:} Differentiating once gives
+  \[
+    y_1 = e^{ax}\bigl[a\sin(bx+c) + b\cos(bx+c)\bigr] = r e^{ax}\sin(bx + c + \phi),
+  \]
+  where $a = r\cos\phi$, $b = r\sin\phi$, $r = \sqrt{a^2+b^2}$. Each differentiation multiplies by $r$ and shifts the phase by $+\phi$, yielding $y_n = r^n e^{ax}\sin(bx+c+n\phi)$ by induction.
+\end{itemize}
+
+\begin{remarkbox}[Parametric Second Derivatives]
+For a curve given parametrically by $x = \phi(t)$, $y = \psi(t)$,
+\[
+  y_1 = \dv{y}{x} = \frac{\psi'(t)}{\phi'(t)}, \qquad
+  y_2 = \ddv{y}{x} = \dv{y_1}{t}\cdot\dv{t}{x} = \frac{\phi'(t)\psi''(t) - \psi'(t)\phi''(t)}{[\phi'(t)]^3}.
+\]
+Never omit the factor $\dv{t}{x} = \frac{1}{\phi'(t)}$ when differentiating $y_1$ a second time!
+\end{remarkbox}
+
+\subsection{Leibniz's Theorem: Proof by Mathematical Induction}
+
+\begin{theorembox}[Leibniz's Theorem]
+If $u(x)$ and $v(x)$ are $n$-times differentiable functions of $x$, then their product $y = uv$ is $n$-times differentiable and
+\[
+  (uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r.
+\]
+\end{theorembox}
+
+\begin{proof}
+We proceed by mathematical induction on $n \in \N$.
+
+\textbf{Base case ($n = 1$):} By the ordinary product rule,
+\[
+  (uv)_1 = u_1 v + u v_1 = \binom{1}{0} u_1 v_0 + \binom{1}{1} u_0 v_1.
+\]
+Thus the theorem holds for $n = 1$.
+
+\textbf{Inductive hypothesis:} Assume the formula holds for some integer $n = m \ge 1$:
+\[
+  (uv)_m = \sum_{r=0}^{m} \binom{m}{r} u_{m-r} v_r.
+\]
+
+\textbf{Inductive step ($n = m + 1$):} Differentiating both sides with respect to $x$ using the product rule on each term:
+\begin{align*}
+  (uv)_{m+1}
+  &= \sum_{r=0}^{m} \binom{m}{r} \bigl(u_{m+1-r} v_r + u_{m-r} v_{r+1}\bigr) \\
+  &= \sum_{r=0}^{m} \binom{m}{r} u_{m+1-r} v_r + \sum_{r=0}^{m} \binom{m}{r} u_{m-r} v_{r+1}.
+\end{align*}
+In the second sum, re-index by setting $k = r + 1$ (so $r = k - 1$ runs from $k = 1$ to $m + 1$):
+\begin{align*}
+  (uv)_{m+1}
+  &= \binom{m}{0} u_{m+1} v_0 + \sum_{r=1}^{m} \binom{m}{r} u_{m+1-r} v_r
+     + \sum_{k=1}^{m} \binom{m}{k-1} u_{m+1-k} v_k + \binom{m}{m} u_0 v_{m+1} \\
+  &= \binom{m+1}{0} u_{m+1} v_0
+     + \sum_{r=1}^{m} \left[\binom{m}{r} + \binom{m}{r-1}\right] u_{m+1-r} v_r
+     + \binom{m+1}{m+1} u_0 v_{m+1}.
+\end{align*}
+Applying Pascal's identity $\binom{m}{r} + \binom{m}{r-1} = \binom{m+1}{r}$ (and $\binom{m}{0}=\binom{m+1}{0}=1$, $\binom{m}{m}=\binom{m+1}{m+1}=1$), we obtain
+\[
+  (uv)_{m+1} = \sum_{r=0}^{m+1} \binom{m+1}{r} u_{m+1-r} v_r.
+\]
+Hence the formula holds for $n = m + 1$, and by mathematical induction for all $n \in \N$.
+\end{proof}
+
+\subsection{The 4-Step BUET Recipe for 2nd-Order ODEs and \texorpdfstring{$(y_n)_0$}{(y\_n)\_0}}
+
+When asked to prove a linear recurrence involving $y_{n+2}, y_{n+1}, y_n$ and then find $(y_n)_0 = \left.\ndv{y}{x}{n}\right|_{x=0}$, follow this systematic four-step algorithm:
+\begin{enumerate}
+  \item \textbf{Differentiate once \& clear denominators/radicals:} Compute $y_1$, isolate the square root or denominator, and square both sides if needed to obtain a polynomial relation in $x, y, y_1$ (e.g., $(1-x^2)y_1^2 = a^2 y^2$).
+  \item \textbf{Differentiate a second time \& cancel $2y_1$:} Differentiate the cleared equation and divide through by $2y_1$ to obtain a \textbf{linear 2nd-order ODE} with polynomial coefficients of degree $\le 2$:
+  \[
+    P(x)\,y_2 + Q(x)\,y_1 + R(x)\,y = 0 \qquad (\deg P \le 2,\; \deg Q \le 1,\; \deg R = 0).
+  \]
+  \item \textbf{Differentiate $n$ times via Leibniz's Theorem:} Place the polynomial factor in the $v$-slot so that $v_3 \equiv 0$:
+  \begin{align*}
+    D^n[P(x)\,y_2] &= P(x)\,y_{n+2} + n\,P'(x)\,y_{n+1} + \frac{n(n-1)}{2}\,P''(x)\,y_n, \\
+    D^n[Q(x)\,y_1] &= Q(x)\,y_{n+1} + n\,Q'(x)\,y_n, \\
+    D^n[R\,y]      &= R\,y_n.
+  \end{align*}
+  Collect coefficients of $y_{n+2}, y_{n+1}, y_n$.
+  \item \textbf{Set $x = 0$ and unroll separately for even \& odd $n$:} Evaluating the recurrence at $x = 0$ eliminates the $x\,y_{n+1}$ term, giving a two-step recurrence $(y_{n+2})_0 = C_n\,(y_n)_0$. Compute $(y)_0$ and $(y_1)_0$ directly from $y(x)$ and $y_1(x)$, then unroll down to $(y)_0$ for even $n$ and down to $(y_1)_0$ for odd $n$.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 2.1: $n$-th Derivative by Partial Fractions (Repeated Linear Factor)]
+Find the $n$-th derivative $y_n$ of $\displaystyle y = \frac{x^2}{(x-1)^2(x+2)}$.
+\solhead
+Decompose into partial fractions:
+\[
+  \frac{x^2}{(x-1)^2(x+2)} = \frac{A}{x-1} + \frac{B}{(x-1)^2} + \frac{C}{x+2}.
+\]
+Multiplying through by $(x-1)^2(x+2)$ gives
+\[
+  x^2 = A(x-1)(x+2) + B(x+2) + C(x-1)^2.
+\]
+\begin{itemize}
+  \item Set $x = 1$: $1 = 3B \implies B = \dfrac{1}{3}$.
+  \item Set $x = -2$: $4 = 9C \implies C = \dfrac{4}{9}$.
+  \item Equate coefficients of $x^2$: $1 = A + C \implies A = 1 - \dfrac{4}{9} = \dfrac{5}{9}$.
+\end{itemize}
+Thus
+\[
+  y = \frac{5}{9}(x-1)^{-1} + \frac{1}{3}(x-1)^{-2} + \frac{4}{9}(x+2)^{-1}.
+\]
+Applying $D^n[(x+c)^{-1}] = \frac{(-1)^n n!}{(x+c)^{n+1}}$ and $D^n[(x+c)^{-2}] = \frac{(-1)^n (n+1)!}{(x+c)^{n+2}}$ term by term:
+\[
+  y_n = (-1)^n n! \left[ \frac{5}{9(x-1)^{n+1}} + \frac{n+1}{3(x-1)^{n+2}} + \frac{4}{9(x+2)^{n+1}} \right].
+\]
+\finalans{$y_n = (-1)^n n! \left[ \dfrac{5}{9(x-1)^{n+1}} + \dfrac{n+1}{3(x-1)^{n+2}} + \dfrac{4}{9(x+2)^{n+1}} \right]$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.2: De Moivre's Theorem for $\dfrac{1}{x^2+a^2}$ and $\cos^5 x$]
+\begin{enumerate}[label=(\alph*)]
+  \item Derive the $n$-th derivative of $y = \dfrac{1}{x^2 + a^2}$ ($a > 0$) using De Moivre's theorem, and specialize to $y = \dfrac{1}{x^2 + 16}$.
+  \item Find the $n$-th derivative of $y = \cos^5 x$ using De Moivre's theorem.
+\end{enumerate}
+\solhead
+\textbf{(a)} Split into complex partial fractions:
+\[
+  y = \frac{1}{x^2 + a^2} = \frac{1}{(x - ia)(x + ia)} = \frac{1}{2ia}\left(\frac{1}{x - ia} - \frac{1}{x + ia}\right).
+\]
+Differentiating $n$ times with respect to $x$:
+\[
+  y_n = \frac{(-1)^n n!}{2ia}\left[\frac{1}{(x - ia)^{n+1}} - \frac{1}{(x + ia)^{n+1}}\right].
+\]
+Put $x = r\cos\theta$ and $a = r\sin\theta$, where $r = \sqrt{x^2+a^2} = \frac{a}{\sin\theta}$ and $\theta = \tan^{-1}\!\left(\frac{a}{x}\right)$ (for $x > 0$; in general $\cot\theta = \frac{x}{a}$, $\theta \in (0,\pi)$). Then $x \pm ia = r(\cos\theta \pm i\sin\theta) = r e^{\pm i\theta}$. By De Moivre's theorem:
+\begin{align*}
+  (x - ia)^{-(n+1)} - (x + ia)^{-(n+1)}
+  &= r^{-(n+1)}\bigl[e^{i(n+1)\theta} - e^{-i(n+1)\theta}\bigr] \\
+  &= \frac{2i\sin\bigl((n+1)\theta\bigr)}{r^{n+1}}.
+\end{align*}
+Substituting $r^{-1} = \frac{\sin\theta}{a}$ gives
+\[
+  y_n = \frac{(-1)^n n!}{2ia}\cdot\frac{2i\sin\bigl((n+1)\theta\bigr)}{a^{n+1}}\,\sin^{n+1}\theta
+      = \frac{(-1)^n n!}{a^{n+2}}\,\sin^{n+1}\theta\,\sin\bigl((n+1)\theta\bigr).
+\]
+For $y = \dfrac{1}{x^2 + 16}$, set $a = 4$: $y_n = \dfrac{(-1)^n n!}{4^{n+2}}\sin^{n+1}\theta\sin\bigl((n+1)\theta\bigr)$ with $\theta = \cot^{-1}(x/4)$.
+
+\medskip
+\textbf{(b)} Let $z = \cos x + i\sin x$. Then $2\cos x = z + z^{-1}$ and $z^k + z^{-k} = 2\cos kx$. Raising to the 5th power:
+\begin{align*}
+  (2\cos x)^5 = (z + z^{-1})^5
+  &= (z^5 + z^{-5}) + 5(z^3 + z^{-3}) + 10(z + z^{-1}) \\
+  &= 2\cos 5x + 10\cos 3x + 20\cos x.
+\end{align*}
+Dividing by $2^5 = 32$:
+\[
+  \cos^5 x = \frac{1}{16}\bigl(\cos 5x + 5\cos 3x + 10\cos x\bigr).
+\]
+Differentiating $n$ times term by term yields
+\[
+  y_n = \frac{1}{16}\left[5^n\cos\!\left(5x + \frac{n\pi}{2}\right)
+        + 5\cdot 3^n\cos\!\left(3x + \frac{n\pi}{2}\right)
+        + 10\cos\!\left(x + \frac{n\pi}{2}\right)\right].
+\]
+\finalans{$\begin{aligned}
+  \text{(a)}\;& y_n = \frac{(-1)^n n!}{4^{n+2}}\sin^{n+1}\theta\sin\bigl((n+1)\theta\bigr) \quad (\cot\theta = x/4), \\
+  \text{(b)}\;& y_n = \frac{1}{16}\!\left[5^n\cos\!\left(5x+\frac{n\pi}{2}\right) + 5\cdot 3^n\cos\!\left(3x+\frac{n\pi}{2}\right) + 10\cos\!\left(x+\frac{n\pi}{2}\right)\right].
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.3: Direct Application of Leibniz's Theorem on $x^3\sin 2x$]
+Find the $n$-th derivative ($n \ge 3$) of $y = x^3\sin 2x$.
+\solhead
+Choose $u = \sin 2x$ (whose $k$-th derivative is $u_k = 2^k\sin\bigl(2x + \frac{k\pi}{2}\bigr)$) and $v = x^3$ (whose derivatives terminate after $r = 3$):
+\[
+  v_0 = x^3, \qquad v_1 = 3x^2, \qquad v_2 = 6x, \qquad v_3 = 6, \qquad v_r = 0 \;\;(r \ge 4).
+\]
+By Leibniz's theorem, for $n \ge 3$:
+\begin{align*}
+  y_n &= \binom{n}{0} u_n v_0 + \binom{n}{1} u_{n-1} v_1 + \binom{n}{2} u_{n-2} v_2 + \binom{n}{3} u_{n-3} v_3 \\
+      &= x^3\cdot 2^n\sin\!\left(2x+\frac{n\pi}{2}\right)
+       + 3n x^2\cdot 2^{n-1}\sin\!\left(2x+\frac{(n-1)\pi}{2}\right) \\
+      &\quad + 3n(n-1)x\cdot 2^{n-2}\sin\!\left(2x+\frac{(n-2)\pi}{2}\right) \\
+      &\quad + n(n-1)(n-2)\cdot 2^{n-3}\sin\!\left(2x+\frac{(n-3)\pi}{2}\right).
+\end{align*}
+Let $\alpha = 2x + \frac{n\pi}{2}$. Using $\sin(\alpha - \frac{\pi}{2}) = -\cos\alpha$, $\sin(\alpha - \pi) = -\sin\alpha$, and $\sin(\alpha - \frac{3\pi}{2}) = \cos\alpha$, we can group sine and cosine terms cleanly:
+\begin{align*}
+  y_n &= 2^{n-3}\Bigl\{\bigl[8x^3 - 6n(n-1)x\bigr]\sin\!\left(2x+\frac{n\pi}{2}\right) \\
+      &\qquad\qquad + \bigl[n(n-1)(n-2) - 12nx^2\bigr]\cos\!\left(2x+\frac{n\pi}{2}\right)\Bigr\}.
+\end{align*}
+\finalans{$\begin{aligned}
+  y_n = 2^{n-3}\Bigl\{&\bigl[8x^3 - 6n(n-1)x\bigr]\sin\!\left(2x+\tfrac{n\pi}{2}\right) \\
+  &+ \bigl[n(n-1)(n-2) - 12nx^2\bigr]\cos\!\left(2x+\tfrac{n\pi}{2}\right)\Bigr\} \quad (n \ge 3).
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.4: 2nd-Order ODE, Leibniz Recurrence, and $(y_n)_0$ for $y = e^{a\sin^{-1}x}$]
+If $y = e^{a\sin^{-1}x}$ ($\abs{x} < 1$), prove that
+\[
+  (1 - x^2)\,y_{n+2} - (2n + 1)x\,y_{n+1} - (n^2 + a^2)\,y_n = 0,
+\]
+and hence find the value of $(y_n)_0 = \left.\ndv{y}{x}{n}\right|_{x=0}$ for all $n \in \N$.
+\solhead
+\textbf{Step 1 (Differentiate once \& clear radical):}
+\[
+  y_1 = e^{a\sin^{-1}x}\cdot\frac{a}{\sqrt{1-x^2}} = \frac{a y}{\sqrt{1-x^2}}
+  \implies (1 - x^2)\,y_1^2 = a^2 y^2.
+\]
+
+\textbf{Step 2 (Differentiate again \& cancel $2y_1$):}
+\[
+  (1 - x^2)(2y_1 y_2) - 2x\,y_1^2 = 2a^2 y\,y_1.
+\]
+Dividing both sides by $2y_1$ (for $a = 0$, $y \equiv 1$ satisfies the equation trivially):
+\[
+  (1 - x^2)\,y_2 - x\,y_1 - a^2 y = 0.
+\]
+
+\textbf{Step 3 (Differentiate $n$ times by Leibniz's Theorem):}
+\begin{align*}
+  D^n[(1 - x^2)\,y_2] &= (1 - x^2)\,y_{n+2} + n(-2x)\,y_{n+1} + \frac{n(n-1)}{2}(-2)\,y_n \\
+                      &= (1 - x^2)\,y_{n+2} - 2nx\,y_{n+1} - n(n-1)\,y_n, \\
+  D^n[-x\,y_1]        &= -x\,y_{n+1} - n\,y_n, \\
+  D^n[-a^2 y]         &= -a^2 y_n.
+\end{align*}
+Summing all three parts gives
+\[
+  (1 - x^2)\,y_{n+2} - (2n + 1)x\,y_{n+1} - \bigl(n^2 - n + n + a^2\bigr)y_n = 0,
+\]
+that is,
+\[
+  (1 - x^2)\,y_{n+2} - (2n + 1)x\,y_{n+1} - (n^2 + a^2)\,y_n = 0. \qquad \text{(Proved)}
+\]
+
+\textbf{Step 4 (Evaluate $(y_n)_0$):} Setting $x = 0$ in the recurrence gives
+\[
+  (y_{n+2})_0 = (n^2 + a^2)(y_n)_0 \quad (n \ge 0),
+  \qquad\text{or}\qquad
+  (y_n)_0 = \bigl[(n-2)^2 + a^2\bigr](y_{n-2})_0 \quad (n \ge 2).
+\]
+From $y(0) = e^0 = 1$ and $y_1(0) = a y(0)/\sqrt{1-0} = a$, we have $(y)_0 = 1$ and $(y_1)_0 = a$. Unrolling by steps of $2$:
+\begin{itemize}
+  \item \textbf{When $n$ is even ($n \ge 2$):}
+  \begin{align*}
+    (y_n)_0 &= \bigl[(n-2)^2 + a^2\bigr]\bigl[(n-4)^2 + a^2\bigr]\cdots(2^2 + a^2)(0^2 + a^2)(y)_0 \\
+            &= a^2(2^2+a^2)(4^2+a^2)\cdots\bigl[(n-2)^2+a^2\bigr].
+  \end{align*}
+  \item \textbf{When $n$ is odd ($n \ge 3$):}
+  \begin{align*}
+    (y_n)_0 &= \bigl[(n-2)^2 + a^2\bigr]\bigl[(n-4)^2 + a^2\bigr]\cdots(1^2 + a^2)(y_1)_0 \\
+            &= a(1^2+a^2)(3^2+a^2)\cdots\bigl[(n-2)^2+a^2\bigr].
+  \end{align*}
+\end{itemize}
+\finalans{$\begin{aligned}
+  (y_n)_0 &= \begin{cases} a^2(2^2+a^2)(4^2+a^2)\cdots[(n-2)^2+a^2], & n \ge 2 \text{ even}, \\ a(1^2+a^2)(3^2+a^2)\cdots[(n-2)^2+a^2], & n \ge 3 \text{ odd}, \end{cases} \\
+  &\quad \text{with } (y)_0 = 1,\; (y_1)_0 = a.
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.5: Legendre Polynomial Identity via Leibniz's Theorem]
+If $y = (x^2 - 1)^n$ ($n \in \N$), prove that
+\[
+  (x^2 - 1)\,y_{n+2} + 2x\,y_{n+1} - n(n + 1)\,y_n = 0.
+\]
+\solhead
+Differentiating $y = (x^2 - 1)^n$ once gives
+\[
+  y_1 = n(x^2 - 1)^{n-1}\cdot 2x.
+\]
+Multiply both sides by $(x^2 - 1)$ to restore $y = (x^2 - 1)^n$:
+\[
+  (x^2 - 1)\,y_1 = 2nx\,(x^2 - 1)^n = 2nx\,y.
+\]
+Now differentiate both sides \textbf{$(n + 1)$ times} with respect to $x$ using Leibniz's theorem!
+\begin{itemize}
+  \item \textbf{Left-hand side} ($u = y_1$, $v = x^2 - 1$, so $v_1 = 2x$, $v_2 = 2$, $v_r = 0$ for $r \ge 3$):
+  \begin{align*}
+    D^{n+1}\bigl[(x^2 - 1)\,y_1\bigr]
+    &= (x^2 - 1)\,y_{n+2} + \binom{n+1}{1}(2x)\,y_{n+1} + \binom{n+1}{2}(2)\,y_n \\
+    &= (x^2 - 1)\,y_{n+2} + 2(n+1)x\,y_{n+1} + n(n+1)\,y_n.
+  \end{align*}
+  \item \textbf{Right-hand side} ($u = y$, $v = 2nx$, so $v_1 = 2n$, $v_r = 0$ for $r \ge 2$):
+  \begin{align*}
+    D^{n+1}[2nx\,y]
+    &= 2nx\,y_{n+1} + \binom{n+1}{1}(2n)\,y_n \\
+    &= 2nx\,y_{n+1} + 2n(n+1)\,y_n.
+  \end{align*}
+\end{itemize}
+Equating LHS and RHS and bringing all terms to the left:
+\[
+  (x^2 - 1)\,y_{n+2} + \bigl[2(n+1) - 2n\bigr]x\,y_{n+1} + \bigl[n(n+1) - 2n(n+1)\bigr]y_n = 0,
+\]
+which simplifies directly to
+\[
+  (x^2 - 1)\,y_{n+2} + 2x\,y_{n+1} - n(n + 1)\,y_n = 0.
+\]
+\emph{(Remark: Setting $P_n(x) = \frac{1}{2^n n!}y_n$ yields Rodrigues' formula for the $n$-th Legendre polynomial, which therefore satisfies Legendre's differential equation $(1 - x^2)P_n'' - 2x P_n' + n(n+1)P_n = 0$.)}
+\finalans{$(x^2 - 1)\,y_{n+2} + 2x\,y_{n+1} - n(n + 1)\,y_n = 0$ (proved).}
+\end{examplebox}

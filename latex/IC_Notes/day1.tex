@@ -1,0 +1,345 @@
+\daybanner{1}{Techniques of Indefinite Integration}
+
+This opening lecture systematically organizes the core machinery of indefinite integration---namely, antidifferentiation, algebraic and trigonometric substitutions, Weierstrass tangent half-angle transformations, rational partial fractions, irrational algebraic reductions, and integration by parts---following the BUET \textsf{MATH 141} / A.~K.~Hazra framework.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 1 Essential Formulas: Indefinite Integration Toolkit]
+\textbf{1. Standard Elementary \& Quadratic-Surd Integrals} (arbitrary constant $+C$ suppressed in tables)
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\small
+\begin{tabularx}{\linewidth}{@{} >{$}l<{$} >{$}X<{$} >{$}l<{$} >{$}X<{$} @{}}
+\toprule
+\textnormal{\textbf{Integral}} & \textnormal{\textbf{Antiderivative}} & \textnormal{\textbf{Integral}} & \textnormal{\textbf{Antiderivative}} \\
+\midrule
+\int x^n \dd x & \dfrac{x^{n+1}}{n+1}\;\;(n\neq -1) & \int \dfrac{\dd x}{x} & \ln\abs{x} \\[6pt]
+\int e^{ax}\dd x & \dfrac{e^{ax}}{a} & \int a^x\dd x & \dfrac{a^x}{\ln a}\;\;(a>0,\,a\neq 1) \\[6pt]
+\int \sin x\dd x & -\cos x & \int \cos x\dd x & \sin x \\[4pt]
+\int \tan x\dd x & \ln\abs{\sec x} & \int \cot x\dd x & \ln\abs{\sin x} \\[4pt]
+\int \sec x\dd x & \ln\abs{\sec x+\tan x} & \int \cosec x\dd x & \ln\abs{\cosec x-\cot x} \\[4pt]
+\int \sec^2 x\dd x & \tan x & \int \cosec^2 x\dd x & -\cot x \\[4pt]
+\int \sec x\tan x\dd x & \sec x & \int \cosec x\cot x\dd x & -\cosec x \\[4pt]
+\int \sinh x\dd x & \cosh x & \int \cosh x\dd x & \sinh x \\[4pt]
+\int \dfrac{\dd x}{x^2+a^2} & \dfrac{1}{a}\tan^{-1}\!\left(\dfrac{x}{a}\right) & \int \dfrac{\dd x}{\sqrt{a^2-x^2}} & \sin^{-1}\!\left(\dfrac{x}{a}\right) \\[7pt]
+\int \dfrac{\dd x}{x^2-a^2} & \dfrac{1}{2a}\ln\abs{\dfrac{x-a}{x+a}} & \int \dfrac{\dd x}{a^2-x^2} & \dfrac{1}{2a}\ln\abs{\dfrac{a+x}{a-x}} \\[7pt]
+\int \dfrac{\dd x}{\sqrt{x^2+a^2}} & \ln\abs{x+\sqrt{x^2+a^2}} = \sinh^{-1}\!\dfrac{x}{a} & \int \dfrac{\dd x}{\sqrt{x^2-a^2}} & \ln\abs{x+\sqrt{x^2-a^2}} = \cosh^{-1}\!\dfrac{x}{a} \\[6pt]
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{2pt}
+\textbf{Standard Radical Numerators:}
+\begin{align*}
+  \int \sqrt{a^2-x^2}\dd x &= \frac{x}{2}\sqrt{a^2-x^2} + \frac{a^2}{2}\sin^{-1}\!\left(\frac{x}{a}\right) + C, \\
+  \int \sqrt{x^2\pm a^2}\dd x &= \frac{x}{2}\sqrt{x^2\pm a^2} \pm \frac{a^2}{2}\ln\abs{x+\sqrt{x^2\pm a^2}} + C.
+\end{align*}
+
+\textbf{2. Trigonometric, Hyperbolic \& Algebraic Substitutions}
+\begin{itemize}
+  \item $\sqrt{a^2-x^2} \implies x = a\sin\theta$ or $a\cos\theta$; \quad $\sqrt{x^2+a^2} \implies x = a\tan\theta$ or $a\sinh u$; \quad $\sqrt{x^2-a^2} \implies x = a\sec\theta$ or $a\cosh u$.
+  \item $\sqrt{\dfrac{a-x}{a+x}}$ or $\sqrt{\dfrac{a+x}{a-x}} \implies x = a\cos 2\theta$; \qquad $\sqrt{(x-a)(b-x)} \implies x = a\cos^2\theta + b\sin^2\theta$.
+  \item \textbf{Biquadratic Ratio} $\displaystyle\int \frac{ax^2 \pm c}{a^2 x^4 + b x^2 + c^2}\dd x$: divide numerator and denominator by $x^2$, then set $t = x \mp \dfrac{c}{ax}$ so $\dd t = \left(1 \pm \dfrac{c}{ax^2}\right)\dd x$ and $x^2 + \dfrac{c^2}{a^2x^2} = t^2 \pm \dfrac{2c}{a}$.
+\end{itemize}
+
+\textbf{3. Weierstrass Substitution ($t = \tan\tfrac{x}{2}$) \& Rational Trigonometric Forms}
+\[
+  t = \tan\frac{x}{2} \implies
+  \sin x = \frac{2t}{1+t^2}, \quad
+  \cos x = \frac{1-t^2}{1+t^2}, \quad
+  \tan x = \frac{2t}{1-t^2}, \quad
+  \dd x = \frac{2\dd t}{1+t^2}.
+\]
+\emph{Even-degree shortcut:} If the integrand is rational in $\sin^2 x$, $\cos^2 x$, and $\sin x\cos x$ (e.g., $\dfrac{\dd x}{a\sin^2 x + b\cos^2 x + c}$), divide top and bottom by $\cos^2 x$ and set $t = \tan x$, $\dd t = \sec^2 x\dd x$.
+
+\textbf{4. Linear-over-Quadratic, Linear-over-Surd \& Linear Trigonometric Decompositions}
+\begin{itemize}
+  \item For $\displaystyle\int\frac{px+q}{ax^2+bx+c}\dd x$ or $\displaystyle\int\frac{px+q}{\sqrt{ax^2+bx+c}}\dd x$: write $px+q = A\dv{}{x}(ax^2+bx+c) + B = A(2ax+b)+B$, then split into a direct $u$-substitution plus a completed-square integral.
+  \item For $\displaystyle\int\frac{p\cos x + q\sin x}{r\cos x + s\sin x}\dd x$: write $\text{Num} = A(\text{Denom}) + B\dv{}{x}(\text{Denom})$. If a constant $+k$ appears in the denominator, write $\text{Num} = A(\text{Denom}) + B(\text{Denom}') + C$, handling the $C$-term by $t = \tan(x/2)$.
+\end{itemize}
+
+\textbf{5. Partial Fractions for Proper Rational Functions $P(x)/Q(x)$ ($\deg P < \deg Q$)}
+\begin{itemize}
+  \item Distinct linear $(x-a)$: $\dfrac{A}{x-a}$ (Heaviside cover-up: $A = \left.\dfrac{P(x)}{Q'(x)}\right|_{x=a}$).
+  \item Repeated linear $(x-a)^k$: $\dfrac{A_1}{x-a} + \dfrac{A_2}{(x-a)^2} + \cdots + \dfrac{A_k}{(x-a)^k}$.
+  \item Irreducible quadratic $(ax^2+bx+c)^k$ ($b^2-4ac<0$): $\displaystyle\sum_{j=1}^k \frac{B_j x + C_j}{(ax^2+bx+c)^j}$.
+\end{itemize}
+
+\textbf{6. Irrational Algebraic Substitution Chart (A.~K.~Hazra Ch.~4)}
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\small
+\begin{tabularx}{\linewidth}{@{} >{$}l<{$} >{$}l<{$} X @{}}
+\toprule
+\textnormal{\textbf{Standard Form}} & \textnormal{\textbf{Substitution}} & \textnormal{\textbf{Resulting Form}} \\
+\midrule
+\int \dfrac{\dd x}{(px+q)\sqrt{rx+s}} & rx+s = t^2 & Rational function of $t$ (quadratic denominator) \\[6pt]
+\int \dfrac{\dd x}{(px^2+q)\sqrt{rx+s}} & rx+s = t^2 & Rational function of $t$ (partial fractions) \\[6pt]
+\int \dfrac{\dd x}{(px+q)\sqrt{ax^2+bx+c}} & px+q = \dfrac{1}{t} & $\pm\displaystyle\int \dfrac{\dd t}{\sqrt{\alpha t^2+\beta t+\gamma}}$ (completed square) \\[6pt]
+\int \dfrac{\dd x}{(px^2+q)\sqrt{rx^2+s}} & x = \dfrac{1}{t},\;\text{then } u = \sqrt{r+st^2} & $\pm\displaystyle\int \dfrac{\dd u}{\alpha u^2 + \beta}$ ($\tan^{-1}$ or $\ln$ form) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{7. Integration by Parts, Special Exponential Identity \& Cyclic Integrals} (choose $u$ by \textbf{LIATE}: Log, Inverse trig, Algebraic, Trig, Exponential)
+\begin{align*}
+  \int u\dd v &= uv - \int v\dd u, \\
+  \int e^x\bigl[f(x)+f'(x)\bigr]\dd x &= e^x f(x) + C, \qquad
+  \int e^{ax}\bigl[af(x)+f'(x)\bigr]\dd x = e^{ax} f(x) + C, \\
+  \int e^{ax}\sin(bx)\dd x &= \frac{e^{ax}}{a^2+b^2}\bigl(a\sin bx - b\cos bx\bigr) + C, \\
+  \int e^{ax}\cos(bx)\dd x &= \frac{e^{ax}}{a^2+b^2}\bigl(a\cos bx + b\sin bx\bigr) + C.
+\end{align*}
+\end{formulabox}
+
+\subsection{Antiderivatives and the Method of Substitution}
+
+A differentiable function $F$ on an interval $I$ is an \textbf{antiderivative} (or \textbf{indefinite integral}) of $f$ if $F'(x) = f(x)$ for all $x \in I$. By the Mean Value Theorem, any two antiderivatives on an interval differ by a constant, so the general family is written $\int f(x)\dd x = F(x) + C$.
+
+The \textbf{change-of-variable (substitution) rule} reverses the chain rule: if $x = \phi(t)$ is continuously differentiable and $F'=f$, then
+\[
+  \int f(x)\dd x = \int f\bigl(\phi(t)\bigr)\,\phi'(t)\dd t.
+\]
+In practice, substitution operates in two directions:
+\begin{enumerate}
+  \item \textbf{Forward ($u = g(x)$):} Recognize a composite structure $f(g(x))g'(x)\dd x$. For instance,
+  \[
+    \int \frac{f'(x)}{f(x)}\dd x = \ln\abs{f(x)} + C, \qquad
+    \int \frac{f'(x)}{\sqrt{f(x)}}\dd x = 2\sqrt{f(x)} + C.
+  \]
+  \item \textbf{Inverse ($x = \phi(\theta)$):} Eliminate radicals or biquadratic structures by exploiting identities such as $1-\sin^2\theta = \cos^2\theta$, $1+\tan^2\theta = \sec^2\theta$, and $\sec^2\theta-1 = \tan^2\theta$.
+\end{enumerate}
+
+\subsubsection{Linear-over-Quadratic and Linear-over-Surd Decomposition}
+Consider integrals of the form
+\[
+  I_1 = \int \frac{px+q}{ax^2+bx+c}\dd x, \qquad
+  I_2 = \int \frac{px+q}{\sqrt{ax^2+bx+c}}\dd x \qquad (a \neq 0).
+\]
+Because $\dv{}{x}(ax^2+bx+c) = 2ax+b$, we express the linear numerator uniquely as
+\[
+  px+q = A(2ax+b) + B, \qquad \text{where } A = \frac{p}{2a}, \quad B = q - \frac{pb}{2a}.
+\]
+Splitting the integrand yields
+\begin{align*}
+  I_1 &= A\ln\abs{ax^2+bx+c} + B\int \frac{\dd x}{a\!\left[\left(x+\frac{b}{2a}\right)^2 + \frac{4ac-b^2}{4a^2}\right]}, \\
+  I_2 &= 2A\sqrt{ax^2+bx+c} + B\int \frac{\dd x}{\sqrt{ax^2+bx+c}}.
+\end{align*}
+Completing the square on the $B$-term reduces it directly to one of the standard $\tan^{-1}$, $\sin^{-1}$, or logarithmic forms in the Formula Reference.
+
+\subsection{Trigonometric Rational Integrals and Weierstrass Substitution}
+
+Any rational function $R(\sin x, \cos x)$ can be converted into a rational function of an algebraic variable $t$ via the \textbf{Weierstrass universal substitution} $t = \tan(x/2)$ (valid on intervals avoiding odd multiples of $\pi$):
+\[
+  \sin x = \frac{2\tan(x/2)}{1+\tan^2(x/2)} = \frac{2t}{1+t^2}, \qquad
+  \cos x = \frac{1-\tan^2(x/2)}{1+\tan^2(x/2)} = \frac{1-t^2}{1+t^2}, \qquad
+  \dd x = \frac{2\dd t}{1+t^2}.
+\]
+In particular, $\int \frac{\dd x}{a + b\cos x}$, $\int \frac{\dd x}{a + b\sin x}$, and $\int \frac{\dd x}{a + b\cos x + c\sin x}$ reduce immediately to $\int \frac{2\dd t}{\alpha t^2 + \beta t + \gamma}$.
+
+\subsubsection{Two Faster Alternatives Before Using $t = \tan(x/2)$}
+\begin{enumerate}
+  \item \textbf{Linear Trigonometric Ratios:} For $\displaystyle\int \frac{p\cos x + q\sin x}{r\cos x + s\sin x}\dd x$, set
+  \[
+    p\cos x + q\sin x = A(r\cos x + s\sin x) + B(-r\sin x + s\cos x).
+  \]
+  Equating coefficients of $\cos x$ and $\sin x$ yields a $2\times 2$ linear system with determinant $-(r^2+s^2) \neq 0$, giving the immediate answer $Ax + B\ln\abs{r\cos x + s\sin x} + C$.
+  \item \textbf{Even-Degree Forms:} When the integrand is invariant under $x \mapsto x+\pi$ (e.g., $\bigl(a\sin^2 x + b\cos^2 x + c\sin x\cos x\bigr)^{-1}$), dividing numerator and denominator by $\cos^2 x$ produces a quadratic in $t = \tan x$ with $\dd t = \sec^2 x\dd x$, avoiding the higher degree induced by $t=\tan(x/2)$.
+\end{enumerate}
+
+\subsection{Partial Fractions and Irrational Algebraic Reductions}
+
+\subsubsection{Rational Functions via Partial Fractions}
+Given a rational function $P(x)/Q(x)$:
+\begin{enumerate}
+  \item \textbf{Divide first if improper:} Whenever $\deg P \ge \deg Q$, perform polynomial long division so $P(x)/Q(x) = S(x) + R(x)/Q(x)$ with $\deg R < \deg Q$.
+  \item \textbf{Factor $Q(x)$ over $\R$} into powers of linear factors $(x-a)^k$ and irreducible quadratic factors $(ax^2+bx+c)^m$.
+  \item \textbf{Determine coefficients efficiently:} For any \emph{simple} linear root $a$ of $Q(x) = (x-a)Q_1(x)$, Heaviside's cover-up / derivative shortcut gives
+  \[
+    A = \frac{P(a)}{Q_1(a)} = \frac{P(a)}{Q'(a)}.
+  \]
+  For repeated or quadratic factors, clear denominators and combine strategic evaluations with matching coefficients of highest/lowest powers.
+\end{enumerate}
+
+\subsubsection{Irrational Algebraic Forms}
+When a linear or pure-quadratic factor multiplies a radical in the denominator, the four standard BUET/Hazra substitutions rationalize the integrand:
+\begin{itemize}
+  \item \textbf{Linear radical $\sqrt{rx+s}$:} Setting $t^2 = rx+s$ eliminates the radical completely since $x = (t^2-s)/r$ and $\dd x = (2t/r)\dd t$.
+  \item \textbf{Linear factor outside quadratic radical $\frac{1}{(px+q)\sqrt{ax^2+bx+c}}$:} Setting $px+q = 1/t$ sends the linear factor into the numerator as $-1/(pt^2)$ while pulling $1/t$ out of the radical, leaving $\pm\int \frac{\dd t}{\sqrt{\alpha t^2+\beta t+\gamma}}$.
+  \item \textbf{Pure quadratic factors $\frac{1}{(px^2+q)\sqrt{rx^2+s}}$:} Setting $x = 1/t$ (on $x>0$) yields $\int \frac{-t\dd t}{(p+qt^2)\sqrt{r+st^2}}$, where the factor $t\dd t$ in the numerator immediately triggers $u = \sqrt{r+st^2}$ ($u\dd u = st\dd t$).
+\end{itemize}
+
+\subsection{Integration by Parts and Exponential-Trigonometric Identities}
+
+Integrating the product rule $\dv{}{x}(uv) = u\dv{v}{x} + v\dv{u}{x}$ yields
+\[
+  \int u\dd v = uv - \int v\dd u.
+\]
+To select $u$ so that $\int v\dd u$ is simpler than the original integral, follow the \textbf{LIATE} hierarchy (Logarithmic $>$ Inverse trig $>$ Algebraic $>$ Trigonometric $>$ Exponential). When integrating a standalone inverse trig or logarithmic function (e.g., $\int \tan^{-1} x\dd x$ or $\int \ln x\dd x$), choose $\dd v = 1\dd x$.
+
+\begin{theorembox}[Special Exponential Cancellation Formula]
+If $f$ is differentiable on an interval $I$ and $a \neq 0$, then
+\[
+  \int e^{ax}\bigl[a f(x) + f'(x)\bigr]\dd x = e^{ax} f(x) + C.
+\]
+In particular, for $a=1$, $\displaystyle\int e^x\bigl[f(x) + f'(x)\bigr]\dd x = e^x f(x) + C$.
+\end{theorembox}
+
+\begin{proof}
+Split the integral into two parts and apply integration by parts to the first term with $u = f(x)$ and $\dd v = a e^{ax}\dd x$ (so $\dd u = f'(x)\dd x$ and $v = e^{ax}$):
+\[
+  \int e^{ax}\bigl[af(x)+f'(x)\bigr]\dd x
+  = \underbrace{\left(e^{ax}f(x) - \int e^{ax}f'(x)\dd x\right)}_{\int f(x)\,(a e^{ax}\dd x)} + \int e^{ax}f'(x)\dd x
+  = e^{ax}f(x) + C. \qedhere
+\]
+\end{proof}
+
+\begin{theorembox}[Cyclic Exponential--Trigonometric Integrals]
+For real constants $a, b$ not both zero,
+\begin{align*}
+  \int e^{ax}\sin(bx)\dd x &= \frac{e^{ax}(a\sin bx - b\cos bx)}{a^2+b^2} + C, \\
+  \int e^{ax}\cos(bx)\dd x &= \frac{e^{ax}(a\cos bx + b\sin bx)}{a^2+b^2} + C.
+\end{align*}
+\end{theorembox}
+
+\begin{proof}
+Let $I = \int e^{ax}\sin(bx)\dd x$. Integrating by parts twice with $u = \sin(bx)$ (then $u = \cos(bx)$) and $\dd v = e^{ax}\dd x$:
+\begin{align*}
+  I &= \frac{e^{ax}}{a}\sin(bx) - \frac{b}{a}\int e^{ax}\cos(bx)\dd x \\
+    &= \frac{e^{ax}}{a}\sin(bx) - \frac{b}{a}\left[\frac{e^{ax}}{a}\cos(bx) + \frac{b}{a}\int e^{ax}\sin(bx)\dd x\right] \\
+    &= \frac{e^{ax}}{a^2}\bigl(a\sin bx - b\cos bx\bigr) - \frac{b^2}{a^2}I.
+\end{align*}
+Collecting the $I$-terms gives $\left(1 + \frac{b^2}{a^2}\right)I = \frac{e^{ax}(a\sin bx - b\cos bx)}{a^2}$, and multiplying by $\frac{a^2}{a^2+b^2}$ produces the first formula (which also holds for $a=0$ by direct integration). The cosine formula follows identically.
+\end{proof}
+
+\begin{remarkbox}[Common Exam Pitfalls in Indefinite Integration]
+(1) Never apply partial fractions before checking $\deg P < \deg Q$. (2) In cyclic integration by parts, choose the \emph{same} class of function as $u$ in both steps; reversing the choice simply returns $I = I$. (3) Always restore the original variable $x$ and include $+C$ at the end of every indefinite integral.
+\end{remarkbox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 1.1: Linear over Square Root of a Quadratic]
+Evaluate $\displaystyle I = \int \frac{3x+5}{\sqrt{x^2+4x+13}}\dd x$.
+\solhead
+Write the numerator in terms of $\dv{}{x}(x^2+4x+13) = 2x+4$:
+\[
+  3x+5 = A(2x+4) + B.
+\]
+Matching coefficients gives $2A = 3 \implies A = \frac{3}{2}$, and $4A + B = 5 \implies B = 5 - 6 = -1$. Split the integral:
+\[
+  I = \frac{3}{2}\int \frac{2x+4}{\sqrt{x^2+4x+13}}\dd x - \int \frac{\dd x}{\sqrt{x^2+4x+13}}.
+\]
+For the first integral, set $u = x^2+4x+13$, $\dd u = (2x+4)\dd x$:
+\[
+  \frac{3}{2}\int u^{-1/2}\dd u = \frac{3}{2}\cdot 2\sqrt{u} = 3\sqrt{x^2+4x+13}.
+\]
+For the second integral, complete the square: $x^2+4x+13 = (x+2)^2 + 3^2$. Using $\int \frac{\dd w}{\sqrt{w^2+a^2}} = \ln\abs{w+\sqrt{w^2+a^2}}$ with $w = x+2$ and $a=3$:
+\[
+  \int \frac{\dd x}{\sqrt{(x+2)^2+3^2}} = \ln\abs{(x+2)+\sqrt{x^2+4x+13}}.
+\]
+Combining both pieces yields the complete antiderivative.
+\finalans{$3\sqrt{x^2+4x+13} - \ln\abs{x+2+\sqrt{x^2+4x+13}} + C$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.2: Weierstrass Substitution $t = \tan(x/2)$]
+Evaluate $\displaystyle I = \int \frac{\dd x}{5 + 4\cos x}$.
+\solhead
+Substitute $t = \tan(x/2)$, so $\cos x = \dfrac{1-t^2}{1+t^2}$ and $\dd x = \dfrac{2\dd t}{1+t^2}$:
+\begin{align*}
+  I &= \int \frac{\dfrac{2\dd t}{1+t^2}}{5 + 4\left(\dfrac{1-t^2}{1+t^2}\right)}
+     = \int \frac{2\dd t}{5(1+t^2) + 4(1-t^2)}
+     = \int \frac{2\dd t}{9 + t^2}.
+\end{align*}
+Applying $\int \frac{\dd t}{a^2+t^2} = \frac{1}{a}\tan^{-1}(t/a)$ with $a=3$:
+\[
+  I = 2\cdot\frac{1}{3}\tan^{-1}\!\left(\frac{t}{3}\right) + C = \frac{2}{3}\tan^{-1}\!\left(\frac{1}{3}\tan\frac{x}{2}\right) + C.
+\]
+\finalans{$\dfrac{2}{3}\tan^{-1}\!\left(\dfrac{1}{3}\tan\dfrac{x}{2}\right) + C$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.3: Linear Trigonometric Combination]
+Evaluate $\displaystyle I = \int \frac{3\cos x + 2\sin x}{2\cos x + 3\sin x}\dd x$.
+\solhead
+Write the numerator as a linear combination of the denominator and its derivative:
+\begin{align*}
+  3\cos x + 2\sin x &= A(2\cos x + 3\sin x) + B\dv{}{x}(2\cos x + 3\sin x) \\
+                    &= A(2\cos x + 3\sin x) + B(-2\sin x + 3\cos x).
+\end{align*}
+Equating coefficients of $\cos x$ and $\sin x$:
+\[
+  2A + 3B = 3, \qquad 3A - 2B = 2.
+\]
+Multiplying the first equation by $2$, the second by $3$, and adding gives $13A = 12 \implies A = \frac{12}{13}$. Substituting back gives $3B = 3 - \frac{24}{13} = \frac{15}{13} \implies B = \frac{5}{13}$. Therefore,
+\begin{align*}
+  I &= \int \left[\frac{12}{13} + \frac{5}{13}\cdot\frac{-2\sin x + 3\cos x}{2\cos x + 3\sin x}\right]\dd x \\
+    &= \frac{12}{13}x + \frac{5}{13}\ln\abs{2\cos x + 3\sin x} + C.
+\end{align*}
+\finalans{$\dfrac{12}{13}x + \dfrac{5}{13}\ln\abs{2\cos x + 3\sin x} + C$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.4: Irrational Algebraic Integral $\displaystyle\int \frac{\dd x}{(x^2+a^2)\sqrt{x^2+b^2}}$]
+Evaluate $\displaystyle I = \int \frac{\dd x}{(x^2+a^2)\sqrt{x^2+b^2}}$ for constants $b > a > 0$ (and state the result when $a > b > 0$).
+\solhead
+First assume $x > 0$ and apply the standard reciprocal substitution $x = \dfrac{1}{t}$, $\dd x = -\dfrac{\dd t}{t^2}$:
+\[
+  I = \int \frac{-\dd t/t^2}{\left(\frac{1}{t^2}+a^2\right)\sqrt{\frac{1}{t^2}+b^2}}
+    = \int \frac{-t\dd t}{(1+a^2 t^2)\sqrt{1+b^2 t^2}}.
+\]
+Now set $u = \sqrt{1+b^2 t^2} > 0$, so $u^2 = 1 + b^2 t^2$, $t^2 = \dfrac{u^2-1}{b^2}$, and $t\dd t = \dfrac{u\dd u}{b^2}$. Substituting:
+\[
+  1 + a^2 t^2 = 1 + \frac{a^2}{b^2}(u^2-1) = \frac{a^2 u^2 + (b^2-a^2)}{b^2}.
+\]
+Hence the factors $u$ and $b^2$ cancel cleanly:
+\[
+  I = \int \frac{-u\dd u / b^2}{\dfrac{a^2 u^2 + (b^2-a^2)}{b^2}\cdot u}
+    = -\int \frac{\dd u}{a^2 u^2 + (b^2-a^2)}.
+\]
+\textbf{Case 1 ($b > a > 0$):} Write $k = \sqrt{b^2-a^2} > 0$. Then
+\[
+  I = -\frac{1}{a^2}\int \frac{\dd u}{u^2 + (k/a)^2}
+    = -\frac{1}{a k}\tan^{-1}\!\left(\frac{au}{k}\right) + C_1
+    = -\frac{1}{a\sqrt{b^2-a^2}}\tan^{-1}\!\left(\frac{a\sqrt{x^2+b^2}}{x\sqrt{b^2-a^2}}\right) + C_1.
+\]
+Using $\tan^{-1}(1/w) = \frac{\pi}{2} - \tan^{-1}(w)$ for $w > 0$ and absorbing the constant $-\frac{\pi}{2a\sqrt{b^2-a^2}}$ into $C$, we obtain a form that is smooth for \emph{all} $x \in \R$:
+\[
+  I = \frac{1}{a\sqrt{b^2-a^2}}\tan^{-1}\!\left(\frac{x\sqrt{b^2-a^2}}{a\sqrt{x^2+b^2}}\right) + C.
+\]
+\textbf{Case 2 ($a > b > 0$):} Write $m = \sqrt{a^2-b^2} > 0$. Then $I = -\int \frac{\dd u}{a^2 u^2 - m^2} = \frac{1}{2am}\ln\abs{\frac{au+m}{au-m}} + C$:
+\[
+  I = \frac{1}{2a\sqrt{a^2-b^2}}\ln\abs{\frac{a\sqrt{x^2+b^2} + x\sqrt{a^2-b^2}}{a\sqrt{x^2+b^2} - x\sqrt{a^2-b^2}}} + C.
+\]
+\finalans{$\begin{aligned}
+&\text{For } b>a>0:\quad \frac{1}{a\sqrt{b^2-a^2}}\tan^{-1}\!\left(\frac{x\sqrt{b^2-a^2}}{a\sqrt{x^2+b^2}}\right)+C; \\
+&\text{for } a>b>0:\quad \frac{1}{2a\sqrt{a^2-b^2}}\ln\abs{\frac{a\sqrt{x^2+b^2}+x\sqrt{a^2-b^2}}{a\sqrt{x^2+b^2}-x\sqrt{a^2-b^2}}}+C.
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.5: Cyclic Integration by Parts and the {$e^x[f(x)+f'(x)]$} Pattern]
+Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int e^{2x}\sin(3x)\dd x$, \qquad
+  \item $\displaystyle I_2 = \int e^x\left(\frac{1+\sin x}{1+\cos x}\right)\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Integrate by parts twice, choosing the trigonometric factor as $u$ both times:
+\begin{align*}
+  I_1 &= \sin(3x)\cdot\frac{e^{2x}}{2} - \int \frac{e^{2x}}{2}\cdot 3\cos(3x)\dd x \\
+      &= \frac{1}{2}e^{2x}\sin(3x) - \frac{3}{2}\left[\cos(3x)\cdot\frac{e^{2x}}{2} - \int \frac{e^{2x}}{2}\bigl(-3\sin(3x)\bigr)\dd x\right] \\
+      &= \frac{1}{2}e^{2x}\sin(3x) - \frac{3}{4}e^{2x}\cos(3x) - \frac{9}{4}I_1.
+\end{align*}
+Moving $-\frac{9}{4}I_1$ to the left gives $\frac{13}{4}I_1 = \frac{e^{2x}}{4}\bigl(2\sin 3x - 3\cos 3x\bigr)$, hence
+\[
+  I_1 = \frac{e^{2x}}{13}\bigl(2\sin 3x - 3\cos 3x\bigr) + C.
+\]
+
+\textbf{(b)} Rewrite the trigonometric quotient using half-angle identities $\sin x = 2\sin\frac{x}{2}\cos\frac{x}{2}$ and $1+\cos x = 2\cos^2\frac{x}{2}$:
+\[
+  \frac{1+\sin x}{1+\cos x}
+  = \frac{1 + 2\sin(x/2)\cos(x/2)}{2\cos^2(x/2)}
+  = \frac{1}{2}\sec^2\!\left(\frac{x}{2}\right) + \tan\!\left(\frac{x}{2}\right).
+\]
+Let $f(x) = \tan(x/2)$, so $f'(x) = \frac{1}{2}\sec^2(x/2)$. By the special exponential identity $\int e^x[f(x)+f'(x)]\dd x = e^x f(x)+C$,
+\[
+  I_2 = \int e^x\left[\tan\!\left(\frac{x}{2}\right) + \frac{1}{2}\sec^2\!\left(\frac{x}{2}\right)\right]\dd x
+      = e^x\tan\!\left(\frac{x}{2}\right) + C.
+\]
+\finalans{(a) $\dfrac{e^{2x}}{13}(2\sin 3x - 3\cos 3x) + C$, \qquad (b) $e^x\tan\!\left(\dfrac{x}{2}\right) + C$.}
+\end{examplebox}

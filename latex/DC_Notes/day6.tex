@@ -1,0 +1,367 @@
+\daybanner{6}{Tangents, Normals, Subtangent, Subnormal \& Pedal Equations}
+
+This module treats the local linear geometry of plane curves in Cartesian, parametric, and polar coordinates, culminating in polar arc-length differentials and pedal ($p$--$r$) equations that bridge directly to curvature in Day~7.
+
+\begin{formulabox}[Day 6 Formula Reference — Tangents, Normals \& Pedal Equations]
+Let $(x, y)$ denote the point of tangency and $(X, Y)$ running coordinates on the tangent or normal line.
+\begin{itemize}
+  \item \textbf{Cartesian Tangent \& Normal Equations:}
+  \begin{itemize}
+    \item \emph{Explicit} $y = f(x)$ (with $y_1 = \dv{y}{x}$):
+    \[
+      \text{Tangent: } Y - y = y_1(X - x), \qquad
+      \text{Normal: } (X - x) + y_1(Y - y) = 0.
+    \]
+    \item \emph{Implicit} $f(x, y) = 0$:
+    \[
+      \text{Tangent: } (X - x)f_x + (Y - y)f_y = 0, \qquad
+      \text{Normal: } \frac{X - x}{f_x} = \frac{Y - y}{f_y}.
+    \]
+    \item \emph{Parametric} $x = \varphi(t),\; y = \psi(t)$ (with $y_1 = \frac{y'(t)}{x'(t)}$):
+    \[
+      \text{Tangent: } y'(t)(X - x) - x'(t)(Y - y) = 0, \qquad
+      \text{Normal: } x'(t)(X - x) + y'(t)(Y - y) = 0.
+    \]
+  \end{itemize}
+  \item \textbf{Angle of Intersection \& Orthogonality:}
+  \begin{align*}
+    \text{Cartesian: } &\tan\theta = \abs{\frac{m_1 - m_2}{1 + m_1 m_2}}, & &\text{orthogonal iff } m_1 m_2 = -1; \\
+    \text{Polar: } &\tan\theta = \abs{\frac{\tan\phi_1 - \tan\phi_2}{1 + \tan\phi_1\tan\phi_2}}, & &\text{orthogonal iff } \tan\phi_1\tan\phi_2 = -1.
+  \end{align*}
+  \item \textbf{Cartesian Subtangent, Subnormal \& Lengths} (magnitudes; omit $|\cdot|$ for signed values):
+  \begin{align*}
+    \text{Subtangent} &= \abs{\frac{y}{y_1}}, &
+    \text{Subnormal} &= \abs{y\,y_1}, \\
+    \text{Length of Tangent} &= \abs{\frac{y}{y_1}\sqrt{1 + y_1^2}}, &
+    \text{Length of Normal} &= \abs{y\sqrt{1 + y_1^2}}.
+  \end{align*}
+  \item \textbf{Polar Angle $\phi$ \& Arc-Length Differential $\dd s$} (for $r = f(\theta)$):
+  \[
+    \tan\phi = r\dv{\theta}{r} = \frac{r}{r'}, \qquad
+    \cot\phi = \frac{1}{r}\dv{r}{\theta}, \qquad
+    \psi = \theta + \phi,
+  \]
+  \[
+    \dd s^2 = \dd r^2 + r^2\dd\theta^2, \qquad
+    \dv{s}{\theta} = \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}, \qquad
+    \sin\phi = r\dv{\theta}{s}, \qquad
+    \cos\phi = \dv{r}{s}.
+  \]
+  \item \textbf{Polar Subtangent, Subnormal \& Lengths:}
+  \begin{align*}
+    \text{Polar Subtangent } OT &= \abs{r^2\dv{\theta}{r}}, &
+    \text{Polar Subnormal } ON &= \abs{\dv{r}{\theta}}, \\
+    \text{Polar Tangent } PT &= r\sqrt{1 + r^2\left(\dv{\theta}{r}\right)^2}, &
+    \text{Polar Normal } PN &= \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}.
+  \end{align*}
+  \item \textbf{Pedal ($p$--$r$) Equations} ($p$ = perpendicular distance from origin/pole to tangent, $r^2 = x^2 + y^2$):
+  \[
+    \text{Cartesian explicit: } p = \frac{\abs{y - x y_1}}{\sqrt{1 + y_1^2}}, \qquad
+    \text{Cartesian implicit: } p = \frac{\abs{x f_x + y f_y}}{\sqrt{f_x^2 + f_y^2}},
+  \]
+  \[
+    \text{Polar: } p = r\sin\phi \iff \frac{1}{p^2} = \frac{1}{r^2} + \frac{1}{r^4}\left(\dv{r}{\theta}\right)^2 = u^2 + \left(\dv{u}{\theta}\right)^2 \quad \left(u = \frac{1}{r}\right).
+  \]
+\end{itemize}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Geometric Derivation of Cartesian Lengths}
+
+Let the tangent and normal at $P(x, y)$ on $y = f(x)$ meet the $x$-axis at $T$ and $N$, respectively, and let $M(x, 0)$ be the foot of the ordinate from $P$. Denoting by $\psi$ the inclination of the tangent ($\tan\psi = y_1$) and noting that $\angle TPN = 90^\circ$, we have $\angle PTM = \psi$ and $\angle MPN = \psi$.
+
+\begin{itemize}
+  \item In right triangle $\triangle PMT$:
+  \[
+    \tan\psi = \frac{PM}{TM} = \frac{y}{TM} \implies \text{Subtangent } TM = \frac{y}{y_1},
+  \]
+  \[
+    PT = \sqrt{TM^2 + PM^2} = \sqrt{\frac{y^2}{y_1^2} + y^2} = \abs{\frac{y}{y_1}}\sqrt{1 + y_1^2}.
+  \]
+  \item In right triangle $\triangle PMN$:
+  \[
+    \tan\psi = \frac{MN}{PM} = \frac{MN}{y} \implies \text{Subnormal } MN = y\,y_1,
+  \]
+  \[
+    PN = \sqrt{PM^2 + MN^2} = \sqrt{y^2 + y^2 y_1^2} = \abs{y}\sqrt{1 + y_1^2}.
+  \]
+\end{itemize}
+For positive geometric lengths, absolute values are taken. Note the clean identity $\text{Subtangent} \times \text{Subnormal} = y^2$.
+
+%----------------------------------------------------------------------
+\subsection{Polar Angle \texorpdfstring{$\phi$}{phi}, Arc-Length Differential, and Polar Pedal Equation}
+
+\begin{theorembox}[Theorem 6.1 — Angle Between Radius Vector and Tangent, and Polar $\dd s$]
+For a smooth polar curve $r = f(\theta)$, let $\phi$ be the angle measured counterclockwise from the extended radius vector $OP$ to the tangent at $P(r, \theta)$. Then
+\[
+  \tan\phi = r\dv{\theta}{r} = \frac{r}{\dd r/\dd\theta}, \qquad
+  \left(\dv{s}{\theta}\right)^2 = r^2 + \left(\dv{r}{\theta}\right)^2, \qquad
+  \dd s^2 = \dd r^2 + r^2\dd\theta^2.
+\]
+\end{theorembox}
+
+\begin{proof}
+Consider $P(r, \theta)$ and a neighboring point $Q(r + \Delta r, \theta + \Delta\theta)$ on the curve, with arc length $\Delta s = \widehat{PQ}$. Drop the perpendicular $PM$ from $P$ onto the ray $OQ$. In right triangle $\triangle OMP$:
+\[
+  OM = r\cos\Delta\theta, \qquad PM = r\sin\Delta\theta,
+\]
+and therefore
+\[
+  MQ = OQ - OM = (r + \Delta r) - r\cos\Delta\theta = \Delta r + r(1 - \cos\Delta\theta) = \Delta r + 2r\sin^2\frac{\Delta\theta}{2}.
+\]
+In right triangle $\triangle PMQ$,
+\[
+  \tan\angle PQM = \frac{PM}{MQ} = \frac{r\sin\Delta\theta}{\Delta r + 2r\sin^2(\Delta\theta/2)}
+  = \frac{r\,\dfrac{\sin\Delta\theta}{\Delta\theta}}{\dfrac{\Delta r}{\Delta\theta} + r\,\dfrac{\sin(\Delta\theta/2)}{\Delta\theta/2}\sin\dfrac{\Delta\theta}{2}}.
+\]
+As $Q \to P$ ($\Delta\theta \to 0$), the secant $QP$ approaches the tangent at $P$, so $\angle PQM \to \phi$, $\frac{\sin\Delta\theta}{\Delta\theta} \to 1$, and $\sin(\Delta\theta/2) \to 0$. Passing to the limit gives
+\[
+  \tan\phi = \frac{r}{\dd r/\dd\theta} = r\dv{\theta}{r}.
+\]
+For the arc-length differential, Pythagoras in $\triangle PMQ$ gives $PQ^2 = PM^2 + MQ^2$. Using $\lim_{Q\to P}\frac{\Delta s}{PQ} = 1$:
+\begin{align*}
+  \left(\dv{s}{\theta}\right)^2 &= \lim_{\Delta\theta \to 0}\left(\frac{\Delta s}{PQ}\right)^2 \frac{PM^2 + MQ^2}{(\Delta\theta)^2} \\
+  &= \lim_{\Delta\theta \to 0}\left[\left(r\frac{\sin\Delta\theta}{\Delta\theta}\right)^2 + \left(\frac{\Delta r}{\Delta\theta} + r\frac{\sin(\Delta\theta/2)}{\Delta\theta/2}\sin\frac{\Delta\theta}{2}\right)^2\right]
+  = r^2 + \left(\dv{r}{\theta}\right)^2.
+\end{align*}
+Equivalently, $\dd s^2 = \dd r^2 + r^2\dd\theta^2$, and passing to the limits of $\frac{PM}{PQ}$ and $\frac{MQ}{PQ}$ immediately yields
+\[
+  \sin\phi = r\dv{\theta}{s}, \qquad \cos\phi = \dv{r}{s}. \qedhere
+\]
+\end{proof}
+
+\subsubsection{Polar Subtangent, Polar Subnormal, and Polar Pedal Formula}
+Draw the line through the pole $O$ perpendicular to the radius vector $OP$, intersecting the tangent at $T$ and the normal at $N$.
+\begin{itemize}
+  \item In right triangle $\triangle OPT$ ($\angle POT = 90^\circ$, $\angle OPT = \phi$):
+  \[
+    OT = OP\tan\phi = r\cdot r\dv{\theta}{r} = r^2\dv{\theta}{r}, \qquad
+    PT = OP\sec\phi = r\sqrt{1 + r^2\left(\dv{\theta}{r}\right)^2}.
+  \]
+  \item In right triangle $\triangle OPN$ ($\angle PON = 90^\circ$, $\angle OPN = \frac{\pi}{2}-\phi$):
+  \[
+    ON = OP\cot\phi = r\cdot \frac{1}{r}\dv{r}{\theta} = \dv{r}{\theta}, \qquad
+    PN = OP\cosec\phi = \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}.
+  \]
+\end{itemize}
+
+Now drop the perpendicular $OZ$ of length $p$ from the pole $O$ onto the tangent line at $P$ (Figure~\ref{fig:day6-polar-pedal}). In right triangle $\triangle OZP$, $\angle OPZ = \phi$, so
+\[
+  p = r\sin\phi.
+\]
+Taking reciprocals, squaring, and substituting $\cot\phi = \frac{1}{r}\dv{r}{\theta}$ yields the \textbf{polar pedal identity}:
+\[
+  \frac{1}{p^2} = \frac{1}{r^2}\cosec^2\phi = \frac{1}{r^2}\bigl(1 + \cot^2\phi\bigr) = \frac{1}{r^2} + \frac{1}{r^4}\left(\dv{r}{\theta}\right)^2.
+\]
+Setting $u = \frac{1}{r}$ gives $\dv{u}{\theta} = -\frac{1}{r^2}\dv{r}{\theta}$, compressing the formula to $\dfrac{1}{p^2} = u^2 + \left(\dv{u}{\theta}\right)^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Initial line (polar axis)
+  \draw[->, thick, iamSlate] (-0.3, 0) -- (6.3, 0) node[right, font=\small] {$X$ (Initial line)};
+  % Curve passing smoothly through P(3.111, 3.111) with tangent at 110 deg
+  \draw[very thick, iamNavy]
+    (0.75, 4.42) .. controls (1.9, 4.65) and (2.77, 4.05) .. (3.111, 3.111)
+                 .. controls (3.453, 2.171) and (3.55, 1.15) .. (2.90, 0.45);
+  \node[iamNavy, font=\small\sffamily\bfseries, above left] at (1.55, 4.55) {$r = f(\theta)$};
+
+  % Radius vector OP and its extension
+  \draw[thick, iamTeal] (0, 0) -- (3.111, 3.111);
+  \draw[thick, dashed, iamTeal] (3.111, 3.111) -- (4.35, 4.35);
+  \node[iamTeal, font=\small, above left] at (1.58, 1.62) {$r$};
+
+  % Tangent line at P: from A(4.243,0) through Z(3.747,1.364) and P(3.111,3.111) to (2.598,4.521)
+  \draw[thick, iamCrimson] (4.42, -0.49) -- (2.53, 4.71);
+  \node[iamCrimson, font=\small\sffamily, right] at (2.68, 4.68) {Tangent at $P$};
+
+  % Perpendicular OZ from pole O to tangent
+  \draw[thick, iamSlate] (0, 0) -- (3.747, 1.364);
+  \node[iamSlate, font=\small, below right] at (1.85, 0.65) {$p = r\sin\phi$};
+
+  % Right-angle mark at Z(3.747, 1.364)
+  \draw[iamSlate, line width=0.65pt] (3.521, 1.282) -- (3.439, 1.508) -- (3.665, 1.590);
+
+  % Angle arcs: theta at O, psi at A, phi at P (exterior & interior)
+  \draw[iamNavy] (1.05, 0) arc (0:45:1.05);
+  \node[iamNavy, font=\small] at (1.28, 0.50) {$\theta$};
+
+  \draw[iamCrimson] (4.94, 0) arc (0:110:0.70);
+  \node[iamCrimson, font=\small] at (4.86, 0.72) {$\psi = \theta + \phi$};
+
+  \draw[iamTeal] (3.641, 3.641) arc (45:110:0.75);
+  \node[iamTeal, font=\small] at (3.34, 4.08) {$\phi$};
+
+  \draw[iamTeal, densely dotted] (2.651, 2.651) arc (225:290:0.65);
+  \node[iamTeal, font=\scriptsize] at (2.94, 2.24) {$\phi$};
+
+  % Key points
+  \fill[iamNavy] (0, 0) circle (2.2pt) node[below left, font=\small] {$O$ (Pole)};
+  \fill[iamNavy] (3.111, 3.111) circle (2.4pt) node[left, font=\small, xshift=-3pt] {$P(r, \theta)$};
+  \fill[iamSlate] (3.747, 1.364) circle (2.1pt) node[right, font=\small, xshift=2pt] {$Z$};
+  \fill[iamCrimson] (4.243, 0) circle (2.0pt) node[below, font=\small, yshift=-2pt] {$A$};
+\end{tikzpicture}
+\caption{Polar geometry at $P(r,\theta)$: the radius vector $OP$ makes angle $\theta$ with the initial line, the tangent makes angle $\phi$ with the extended radius vector ($\psi = \theta + \phi$), and the perpendicular $OZ$ from the pole to the tangent has length $p = r\sin\phi$.}
+\label{fig:day6-polar-pedal}
+\end{figure}
+
+\begin{remarkbox}[Two-Step Strategy for Pedal Equations]
+A pedal equation expresses the intrinsic relation between $p$ and $r$ alone—all coordinates $(x, y)$ or $(\theta, \phi)$ must be eliminated:
+\begin{itemize}
+  \item \emph{From Cartesian form:} Write the tangent line, compute $p$ from the origin, and use $r^2 = x^2 + y^2$ together with the curve equation to eliminate $x$ and $y$.
+  \item \emph{From polar form:} Either apply $\frac{1}{p^2} = \frac{1}{r^2} + \frac{1}{r^4}(r')^2$ directly, or compute $\phi(\theta)$ from $\tan\phi = r/r'$ and eliminate $\theta$ between $r = f(\theta)$ and $p = r\sin\phi$.
+\end{itemize}
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 6.1 — Cycloid: Subtangent, Subnormal, and Lengths of Tangent \& Normal]
+For the cycloid $x = a(t + \sin t)$, $y = a(1 - \cos t)$ ($a > 0$, $t \in (0, \pi)$), find the subtangent, subnormal, length of tangent, and length of normal at an arbitrary parameter $t$.
+
+\solhead
+Differentiating with respect to $t$:
+\[
+  \dv{x}{t} = a(1 + \cos t) = 2a\cos^2\frac{t}{2}, \qquad
+  \dv{y}{t} = a\sin t = 2a\sin\frac{t}{2}\cos\frac{t}{2}.
+\]
+Hence the slope of the tangent is
+\[
+  y_1 = \dv{y}{x} = \frac{\dd y / \dd t}{\dd x / \dd t} = \frac{2a\sin(t/2)\cos(t/2)}{2a\cos^2(t/2)} = \tan\frac{t}{2}.
+\]
+Note also that $y = a(1 - \cos t) = 2a\sin^2\frac{t}{2}$ and $\sqrt{1 + y_1^2} = \sqrt{1 + \tan^2\frac{t}{2}} = \sec\frac{t}{2}$ (positive on $(0, \pi)$). Computing all four geometric quantities:
+\begin{align*}
+  \text{Subtangent} &= \frac{y}{y_1} = \frac{2a\sin^2(t/2)}{\tan(t/2)} = 2a\sin\frac{t}{2}\cos\frac{t}{2} = a\sin t, \\
+  \text{Subnormal}  &= y\,y_1 = 2a\sin^2\frac{t}{2}\tan\frac{t}{2}, \\
+  \text{Length of Tangent} &= \frac{y}{y_1}\sqrt{1 + y_1^2} = \left(2a\sin\frac{t}{2}\cos\frac{t}{2}\right)\sec\frac{t}{2} = 2a\sin\frac{t}{2}, \\
+  \text{Length of Normal}  &= y\sqrt{1 + y_1^2} = 2a\sin^2\frac{t}{2}\sec\frac{t}{2} = 2a\sin\frac{t}{2}\tan\frac{t}{2}.
+\end{align*}
+\finalans{Subt.\ $= a\sin t$; \; Subn.\ $= 2a\sin^2\!\tfrac{t}{2}\tan\!\tfrac{t}{2}$; \; Tan.\ $= 2a\sin\!\tfrac{t}{2}$; \; Norm.\ $= 2a\sin\!\tfrac{t}{2}\tan\!\tfrac{t}{2}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.2 — Implicit Tangent and Normal Independent of Exponent $n$]
+Show that for every real $n \neq 0$, the tangent and normal to the curve
+\[
+  \left(\frac{x}{a}\right)^n + \left(\frac{y}{b}\right)^n = 2 \qquad (a, b \neq 0)
+\]
+at the point $(a, b)$ are independent of $n$, and find their equations.
+
+\solhead
+Define $f(x, y) = \left(\frac{x}{a}\right)^n + \left(\frac{y}{b}\right)^n - 2 = 0$. The partial derivatives are
+\[
+  f_x = \frac{n}{a}\left(\frac{x}{a}\right)^{n-1}, \qquad
+  f_y = \frac{n}{b}\left(\frac{y}{b}\right)^{n-1}.
+\]
+Evaluating at the point $(a, b)$ gives
+\[
+  f_x(a, b) = \frac{n}{a}(1)^{n-1} = \frac{n}{a}, \qquad
+  f_y(a, b) = \frac{n}{b}(1)^{n-1} = \frac{n}{b}.
+\]
+\begin{itemize}
+  \item \textbf{Tangent at $(a, b)$:} Using $(X - x)f_x + (Y - y)f_y = 0$:
+  \[
+    (X - a)\frac{n}{a} + (Y - b)\frac{n}{b} = 0
+    \implies \frac{X - a}{a} + \frac{Y - b}{b} = 0
+    \implies \frac{X}{a} + \frac{Y}{b} = 2.
+  \]
+  \item \textbf{Normal at $(a, b)$:} Using $\dfrac{X - x}{f_x} = \dfrac{Y - y}{f_y}$:
+  \[
+    \frac{X - a}{n/a} = \frac{Y - b}{n/b}
+    \implies a(X - a) = b(Y - b)
+    \implies \frac{X - a}{b} = \frac{Y - b}{a}.
+  \]
+\end{itemize}
+The nonzero factor $n$ cancels completely from both equations, proving that both lines are identical for every $n \neq 0$.
+\finalans{Tangent: $\dfrac{X}{a} + \dfrac{Y}{b} = 2$; \qquad Normal: $\dfrac{X - a}{b} = \dfrac{Y - b}{a}$ (both independent of $n$).}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.3 — Orthogonal Intersection of Two Cardioids]
+Prove that the cardioids $r = a(1 + \cos\theta)$ and $r = b(1 - \cos\theta)$ ($a, b > 0$) intersect orthogonally at every non-polar point of intersection.
+
+\solhead
+Take natural logarithms of each equation and differentiate with respect to $\theta$ to obtain $\cot\phi = \frac{1}{r}\dv{r}{\theta}$ cleanly:
+\begin{itemize}
+  \item \textbf{First cardioid} $r = a(1 + \cos\theta)$:
+  \begin{align*}
+    \ln r = \ln a + \ln(1 + \cos\theta)
+    \implies \cot\phi_1 &= \frac{1}{r}\dv{r}{\theta} = \frac{-\sin\theta}{1 + \cos\theta} \\
+                        &= \frac{-2\sin(\theta/2)\cos(\theta/2)}{2\cos^2(\theta/2)} = -\tan\frac{\theta}{2}.
+  \end{align*}
+  Therefore $\tan\phi_1 = -\cot\dfrac{\theta}{2}$ (equivalently, $\phi_1 = \dfrac{\pi}{2} + \dfrac{\theta}{2}$).
+  \item \textbf{Second cardioid} $r = b(1 - \cos\theta)$:
+  \begin{align*}
+    \ln r = \ln b + \ln(1 - \cos\theta)
+    \implies \cot\phi_2 &= \frac{1}{r}\dv{r}{\theta} = \frac{\sin\theta}{1 - \cos\theta} \\
+                        &= \frac{2\sin(\theta/2)\cos(\theta/2)}{2\sin^2(\theta/2)} = \cot\frac{\theta}{2}.
+  \end{align*}
+  Therefore $\tan\phi_2 = \tan\dfrac{\theta}{2}$ (equivalently, $\phi_2 = \dfrac{\theta}{2}$).
+\end{itemize}
+At any point of intersection away from the pole ($\theta \neq 0, \pi$):
+\begin{align*}
+  \tan\phi_1 \cdot \tan\phi_2 &= \left(-\cot\frac{\theta}{2}\right)\left(\tan\frac{\theta}{2}\right) = -1, \\
+  \abs{\phi_1 - \phi_2} &= \abs{\left(\frac{\pi}{2} + \frac{\theta}{2}\right) - \frac{\theta}{2}} = \frac{\pi}{2}.
+\end{align*}
+Hence the two families of cardioids form orthogonal trajectories.
+\finalans{$\tan\phi_1 \tan\phi_2 = -1$ and $|\phi_1 - \phi_2| = \dfrac{\pi}{2}$, proving orthogonal intersection.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.4 — Equiangular (Logarithmic) Spiral]
+For the equiangular spiral $r = a e^{\theta\cot\alpha}$ ($a > 0$, $\alpha \in (0, \pi/2)$ constant), show that the tangent makes a constant angle $\alpha$ with the radius vector, and determine its polar subtangent, polar subnormal, lengths of polar tangent and normal, and pedal equation.
+
+\solhead
+Differentiating with respect to $\theta$:
+\[
+  \dv{r}{\theta} = a\cot\alpha\,e^{\theta\cot\alpha} = r\cot\alpha.
+\]
+Hence
+\[
+  \tan\phi = r\dv{\theta}{r} = \frac{r}{r\cot\alpha} = \tan\alpha \implies \phi = \alpha \quad (\text{constant at every point}).
+\]
+Now compute the polar geometric segments:
+\begin{align*}
+  \text{Polar Subtangent } OT &= r^2\dv{\theta}{r} = r\tan\alpha, \\
+  \text{Polar Subnormal } ON  &= \dv{r}{\theta} = r\cot\alpha, \\
+  \text{Length of Polar Tangent } PT &= r\sec\phi = r\sec\alpha, \\
+  \text{Length of Polar Normal } PN  &= r\cosec\phi = r\cosec\alpha.
+\end{align*}
+Finally, from $p = r\sin\phi$, the pedal equation is simply $p = r\sin\alpha$.
+\finalans{$\phi = \alpha$; \; $OT = r\tan\alpha$, $ON = r\cot\alpha$; \; $PT = r\sec\alpha$, $PN = r\cosec\alpha$; \; $p = r\sin\alpha$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 6.5 — Pedal Equations of the Astroid and Archimedean Spiral]
+Find the pedal ($p$--$r$) equation of:
+\begin{enumerate}
+  \item[(a)] the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ ($a > 0$), and
+  \item[(b)] the Archimedean spiral $r = a\theta$ ($a > 0$).
+\end{enumerate}
+
+\solhead
+\textbf{(a) Astroid (Cartesian method):} Differentiating $x^{2/3} + y^{2/3} = a^{2/3}$ implicitly gives
+\[
+  \frac{2}{3}x^{-1/3} + \frac{2}{3}y^{-1/3}y_1 = 0 \implies y_1 = -\left(\frac{y}{x}\right)^{1/3}.
+\]
+The tangent at $(x, y)$ is
+\[
+  Y - y = -\frac{y^{1/3}}{x^{1/3}}(X - x)
+  \implies \frac{X}{x^{1/3}} + \frac{Y}{y^{1/3}} = x^{2/3} + y^{2/3} = a^{2/3}.
+\]
+The perpendicular distance $p$ from the origin $(0,0)$ to this line is
+\[
+  p = \frac{a^{2/3}}{\sqrt{x^{-2/3} + y^{-2/3}}}
+    = \frac{a^{2/3}}{\sqrt{\dfrac{x^{2/3} + y^{2/3}}{x^{2/3}y^{2/3}}}}
+    = \frac{a^{2/3}\abs{xy}^{1/3}}{a^{1/3}} = a^{1/3}\abs{xy}^{1/3}
+    \implies (xy)^{2/3} = \frac{p^2}{a^{2/3}}.
+\]
+To introduce $r^2 = x^2 + y^2$, cube the astroid equation:
+\[
+  a^2 = \left(x^{2/3} + y^{2/3}\right)^3 = x^2 + y^2 + 3x^{2/3}y^{2/3}\left(x^{2/3} + y^{2/3}\right)
+      = r^2 + 3\left(\frac{p^2}{a^{2/3}}\right)a^{2/3} = r^2 + 3p^2.
+\]
+
+\textbf{(b) Archimedean spiral (Polar method):} From $r = a\theta$, we have $\dv{r}{\theta} = a$. Applying the polar pedal identity:
+\[
+  \frac{1}{p^2} = \frac{1}{r^2} + \frac{1}{r^4}\left(\dv{r}{\theta}\right)^2 = \frac{1}{r^2} + \frac{a^2}{r^4} = \frac{r^2 + a^2}{r^4}
+  \implies p^2 = \frac{r^4}{r^2 + a^2}.
+\]
+\finalans{(a) $r^2 + 3p^2 = a^2$; \qquad (b) $p^2 = \dfrac{r^4}{r^2 + a^2}$.}
+\end{examplebox}

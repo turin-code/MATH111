@@ -1,0 +1,49 @@
+\contentsline {section}{Day 1: Techniques of Indefinite Integration}{3}{section*.1}%
+\contentsline {subsection}{\numberline {1.1}Formula Reference}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Antiderivatives and the Method of Substitution}{4}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Linear-over-Quadratic and Linear-over-Surd Decomposition}{5}{subsubsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.3}Trigonometric Rational Integrals and Weierstrass Substitution}{5}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Two Faster Alternatives Before Using $t = \tan (x/2)$}{5}{subsubsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.4}Partial Fractions and Irrational Algebraic Reductions}{6}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Rational Functions via Partial Fractions}{6}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Irrational Algebraic Forms}{6}{subsubsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.5}Integration by Parts and Exponential-Trigonometric Identities}{6}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Worked Examples}{7}{subsection.1.6}%
+\contentsline {section}{Day 2: Definite Integrals, Properties \& Limit of a Sum}{11}{section*.2}%
+\contentsline {subsection}{\numberline {2.1}Formula Reference}{11}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The Riemann Integral as a Limit of a Sum}{12}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Proofs of Symmetry Properties and Fundamental Theorems}{13}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Worked Examples}{14}{subsection.2.4}%
+\contentsline {section}{Day 3: Reduction Formulas \& Wallis's Formula}{18}{section*.3}%
+\contentsline {subsection}{\numberline {3.1}Formula Reference}{18}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Derivations of Trigonometric Reduction Formulas}{19}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Algebraic Rational Power and Non-Trigonometric Reductions}{20}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Derivations of Non-Trigonometric and Mixed Reductions}{21}{subsubsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.4}Definite Reduction and Wallis's Formula}{23}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Worked Examples}{24}{subsection.3.5}%
+\contentsline {section}{Day 4: Improper Integrals, Beta \& Gamma Functions}{28}{section*.4}%
+\contentsline {subsection}{\numberline {4.1}Formula Reference}{28}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Improper Integrals: Types I, II, III and Convergence Tests}{29}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Definitions, Splitting Rules, and Cauchy Principal Value}{29}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}The $p$-Test, Comparison, and the $\mu $-Test}{29}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Abel's Test, Dirichlet's Test, and Absolute Convergence}{30}{subsubsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.3}First and Second Eulerian Integrals (Beta \& Gamma Functions)}{30}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Analytic Extension to Negative Non-Integers}{31}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Trigonometric Beta, Shifted Beta, Duplication, and Reflection Formulas}{32}{subsubsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.4}Worked Examples}{33}{subsection.4.4}%
+\contentsline {section}{Day 5: Parametric \& Polar Curves: Plane Area \& Arc Length}{38}{section*.5}%
+\contentsline {subsection}{\numberline {5.1}BUET Classic Curve Gallery}{39}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Derivations: Polar Area Element \& Arc-Length Differentials}{40}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Worked Examples}{41}{subsection.5.3}%
+\contentsline {section}{Day 6: Volumes \& Surface Areas of Solids of Revolution}{45}{section*.6}%
+\contentsline {subsection}{\numberline {6.1}Geometric Intuition: Washers, Shells, and Shifted Axes}{46}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Derivations: Polar Cone-Shell Volume \& Surface Frustum Element}{46}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Worked Examples}{48}{subsection.6.3}%
+\contentsline {section}{Day 7: Multiple Integrals}{51}{section*.7}%
+\contentsline {subsection}{\numberline {7.1}Formula Reference}{51}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Double Integrals, Fubini's Theorem, and Order Reversal}{52}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Change of Variables via the 2D Jacobian}{53}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Triple Integrals: Cartesian, Cylindrical, and Spherical Coordinates}{53}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Cartesian Triple Integrals}{54}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Cylindrical and Spherical Volume Elements}{54}{subsubsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.5}Worked Examples}{54}{subsection.7.5}%

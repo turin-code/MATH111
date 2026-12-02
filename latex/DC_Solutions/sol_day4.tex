@@ -1,0 +1,593 @@
+\daybanner{4}{Partial Differentiation, Chain Rule \& Euler's Theorem}
+
+\subsection*{Part A --- Euler's Theorem for Homogeneous Functions}
+
+% =====================================================================
+% Problem 4.1
+% =====================================================================
+\begin{probbox}{Problem 4.1}{BUET 2017--18 Q2(c)}
+Verify Euler's theorem for the function
+\[
+  u = \frac{x^{1/4} + y^{1/4}}{x^{1/5} + y^{1/5}}.
+\]
+\end{probbox}
+\solhead
+\textbf{Step 1 (Degree of Homogeneity).}
+
+For $x, y > 0$ and any $t > 0$:
+\[
+  u(tx, ty) = \frac{(tx)^{1/4} + (ty)^{1/4}}{(tx)^{1/5} + (ty)^{1/5}}
+  = \frac{t^{1/4}(x^{1/4} + y^{1/4})}{t^{1/5}(x^{1/5} + y^{1/5})}
+  = t^{\frac{1}{4} - \frac{1}{5}} u(x, y) = t^{1/20} u(x, y).
+\]
+Thus $u(x, y)$ is a homogeneous function of degree $n = \dfrac{1}{20}$, so Euler's theorem predicts
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = \frac{1}{20} u.
+\]
+
+\textbf{Step 2 (Direct Verification via Partial Differentiation).}
+
+Taking the natural logarithm of both sides simplifies the partial derivatives:
+\[
+  \ln u = \ln\!\bigl(x^{1/4} + y^{1/4}\bigr) - \ln\!\bigl(x^{1/5} + y^{1/5}\bigr).
+\]
+Differentiating partially with respect to $x$ and $y$:
+\begin{align*}
+  \frac{1}{u} \pdv{u}{x} &= \frac{\frac{1}{4} x^{-3/4}}{x^{1/4} + y^{1/4}} - \frac{\frac{1}{5} x^{-4/5}}{x^{1/5} + y^{1/5}}, \\
+  \frac{1}{u} \pdv{u}{y} &= \frac{\frac{1}{4} y^{-3/4}}{x^{1/4} + y^{1/4}} - \frac{\frac{1}{5} y^{-4/5}}{x^{1/5} + y^{1/5}}.
+\end{align*}
+Multiplying the first equation by $x$ and the second by $y$:
+\begin{align*}
+  \frac{x}{u} \pdv{u}{x} &= \frac{\frac{1}{4} x^{1/4}}{x^{1/4} + y^{1/4}} - \frac{\frac{1}{5} x^{1/5}}{x^{1/5} + y^{1/5}}, \\
+  \frac{y}{u} \pdv{u}{y} &= \frac{\frac{1}{4} y^{1/4}}{x^{1/4} + y^{1/4}} - \frac{\frac{1}{5} y^{1/5}}{x^{1/5} + y^{1/5}}.
+\end{align*}
+Adding the two equations:
+\[
+  \frac{1}{u}\left(x \pdv{u}{x} + y \pdv{u}{y}\right)
+  = \frac{1}{4} \cdot \frac{x^{1/4} + y^{1/4}}{x^{1/4} + y^{1/4}} - \frac{1}{5} \cdot \frac{x^{1/5} + y^{1/5}}{x^{1/5} + y^{1/5}}
+  = \frac{1}{4} - \frac{1}{5} = \frac{1}{20}.
+\]
+Multiplying through by $u$ gives
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = \frac{1}{20} u,
+\]
+which directly verifies Euler's theorem for $n = \dfrac{1}{20}$.
+\finalans{Euler's theorem verified: $u$ is homogeneous of degree $n = \dfrac{1}{20}$ and $x \pdv{u}{x} + y \pdv{u}{y} = \dfrac{1}{20} u$.}
+
+% =====================================================================
+% Problem 4.2
+% =====================================================================
+\begin{probbox}{Problem 4.2}{BUET 2021--22 Q3(a)}
+State and prove Euler's theorem for homogeneous functions. Verify Euler's theorem for
+\[
+  f(x, y) = \frac{x^{1/3} + y^{1/3}}{x^{1/2} + y^{1/2}}.
+\]
+\end{probbox}
+\solhead
+\textbf{Part 1: Statement and Proof of Euler's Theorem.}
+
+\textit{Statement:} If $u = f(x, y)$ is a differentiable homogeneous function of $x$ and $y$ of degree $n$ (i.e., $f(tx, ty) = t^n f(x, y)$ for all $t > 0$, or equivalently $u = x^n \phi\!\left(\frac{y}{x}\right)$ for $x > 0$), then
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = n u.
+\]
+
+\textit{Proof (Method of Substitution $v = y/x$):} Since $u = f(x, y)$ is homogeneous of degree $n$, we may write
+\[
+  u = x^n \phi(v), \qquad \text{where } v = \frac{y}{x}.
+\]
+Note that $\pdv{v}{x} = -\dfrac{y}{x^2}$ and $\pdv{v}{y} = \dfrac{1}{x}$. Differentiating $u$ partially with respect to $x$ and $y$ using the product and chain rules:
+\begin{align*}
+  \pdv{u}{x} &= n x^{n-1} \phi(v) + x^n \phi'(v) \left(-\frac{y}{x^2}\right) = n x^{n-1} \phi(v) - x^{n-2} y \phi'(v), \\
+  \pdv{u}{y} &= x^n \phi'(v) \left(\frac{1}{x}\right) = x^{n-1} \phi'(v).
+\end{align*}
+Multiplying the first equation by $x$ and the second by $y$, then adding:
+\begin{align*}
+  x \pdv{u}{x} + y \pdv{u}{y}
+  &= \bigl[n x^n \phi(v) - x^{n-1} y \phi'(v)\bigr] + x^{n-1} y \phi'(v) \\
+  &= n x^n \phi(v) = n u. \tag*{$\square$}
+\end{align*}
+
+\textbf{Part 2: Verification for $f(x, y) = \dfrac{x^{1/3} + y^{1/3}}{x^{1/2} + y^{1/2}}$.}
+
+\textit{Degree of homogeneity:} For $x, y > 0$ and $t > 0$,
+\[
+  f(tx, ty) = \frac{(tx)^{1/3} + (ty)^{1/3}}{(tx)^{1/2} + (ty)^{1/2}}
+  = \frac{t^{1/3}(x^{1/3} + y^{1/3})}{t^{1/2}(x^{1/2} + y^{1/2})}
+  = t^{\frac{1}{3} - \frac{1}{2}} f(x, y) = t^{-1/6} f(x, y).
+\]
+Hence $f$ is homogeneous of degree $n = -\dfrac{1}{6}$, so Euler's theorem gives $x \pdv{f}{x} + y \pdv{f}{y} = -\dfrac{1}{6} f$.
+
+\textit{Direct computation:} Taking logarithms, $\ln f = \ln(x^{1/3} + y^{1/3}) - \ln(x^{1/2} + y^{1/2})$. Differentiating partially with respect to $x$ and $y$:
+\begin{align*}
+  \frac{1}{f} \pdv{f}{x} &= \frac{\frac{1}{3} x^{-2/3}}{x^{1/3} + y^{1/3}} - \frac{\frac{1}{2} x^{-1/2}}{x^{1/2} + y^{1/2}}, \\
+  \frac{1}{f} \pdv{f}{y} &= \frac{\frac{1}{3} y^{-2/3}}{x^{1/3} + y^{1/3}} - \frac{\frac{1}{2} y^{-1/2}}{x^{1/2} + y^{1/2}}.
+\end{align*}
+Multiplying by $x$ and $y$ respectively and adding:
+\[
+  \frac{1}{f}\left(x \pdv{f}{x} + y \pdv{f}{y}\right)
+  = \frac{1}{3} \cdot \frac{x^{1/3} + y^{1/3}}{x^{1/3} + y^{1/3}} - \frac{1}{2} \cdot \frac{x^{1/2} + y^{1/2}}{x^{1/2} + y^{1/2}}
+  = \frac{1}{3} - \frac{1}{2} = -\frac{1}{6}.
+\]
+Therefore, $x \pdv{f}{x} + y \pdv{f}{y} = -\dfrac{1}{6} f$, verifying Euler's theorem.
+\finalans{Euler's theorem proved and verified: $f$ has degree $n = -\dfrac{1}{6}$ and $x \pdv{f}{x} + y \pdv{f}{y} = -\dfrac{1}{6} f$.}
+
+% =====================================================================
+% Problem 4.3
+% =====================================================================
+\begin{probbox}{Problem 4.3}{BUET 2014--15 Q2(a)}
+State Euler's theorem for homogeneous functions of two variables of degree $n$. If $u = \sin^{-1}\!\left(\dfrac{x + y}{\sqrt{x} + \sqrt{y}}\right)$, show that
+\[
+  x \frac{\partial u}{\partial x} + y \frac{\partial u}{\partial y} = \frac{1}{2} \tan u.
+\]
+\end{probbox}
+\solhead
+\textbf{Statement of Euler's Theorem.} If $z = f(x, y)$ is a differentiable homogeneous function of two variables $x, y$ of degree $n$ (i.e., $f(tx, ty) = t^n f(x, y)$ for $t > 0$), then
+\[
+  x \pdv{z}{x} + y \pdv{z}{y} = n z.
+\]
+
+\textbf{Proof of the Identity.}
+
+Given $u = \sin^{-1}\!\left(\dfrac{x + y}{\sqrt{x} + \sqrt{y}}\right)$, define
+\[
+  z = \sin u = \frac{x + y}{\sqrt{x} + \sqrt{y}}.
+\]
+Note that $u$ itself is not homogeneous, but $z = \sin u$ is homogeneous: for any $t > 0$,
+\[
+  z(tx, ty) = \frac{tx + ty}{\sqrt{tx} + \sqrt{ty}} = \frac{t(x + y)}{t^{1/2}(\sqrt{x} + \sqrt{y})} = t^{1/2} z(x, y).
+\]
+Thus $z$ is homogeneous of degree $n = \dfrac{1}{2}$. By Euler's theorem applied to $z$:
+\[
+  x \pdv{z}{x} + y \pdv{z}{y} = \frac{1}{2} z.
+\]
+Since $z = \sin u$, by the chain rule $\pdv{z}{x} = \cos u \pdv{u}{x}$ and $\pdv{z}{y} = \cos u \pdv{u}{y}$. Substituting these into Euler's relation:
+\[
+  x \left(\cos u \pdv{u}{x}\right) + y \left(\cos u \pdv{u}{y}\right) = \frac{1}{2} \sin u
+  \implies \cos u \left(x \pdv{u}{x} + y \pdv{u}{y}\right) = \frac{1}{2} \sin u.
+\]
+Dividing both sides by $\cos u$ (for $\cos u \ne 0$):
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = \frac{1}{2} \frac{\sin u}{\cos u} = \frac{1}{2} \tan u. \tag*{$\square$}
+\]
+\finalans{Proved: $x \pdv{u}{x} + y \pdv{u}{y} = \dfrac{1}{2} \tan u$.}
+
+% =====================================================================
+% Problem 4.4
+% =====================================================================
+\begin{probbox}{Problem 4.4}{BUET 2011--12 Q3(c); 2012--13 Q4(a)}
+If $u = \tan^{-1}\!\left(\dfrac{x^3 + y^3}{x + y}\right)$, show that
+\[
+  x \frac{\partial u}{\partial x} + y \frac{\partial u}{\partial y} = \sin 2u.
+\]
+\end{probbox}
+\solhead
+Let
+\[
+  z = \tan u = \frac{x^3 + y^3}{x + y} \qquad (x + y \ne 0).
+\]
+Checking homogeneity of $z$: for any $t > 0$,
+\[
+  z(tx, ty) = \frac{(tx)^3 + (ty)^3}{tx + ty} = \frac{t^3(x^3 + y^3)}{t(x + y)} = t^2 z(x, y).
+\]
+Hence $z = \tan u$ is a homogeneous function of $x$ and $y$ of degree $n = 2$. By Euler's theorem,
+\[
+  x \pdv{z}{x} + y \pdv{z}{y} = 2z.
+\]
+Computing the partial derivatives of $z = \tan u$ via the chain rule:
+\[
+  \pdv{z}{x} = \sec^2 u \pdv{u}{x}, \qquad \pdv{z}{y} = \sec^2 u \pdv{u}{y}.
+\]
+Substituting into Euler's equation gives
+\[
+  \sec^2 u \left(x \pdv{u}{x} + y \pdv{u}{y}\right) = 2 \tan u.
+\]
+Dividing both sides by $\sec^2 u = \dfrac{1}{\cos^2 u}$:
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = 2 \tan u \cos^2 u = 2 \frac{\sin u}{\cos u} \cos^2 u = 2 \sin u \cos u = \sin 2u. \tag*{$\square$}
+\]
+\finalans{Proved: $x \pdv{u}{x} + y \pdv{u}{y} = \sin 2u$.}
+
+% =====================================================================
+% Problem 4.5
+% =====================================================================
+\begin{probbox}{Problem 4.5}{BUET 2010--11 Q3(b)}
+If $u = \tan^{-1}\!\left(\dfrac{x^3 + y^3}{x - y}\right)$, show that $x \dfrac{\partial u}{\partial x} + y \dfrac{\partial u}{\partial y} = \sin 2u$ and evaluate $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$.
+\end{probbox}
+\solhead
+\textbf{Part 1: Showing $x \pdv{u}{x} + y \pdv{u}{y} = \sin 2u$.}
+
+Define $z = \tan u = \dfrac{x^3 + y^3}{x - y}$ (for $x \ne y$). For any $t > 0$,
+\[
+  z(tx, ty) = \frac{t^3(x^3 + y^3)}{t(x - y)} = t^2 z(x, y),
+\]
+so $z$ is homogeneous of degree $n = 2$. Applying Euler's theorem to $z$:
+\[
+  x \pdv{z}{x} + y \pdv{z}{y} = 2z \implies \sec^2 u \left(x \pdv{u}{x} + y \pdv{u}{y}\right) = 2 \tan u.
+\]
+Therefore,
+\[
+  x \pdv{u}{x} + y \pdv{u}{y} = \frac{2 \tan u}{\sec^2 u} = 2 \sin u \cos u = \sin 2u. \tag{1}
+\]
+
+\textbf{Part 2: Evaluating $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$.}
+
+Differentiating equation~(1) partially with respect to $x$ and with respect to $y$:
+\begin{align*}
+  \text{w.r.t.\ } x:&\quad u_x + x u_{xx} + y u_{xy} = (2 \cos 2u) u_x, \tag{2} \\
+  \text{w.r.t.\ } y:&\quad x u_{yx} + u_y + y u_{yy} = (2 \cos 2u) u_y. \tag{3}
+\end{align*}
+Since $u$ is smooth away from $x = y$, Schwarz's theorem gives $u_{yx} = u_{xy}$. Multiplying~(2) by $x$, multiplying~(3) by $y$, and adding the results:
+\[
+  x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} + (x u_x + y u_y) = 2 \cos 2u (x u_x + y u_y).
+\]
+Rearranging and substituting $x u_x + y u_y = \sin 2u$ from~(1):
+\begin{align*}
+  x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}
+  &= (2 \cos 2u - 1)(x u_x + y u_y) \\
+  &= (2 \cos 2u - 1) \sin 2u \\
+  &= 2 \sin 2u \cos 2u - \sin 2u \\
+  &= \sin 4u - \sin 2u.
+\end{align*}
+Equivalently, using $2\cos 2u - 1 = 1 - 4\sin^2 u$ or $\sin 4u - \sin 2u = 2\cos 3u \sin u$:
+\[
+  x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = (1 - 4\sin^2 u)\sin 2u = \sin 4u - \sin 2u = 2\sin u \cos 3u.
+\]
+\finalans{\begin{minipage}[t]{0.84\linewidth}$x u_x + y u_y = \sin 2u$,\quad and\quad $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = (1 - 4\sin^2 u)\sin 2u = \sin 4u - \sin 2u$.\end{minipage}}
+
+% =====================================================================
+% Problem 4.6
+% =====================================================================
+\begin{probbox}{Problem 4.6}{BUET 2020--21 Q3(b)}
+If $u = \tan^{-1}\!\left(\dfrac{x^3 - y^3}{x + y}\right)$, show that $x \dfrac{\partial u}{\partial x} + y \dfrac{\partial u}{\partial y} = \sin 2u$ and evaluate $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$.
+\end{probbox}
+\solhead
+\textbf{Part 1: Showing $x \pdv{u}{x} + y \pdv{u}{y} = \sin 2u$.}
+
+Let $z = \tan u = \dfrac{x^3 - y^3}{x + y}$ (for $x + y \ne 0$). For any $t > 0$,
+\[
+  z(tx, ty) = \frac{(tx)^3 - (ty)^3}{tx + ty} = \frac{t^3(x^3 - y^3)}{t(x + y)} = t^2 z(x, y),
+\]
+so $z$ is homogeneous of degree $n = 2$. By Euler's theorem,
+\[
+  x \pdv{z}{x} + y \pdv{z}{y} = 2z.
+\]
+Since $\pdv{z}{x} = \sec^2 u \pdv{u}{x}$ and $\pdv{z}{y} = \sec^2 u \pdv{u}{y}$, we obtain
+\[
+  \sec^2 u \left(x \pdv{u}{x} + y \pdv{u}{y}\right) = 2\tan u
+  \implies x \pdv{u}{x} + y \pdv{u}{y} = 2\tan u \cos^2 u = 2\sin u \cos u = \sin 2u. \tag{1}
+\]
+
+\textbf{Part 2: Evaluating $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$.}
+
+Differentiating~(1) partially with respect to $x$ and $y$ respectively:
+\begin{align*}
+  u_x + x u_{xx} + y u_{xy} &= (2\cos 2u) u_x, \\
+  x u_{yx} + u_y + y u_{yy} &= (2\cos 2u) u_y.
+\end{align*}
+Using $u_{yx} = u_{xy}$, multiply the first identity by $x$, the second by $y$, and add:
+\[
+  x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} + (x u_x + y u_y) = 2\cos 2u (x u_x + y u_y).
+\]
+Substituting $x u_x + y u_y = \sin 2u$:
+\begin{align*}
+  x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}
+  &= (2\cos 2u - 1)\sin 2u \\
+  &= \sin 4u - \sin 2u = (1 - 4\sin^2 u)\sin 2u = 2\sin u \cos 3u.
+\end{align*}
+\finalans{\begin{minipage}[t]{0.84\linewidth}$x u_x + y u_y = \sin 2u$,\quad and\quad $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = (1 - 4\sin^2 u)\sin 2u = \sin 4u - \sin 2u$.\end{minipage}}
+
+% =====================================================================
+% Problem 4.7
+% =====================================================================
+\begin{probbox}{Problem 4.7}{BUET 2019--20 Q2(b)}
+Show that
+\[
+  x^2 \frac{\partial^2 u}{\partial x^2} + y^2 \frac{\partial^2 u}{\partial y^2} + z^2 \frac{\partial^2 u}{\partial z^2} + 2xy \frac{\partial^2 u}{\partial x \partial y} + 2yz \frac{\partial^2 u}{\partial y \partial z} + 2zx \frac{\partial^2 u}{\partial z \partial x} = n(n - 1)u,
+\]
+where $u = x^n f\!\left(\dfrac{y}{x}, \dfrac{z}{x}\right)$.
+\end{probbox}
+\solhead
+\textbf{Step 1 (First-Order Euler Identity in Three Variables).}
+
+Let $p = \dfrac{y}{x}$ and $q = \dfrac{z}{x}$, so that $u = x^n f(p, q)$ (assuming $f$ has continuous second partial derivatives). Note the partial derivatives of $p$ and $q$:
+\[
+  \pdv{p}{x} = -\frac{y}{x^2}, \quad \pdv{p}{y} = \frac{1}{x}, \quad \pdv{p}{z} = 0; \qquad
+  \pdv{q}{x} = -\frac{z}{x^2}, \quad \pdv{q}{y} = 0, \quad \pdv{q}{z} = \frac{1}{x}.
+\]
+Applying the product and chain rules to $u = x^n f(p, q)$:
+\begin{align*}
+  \pdv{u}{x} &= n x^{n-1} f + x^n \left(f_p \cdot \left(-\frac{y}{x^2}\right) + f_q \cdot \left(-\frac{z}{x^2}\right)\right) = n x^{n-1} f - x^{n-2} y f_p - x^{n-2} z f_q, \\
+  \pdv{u}{y} &= x^n f_p \cdot \frac{1}{x} = x^{n-1} f_p, \\
+  \pdv{u}{z} &= x^n f_q \cdot \frac{1}{x} = x^{n-1} f_q.
+\end{align*}
+Multiplying by $x, y, z$ respectively and adding:
+\begin{align*}
+  x \pdv{u}{x} + y \pdv{u}{y} + z \pdv{u}{z}
+  &= \bigl(n x^n f - x^{n-1} y f_p - x^{n-1} z f_q\bigr) + x^{n-1} y f_p + x^{n-1} z f_q \\
+  &= n x^n f = n u. \tag{1}
+\end{align*}
+
+\textbf{Step 2 (Second-Order Euler Identity).}
+
+Differentiating equation~(1) partially with respect to $x$, $y$, and $z$ in turn:
+\begin{align*}
+  \text{w.r.t.\ } x:&\quad \pdv{u}{x} + x \ppdv{u}{x} + y \mpdv{u}{x}{y} + z \mpdv{u}{x}{z} = n \pdv{u}{x}, \tag{2} \\
+  \text{w.r.t.\ } y:&\quad x \mpdv{u}{y}{x} + \pdv{u}{y} + y \ppdv{u}{y} + z \mpdv{u}{y}{z} = n \pdv{u}{y}, \tag{3} \\
+  \text{w.r.t.\ } z:&\quad x \mpdv{u}{z}{x} + y \mpdv{u}{z}{y} + \pdv{u}{z} + z \ppdv{u}{z} = n \pdv{u}{z}. \tag{4}
+\end{align*}
+Rearranging each equation by moving the first-order derivative to the right-hand side:
+\begin{align*}
+  x \ppdv{u}{x} + y \mpdv{u}{x}{y} + z \mpdv{u}{x}{z} &= (n - 1) \pdv{u}{x}, \\
+  x \mpdv{u}{y}{x} + y \ppdv{u}{y} + z \mpdv{u}{y}{z} &= (n - 1) \pdv{u}{y}, \\
+  x \mpdv{u}{z}{x} + y \mpdv{u}{z}{y} + z \ppdv{u}{z} &= (n - 1) \pdv{u}{z}.
+\end{align*}
+Multiplying these three equations by $x$, $y$, and $z$ respectively, adding them together, and using the equality of mixed partial derivatives ($u_{xy} = u_{yx}$, $u_{yz} = u_{zy}$, $u_{zx} = u_{xz}$):
+\[
+  x^2 \ppdv{u}{x} + y^2 \ppdv{u}{y} + z^2 \ppdv{u}{z} + 2xy \mpdv{u}{x}{y} + 2yz \mpdv{u}{y}{z} + 2zx \mpdv{u}{z}{x}
+  = (n - 1)\left(x \pdv{u}{x} + y \pdv{u}{y} + z \pdv{u}{z}\right).
+\]
+Finally, substituting equation~(1) ($x u_x + y u_y + z u_z = nu$) into the right-hand side yields
+\[
+  x^2 \ppdv{u}{x} + y^2 \ppdv{u}{y} + z^2 \ppdv{u}{z} + 2xy \mpdv{u}{x}{y} + 2yz \mpdv{u}{y}{z} + 2zx \mpdv{u}{z}{x} = n(n - 1)u. \tag*{$\square$}
+\]
+\finalans{Proved: $x^2 u_{xx} + y^2 u_{yy} + z^2 u_{zz} + 2xy u_{xy} + 2yz u_{yz} + 2zx u_{zx} = n(n - 1)u$.}
+
+% =====================================================================
+\subsection*{Part B --- Higher-Order Partial Derivatives \& Multivariable Chain Rule}
+% =====================================================================
+
+% =====================================================================
+% Problem 4.8
+% =====================================================================
+\begin{probbox}{Problem 4.8}{BUET 2018--19 Q3(b)}
+If $u = x^2 \tan^{-1}\!\left(\dfrac{y}{x}\right) - y^2 \tan^{-1}\!\left(\dfrac{x}{y}\right)$, find the value of $\dfrac{\partial^2 u}{\partial x \partial y}$.
+\end{probbox}
+\solhead
+For $x \ne 0$ and $y \ne 0$, differentiate $u$ partially with respect to $y$ first (treating $x$ as constant):
+\begin{align*}
+  \pdv{u}{y}
+  &= x^2 \cdot \frac{1}{1 + (y/x)^2} \cdot \frac{1}{x} - 2y \tan^{-1}\!\left(\frac{x}{y}\right) - y^2 \cdot \frac{1}{1 + (x/y)^2} \cdot \left(-\frac{x}{y^2}\right) \\
+  &= \frac{x^3}{x^2 + y^2} - 2y \tan^{-1}\!\left(\frac{x}{y}\right) + \frac{x y^2}{x^2 + y^2} \\
+  &= \frac{x(x^2 + y^2)}{x^2 + y^2} - 2y \tan^{-1}\!\left(\frac{x}{y}\right) \\
+  &= x - 2y \tan^{-1}\!\left(\frac{x}{y}\right).
+\end{align*}
+Now differentiate $\pdv{u}{y}$ partially with respect to $x$ (treating $y$ as constant):
+\begin{align*}
+  \mpdv{u}{x}{y} = \pdv{}{x}\!\left(\pdv{u}{y}\right)
+  &= 1 - 2y \cdot \frac{1}{1 + (x/y)^2} \cdot \frac{1}{y} \\
+  &= 1 - \frac{2 y^2}{x^2 + y^2} \\
+  &= \frac{(x^2 + y^2) - 2y^2}{x^2 + y^2} = \frac{x^2 - y^2}{x^2 + y^2}.
+\end{align*}
+\textit{Cross-check ($\mpdv{u}{y}{x}$):} Differentiating $u$ with respect to $x$ first gives $\pdv{u}{x} = 2x \tan^{-1}\!\left(\frac{y}{x}\right) - y$, and then $\mpdv{u}{y}{x} = \dfrac{2x^2}{x^2 + y^2} - 1 = \dfrac{x^2 - y^2}{x^2 + y^2}$, confirming equality of the mixed partials for $x, y \ne 0$.
+\finalans{$\mpdv{u}{x}{y} = \dfrac{x^2 - y^2}{x^2 + y^2}$.}
+
+% =====================================================================
+% Problem 4.9
+% =====================================================================
+\begin{probbox}{Problem 4.9}{BUET 2013--14 Q2(c)}
+Define homogeneous function. If $u = \dfrac{x}{r^3}$ and $r^2 = x^2 + y^2 + z^2$, find the value of $u_{xx} + u_{yy} + u_{zz}$.
+\end{probbox}
+\solhead
+\textbf{Definition (Homogeneous Function).} A function $f(x_1, x_2, \dots, x_k)$ is called a \emph{homogeneous function of degree $n$} (where $n \in \R$) if, for every scalar $t > 0$ such that $(tx_1, \dots, tx_k)$ lies in its domain,
+\[
+  f(tx_1, tx_2, \dots, tx_k) = t^n f(x_1, x_2, \dots, x_k).
+\]
+(For two variables $x, y$, this is equivalent to $f(x, y) = x^n \phi(y/x)$ for $x > 0$.)
+
+\textbf{Evaluating $u_{xx} + u_{yy} + u_{zz}$ for $u = \dfrac{x}{r^3}$ ($r > 0$).}
+
+From $r^2 = x^2 + y^2 + z^2$, differentiating partially with respect to $x, y, z$ gives
+\[
+  \pdv{r}{x} = \frac{x}{r}, \qquad \pdv{r}{y} = \frac{y}{r}, \qquad \pdv{r}{z} = \frac{z}{r}.
+\]
+\textit{Computing $u_{xx}$:}
+\begin{align*}
+  u_x &= \pdv{}{x}\!\bigl(x r^{-3}\bigr) = r^{-3} + x(-3 r^{-4})\pdv{r}{x} = \frac{1}{r^3} - \frac{3x^2}{r^5}. \\
+  u_{xx} &= (-3 r^{-4})\frac{x}{r} - \frac{6x}{r^5} - 3x^2(-5 r^{-6})\frac{x}{r} \\
+         &= -\frac{9x}{r^5} + \frac{15x^3}{r^7} = \frac{3x(5x^2 - 3r^2)}{r^7}.
+\end{align*}
+\textit{Computing $u_{yy}$:}
+\begin{align*}
+  u_y &= x(-3 r^{-4})\pdv{r}{y} = -\frac{3xy}{r^5}. \\
+  u_{yy} &= -3x\left(\frac{1}{r^5} + y(-5 r^{-6})\frac{y}{r}\right) = -\frac{3x}{r^5} + \frac{15xy^2}{r^7} = \frac{3x(5y^2 - r^2)}{r^7}.
+\end{align*}
+\textit{Computing $u_{zz}$:} By symmetry between $y$ and $z$,
+\[
+  u_{zz} = -\frac{3x}{r^5} + \frac{15xz^2}{r^7} = \frac{3x(5z^2 - r^2)}{r^7}.
+\]
+\textit{Summing $u_{xx} + u_{yy} + u_{zz}$:}
+\begin{align*}
+  u_{xx} + u_{yy} + u_{zz}
+  &= \frac{3x}{r^7}\Bigl[(5x^2 - 3r^2) + (5y^2 - r^2) + (5z^2 - r^2)\Bigr] \\
+  &= \frac{3x}{r^7}\Bigl[5(x^2 + y^2 + z^2) - 5r^2\Bigr] \\
+  &= \frac{3x}{r^7}\bigl(5r^2 - 5r^2\bigr) = 0.
+\end{align*}
+(Remark: $u = \frac{x}{r^3} = -\pdv{}{x}\!\left(\frac{1}{r}\right)$ is the $x$-derivative of the 3D harmonic potential $1/r$, so it is itself harmonic on $\R^3 \setminus \{0\}$.)
+\finalans{$u_{xx} + u_{yy} + u_{zz} = 0$.}
+
+% =====================================================================
+% Problem 4.10
+% =====================================================================
+\begin{probbox}{Problem 4.10}{BUET 2022--23 Q2(c)}
+If $V = V(r)$ and $r^2 = x^2 + y^2 + z^2$, show that
+\[
+  \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2} = \frac{d^2 V}{dr^2} + \frac{2}{r} \frac{dV}{dr}.
+\]
+\end{probbox}
+\solhead
+Given $r^2 = x^2 + y^2 + z^2$ ($r > 0$), partial differentiation with respect to $x, y, z$ gives
+\[
+  2r \pdv{r}{x} = 2x \implies \pdv{r}{x} = \frac{x}{r}, \qquad \pdv{r}{y} = \frac{y}{r}, \qquad \pdv{r}{z} = \frac{z}{r}.
+\]
+Since $V$ is a twice-differentiable function of $r$ alone, the chain rule yields
+\[
+  \pdv{V}{x} = \dv{V}{r} \pdv{r}{x} = \frac{x}{r} \dv{V}{r}.
+\]
+Differentiating again partially with respect to $x$ by the product and chain rules:
+\begin{align*}
+  \ppdv{V}{x}
+  &= \pdv{}{x}\!\left(\frac{x}{r}\right) \dv{V}{r} + \frac{x}{r} \pdv{}{x}\!\left(\dv{V}{r}\right) \\
+  &= \left(\frac{r - x \cdot \frac{x}{r}}{r^2}\right) \dv{V}{r} + \frac{x}{r} \left(\ddv{V}{r} \cdot \frac{x}{r}\right) \\
+  &= \frac{r^2 - x^2}{r^3} \dv{V}{r} + \frac{x^2}{r^2} \ddv{V}{r}.
+\end{align*}
+By symmetry among $x$, $y$, and $z$:
+\begin{align*}
+  \ppdv{V}{y} &= \frac{r^2 - y^2}{r^3} \dv{V}{r} + \frac{y^2}{r^2} \ddv{V}{r}, \\
+  \ppdv{V}{z} &= \frac{r^2 - z^2}{r^3} \dv{V}{r} + \frac{z^2}{r^2} \ddv{V}{r}.
+\end{align*}
+Adding the three second partial derivatives:
+\begin{align*}
+  \ppdv{V}{x} + \ppdv{V}{y} + \ppdv{V}{z}
+  &= \frac{3r^2 - (x^2 + y^2 + z^2)}{r^3} \dv{V}{r} + \frac{x^2 + y^2 + z^2}{r^2} \ddv{V}{r} \\
+  &= \frac{3r^2 - r^2}{r^3} \dv{V}{r} + \frac{r^2}{r^2} \ddv{V}{r} \\
+  &= \ddv{V}{r} + \frac{2}{r} \dv{V}{r}. \tag*{$\square$}
+\end{align*}
+\finalans{Proved: $\ppdv{V}{x} + \ppdv{V}{y} + \ppdv{V}{z} = \ddv{V}{r} + \dfrac{2}{r}\dv{V}{r}$.}
+
+% =====================================================================
+% Problem 4.11
+% =====================================================================
+\begin{probbox}{Problem 4.11}{BUET 2023--24 Q2(c)}
+If $z = x \log(x + r) - r$, where $r^2 = x^2 + y^2$, show that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\dfrac{\partial^2 z}{\partial x^2} + \dfrac{\partial^2 z}{\partial y^2} = \dfrac{1}{x + r}$
+  \item $\dfrac{\partial^3 z}{\partial x^3} = -\dfrac{x}{r^3}$.
+\end{enumerate}
+\end{probbox}
+\solhead
+From $r^2 = x^2 + y^2$ (with $r = \sqrt{x^2 + y^2} > 0$ and $x + r > 0$), we have
+\[
+  \pdv{r}{x} = \frac{x}{r}, \qquad \pdv{r}{y} = \frac{y}{r}.
+\]
+
+\textbf{Step 1 (Derivatives with respect to $x$).}
+
+Differentiating $z = x\ln(x + r) - r$ partially with respect to $x$:
+\begin{align*}
+  \pdv{z}{x}
+  &= \ln(x + r) + x \cdot \frac{1 + \frac{x}{r}}{x + r} - \frac{x}{r} \\
+  &= \ln(x + r) + x \cdot \frac{r + x}{r(x + r)} - \frac{x}{r} \\
+  &= \ln(x + r) + \frac{x}{r} - \frac{x}{r} = \ln(x + r).
+\end{align*}
+Differentiating a second time with respect to $x$:
+\[
+  \ppdv{z}{x} = \pdv{}{x}\bigl[\ln(x + r)\bigr] = \frac{1 + \frac{x}{r}}{x + r} = \frac{r + x}{r(x + r)} = \frac{1}{r}.
+\]
+Differentiating a third time with respect to $x$ immediately gives part~(ii):
+\[
+  \frac{\partial^3 z}{\partial x^3} = \pdv{}{x}\!\left(r^{-1}\right) = -r^{-2} \pdv{r}{x} = -\frac{1}{r^2} \cdot \frac{x}{r} = -\frac{x}{r^3}.
+\]
+
+\textbf{Step 2 (Derivatives with respect to $y$ and Verification of (i)).}
+
+Differentiating $z = x\ln(x + r) - r$ partially with respect to $y$:
+\[
+  \pdv{z}{y}
+  = x \cdot \frac{y/r}{x + r} - \frac{y}{r}
+  = \frac{y}{r}\left(\frac{x}{x + r} - 1\right)
+  = \frac{y}{r}\left(\frac{-r}{x + r}\right)
+  = -\frac{y}{x + r}.
+\]
+Differentiating again with respect to $y$ using the quotient rule:
+\begin{align*}
+  \ppdv{z}{y}
+  &= -\frac{(x + r)\cdot 1 - y \cdot \frac{y}{r}}{(x + r)^2}
+   = -\frac{xr + r^2 - y^2}{r(x + r)^2}.
+\end{align*}
+Since $r^2 - y^2 = x^2$, the numerator factors cleanly:
+\[
+  \ppdv{z}{y} = -\frac{xr + x^2}{r(x + r)^2} = -\frac{x(x + r)}{r(x + r)^2} = -\frac{x}{r(x + r)}.
+\]
+Adding $\ppdv{z}{x}$ and $\ppdv{z}{y}$ gives part~(i):
+\[
+  \ppdv{z}{x} + \ppdv{z}{y}
+  = \frac{1}{r} - \frac{x}{r(x + r)}
+  = \frac{(x + r) - x}{r(x + r)}
+  = \frac{r}{r(x + r)}
+  = \frac{1}{x + r}. \tag*{$\square$}
+\]
+\finalans{Both identities proved: (i) $z_{xx} + z_{yy} = \dfrac{1}{x + r}$ and (ii) $z_{xxx} = -\dfrac{x}{r^3}$.}
+
+% =====================================================================
+% Problem 4.12
+% =====================================================================
+\begin{probbox}{Problem 4.12}{BUET 2014--15 Q3(a)}
+If $u = f(x^2 + 2yz,\, y^2 + 2zx)$, find the value of
+\[
+  (y^2 - zx)\frac{\partial u}{\partial x} + (x^2 - yz)\frac{\partial u}{\partial y} + (z^2 - xy)\frac{\partial u}{\partial z}.
+\]
+\end{probbox}
+\solhead
+Introduce the intermediate variables
+\[
+  p = x^2 + 2yz, \qquad q = y^2 + 2zx,
+\]
+so that $u = f(p, q)$. Compute the partial derivatives of $p$ and $q$:
+\[
+  \pdv{p}{x} = 2x, \quad \pdv{p}{y} = 2z, \quad \pdv{p}{z} = 2y; \qquad
+  \pdv{q}{x} = 2z, \quad \pdv{q}{y} = 2y, \quad \pdv{q}{z} = 2x.
+\]
+By the multivariable chain rule:
+\begin{align*}
+  \pdv{u}{x} &= \pdv{f}{p} \pdv{p}{x} + \pdv{f}{q} \pdv{q}{x} = 2x \pdv{f}{p} + 2z \pdv{f}{q}, \\
+  \pdv{u}{y} &= \pdv{f}{p} \pdv{p}{y} + \pdv{f}{q} \pdv{q}{y} = 2z \pdv{f}{p} + 2y \pdv{f}{q}, \\
+  \pdv{u}{z} &= \pdv{f}{p} \pdv{p}{z} + \pdv{f}{q} \pdv{q}{z} = 2y \pdv{f}{p} + 2x \pdv{f}{q}.
+\end{align*}
+Substituting these into the given expression and grouping the coefficients of $\pdv{f}{p}$ and $\pdv{f}{q}$:
+\begin{align*}
+  &(y^2 - zx)\pdv{u}{x} + (x^2 - yz)\pdv{u}{y} + (z^2 - xy)\pdv{u}{z} \\
+  &\quad = 2\Bigl[x(y^2 - zx) + z(x^2 - yz) + y(z^2 - xy)\Bigr]\pdv{f}{p} \\
+  &\qquad + 2\Bigl[z(y^2 - zx) + y(x^2 - yz) + x(z^2 - xy)\Bigr]\pdv{f}{q}.
+\end{align*}
+Expanding both bracketed expressions:
+\begin{align*}
+  x(y^2 - zx) + z(x^2 - yz) + y(z^2 - xy)
+  &= \cancel{xy^2} - \cancel{zx^2} + \cancel{zx^2} - \cancel{yz^2} + \cancel{yz^2} - \cancel{xy^2} = 0, \\
+  z(y^2 - zx) + y(x^2 - yz) + x(z^2 - xy)
+  &= \cancel{y^2 z} - \cancel{xz^2} + \cancel{x^2 y} - \cancel{y^2 z} + \cancel{xz^2} - \cancel{x^2 y} = 0.
+\end{align*}
+Both coefficients vanish identically, so the entire expression equals $0$.
+\finalans{$(y^2 - zx)\pdv{u}{x} + (x^2 - yz)\pdv{u}{y} + (z^2 - xy)\pdv{u}{z} = 0$.}
+
+% =====================================================================
+% Problem 4.13
+% =====================================================================
+\begin{probbox}{Problem 4.13}{BUET 2024--25 Q2(b)}
+If $u = f(x, y)$, $x = r \cosh \theta$, and $y = r \sinh \theta$, show that
+\[
+  \left(\frac{\partial u}{\partial r}\right)^2 - \frac{1}{r^2}\left(\frac{\partial u}{\partial \theta}\right)^2 = \left(\frac{\partial u}{\partial x}\right)^2 - \left(\frac{\partial u}{\partial y}\right)^2.
+\]
+\end{probbox}
+\solhead
+Given $x = r\cosh\theta$ and $y = r\sinh\theta$, the partial derivatives of $x$ and $y$ with respect to $r$ and $\theta$ are
+\[
+  \pdv{x}{r} = \cosh\theta, \quad \pdv{y}{r} = \sinh\theta, \qquad
+  \pdv{x}{\theta} = r\sinh\theta, \quad \pdv{y}{\theta} = r\cosh\theta.
+\]
+By the multivariable chain rule:
+\begin{align*}
+  \pdv{u}{r} &= \pdv{u}{x}\pdv{x}{r} + \pdv{u}{y}\pdv{y}{r} = \cosh\theta \pdv{u}{x} + \sinh\theta \pdv{u}{y}, \\
+  \pdv{u}{\theta} &= \pdv{u}{x}\pdv{x}{\theta} + \pdv{u}{y}\pdv{y}{\theta} = r\sinh\theta \pdv{u}{x} + r\cosh\theta \pdv{u}{y}.
+\end{align*}
+Dividing the second equation by $r$ ($r \ne 0$):
+\[
+  \frac{1}{r}\pdv{u}{\theta} = \sinh\theta \pdv{u}{x} + \cosh\theta \pdv{u}{y}.
+\]
+Squaring both expressions:
+\begin{align*}
+  \left(\pdv{u}{r}\right)^2
+  &= \cosh^2\theta \left(\pdv{u}{x}\right)^2 + 2\sinh\theta\cosh\theta \pdv{u}{x}\pdv{u}{y} + \sinh^2\theta \left(\pdv{u}{y}\right)^2, \\
+  \frac{1}{r^2}\left(\pdv{u}{\theta}\right)^2
+  &= \sinh^2\theta \left(\pdv{u}{x}\right)^2 + 2\sinh\theta\cosh\theta \pdv{u}{x}\pdv{u}{y} + \cosh^2\theta \left(\pdv{u}{y}\right)^2.
+\end{align*}
+Subtracting the second equation from the first, the cross terms cancel identically:
+\begin{align*}
+  \left(\pdv{u}{r}\right)^2 - \frac{1}{r^2}\left(\pdv{u}{\theta}\right)^2
+  &= (\cosh^2\theta - \sinh^2\theta)\left(\pdv{u}{x}\right)^2 + (\sinh^2\theta - \cosh^2\theta)\left(\pdv{u}{y}\right)^2 \\
+  &= (\cosh^2\theta - \sinh^2\theta)\left[\left(\pdv{u}{x}\right)^2 - \left(\pdv{u}{y}\right)^2\right].
+\end{align*}
+Using the fundamental hyperbolic identity $\cosh^2\theta - \sinh^2\theta = 1$, we conclude
+\[
+  \left(\pdv{u}{r}\right)^2 - \frac{1}{r^2}\left(\pdv{u}{\theta}\right)^2 = \left(\pdv{u}{x}\right)^2 - \left(\pdv{u}{y}\right)^2. \tag*{$\square$}
+\]
+\finalans{Proved: $\left(\pdv{u}{r}\right)^2 - \dfrac{1}{r^2}\left(\pdv{u}{\theta}\right)^2 = \left(\pdv{u}{x}\right)^2 - \left(\pdv{u}{y}\right)^2$.}

@@ -1,0 +1,357 @@
+\daybanner{7}{Curvature, Asymptotes \& Envelopes}
+
+This final module develops second-order curve geometry—curvature, radius, centre, and circle of curvature—followed by the complete algebraic theory of asymptotes and the differential method of envelopes for one- and two-parameter curve families.
+
+\begin{formulabox}[Day 7 Formula Reference — Curvature, Asymptotes \& Envelopes]
+\begin{itemize}
+  \item \textbf{Curvature \& Radius of Curvature:} $\kappa = \abs{\dv{\psi}{s}}$ and $\rho = \dfrac{1}{\kappa} = \abs{\dv{s}{\psi}}$ (omitting $|\cdot|$ gives the signed radius of curvature).
+  \item \textbf{Five Core Formulas for Radius of Curvature $\rho$:}
+  \begin{enumerate}
+    \item \emph{Explicit} $y = f(x)$: $\rho = \dfrac{(1 + y_1^2)^{3/2}}{y_2}$; \qquad
+          \emph{Vertical-tangent form} $x = \varphi(y)$: $\rho = \dfrac{(1 + x_1^2)^{3/2}}{x_2}$ $\bigl(x_1=\dv{x}{y},\, x_2=\ddv{x}{y}\bigr)$.
+    \item \emph{Implicit} $f(x, y) = 0$: $\rho = \dfrac{\bigl(f_x^2 + f_y^2\bigr)^{3/2}}{f_{xx}f_y^2 - 2f_{xy}f_x f_y + f_{yy}f_x^2}$.
+    \item \emph{Parametric} $x(t),\, y(t)$: $\rho = \dfrac{\bigl((x')^2 + (y')^2\bigr)^{3/2}}{x'y'' - y'x''}$.
+    \item \emph{Polar} $r = f(\theta)$: $\rho = \dfrac{(r^2 + r_1^2)^{3/2}}{r^2 + 2r_1^2 - r r_2}$ $\bigl(r_1=\dv{r}{\theta},\, r_2=\ddv{r}{\theta}\bigr)$.
+    \item \emph{Pedal} $p = f(r)$: $\rho = r\dv{r}{p}$.
+  \end{enumerate}
+  \item \textbf{Newton's Formula at the Origin:} If a curve passes through $(0,0)$ and is tangent to the $x$-axis there, $\rho_0 = \lim_{x\to 0}\dfrac{x^2}{2y}$; if tangent to the $y$-axis at $(0,0)$, $\rho_0 = \lim_{y\to 0}\dfrac{y^2}{2x}$.
+  \item \textbf{Centre \& Circle of Curvature at $(x, y)$:}
+  \[
+    \alpha = x - \frac{y_1(1 + y_1^2)}{y_2}, \qquad
+    \beta = y + \frac{1 + y_1^2}{y_2}, \qquad
+    (X - \alpha)^2 + (Y - \beta)^2 = \rho^2.
+  \]
+  \item \textbf{Asymptotes of an Algebraic Curve} $F(x, y) = x^n\phi_n(y/x) + x^{n-1}\phi_{n-1}(y/x) + \dots = 0$:
+  \begin{itemize}
+    \item \emph{Parallel to axes:} Equate the coefficient of the highest power of $x$ (resp.\ $y$) to $0$.
+    \item \emph{Oblique} $y = mx + c$: Find $m$ from $\phi_n(m) = 0$.
+      If $m$ is a simple root ($\phi_n'(m) \neq 0$), $c = -\dfrac{\phi_{n-1}(m)}{\phi_n'(m)}$.
+      If $m$ is a double root ($\phi_n(m) = \phi_n'(m) = \phi_{n-1}(m) = 0$), solve the quadratic
+      \[
+        \frac{c^2}{2!}\phi_n''(m) + c\,\phi_{n-1}'(m) + \phi_{n-2}(m) = 0.
+      \]
+    \item \emph{$F_n + F_{n-2} = 0$ Shortcut:} If $F(x, y) = F_n(x, y) + F_{n-2}(x, y) = 0$ where $F_n$ factors into $n$ distinct linear factors (not necessarily homogeneous) and $\deg F_{n-2} \le n - 2$, then the asymptotes are given directly by $F_n(x, y) = 0$.
+  \end{itemize}
+  \item \textbf{Envelopes:}
+  \begin{itemize}
+    \item \emph{1-parameter family} $F(x, y, \alpha) = 0$: Eliminate $\alpha$ between $F = 0$ and $\pdv{F}{\alpha} = 0$.
+    \item \emph{Quadratic-in-parameter shortcut:} $A\alpha^2 + B\alpha + C = 0 \implies$ envelope is $B^2 - 4AC = 0$.
+    \item \emph{2-parameter family} $F(x, y, a, b) = 0$ with constraint $G(a, b) = 0$: Solve $\dfrac{F_a}{G_a} = \dfrac{F_b}{G_b}$ together with $F = 0$ and $G = 0$ to eliminate $a$ and $b$.
+  \end{itemize}
+\end{itemize}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Derivations of the Curvature and Centre-of-Curvature Formulas}
+
+\subsubsection{Explicit, Parametric, Polar, and Pedal Curvature Derivations}
+
+\begin{enumerate}
+  \item \textbf{Explicit form $y = f(x)$:} Since $\tan\psi = y_1$, differentiating with respect to $x$ gives
+  \[
+    \sec^2\psi\,\dv{\psi}{x} = y_2 \implies \dv{\psi}{x} = \frac{y_2}{1 + \tan^2\psi} = \frac{y_2}{1 + y_1^2}.
+  \]
+  Combining with $\dv{s}{x} = \sqrt{1 + y_1^2}$ yields
+  \[
+    \rho = \dv{s}{\psi} = \frac{\dd s / \dd x}{\dd\psi / \dd x} = \frac{(1 + y_1^2)^{3/2}}{y_2}.
+  \]
+  When the tangent is vertical ($y_1 \to \infty$), interchanging the roles of $x$ and $y$ gives $\rho = \dfrac{(1 + x_1^2)^{3/2}}{x_2}$.
+
+  \item \textbf{Parametric form $x = x(t),\; y = y(t)$:} Here $y_1 = \dfrac{y'}{x'}$ and
+  \[
+    y_2 = \dv{y_1}{t}\cdot\frac{1}{x'} = \frac{x'y'' - y'x''}{(x')^3}.
+  \]
+  Substituting into the explicit formula gives
+  \[
+    \rho = \frac{\bigl(1 + (y'/x')^2\bigr)^{3/2}}{(x'y'' - y'x'')/(x')^3} = \frac{\bigl((x')^2 + (y')^2\bigr)^{3/2}}{x'y'' - y'x''}.
+  \]
+
+  \item \textbf{Polar form $r = f(\theta)$:} From Day~6, $\psi = \theta + \phi$ with $\tan\phi = \dfrac{r}{r_1}$ and $\dv{s}{\theta} = \sqrt{r^2 + r_1^2}$. Differentiating $\tan\phi = r/r_1$ with respect to $\theta$:
+  \[
+    \sec^2\phi\,\dv{\phi}{\theta} = \frac{r_1^2 - r r_2}{r_1^2}
+    \implies \dv{\phi}{\theta} = \frac{r_1^2 - r r_2}{r_1^2\bigl(1 + r^2/r_1^2\bigr)} = \frac{r_1^2 - r r_2}{r^2 + r_1^2}.
+  \]
+  Therefore
+  \[
+    \dv{\psi}{\theta} = 1 + \dv{\phi}{\theta} = 1 + \frac{r_1^2 - r r_2}{r^2 + r_1^2} = \frac{r^2 + 2r_1^2 - r r_2}{r^2 + r_1^2},
+  \]
+  and dividing $\dv{s}{\theta}$ by $\dv{\psi}{\theta}$ yields
+  \[
+    \rho = \frac{\dd s/\dd\theta}{\dd\psi/\dd\theta} = \frac{(r^2 + r_1^2)^{3/2}}{r^2 + 2r_1^2 - r r_2}.
+  \]
+
+  \item \textbf{Pedal form $p = f(r)$:} Differentiate $p = r\sin\phi$ with respect to $r$, and recall from Theorem~6.1 that $\sin\phi = r\dv{\theta}{s}$ and $\cos\phi = \dv{r}{s}$:
+  \[
+    \dv{p}{r} = \sin\phi + r\cos\phi\,\dv{\phi}{r}
+              = r\dv{\theta}{s} + r\dv{r}{s}\dv{\phi}{r}
+              = r\left(\dv{\theta}{s} + \dv{\phi}{s}\right)
+              = r\dv{(\theta + \phi)}{s}
+              = r\dv{\psi}{s} = \frac{r}{\rho}.
+  \]
+  Inverting immediately gives $\rho = r\dv{r}{p}$.
+\end{enumerate}
+
+\subsubsection{Centre and Circle of Curvature}
+At a point $P(x, y)$ where $y_2 \neq 0$, the \textbf{centre of curvature} $C(\alpha, \beta)$ lies along the inward normal at signed distance $\rho$ from $P$. Because the tangent makes angle $\psi$ with the $+x$-axis, the unit normal rotated $+\frac{\pi}{2}$ from the tangent has components $(-\sin\psi, \cos\psi)$, giving
+\[
+  \alpha = x - \rho\sin\psi, \qquad \beta = y + \rho\cos\psi.
+\]
+Substituting $\sin\psi = \dfrac{y_1}{\sqrt{1+y_1^2}}$, $\cos\psi = \dfrac{1}{\sqrt{1+y_1^2}}$, and $\rho = \dfrac{(1+y_1^2)^{3/2}}{y_2}$ yields
+\[
+  \alpha = x - \frac{y_1(1 + y_1^2)}{y_2}, \qquad \beta = y + \frac{1 + y_1^2}{y_2}.
+\]
+Note that the signed form automatically handles concavity: if $y_2 < 0$ (concave downward), $\beta - y < 0$, placing $C$ below the curve. The \textbf{circle of curvature} (or \emph{osculating circle}) $(X-\alpha)^2 + (Y-\beta)^2 = \rho^2$ is the unique circle matching $y$, $y_1$, and $y_2$ of the curve at $P$. The locus of $C(\alpha, \beta)$ as $P$ moves along the curve is its \textbf{evolute}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82, >=stealth]
+  % Axes
+  \draw[->, iamSlate] (-4.4, 0) -- (3.5, 0) node[right, font=\small] {$x$};
+  \draw[->, iamSlate] (0, -0.9) -- (0, 5.7) node[above, font=\small] {$y$};
+
+  % Circle of curvature for y = 0.5 x^2 at P(1, 0.5): C(-1, 2.5), rho = 2*sqrt(2) = 2.8284
+  \draw[thick, dashed, iamTeal, fill=iamBgTeal, fill opacity=0.45] (-1, 2.5) circle (2.8284);
+  \node[iamTeal, font=\small\sffamily\bfseries, align=center] at (-3.5, 4.95) {Circle of Curvature\\(Osculating Circle)};
+
+  % Parabola y = 0.5 x^2
+  \draw[very thick, iamNavy, domain=-2.35:2.75, samples=80] plot (\x, {0.5*\x*\x});
+  \node[iamNavy, font=\small\sffamily\bfseries, right] at (2.45, 3.65) {$y = f(x)$};
+
+  % Tangent at P(1, 0.5): y = x - 0.5
+  \draw[thick, iamCrimson] (-0.35, -0.85) -- (2.85, 2.35);
+  \node[iamCrimson, font=\small\sffamily, right] at (2.65, 2.05) {Tangent};
+
+  % Angle psi at x-intercept (0.5, 0)
+  \draw[iamCrimson] (1.20, 0) arc (0:45:0.70);
+  \node[iamCrimson, font=\small] at (1.38, 0.25) {$\psi$};
+
+  % Radius vector / normal segment PC
+  \draw[thick, iamTeal] (1, 0.5) -- (-1, 2.5);
+  \node[iamTeal, font=\small, below left] at (-0.15, 1.65) {$\rho$};
+
+  % Right-angle mark at P(1, 0.5) between tangent and normal
+  \draw[iamSlate, line width=0.65pt] (1.177, 0.677) -- (1.000, 0.854) -- (0.823, 0.677);
+
+  % Key points
+  \fill[iamNavy] (1, 0.5) circle (2.5pt) node[below right, font=\small] {$P(x, y)$};
+  \fill[iamTeal] (-1, 2.5) circle (2.5pt) node[above left, font=\small] {$C(\alpha, \beta)$};
+\end{tikzpicture}
+\caption{Geometric meaning of curvature on $y=\tfrac{1}{2}x^2$ at $P(1,\tfrac{1}{2})$: the osculating circle of radius $\rho=2\sqrt{2}$ centered at $C(-1,\tfrac{5}{2})$ along the inward normal shares the curve's position, tangent slope, and second derivative at $P$.}
+\label{fig:day7-curvature}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Algebraic Theory of Asymptotes}
+
+An \textbf{asymptote} is a straight line whose perpendicular distance from a point $P(x,y)$ on an unbounded branch of a curve tends to $0$ as $P \to \infty$ (equivalently, a tangent at infinity). For an $n$-th degree algebraic curve written in decreasing homogeneous blocks,
+\[
+  F(x, y) = x^n\phi_n\!\left(\frac{y}{x}\right) + x^{n-1}\phi_{n-1}\!\left(\frac{y}{x}\right) + x^{n-2}\phi_{n-2}\!\left(\frac{y}{x}\right) + \dots = 0,
+\]
+substitute a candidate oblique line $y = mx + c$, so $\frac{y}{x} = m + \frac{c}{x}$. Expanding each polynomial $\phi_k\bigl(m + \frac{c}{x}\bigr)$ by Taylor's theorem in powers of $\frac{1}{x}$ gives
+\[
+  x^n\phi_n(m) + x^{n-1}\bigl[c\,\phi_n'(m) + \phi_{n-1}(m)\bigr]
+  + x^{n-2}\left[\frac{c^2}{2!}\phi_n''(m) + c\,\phi_{n-1}'(m) + \phi_{n-2}(m)\right] + \dots = 0.
+\]
+For $y = mx + c$ to meet the curve in at least two points at infinity, the two leading coefficients must vanish simultaneously:
+\begin{enumerate}
+  \item $\phi_n(m) = 0$ determines all possible asymptotic slopes $m$.
+  \item If $m$ is a \textbf{simple root} ($\phi_n'(m) \neq 0$), equating the $x^{n-1}$ coefficient to $0$ uniquely determines
+  \[
+    c = -\frac{\phi_{n-1}(m)}{\phi_n'(m)}.
+  \]
+  \item If $m$ is a \textbf{double root} ($\phi_n(m) = \phi_n'(m) = 0$):
+  \begin{itemize}
+    \item If $\phi_{n-1}(m) \neq 0$, no finite $c$ satisfies $c\cdot 0 + \phi_{n-1}(m) = 0$, so there is \emph{no} asymptote in that direction (parabolic branch).
+    \item If $\phi_{n-1}(m) = 0$, the $x^{n-1}$ term vanishes identically, and equating the $x^{n-2}$ coefficient to $0$ yields the quadratic $\frac{c^2}{2}\phi_n''(m) + c\,\phi_{n-1}'(m) + \phi_{n-2}(m) = 0$ for two parallel asymptotes.
+  \end{itemize}
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\subsection{Differential Theory of Envelopes}
+
+Let $F(x, y, \alpha) = 0$ be a smooth one-parameter family of plane curves indexed by $\alpha$. The \textbf{envelope} of the family is a curve $E$ that is tangent at each of its points to some member of the family.
+
+\begin{theorembox}[Theorem 7.1 — Envelope Equation via $\pdv{F}{\alpha} = 0$]
+Points on the envelope of a smooth one-parameter family $F(x, y, \alpha) = 0$ satisfy the simultaneous system
+\[
+  F(x, y, \alpha) = 0 \qquad \text{and} \qquad \pdv{F}{\alpha}(x, y, \alpha) = 0.
+\]
+\end{theorembox}
+
+\begin{proof}
+Consider two neighboring members $F(x, y, \alpha) = 0$ and $F(x, y, \alpha + \Delta\alpha) = 0$. Their intersection satisfies both $F(x, y, \alpha) = 0$ and the difference quotient
+\[
+  \frac{F(x, y, \alpha + \Delta\alpha) - F(x, y, \alpha)}{\Delta\alpha} = 0.
+\]
+Letting $\Delta\alpha \to 0$, the limiting characteristic point satisfies both $F(x, y, \alpha) = 0$ and $F_\alpha(x, y, \alpha) = 0$.
+
+To confirm tangency, parametrize the locus of characteristic points smoothly as $(x(\alpha), y(\alpha))$. Differentiating $F(x(\alpha), y(\alpha), \alpha) = 0$ with respect to $\alpha$ by the chain rule gives
+\[
+  F_x\,\dv{x}{\alpha} + F_y\,\dv{y}{\alpha} + F_\alpha = 0.
+\]
+Since $F_\alpha = 0$ along this locus, we obtain $F_x\,\dv{x}{\alpha} + F_y\,\dv{y}{\alpha} = 0$. At any regular point where $(F_x, F_y) \neq (0,0)$, the slope of the locus is therefore $\dv{y}{x} = -\frac{F_x}{F_y}$, which coincides identically with the tangent slope of the member curve $F(x, y, \alpha) = 0$.
+\end{proof}
+
+\begin{remarkbox}[Caveat on Singular Loci]
+Eliminating $\alpha$ from $F = 0$ and $F_\alpha = 0$ yields the \emph{discriminant locus}, which contains the true envelope together with any locus of singular points (nodes or cusps where $F_x = F_y = 0$). Always verify regularity when singular curves are present.
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 7.1 — Curvature of an Ellipse at a Major-Axis Vertex via $x = \varphi(y)$]
+Find the radius of curvature of the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($a, b > 0$) at the major-axis endpoint $(a, 0)$.
+
+\solhead
+Implicit differentiation with respect to $x$ gives $y_1 = -\dfrac{b^2 x}{a^2 y}$, which blows up at $(a, 0)$ because the tangent there is vertical. We therefore treat $x$ as a function of $y$ and differentiate with respect to $y$:
+\[
+  \frac{2x}{a^2}\dv{x}{y} + \frac{2y}{b^2} = 0
+  \implies x_1 = \dv{x}{y} = -\frac{a^2 y}{b^2 x}.
+\]
+At $(a, 0)$, we immediately get $x_1 = 0$. Differentiating $x_1$ again with respect to $y$:
+\[
+  x_2 = \ddv{x}{y} = -\frac{a^2}{b^2}\cdot\frac{x - y x_1}{x^2}.
+\]
+Evaluating at $(a, 0)$ with $x_1 = 0$:
+\[
+  x_2 = -\frac{a^2}{b^2}\cdot\frac{a - 0}{a^2} = -\frac{a}{b^2}.
+\]
+Applying the vertical-tangent curvature formula $\rho = \dfrac{(1 + x_1^2)^{3/2}}{|x_2|}$:
+\[
+  \rho = \frac{(1 + 0^2)^{3/2}}{a / b^2} = \frac{b^2}{a}.
+\]
+Notice that $\dfrac{b^2}{a}$ equals half the latus rectum of the ellipse.
+\finalans{$\rho = \dfrac{b^2}{a}$ at $(a, 0)$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.2 — Curvature of the Cycloid (Parametric Form)]
+Find the radius of curvature of the cycloid $x = a(\theta + \sin\theta)$, $y = a(1 - \cos\theta)$ ($a > 0$) at an arbitrary parameter $\theta$, and evaluate it at $\theta = 0$.
+
+\solhead
+Compute the first and second derivatives with respect to $\theta$:
+\[
+  x' = a(1 + \cos\theta), \quad x'' = -a\sin\theta, \qquad
+  y' = a\sin\theta, \quad y'' = a\cos\theta.
+\]
+Evaluate the numerator and denominator ingredients of the parametric formula:
+\begin{align*}
+  (x')^2 + (y')^2 &= a^2\bigl[(1 + \cos\theta)^2 + \sin^2\theta\bigr] = 2a^2(1 + \cos\theta) = 4a^2\cos^2\frac{\theta}{2}, \\
+  x'y'' - y'x''   &= a^2\bigl[(1 + \cos\theta)\cos\theta + \sin^2\theta\bigr] = a^2(1 + \cos\theta) = 2a^2\cos^2\frac{\theta}{2}.
+\end{align*}
+Therefore, for $\cos(\theta/2) \neq 0$:
+\[
+  \rho = \frac{\bigl((x')^2 + (y')^2\bigr)^{3/2}}{\abs{x'y'' - y'x''}}
+       = \frac{\bigl(4a^2\cos^2(\theta/2)\bigr)^{3/2}}{2a^2\cos^2(\theta/2)}
+       = \frac{8a^3\abs{\cos(\theta/2)}^3}{2a^2\cos^2(\theta/2)}
+       = 4a\abs{\cos\frac{\theta}{2}}.
+\]
+At $\theta = 0$, $\rho = 4a\cos 0 = 4a$.
+\finalans{$\rho(\theta) = 4a\abs{\cos\dfrac{\theta}{2}}$; \qquad at $\theta = 0$, $\rho = 4a$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.3 — Centre and Circle of Curvature]
+Determine the radius of curvature, centre of curvature, and equation of the circle of curvature of $y = x^3 + 2x^2 + x + 1$ at the point $(0, 1)$.
+
+\solhead
+Compute $y_1$ and $y_2$ at $(0, 1)$:
+\begin{align*}
+  y_1 &= 3x^2 + 4x + 1 &&\implies y_1(0) = 1, \\
+  y_2 &= 6x + 4        &&\implies y_2(0) = 4.
+\end{align*}
+Hence the radius of curvature is
+\[
+  \rho = \frac{(1 + y_1^2)^{3/2}}{y_2} = \frac{(1 + 1^2)^{3/2}}{4} = \frac{2\sqrt{2}}{4} = \frac{1}{\sqrt{2}} \implies \rho^2 = \frac{1}{2}.
+\]
+The centre of curvature $(\alpha, \beta)$ is
+\[
+  \alpha = x - \frac{y_1(1 + y_1^2)}{y_2} = 0 - \frac{1(2)}{4} = -\frac{1}{2}, \qquad
+  \beta  = y + \frac{1 + y_1^2}{y_2} = 1 + \frac{2}{4} = \frac{3}{2}.
+\]
+Therefore the equation of the circle of curvature is
+\[
+  \left(x + \frac{1}{2}\right)^2 + \left(y - \frac{3}{2}\right)^2 = \frac{1}{2}
+  \iff x^2 + y^2 + x - 3y + 2 = 0.
+\]
+\finalans{$\rho = \dfrac{1}{\sqrt{2}}$; \; Centre $\left(-\dfrac{1}{2}, \dfrac{3}{2}\right)$; \; Circle: $x^2 + y^2 + x - 3y + 2 = 0$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.4 — Asymptotes of a Cubic and Area of the Enclosed Triangle]
+Find all asymptotes of the curve $(x^2 - y^2)y - 2ay^2 + 5x - 7 = 0$ ($a > 0$), and show that they enclose a triangle of area $a^2$.
+
+\solhead
+Expand the degree-$3$ polynomial:
+\[
+  x^2 y - y^3 - 2ay^2 + 5x - 7 = 0.
+\]
+\begin{itemize}
+  \item \textbf{Parallel to the axes:} The highest power of $x$ is $x^2$ with coefficient $y$, giving the horizontal asymptote $y = 0$. The highest power of $y$ is $y^3$ with constant coefficient $-1 \neq 0$, so there is no vertical asymptote.
+  \item \textbf{Oblique asymptotes ($y = mx + c$):} Reading off the homogeneous blocks (setting $x=1, y=m$):
+  \[
+    \phi_3(m) = m - m^3 = m(1 - m^2), \qquad \phi_3'(m) = 1 - 3m^2, \qquad \phi_2(m) = -2am^2.
+  \]
+  Setting $\phi_3(m) = 0$ yields three simple roots: $m = 0,\; 1,\; -1$. Computing $c = -\dfrac{\phi_2(m)}{\phi_3'(m)}$ for each:
+  \begin{align*}
+    m = 0 &: \quad c = -\frac{0}{1} = 0 &&\implies y = 0, \\
+    m = 1 &: \quad c = -\frac{-2a(1)^2}{1 - 3(1)^2} = -a &&\implies y = x - a, \\
+    m = -1 &: \quad c = -\frac{-2a(-1)^2}{1 - 3(-1)^2} = -a &&\implies y = -x - a.
+  \end{align*}
+  \emph{Verification via $F_3 + F_1 = 0$:} Rewriting the curve directly as
+  \[
+    y(x - y - a)(x + y + a) + (a^2 y + 5x - 7) = 0
+  \]
+  exhibits $F_3 + F_1 = 0$, confirming instantly that the three asymptotes are $y = 0$, $x - y - a = 0$, and $x + y + a = 0$.
+  \item \textbf{Area of the enclosed triangle:} The pairwise intersections of $y = 0$, $y = x - a$, and $y = -x - a$ are
+  \[
+    A(a, 0), \qquad B(-a, 0), \qquad C(0, -a).
+  \]
+  Base $AB$ along the $x$-axis has length $2a$, and the altitude from $C(0, -a)$ to the $x$-axis is $a$. Hence
+  \[
+    \text{Area}(\triangle ABC) = \frac{1}{2} \times (2a) \times a = a^2.
+  \]
+\end{itemize}
+\finalans{Asymptotes: $y = 0$, $y = x - a$, and $y = -x - a$; \quad Enclosed triangle area $= a^2$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 7.5 — Envelopes of 1-Parameter and 2-Parameter Families]
+Find the envelope of:
+\begin{enumerate}
+  \item[(a)] the 1-parameter family of lines $y = mx + \dfrac{a}{m}$ ($m \neq 0$ parameter, $a > 0$ constant), and
+  \item[(b)] the 2-parameter family of lines $\dfrac{x}{a} + \dfrac{y}{b} = 1$, where $a, b > 0$ vary subject to $ab = c^2$ ($c > 0$ constant).
+\end{enumerate}
+
+\solhead
+\textbf{(a) 1-parameter family:} Clearing the denominator yields a quadratic in the parameter $m$:
+\[
+  F(x, y, m) = x m^2 - y m + a = 0.
+\]
+Differentiating partially with respect to $m$:
+\[
+  \pdv{F}{m} = 2xm - y = 0 \implies m = \frac{y}{2x}.
+\]
+Substituting $m = \frac{y}{2x}$ back into $F = 0$ (or equivalently applying the discriminant shortcut $B^2 = 4AC$ with $A=x, B=-y, C=a$):
+\[
+  x\left(\frac{y}{2x}\right)^2 - y\left(\frac{y}{2x}\right) + a = 0
+  \implies -\frac{y^2}{4x} + a = 0
+  \implies y^2 = 4ax.
+\]
+
+\textbf{(b) 2-parameter family with constraint:} Differentiating both $\frac{x}{a} + \frac{y}{b} = 1$ and $ab = c^2$ with respect to the parameters $a, b$ (treating $x, y$ as fixed):
+\[
+  -\frac{x}{a^2}\dd a - \frac{y}{b^2}\dd b = 0, \qquad
+  b\dd a + a\dd b = 0.
+\]
+Comparing the ratios of coefficients of $\dd a$ and $\dd b$:
+\[
+  \frac{x / a^2}{b} = \frac{y / b^2}{a} \implies \frac{x}{a} = \frac{y}{b}.
+\]
+Using $\dfrac{x}{a} + \dfrac{y}{b} = 1$, both equal fractions must be $\dfrac{1}{2}$:
+\[
+  \frac{x}{a} = \frac{y}{b} = \frac{1}{2} \implies a = 2x, \quad b = 2y.
+\]
+Substituting into the constraint $ab = c^2$ yields $(2x)(2y) = c^2$, i.e., $4xy = c^2$ (a rectangular hyperbola).
+\finalans{(a) $y^2 = 4ax$; \qquad (b) $4xy = c^2$.}
+\end{examplebox}
+
+\begin{remarkbox}[Generalized 2-Parameter Envelope]
+By the exact same differential-ratio method, the family $\sqrt{\frac{x}{a}} + \sqrt{\frac{y}{b}} = 1$ subject to $a^n + b^n = c^n$ yields the envelope $x^{\frac{n}{2n+1}} + y^{\frac{n}{2n+1}} = c^{\frac{n}{2n+1}}$, a classic BUET exam extension.
+\end{remarkbox}

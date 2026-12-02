@@ -1,0 +1,7 @@
+\contentsline {section}{Day 1: Techniques of Indefinite Integration}{2}{section*.1}%
+\contentsline {section}{Day 2: Definite Integrals, Properties \& Limit of a Sum}{8}{section*.2}%
+\contentsline {section}{Day 3: Reduction Formulas \& Wallis's Formula}{17}{section*.3}%
+\contentsline {section}{Day 4: Improper Integrals, Beta \& Gamma Functions}{23}{section*.4}%
+\contentsline {section}{Day 5: Plane Areas \& Arc Lengths}{33}{section*.5}%
+\contentsline {section}{Day 6: Volumes \& Surface Areas of Solids}{46}{section*.6}%
+\contentsline {section}{Day 7: Multiple Integrals}{57}{section*.7}%

@@ -1,0 +1,259 @@
+\daybanner{3}{Reduction Formulas \& Wallis's Formula}
+
+% ============================================================================
+\subsection*{Part A: Indefinite Reduction Formulas}
+% ============================================================================
+
+% --- Problem 3.1 ---
+\begin{probbox}{Problem 3.1}{BUET 2013--14 Q1(b)}
+Derive a reduction formula for
+\[
+\int e^{ax}\cos^n x\dd x.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I_n = \int e^{ax}\cos^n x\dd x$ for an integer $n \ge 2$ (assuming $a \in \R$ with $a^2 + n^2 \ne 0$). Write $\cos^n x = \cos^{n-1} x \cdot \cos x$ and integrate by parts with
+\[
+u = \cos^n x, \qquad \dd v = e^{ax}\dd x \implies \dd u = -n\cos^{n-1}x\sin x\dd x, \qquad v = \frac{e^{ax}}{a},
+\]
+assuming $a \ne 0$ (the case $a = 0$ is obtained as a direct limit or separately in Problem~3.2). Then
+\begin{align*}
+I_n &= \frac{e^{ax}\cos^n x}{a} + \frac{n}{a}\int e^{ax}\cos^{n-1}x\sin x\dd x.
+\end{align*}
+Apply integration by parts a second time to the remaining integral $J = \displaystyle \int e^{ax}\cos^{n-1}x\sin x\dd x$, taking $u_1 = \cos^{n-1}x\sin x$ and $\dd v_1 = e^{ax}\dd x$ (so $v_1 = \dfrac{e^{ax}}{a}$). By the product rule,
+\begin{align*}
+\dv{}{x}\bigl(\cos^{n-1}x\sin x\bigr)
+&= \cos^{n-1}x\cos x - (n-1)\cos^{n-2}x\sin^2 x \\
+&= \cos^n x - (n-1)\cos^{n-2}x\bigl(1 - \cos^2 x\bigr) \\
+&= n\cos^n x - (n-1)\cos^{n-2}x.
+\end{align*}
+Hence
+\begin{align*}
+J &= \frac{e^{ax}\cos^{n-1}x\sin x}{a} - \frac{1}{a}\int e^{ax}\bigl[n\cos^n x - (n-1)\cos^{n-2}x\bigr]\dd x \\
+&= \frac{e^{ax}\cos^{n-1}x\sin x}{a} - \frac{n}{a}I_n + \frac{n-1}{a}I_{n-2}.
+\end{align*}
+Substituting $J$ back into the expression for $I_n$ gives
+\[
+I_n = \frac{e^{ax}\cos^n x}{a} + \frac{n\,e^{ax}\cos^{n-1}x\sin x}{a^2} - \frac{n^2}{a^2}I_n + \frac{n(n-1)}{a^2}I_{n-2}.
+\]
+Multiplying through by $a^2$ and collecting $I_n$ on the left-hand side:
+\[
+(a^2 + n^2)I_n = e^{ax}\cos^{n-1}x\bigl(a\cos x + n\sin x\bigr) + n(n-1)I_{n-2}.
+\]
+Dividing by $a^2 + n^2$ yields the required reduction formula (valid for $n \ge 2$ and all $a \in \R$ since $a^2 + n^2 \ge 4 > 0$):
+\[
+I_n = \frac{e^{ax}\cos^{n-1}x\bigl(a\cos x + n\sin x\bigr)}{a^2 + n^2} + \frac{n(n-1)}{a^2 + n^2}I_{n-2}.
+\]
+*(Base cases for $a \ne 0$: $I_0 = \dfrac{e^{ax}}{a} + C$ and $I_1 = \dfrac{e^{ax}(a\cos x + \sin x)}{a^2 + 1} + C$.)*
+\finalans{$\displaystyle \int e^{ax}\cos^n x\dd x = \frac{e^{ax}\cos^{n-1}x\,(a\cos x + n\sin x)}{a^2 + n^2} + \frac{n(n-1)}{a^2 + n^2}\int e^{ax}\cos^{n-2} x\dd x$}
+
+% --- Problem 3.2 ---
+\begin{probbox}{Problem 3.2}{BUET 2022--23 Q4(a)}
+Find the reduction formula for $\displaystyle \int e^{ax}\cos^n x\dd x$. Also verify that the reduction formula for $\displaystyle \int \cos^n x\dd x$ is a special case of the above-mentioned formula.
+\end{probbox}
+\solhead
+\textbf{Part 1: Reduction formula for $I_n = \displaystyle \int e^{ax}\cos^n x\dd x$ ($n \ge 2$).}
+To derive a formula that avoids dividing by $a$ during intermediate steps (so that $a = 0$ can be substituted directly afterward), differentiate the auxiliary product $e^{ax}\cos^{n-1}x\sin x$ and $e^{ax}\cos^n x$ directly, or integrate by parts with $u = e^{ax}\cos^{n-1}x$? More cleanly, let us compute
+\begin{align*}
+\dv{}{x}\bigl(e^{ax}\cos^{n-1}x\sin x\bigr)
+&= a\,e^{ax}\cos^{n-1}x\sin x + e^{ax}\bigl[n\cos^n x - (n-1)\cos^{n-2}x\bigr], \\
+\dv{}{x}\bigl(e^{ax}\cos^n x\bigr)
+&= a\,e^{ax}\cos^n x - n\,e^{ax}\cos^{n-1}x\sin x.
+\end{align*}
+Multiply the first identity by $n$ and the second by $a$, then add them to eliminate the $e^{ax}\cos^{n-1}x\sin x$ term:
+\[
+\dv{}{x}\Bigl[e^{ax}\cos^{n-1}x\bigl(a\cos x + n\sin x\bigr)\Bigr]
+= (a^2 + n^2)e^{ax}\cos^n x - n(n-1)e^{ax}\cos^{n-2}x.
+\]
+*(Notice this identity holds identically for every $a \in \R$, including $a = 0$, without dividing by $a$.)* Integrating both sides with respect to $x$ and dividing by $a^2 + n^2 \ne 0$ ($n \ge 2$) yields
+\[
+I_n = \frac{e^{ax}\cos^{n-1}x\bigl(a\cos x + n\sin x\bigr)}{a^2 + n^2} + \frac{n(n-1)}{a^2 + n^2}I_{n-2}.
+\]
+
+\textbf{Part 2: Verification that $\displaystyle \int \cos^n x\dd x$ is a special case ($a = 0$).}
+Setting $a = 0$ in the formula above gives $e^{0\cdot x} = 1$ and $a^2 + n^2 = n^2$, so
+\begin{align*}
+\int \cos^n x\dd x
+&= \frac{\cos^{n-1}x\,(0\cdot\cos x + n\sin x)}{n^2} + \frac{n(n-1)}{n^2}\int \cos^{n-2}x\dd x \\
+&= \frac{\cos^{n-1}x\sin x}{n} + \frac{n - 1}{n}\int \cos^{n-2}x\dd x.
+\end{align*}
+To verify this directly, write $J_n = \displaystyle \int \cos^{n-1}x \cdot \cos x\dd x$ and integrate by parts with $u = \cos^{n-1}x$ ($\dd u = -(n-1)\cos^{n-2}x\sin x\dd x$) and $\dd v = \cos x\dd x$ ($v = \sin x$):
+\begin{align*}
+J_n &= \cos^{n-1}x\sin x + (n-1)\int \cos^{n-2}x\sin^2 x\dd x \\
+&= \cos^{n-1}x\sin x + (n-1)\int \cos^{n-2}x(1 - \cos^2 x)\dd x \\
+&= \cos^{n-1}x\sin x + (n-1)J_{n-2} - (n-1)J_n.
+\end{align*}
+Adding $(n-1)J_n$ to both sides and dividing by $n$ gives
+\[
+J_n = \frac{\cos^{n-1}x\sin x}{n} + \frac{n - 1}{n}J_{n-2},
+\]
+which matches the $a = 0$ specialization identically.
+\finalans{$\begin{aligned}
+I_n &= \frac{e^{ax}\cos^{n-1}x(a\cos x + n\sin x)}{a^2 + n^2} + \frac{n(n-1)}{a^2 + n^2}I_{n-2}; \\
+\text{at } a = 0:\quad \int \cos^n x\dd x &= \frac{\cos^{n-1}x\sin x}{n} + \frac{n - 1}{n}\int \cos^{n-2}x\dd x
+\end{aligned}$}
+
+% --- Problem 3.3 ---
+\begin{probbox}{Problem 3.3}{BUET 2021--22 Q4(a)}
+Find a reduction formula for $\displaystyle \int \sin nx \sec x\dd x$ and hence find $\displaystyle \int \sin 3x \sec x\dd x$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Derive the reduction formula.}
+Let $\displaystyle I_n = \int \sin nx \sec x\dd x = \int \frac{\sin nx}{\cos x}\dd x$ for $n \ge 2$. Recall the sum-to-product trigonometric identity:
+\[
+\sin nx + \sin(n - 2)x = 2\sin\frac{nx + (n-2)x}{2}\cos\frac{nx - (n-2)x}{2} = 2\sin(n - 1)x\cos x.
+\]
+Therefore,
+\begin{align*}
+I_n + I_{n-2}
+&= \int \frac{\sin nx + \sin(n - 2)x}{\cos x}\dd x \\
+&= \int \frac{2\sin(n - 1)x\cos x}{\cos x}\dd x \\
+&= 2\int \sin(n - 1)x\dd x \\
+&= -\frac{2\cos(n - 1)x}{n - 1} + C \qquad (n \ne 1).
+\end{align*}
+Rearranging gives the reduction formula (absorbing constants into the indefinite integral notation):
+\[
+I_n = -\frac{2\cos(n - 1)x}{n - 1} - I_{n-2}.
+\]
+
+\textbf{Step 2: Evaluate $\displaystyle \int \sin 3x \sec x\dd x$.}
+Set $n = 3$ in the reduction formula:
+\[
+I_3 = -\frac{2\cos 2x}{3 - 1} - I_1 = -\cos 2x - \int \sin x \sec x\dd x.
+\]
+Since $\sin x\sec x = \tan x$ and $\displaystyle \int \tan x\dd x = -\ln\abs{\cos x} + C = \ln\abs{\sec x} + C$, we obtain
+\[
+I_3 = -\cos 2x + \ln\abs{\cos x} + C.
+\]
+*(Equivalently, using $\cos 2x = 2\cos^2 x - 1$ and absorbing $1$ into the constant, $I_3 = -2\cos^2 x + \ln\abs{\cos x} + C'$.)*
+\finalans{$\displaystyle I_n = -\frac{2\cos(n-1)x}{n-1} - I_{n-2}$;\quad $\displaystyle \int \sin 3x \sec x\dd x = -\cos 2x + \ln\abs{\cos x} + C$}
+
+% --- Problem 3.4 ---
+\begin{probbox}{Problem 3.4}{BUET 2023--24 Q4(a)}
+Find the reduction formula for $\displaystyle \int \sin^n x \cos^m x\dd x$. Hence evaluate $\displaystyle \int \sin^3 x \cos^2 x\dd x$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Derive the reduction formula.}
+Let $\displaystyle I_{n,m} = \int \sin^n x \cos^m x\dd x$, assuming $m + n \ne 0$ and $m \ne -1$. Write the integrand as $\sin^{n-1} x \cdot (\cos^m x \sin x)$ and integrate by parts with
+\[
+u = \sin^{n-1}x, \qquad \dd v = \cos^m x \sin x\dd x \implies \dd u = (n - 1)\sin^{n-2}x\cos x\dd x, \qquad v = -\frac{\cos^{m+1}x}{m + 1}.
+\]
+Then
+\begin{align*}
+I_{n,m}
+&= -\frac{\sin^{n-1}x \cos^{m+1}x}{m + 1} + \frac{n - 1}{m + 1}\int \sin^{n-2}x \cos^{m+2}x\dd x \\
+&= -\frac{\sin^{n-1}x \cos^{m+1}x}{m + 1} + \frac{n - 1}{m + 1}\int \sin^{n-2}x \cos^m x\bigl(1 - \sin^2 x\bigr)\dd x \\
+&= -\frac{\sin^{n-1}x \cos^{m+1}x}{m + 1} + \frac{n - 1}{m + 1}I_{n-2,m} - \frac{n - 1}{m + 1}I_{n,m}.
+\end{align*}
+Transferring the last term to the left-hand side:
+\[
+\left(1 + \frac{n - 1}{m + 1}\right)I_{n,m} = \frac{m + n}{m + 1}I_{n,m} = -\frac{\sin^{n-1}x \cos^{m+1}x}{m + 1} + \frac{n - 1}{m + 1}I_{n-2,m}.
+\]
+Multiplying by $\dfrac{m + 1}{m + n}$ gives the reduction formula lowering $n$ by $2$:
+\[
+I_{n,m} = -\frac{\sin^{n-1}x \cos^{m+1}x}{m + n} + \frac{n - 1}{m + n}I_{n-2,m}.
+\]
+*(Similarly, integrating $\cos^{m-1}x \cdot (\sin^n x\cos x)$ by parts yields the companion formula lowering $m$: $I_{n,m} = \dfrac{\sin^{n+1}x \cos^{m-1}x}{m + n} + \dfrac{m - 1}{m + n}I_{n,m-2}$.)*
+
+\textbf{Step 2: Evaluate $\displaystyle \int \sin^3 x \cos^2 x\dd x$.}
+Apply the formula with $n = 3$ and $m = 2$:
+\[
+I_{3,2} = -\frac{\sin^2 x \cos^3 x}{5} + \frac{2}{5}I_{1,2}.
+\]
+Now evaluate $I_{1,2} = \displaystyle \int \sin x \cos^2 x\dd x$ directly by substituting $w = \cos x$ ($\dd w = -\sin x\dd x$):
+\[
+I_{1,2} = \int w^2(-\dd w) = -\frac{w^3}{3} + C_1 = -\frac{\cos^3 x}{3} + C_1.
+\]
+Hence
+\[
+I_{3,2} = -\frac{\sin^2 x \cos^3 x}{5} - \frac{2}{15}\cos^3 x + C.
+\]
+*(Writing $\sin^2 x = 1 - \cos^2 x$, this simplifies equivalently to $-\dfrac{\cos^3 x}{3} + \dfrac{\cos^5 x}{5} + C$.)*
+\finalans{$\displaystyle I_{n,m} = -\frac{\sin^{n-1}x \cos^{m+1}x}{m + n} + \frac{n - 1}{m + n}I_{n-2,m}$;\quad $\displaystyle \int \sin^3 x \cos^2 x\dd x = -\frac{\cos^3 x}{3} + \frac{\cos^5 x}{5} + C$}
+
+% ============================================================================
+\subsection*{Part B: Definite Reduction \& Wallis's Formula}
+% ============================================================================
+
+% --- Problem 3.5 ---
+\begin{probbox}{Problem 3.5}{BUET 2018--19 Q4(b)}
+Find Wallis's formula for
+\[
+\int_{0}^{\frac{\pi}{2}} \sin^m x \cos^n x\dd x.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I_{m,n} = \int_{0}^{\pi/2} \sin^m x \cos^n x\dd x$ for non-negative integers $m, n \ge 0$.
+
+\textbf{Step 1: Definite reduction formulas.}
+From the indefinite reduction formula (Problem~3.4 with $n \leftrightarrow m$), for $m \ge 2$ and $n \ge 0$:
+\[
+\int \sin^m x \cos^n x\dd x = -\frac{\sin^{m-1}x \cos^{n+1}x}{m + n} + \frac{m - 1}{m + n}\int \sin^{m-2}x \cos^n x\dd x.
+\]
+Evaluating the integrated boundary term on $\left[0, \frac{\pi}{2}\right]$: since $m - 1 \ge 1$ and $n + 1 \ge 1$, $\sin^{m-1}x\cos^{n+1}x$ vanishes at both $x = 0$ and $x = \frac{\pi}{2}$. Hence
+\[
+I_{m,n} = \frac{m - 1}{m + n}I_{m-2,n} \qquad (m \ge 2,\; n \ge 0).
+\]
+By symmetry (applying the substitution $x \mapsto \frac{\pi}{2} - x$, which interchanges $\sin x$ and $\cos x$, or using the companion reduction in $n$), for $n \ge 2$:
+\[
+I_{m,n} = \frac{n - 1}{m + n}I_{m,n-2} \qquad (m \ge 0,\; n \ge 2).
+\]
+
+\textbf{Step 2: Repeated reduction (Wallis's formula).}
+Repeatedly applying the reduction in $m$ until the sine exponent drops to $0$ (if $m$ is even) or $1$ (if $m$ is odd), and then repeatedly applying the reduction in $n$ until the cosine exponent drops to $0$ or $1$, we encounter the four base integrals:
+\begin{align*}
+I_{0,0} &= \int_{0}^{\pi/2} 1\dd x = \frac{\pi}{2}, &
+I_{1,0} &= \int_{0}^{\pi/2} \sin x\dd x = 1, \\
+I_{0,1} &= \int_{0}^{\pi/2} \cos x\dd x = 1, &
+I_{1,1} &= \int_{0}^{\pi/2} \sin x\cos x\dd x = \left[\frac{\sin^2 x}{2}\right]_{0}^{\pi/2} = \frac{1}{2}.
+\end{align*}
+Note that in every case, when $m$ and $n$ are reduced down to $(0,0)$, $(1,0)$, $(0,1)$, or $(1,1)$, the remaining factor is $\dfrac{\pi}{2}$ if \emph{both} $m$ and $n$ are even, and $1$ otherwise (with the factor $\frac{1}{2} = \frac{1}{1+1}$ from $I_{1,1}$ naturally supplying the final $2$ in the denominator of $(m+n)!!$ when $m, n$ are both odd). Explicitly, for $m, n \in \N$ ($m, n \ge 1$, extended to $0$ via $(-1)!! = 0!! = 1$):
+\[
+\int_{0}^{\pi/2} \sin^m x \cos^n x\dd x = \frac{(m - 1)!!\,(n - 1)!!}{(m + n)!!}\cdot \alpha,
+\]
+where
+\[
+\alpha = \begin{cases}
+\dfrac{\pi}{2}, & \text{if both } m \text{ and } n \text{ are even}, \\[0.5em]
+1, & \text{if at least one of } m, n \text{ is odd},
+\end{cases}
+\]
+and the double factorial descends in steps of $2$: $k!! = k(k - 2)(k - 4)\cdots$ down to $2$ (if $k$ is even) or $1$ (if $k$ is odd).
+\finalans{$\begin{aligned}
+\int_{0}^{\pi/2} \sin^m x \cos^n x\dd x &= \frac{(m - 1)!!\,(n - 1)!!}{(m + n)!!}\cdot \alpha, \\
+\alpha &= \begin{cases} \frac{\pi}{2}, & m, n \text{ both even}, \\ 1, & \text{otherwise} \end{cases}
+\end{aligned}$}
+
+% --- Problem 3.6 ---
+\begin{probbox}{Problem 3.6}{BUET 2024--25 Q4(b)}
+If $\displaystyle \int_{0}^{\frac{\pi}{2}} \sin^m x \cos^n x\dd x = \frac{m - 1}{m + n} I_{m-2, n}$, then evaluate
+\[
+\int_{0}^{\frac{\pi}{2}} \sin^{10} x \cos^2 x\dd x
+\]
+by Wallis's formula, where $I_{m, n} = \displaystyle \int_{0}^{\frac{\pi}{2}} \sin^m x \cos^n x\dd x$.
+\end{probbox}
+\solhead
+Applying the given reduction formula $I_{m,n} = \dfrac{m - 1}{m + n} I_{m-2,n}$ five times with $n = 2$ and $m = 10, 8, 6, 4, 2$:
+\begin{align*}
+I_{10,2}
+&= \frac{9}{12} I_{8,2}
+= \frac{9}{12} \cdot \frac{7}{10} I_{6,2}
+= \frac{9}{12} \cdot \frac{7}{10} \cdot \frac{5}{8} I_{4,2} \\
+&= \frac{9}{12} \cdot \frac{7}{10} \cdot \frac{5}{8} \cdot \frac{3}{6} I_{2,2}
+= \frac{9}{12} \cdot \frac{7}{10} \cdot \frac{5}{8} \cdot \frac{3}{6} \cdot \frac{1}{4} I_{0,2}.
+\end{align*}
+Now evaluate the remaining integral $I_{0,2}$:
+\[
+I_{0,2} = \int_{0}^{\pi/2} \cos^2 x\dd x = \int_{0}^{\pi/2} \frac{1 + \cos 2x}{2}\dd x = \left[\frac{x}{2} + \frac{\sin 2x}{4}\right]_{0}^{\pi/2} = \frac{\pi}{4} = \frac{1}{2}\cdot\frac{\pi}{2}.
+\]
+*(This also agrees directly with Wallis's formula for even $m = 10, n = 2$: $\dfrac{9!!\cdot 1!!}{12!!}\cdot\dfrac{\pi}{2}$.)* Simplifying the product:
+\begin{align*}
+I_{10,2}
+&= \frac{9 \cdot 7 \cdot 5 \cdot 3 \cdot 1 \cdot 1}{12 \cdot 10 \cdot 8 \cdot 6 \cdot 4 \cdot 2} \cdot \frac{\pi}{2} \\
+&= \frac{3}{4} \cdot \frac{7}{10} \cdot \frac{5}{8} \cdot \frac{1}{2} \cdot \frac{1}{4} \cdot \frac{1}{2} \cdot \frac{\pi}{2}.
+\end{align*}
+Cancel $5$ against $10$ ($\frac{5}{10} = \frac{1}{2}$):
+\[
+I_{10,2} = \frac{3 \cdot 7}{4 \cdot 2 \cdot 8 \cdot 2 \cdot 4 \cdot 2 \cdot 2}\pi = \frac{21\pi}{2048}.
+\]
+\finalans{$\displaystyle \int_{0}^{\pi/2} \sin^{10} x \cos^2 x\dd x = \frac{21\pi}{2048}$}

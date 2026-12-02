@@ -1,0 +1,378 @@
+\daybanner{2}{Definite Integrals, Properties \& Limit of a Sum}
+
+% ============================================================================
+\subsection*{Part A: Definite Integrals via Substitution \& Symmetry Properties}
+% ============================================================================
+
+% --- Problem 2.1 ---
+\begin{probbox}{Problem 2.1}{BUET 2022--23 Q4(c)}
+Evaluate:
+\[
+\int_{0}^{1} x^5 \sqrt{\frac{1 + x^2}{1 - x^2}}\dd x.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I = \int_{0}^{1} x^5 \sqrt{\frac{1 + x^2}{1 - x^2}}\dd x$. Note that the integrand has an integrable singularity at $x = 1$ (behaving like $(1 - x)^{-1/2}$ as $x \to 1^-$). Set
+\[
+x^2 = \cos\theta, \qquad \theta \in \left[0, \frac{\pi}{2}\right].
+\]
+Differentiating gives $2x\dd x = -\sin\theta\dd\theta$, so $x\dd x = -\frac{1}{2}\sin\theta\dd\theta$. As $x$ goes from $0$ to $1$, $\theta$ goes from $\frac{\pi}{2}$ to $0$. Moreover, for $\theta \in \left(0, \frac{\pi}{2}\right]$, $\sin\theta > 0$ and
+\[
+\sqrt{\frac{1 + x^2}{1 - x^2}} = \sqrt{\frac{1 + \cos\theta}{1 - \cos\theta}} = \sqrt{\frac{(1 + \cos\theta)^2}{1 - \cos^2\theta}} = \frac{1 + \cos\theta}{\sin\theta}.
+\]
+Writing $x^5\dd x = x^4(x\dd x) = \cos^2\theta\left(-\frac{1}{2}\sin\theta\dd\theta\right)$, the singular factor $\sin\theta$ cancels cleanly:
+\begin{align*}
+I &= \int_{\pi/2}^{0} \cos^2\theta \cdot \frac{1 + \cos\theta}{\sin\theta} \cdot \left(-\frac{1}{2}\sin\theta\dd\theta\right) \\
+&= \frac{1}{2}\int_{0}^{\pi/2} \left(\cos^2\theta + \cos^3\theta\right)\dd\theta.
+\end{align*}
+Evaluate each term separately:
+\begin{align*}
+\int_{0}^{\pi/2} \cos^2\theta\dd\theta &= \int_{0}^{\pi/2} \frac{1 + \cos 2\theta}{2}\dd\theta = \left[\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{0}^{\pi/2} = \frac{\pi}{4}, \\
+\int_{0}^{\pi/2} \cos^3\theta\dd\theta &= \int_{0}^{\pi/2} (1 - \sin^2\theta)\cos\theta\dd\theta = \left[\sin\theta - \frac{\sin^3\theta}{3}\right]_{0}^{\pi/2} = 1 - \frac{1}{3} = \frac{2}{3}.
+\end{align*}
+Therefore,
+\[
+I = \frac{1}{2}\left(\frac{\pi}{4} + \frac{2}{3}\right) = \frac{\pi}{8} + \frac{1}{3}.
+\]
+\finalans{$\displaystyle \frac{\pi}{8} + \frac{1}{3}$}
+
+% --- Problem 2.2 ---
+\begin{probbox}{Problem 2.2}{BUET 2014--15 Q1(a)(ii); 2021--22 Q3(c)}
+Evaluate the integral $I$ by using suitable properties of definite integrals, where
+\[
+I = \int_{0}^{1} \frac{\ln(1 + x)}{1 + x^2}\dd x.
+\]
+\end{probbox}
+\solhead
+Substitute $x = \tan\theta$, so $\dd x = \sec^2\theta\dd\theta$ and $1 + x^2 = \sec^2\theta$. As $x$ goes from $0$ to $1$, $\theta$ goes from $0$ to $\frac{\pi}{4}$:
+\[
+I = \int_{0}^{\pi/4} \frac{\ln(1 + \tan\theta)}{\sec^2\theta}\,\sec^2\theta\dd\theta = \int_{0}^{\pi/4} \ln(1 + \tan\theta)\dd\theta.
+\]
+Now apply the reflection property $\displaystyle \int_{0}^{a} f(\theta)\dd\theta = \int_{0}^{a} f(a - \theta)\dd\theta$ with $a = \frac{\pi}{4}$:
+\[
+I = \int_{0}^{\pi/4} \ln\!\left(1 + \tan\!\left(\frac{\pi}{4} - \theta\right)\right)\dd\theta.
+\]
+Using the tangent subtraction identity $\tan\!\left(\frac{\pi}{4} - \theta\right) = \dfrac{1 - \tan\theta}{1 + \tan\theta}$:
+\[
+1 + \tan\!\left(\frac{\pi}{4} - \theta\right) = 1 + \frac{1 - \tan\theta}{1 + \tan\theta} = \frac{2}{1 + \tan\theta}.
+\]
+Hence
+\begin{align*}
+I &= \int_{0}^{\pi/4} \ln\!\left(\frac{2}{1 + \tan\theta}\right)\dd\theta \\
+&= \int_{0}^{\pi/4} \ln 2\dd\theta - \int_{0}^{\pi/4} \ln(1 + \tan\theta)\dd\theta = \frac{\pi}{4}\ln 2 - I.
+\end{align*}
+Solving for $I$ gives $2I = \dfrac{\pi}{4}\ln 2$, so
+\[
+I = \frac{\pi}{8}\ln 2.
+\]
+\finalans{$\displaystyle \frac{\pi}{8}\ln 2$}
+
+% --- Problem 2.3 ---
+\begin{probbox}{Problem 2.3}{BUET 2017--18 Q4(a)}
+Evaluate:
+\[
+\int_{0}^{\frac{\pi}{2}} \frac{\sin^2 x\dd x}{1 + \sin x\cos x}.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I = \int_{0}^{\pi/2} \frac{\sin^2 x}{1 + \sin x\cos x}\dd x$. Applying the reflection property $\displaystyle \int_{0}^{a} f(x)\dd x = \int_{0}^{a} f(a - x)\dd x$ with $a = \frac{\pi}{2}$:
+\[
+I = \int_{0}^{\pi/2} \frac{\sin^2\!\left(\frac{\pi}{2} - x\right)}{1 + \sin\!\left(\frac{\pi}{2} - x\right)\cos\!\left(\frac{\pi}{2} - x\right)}\dd x = \int_{0}^{\pi/2} \frac{\cos^2 x}{1 + \cos x\sin x}\dd x.
+\]
+Adding the two expressions for $I$:
+\[
+2I = \int_{0}^{\pi/2} \frac{\sin^2 x + \cos^2 x}{1 + \sin x\cos x}\dd x = \int_{0}^{\pi/2} \frac{\dd x}{1 + \sin x\cos x}.
+\]
+On $\left[0, \frac{\pi}{2}\right)$, divide numerator and denominator by $\cos^2 x$ (interpreting the upper endpoint as $x \to (\frac{\pi}{2})^-$):
+\[
+2I = \int_{0}^{\pi/2} \frac{\sec^2 x}{\sec^2 x + \tan x}\dd x = \int_{0}^{\pi/2} \frac{\sec^2 x}{1 + \tan^2 x + \tan x}\dd x.
+\]
+Substitute $t = \tan x$, $\dd t = \sec^2 x\dd x$. As $x: 0 \to (\frac{\pi}{2})^-$, $t: 0 \to +\infty$. Completing the square gives $t^2 + t + 1 = \left(t + \frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2$, so
+\begin{align*}
+2I &= \int_{0}^{\infty} \frac{\dd t}{\left(t + \frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2} \\
+&= \left[\frac{2}{\sqrt{3}}\tan^{-1}\!\left(\frac{2t + 1}{\sqrt{3}}\right)\right]_{0}^{\infty} \\
+&= \frac{2}{\sqrt{3}}\left(\lim_{t \to \infty}\tan^{-1}\!\left(\frac{2t + 1}{\sqrt{3}}\right) - \tan^{-1}\!\left(\frac{1}{\sqrt{3}}\right)\right) \\
+&= \frac{2}{\sqrt{3}}\left(\frac{\pi}{2} - \frac{\pi}{6}\right) = \frac{2}{\sqrt{3}}\cdot\frac{\pi}{3} = \frac{2\pi}{3\sqrt{3}}.
+\end{align*}
+Dividing by $2$ yields $I = \dfrac{\pi}{3\sqrt{3}} = \dfrac{\pi\sqrt{3}}{9}$.
+\finalans{$\displaystyle \frac{\pi}{3\sqrt{3}} = \frac{\pi\sqrt{3}}{9}$}
+
+% --- Problem 2.4 ---
+\begin{probbox}{Problem 2.4}{BUET 2020--21 Q4(b)}
+Evaluate:
+\[
+\int_{0}^{\frac{\pi}{2}} \frac{x\dd x}{\sin x + \cos x}.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I = \int_{0}^{\pi/2} \frac{x}{\sin x + \cos x}\dd x$. By the property $\displaystyle \int_{0}^{a} f(x)\dd x = \int_{0}^{a} f(a - x)\dd x$ with $a = \frac{\pi}{2}$:
+\[
+I = \int_{0}^{\pi/2} \frac{\frac{\pi}{2} - x}{\sin\!\left(\frac{\pi}{2} - x\right) + \cos\!\left(\frac{\pi}{2} - x\right)}\dd x = \int_{0}^{\pi/2} \frac{\frac{\pi}{2} - x}{\cos x + \sin x}\dd x.
+\]
+Adding the two expressions eliminates $x$ from the numerator:
+\[
+2I = \frac{\pi}{2}\int_{0}^{\pi/2} \frac{\dd x}{\sin x + \cos x} \implies I = \frac{\pi}{4}\int_{0}^{\pi/2} \frac{\dd x}{\sin x + \cos x}.
+\]
+Rewrite the denominator using $\sin x + \cos x = \sqrt{2}\cos\!\left(x - \dfrac{\pi}{4}\right)$:
+\[
+I = \frac{\pi}{4\sqrt{2}}\int_{0}^{\pi/2} \sec\!\left(x - \frac{\pi}{4}\right)\dd x.
+\]
+Let $u = x - \frac{\pi}{4}$, so $\dd u = \dd x$ and $u$ runs from $-\frac{\pi}{4}$ to $\frac{\pi}{4}$:
+\begin{align*}
+I &= \frac{\pi}{4\sqrt{2}}\int_{-\pi/4}^{\pi/4} \sec u\dd u = \frac{\pi}{4\sqrt{2}}\Big[\ln\abs{\sec u + \tan u}\Big]_{-\pi/4}^{\pi/4} \\
+&= \frac{\pi}{4\sqrt{2}}\Big[\ln(\sqrt{2} + 1) - \ln(\sqrt{2} - 1)\Big] = \frac{\pi}{4\sqrt{2}}\ln\!\left(\frac{\sqrt{2} + 1}{\sqrt{2} - 1}\right).
+\end{align*}
+Rationalizing the argument of the logarithm, $\dfrac{\sqrt{2} + 1}{\sqrt{2} - 1} = \dfrac{(\sqrt{2} + 1)^2}{2 - 1} = (\sqrt{2} + 1)^2$, so
+\[
+I = \frac{\pi}{4\sqrt{2}}\cdot 2\ln(\sqrt{2} + 1) = \frac{\pi}{2\sqrt{2}}\ln(\sqrt{2} + 1) = \frac{\pi\sqrt{2}}{4}\ln(\sqrt{2} + 1).
+\]
+\finalans{$\displaystyle \frac{\pi}{2\sqrt{2}}\ln(\sqrt{2} + 1) = \frac{\pi\sqrt{2}}{4}\ln(\sqrt{2} + 1)$}
+
+% --- Problem 2.5 ---
+\begin{probbox}{Problem 2.5}{BUET 2018--19 Q4(a)}
+Find the integral:
+\[
+\int_{0}^{\pi} \frac{x}{\sin x + 1}\dd x.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I = \int_{0}^{\pi} \frac{x}{1 + \sin x}\dd x$. Using $\displaystyle \int_{0}^{\pi} f(x)\dd x = \int_{0}^{\pi} f(\pi - x)\dd x$ together with $\sin(\pi - x) = \sin x$:
+\[
+I = \int_{0}^{\pi} \frac{\pi - x}{1 + \sin(\pi - x)}\dd x = \int_{0}^{\pi} \frac{\pi - x}{1 + \sin x}\dd x.
+\]
+Adding the two expressions gives
+\[
+2I = \pi\int_{0}^{\pi} \frac{\dd x}{1 + \sin x}.
+\]
+Because $g(x) = \dfrac{1}{1 + \sin x}$ satisfies $g(\pi - x) = g(x)$ on $[0, \pi]$, we have $\displaystyle \int_{0}^{\pi} g(x)\dd x = 2\int_{0}^{\pi/2} g(x)\dd x$, so
+\[
+I = \pi\int_{0}^{\pi/2} \frac{\dd x}{1 + \sin x}.
+\]
+Now substitute $u = \frac{\pi}{2} - x$ ($\dd x = -\dd u$, with $u: \frac{\pi}{2} \to 0$), so $\sin x = \cos u$:
+\begin{align*}
+I &= \pi\int_{0}^{\pi/2} \frac{\dd u}{1 + \cos u} = \pi\int_{0}^{\pi/2} \frac{\dd u}{2\cos^2(u/2)} = \pi\int_{0}^{\pi/2} \frac{1}{2}\sec^2\!\left(\frac{u}{2}\right)\dd u \\
+  &= \pi\left[\tan\frac{u}{2}\right]_{0}^{\pi/2} = \pi\left(\tan\frac{\pi}{4} - \tan 0\right) = \pi.
+\end{align*}
+\finalans{$\displaystyle \pi$}
+
+% --- Problem 2.6 ---
+\begin{probbox}{Problem 2.6}{BUET 2012--13 Q1(b)}
+Evaluate:
+\[
+\int_{0}^{\pi} \frac{x\sin x}{1 + \cos^2 x}\dd x.
+\]
+\end{probbox}
+\solhead
+Let $\displaystyle I = \int_{0}^{\pi} \frac{x\sin x}{1 + \cos^2 x}\dd x$. Apply the reflection property $x \mapsto \pi - x$; since $\sin(\pi - x) = \sin x$ and $\cos^2(\pi - x) = (-\cos x)^2 = \cos^2 x$:
+\[
+I = \int_{0}^{\pi} \frac{(\pi - x)\sin x}{1 + \cos^2 x}\dd x.
+\]
+Adding the two expressions yields
+\[
+2I = \pi\int_{0}^{\pi} \frac{\sin x}{1 + \cos^2 x}\dd x.
+\]
+Substitute $u = \cos x$, so $\dd u = -\sin x\dd x$. When $x = 0$, $u = 1$; when $x = \pi$, $u = -1$. Thus
+\[
+2I = \pi\int_{1}^{-1} \frac{-\dd u}{1 + u^2} = \pi\int_{-1}^{1} \frac{\dd u}{1 + u^2} = \pi\Big[\tan^{-1} u\Big]_{-1}^{1} = \pi\left(\frac{\pi}{4} - \left(-\frac{\pi}{4}\right)\right) = \frac{\pi^2}{2}.
+\]
+Dividing both sides by $2$:
+\[
+I = \frac{\pi^2}{4}.
+\]
+\finalans{$\displaystyle \frac{\pi^2}{4}$}
+
+% --- Problem 2.7 ---
+\begin{probbox}{Problem 2.7}{BUET 2013--14 Q1(c)}
+Find the value of:
+\[
+\int_{0}^{\pi} \frac{x\dd x}{a^2 - \cos^2 x}.
+\]
+\end{probbox}
+\solhead
+\begin{remarkbox}[Convergence Condition]
+On $[0, \pi]$, $\cos^2 x$ takes every value in $[0, 1]$. If $|a| \le 1$, then $a^2 - \cos^2 x$ vanishes at one or two points in $[0, \pi]$ (producing a non-integrable simple pole for $0 < |a| < 1$ or a double pole for $|a| \in \{0, 1\}$), so the integral diverges. Hence convergence requires $a^2 > 1$, i.e., $\abs{a} > 1$.
+\end{remarkbox}
+Assume $\abs{a} > 1$, and let $\displaystyle I = \int_{0}^{\pi} \frac{x}{a^2 - \cos^2 x}\dd x$. Applying $x \mapsto \pi - x$ with $\cos^2(\pi - x) = \cos^2 x$:
+\[
+I = \int_{0}^{\pi} \frac{\pi - x}{a^2 - \cos^2 x}\dd x.
+\]
+Adding both expressions gives
+\[
+2I = \pi\int_{0}^{\pi} \frac{\dd x}{a^2 - \cos^2 x}.
+\]
+Since $g(x) = \dfrac{1}{a^2 - \cos^2 x}$ satisfies $g(\pi - x) = g(x)$ on $[0, \pi]$, we halve the interval by symmetry:
+\[
+2I = 2\pi\int_{0}^{\pi/2} \frac{\dd x}{a^2 - \cos^2 x} \implies I = \pi\int_{0}^{\pi/2} \frac{\dd x}{a^2 - \cos^2 x}.
+\]
+On $\left[0, \frac{\pi}{2}\right)$, divide numerator and denominator by $\cos^2 x$ and use $\sec^2 x = 1 + \tan^2 x$:
+\[
+I = \pi\int_{0}^{\pi/2} \frac{\sec^2 x}{a^2\sec^2 x - 1}\dd x = \pi\int_{0}^{\pi/2} \frac{\sec^2 x}{(a^2 - 1) + a^2\tan^2 x}\dd x.
+\]
+Substitute $t = \tan x$, $\dd t = \sec^2 x\dd x$, with $t: 0 \to +\infty$ as $x: 0 \to (\frac{\pi}{2})^-$:
+\begin{align*}
+I &= \pi\int_{0}^{\infty} \frac{\dd t}{a^2 t^2 + (a^2 - 1)} = \frac{\pi}{a^2}\int_{0}^{\infty} \frac{\dd t}{t^2 + \left(\frac{\sqrt{a^2 - 1}}{\abs{a}}\right)^2} \\
+&= \frac{\pi}{a^2}\cdot\frac{\abs{a}}{\sqrt{a^2 - 1}}\left[\tan^{-1}\!\left(\frac{\abs{a}\,t}{\sqrt{a^2 - 1}}\right)\right]_{0}^{\infty} \\
+&= \frac{\pi}{\abs{a}\sqrt{a^2 - 1}}\left(\frac{\pi}{2} - 0\right) = \frac{\pi^2}{2\abs{a}\sqrt{a^2 - 1}}.
+\end{align*}
+In particular, for $a > 1$, this simplifies to $\dfrac{\pi^2}{2a\sqrt{a^2 - 1}}$.
+\finalans{$\displaystyle \frac{\pi^2}{2\abs{a}\sqrt{a^2 - 1}} \quad (\abs{a} > 1) \qquad \left[\text{or } \frac{\pi^2}{2a\sqrt{a^2 - 1}} \text{ for } a > 1\right]$}
+
+% ============================================================================
+\subsection*{Part B: Definite Integral as the Limit of a Sum (Riemann Sums \& Product Limits)}
+% ============================================================================
+
+% --- Problem 2.8 ---
+\begin{probbox}{Problem 2.8}{BUET 2020--21 Q4(c)}
+Find the area under the parabola $f(x) = 9 - x^2$ over the interval $[0, 3]$ using summation of series considering the values of $f(x)$ at the midpoint of each subinterval.
+\end{probbox}
+\solhead
+Notice that $f(x) = 9 - x^2 \ge 0$ for all $x \in [0, 3]$, so the required area equals $\displaystyle A = \int_{0}^{3} (9 - x^2)\dd x$.
+
+Divide $[0, 3]$ into $n$ equal subintervals of uniform width
+\[
+\Delta x = \frac{3 - 0}{n} = \frac{3}{n}.
+\]
+The $k$-th subinterval ($k = 1, 2, \dots, n$) is $\left[\dfrac{3(k - 1)}{n},\, \dfrac{3k}{n}\right]$, whose midpoint is
+\[
+x_k^* = \frac{1}{2}\left(\frac{3(k - 1)}{n} + \frac{3k}{n}\right) = \frac{3(2k - 1)}{2n}.
+\]
+Form the midpoint Riemann sum $S_n$:
+\begin{align*}
+S_n &= \sum_{k=1}^{n} f(x_k^*)\,\Delta x = \sum_{k=1}^{n} \left[9 - \left(\frac{3(2k - 1)}{2n}\right)^2\right]\frac{3}{n} \\
+&= \frac{27}{n}\sum_{k=1}^{n} 1 - \frac{27}{4n^3}\sum_{k=1}^{n} (2k - 1)^2 \\
+&= \frac{27}{n}\cdot n - \frac{27}{4n^3}\sum_{k=1}^{n} (4k^2 - 4k + 1).
+\end{align*}
+Recall the standard summation identities $\displaystyle \sum_{k=1}^{n} k = \frac{n(n+1)}{2}$ and $\displaystyle \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$. Hence
+\begin{align*}
+\sum_{k=1}^{n} (4k^2 - 4k + 1) &= 4\cdot\frac{n(n+1)(2n+1)}{6} - 4\cdot\frac{n(n+1)}{2} + n \\
+&= \frac{n}{3}\Big[2(2n^2 + 3n + 1) - 6(n + 1) + 3\Big] \\
+&= \frac{n}{3}\big(4n^2 + 6n + 2 - 6n - 6 + 3\big) = \frac{n(4n^2 - 1)}{3}.
+\end{align*}
+Substituting this closed form into $S_n$:
+\[
+S_n = 27 - \frac{27}{4n^3}\cdot\frac{n(4n^2 - 1)}{3} = 27 - \frac{9(4n^2 - 1)}{4n^2} = 27 - 9 + \frac{9}{4n^2} = 18 + \frac{9}{4n^2}.
+\]
+Taking the limit as $n \to \infty$ gives the exact area:
+\[
+A = \lim_{n \to \infty} S_n = \lim_{n \to \infty}\left(18 + \frac{9}{4n^2}\right) = 18 \text{ square units}.
+\]
+\finalans{$18 \text{ square units}$}
+
+% --- Problem 2.9 ---
+\begin{probbox}{Problem 2.9}{BUET 2017--18 Q4(c)}
+Find the value of the following series:
+\[
+\lim_{n \to \infty} \left[\frac{n}{n^2 + 1^2} + \frac{n}{n^2 + 2^2} + \frac{n}{n^2 + 3^2} + \cdots + \frac{n}{n^2 + n^2}\right].
+\]
+\end{probbox}
+\solhead
+Let $L$ denote the required limit. Write the finite sum in sigma notation and factor $n^2$ out of each denominator:
+\[
+L = \lim_{n \to \infty} \sum_{r=1}^{n} \frac{n}{n^2 + r^2} = \lim_{n \to \infty} \sum_{r=1}^{n} \frac{n}{n^2\left(1 + \frac{r^2}{n^2}\right)} = \lim_{n \to \infty} \frac{1}{n}\sum_{r=1}^{n} \frac{1}{1 + \left(\frac{r}{n}\right)^2}.
+\]
+This is the right-endpoint Riemann sum for $f(x) = \dfrac{1}{1 + x^2}$ on $[0, 1]$. Since $f$ is continuous on $[0, 1]$, applying $\displaystyle \lim_{n \to \infty} \frac{1}{n}\sum_{r=1}^{n} f\!\left(\frac{r}{n}\right) = \int_{0}^{1} f(x)\dd x$ gives
+\[
+L = \int_{0}^{1} \frac{\dd x}{1 + x^2} = \Big[\tan^{-1} x\Big]_{0}^{1} = \tan^{-1}(1) - \tan^{-1}(0) = \frac{\pi}{4}.
+\]
+\finalans{$\displaystyle \frac{\pi}{4}$}
+
+% --- Problem 2.10 ---
+\begin{probbox}{Problem 2.10}{BUET 2024--25 Q4(a)}
+Define the definite integral of a function and hence evaluate
+\[
+\lim_{n \to \infty} \left[\frac{\sqrt{n}}{\sqrt{n^3}} + \frac{\sqrt{n}}{\sqrt{(n + 4)^3}} + \frac{\sqrt{n}}{\sqrt{(n + 8)^3}} + \cdots + \frac{\sqrt{n}}{\sqrt{(n + 4(n - 1))^3}}\right]
+\]
+using the properties of definite integrals.
+\end{probbox}
+\solhead
+\textbf{Part 1: Definition of the Definite Integral.} Let $f:[a, b] \to \R$ be a bounded function. Consider a partition $P = \{a = x_0 < x_1 < \dots < x_n = b\}$ of $[a, b]$ with subinterval widths $\Delta x_k = x_k - x_{k-1}$ and mesh (norm) $\|P\| = \max_{1 \le k \le n} \Delta x_k$. Choosing any sample point $x_k^* \in [x_{k-1}, x_k]$ in each subinterval, we form the Riemann sum $\displaystyle \sum_{k=1}^{n} f(x_k^*)\Delta x_k$. If there exists a finite number $I \in \R$ such that
+\[
+\lim_{\|P\| \to 0} \sum_{k=1}^{n} f(x_k^*)\,\Delta x_k = I
+\]
+independently of the choice of partitions $P$ and sample points $x_k^*$, then $f$ is said to be \emph{Riemann integrable} on $[a, b]$, and $I$ is called the \emph{definite integral} of $f$ from $a$ to $b$, denoted $\displaystyle \int_{a}^{b} f(x)\dd x$. In particular, for a continuous function $f$ on $[0, 1]$ with equal subintervals $\Delta x = \frac{1}{n}$ and left endpoints $x_r^* = \frac{r}{n}$ ($r = 0, 1, \dots, n - 1$),
+\[
+\lim_{n \to \infty} \frac{1}{n}\sum_{r=0}^{n-1} f\!\left(\frac{r}{n}\right) = \int_{0}^{1} f(x)\dd x.
+\]
+
+\begin{remarkbox}[Examination Misprint Note]
+In the original BUET 2024--25 question paper, the last denominator is printed verbatim as $\sqrt{n + 4(n - 1)^3}$ without outer parentheses around $n + 4(n - 1)$. Matching the arithmetic progression of the preceding terms $\sqrt{(n + 4r)^3}$ for $r = 0, 1, 2, \dots, n - 1$ confirms that the intended last term is $\dfrac{\sqrt{n}}{\sqrt{(n + 4(n - 1))^3}}$.
+\end{remarkbox}
+
+\textbf{Part 2: Evaluation of the Limit.} Rewrite the sum using index $r = 0, 1, \dots, n - 1$:
+\begin{align*}
+L &= \lim_{n \to \infty} \sum_{r=0}^{n-1} \frac{\sqrt{n}}{\sqrt{(n + 4r)^3}} = \lim_{n \to \infty} \sum_{r=0}^{n-1} \frac{n^{1/2}}{n^{3/2}\left(1 + 4\cdot\frac{r}{n}\right)^{3/2}} \\
+&= \lim_{n \to \infty} \frac{1}{n}\sum_{r=0}^{n-1} \frac{1}{\left(1 + 4\cdot\frac{r}{n}\right)^{3/2}}.
+\end{align*}
+Since $f(x) = (1 + 4x)^{-3/2}$ is continuous on $[0, 1]$, the definition of the definite integral yields
+\[
+L = \int_{0}^{1} (1 + 4x)^{-3/2}\dd x.
+\]
+Substitute $u = 1 + 4x$, $\dd u = 4\dd x$, with $u: 1 \to 5$:
+\[
+L = \frac{1}{4}\int_{1}^{5} u^{-3/2}\dd u = \frac{1}{4}\left[\frac{u^{-1/2}}{-1/2}\right]_{1}^{5} = -\frac{1}{2}\left(\frac{1}{\sqrt{5}} - 1\right) = \frac{1}{2}\left(1 - \frac{1}{\sqrt{5}}\right) = \frac{5 - \sqrt{5}}{10}.
+\]
+\finalans{$\displaystyle \frac{1}{2}\left(1 - \frac{1}{\sqrt{5}}\right) = \frac{5 - \sqrt{5}}{10}$}
+
+% --- Problem 2.11 ---
+\begin{probbox}{Problem 2.11}{BUET 2014--15 Q1(b); 2022--23 Q4(b)}
+Evaluate using the integral formula:
+\[
+\lim_{n \to \infty} \left[\left(1 + \frac{1}{n^2}\right)\left(1 + \frac{2^2}{n^2}\right)\left(1 + \frac{3^2}{n^2}\right)\cdots\left(1 + \frac{n^2}{n^2}\right)\right]^{\frac{1}{n}}.
+\]
+\end{probbox}
+\solhead
+Let
+\[
+P_n = \left[\prod_{r=1}^{n}\left(1 + \frac{r^2}{n^2}\right)\right]^{\frac{1}{n}} > 0, \qquad L = \lim_{n \to \infty} P_n.
+\]
+Taking the natural logarithm transforms the product into a Riemann sum:
+\[
+\ln P_n = \frac{1}{n}\sum_{r=1}^{n} \ln\!\left(1 + \frac{r^2}{n^2}\right) = \frac{1}{n}\sum_{r=1}^{n} \ln\!\left(1 + \left(\frac{r}{n}\right)^2\right).
+\]
+Since $f(x) = \ln(1 + x^2)$ is continuous on $[0, 1]$, letting $n \to \infty$ gives
+\[
+\ln L = \lim_{n \to \infty} \ln P_n = \int_{0}^{1} \ln(1 + x^2)\dd x.
+\]
+Evaluate the integral using integration by parts with $u = \ln(1 + x^2)$, $\dd v = \dd x$, so $\dd u = \dfrac{2x}{1 + x^2}\dd x$ and $v = x$:
+\begin{align*}
+\ln L &= \Big[x\ln(1 + x^2)\Big]_{0}^{1} - \int_{0}^{1} \frac{2x^2}{1 + x^2}\dd x \\
+&= \ln 2 - 2\int_{0}^{1} \frac{(1 + x^2) - 1}{1 + x^2}\dd x \\
+&= \ln 2 - 2\int_{0}^{1} \left(1 - \frac{1}{1 + x^2}\right)\dd x \\
+&= \ln 2 - 2\Big[x - \tan^{-1} x\Big]_{0}^{1} \\
+&= \ln 2 - 2\left(1 - \frac{\pi}{4}\right) = \ln 2 + \frac{\pi}{2} - 2.
+\end{align*}
+Exponentiating both sides (by continuity of $t \mapsto e^t$):
+\[
+L = e^{\ln 2 + \frac{\pi}{2} - 2} = 2e^{\frac{\pi}{2} - 2}.
+\]
+\finalans{$\displaystyle 2e^{\frac{\pi}{2} - 2}$}
+
+% --- Problem 2.12 ---
+\begin{probbox}{Problem 2.12}{BUET 2018--19 Q4(c); 2023--24 Q4(b)}
+Evaluate using the properties of definite integrals:
+\[
+\lim_{n \to \infty} \left[\left(1 + \frac{1}{n^2}\right)^{\frac{2}{n^2}}\left(1 + \frac{2^2}{n^2}\right)^{\frac{4}{n^2}}\left(1 + \frac{3^2}{n^2}\right)^{\frac{6}{n^2}}\cdots\left(1 + \frac{n^2}{n^2}\right)^{\frac{2n}{n^2}}\right].
+\]
+\end{probbox}
+\solhead
+Let
+\[
+P_n = \prod_{r=1}^{n} \left(1 + \frac{r^2}{n^2}\right)^{\frac{2r}{n^2}} > 0, \qquad L = \lim_{n \to \infty} P_n.
+\]
+Taking the natural logarithm of $P_n$:
+\[
+\ln P_n = \sum_{r=1}^{n} \frac{2r}{n^2}\ln\!\left(1 + \frac{r^2}{n^2}\right) = \frac{1}{n}\sum_{r=1}^{n} 2\left(\frac{r}{n}\right)\ln\!\left(1 + \left(\frac{r}{n}\right)^2\right).
+\]
+Because $f(x) = 2x\ln(1 + x^2)$ is continuous on $[0, 1]$, passing to the limit as $n \to \infty$ gives
+\[
+\ln L = \lim_{n \to \infty} \ln P_n = \int_{0}^{1} 2x\ln(1 + x^2)\dd x.
+\]
+Substitute $u = 1 + x^2$, so $\dd u = 2x\dd x$. As $x$ runs from $0$ to $1$, $u$ runs from $1$ to $2$:
+\[
+\ln L = \int_{1}^{2} \ln u\dd u = \Big[u\ln u - u\Big]_{1}^{2} = (2\ln 2 - 2) - (0 - 1) = 2\ln 2 - 1 = \ln\!\left(\frac{4}{e}\right).
+\]
+Exponentiating both sides yields
+\[
+L = \frac{4}{e}.
+\]
+\finalans{$\displaystyle \frac{4}{e}$}

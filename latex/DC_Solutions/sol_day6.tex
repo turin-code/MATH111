@@ -1,0 +1,499 @@
+\daybanner{6}{Tangents, Normals, Subtangent, Subnormal \& Pedal Equations}
+
+\subsection*{Part A: Tangents, Normals, Orthogonality, Subtangent \& Subnormal}
+
+%======================================================================
+% Problem 6.1
+%======================================================================
+\begin{probbox}{Problem 6.1}{BUET 2024--25 Q3(c)}
+Find the equations of the tangent and normal to the curve $y(x - 2)(x - 3) - x + 7 = 0$ at the point where it intercepts the $x$-axis. Also, evaluate the subtangent, subnormal, length of tangent, and length of normal of the curve at that point.
+\end{probbox}
+\solhead
+\textbf{Step 1: Find the $x$-intercept.}
+Where the curve intersects the $x$-axis, we set $y = 0$:
+\[
+  0\cdot(x - 2)(x - 3) - x + 7 = 0 \implies x = 7.
+\]
+Hence the point of tangency is $P(7, 0)$.
+
+\textbf{Step 2: Find the slope $\dv{y}{x}$ at $(7, 0)$.}
+Rewriting the equation as $y(x^2 - 5x + 6) = x - 7$ and differentiating implicitly with respect to $x$:
+\[
+  \dv{y}{x}(x^2 - 5x + 6) + y(2x - 5) = 1.
+\]
+Substituting $(x, y) = (7, 0)$:
+\[
+  \dv{y}{x}\bigg|_{(7,0)} \cdot (49 - 35 + 6) + 0 = 1 \implies 20\,\dv{y}{x}\bigg|_{(7,0)} = 1 \implies m = \dv{y}{x}\bigg|_{(7,0)} = \frac{1}{20}.
+\]
+
+\textbf{Step 3: Equations of the tangent and normal at $(7, 0)$.}
+\begin{itemize}
+  \item \textbf{Tangent line:}
+  \[
+    y - 0 = \frac{1}{20}(x - 7) \implies x - 20y - 7 = 0.
+  \]
+  \item \textbf{Normal line} (slope $m_N = -\dfrac{1}{m} = -20$):
+  \[
+    y - 0 = -20(x - 7) \implies 20x + y - 140 = 0.
+  \]
+\end{itemize}
+
+\textbf{Step 4: Subtangent, subnormal, length of tangent, and length of normal at $(7, 0)$.}
+Recall that at any point $(x_0, y_0)$ with finite nonzero tangent slope $m = y'(x_0)$:
+\begin{align*}
+  \text{Subtangent} &= \abs{\frac{y_0}{m}} = \abs{\frac{0}{1/20}} = 0, \\
+  \text{Subnormal} &= \abs{y_0 m} = \abs{0 \cdot \frac{1}{20}} = 0, \\
+  \text{Length of tangent} &= \abs{y_0}\sqrt{1 + \frac{1}{m^2}} = 0 \cdot \sqrt{1 + 400} = 0, \\
+  \text{Length of normal} &= \abs{y_0}\sqrt{1 + m^2} = 0 \cdot \sqrt{1 + \frac{1}{400}} = 0.
+\end{align*}
+\emph{Geometric explanation:} Because $P(7, 0)$ lies on the $x$-axis itself and the tangent slope $m = \frac{1}{20}$ is finite and nonzero, the point of contact $P$, the foot of the ordinate $N$, the tangent $x$-intercept $T$, and the normal $x$-intercept $G$ all coincide at $(7, 0)$; therefore all four segments degenerate to length $0$.
+\finalans{\begin{tabular}[t]{@{}l@{}}Tangent: $x - 20y - 7 = 0$; \quad Normal: $20x + y - 140 = 0$;\\ Subtangent $=$ Subnormal $=$ Length of tangent $=$ Length of normal $= 0$.\end{tabular}}
+
+%======================================================================
+% Problem 6.2
+%======================================================================
+\begin{probbox}{Problem 6.2}{BUET 2012--13 Q4(c)}
+Show that the curve $\left(\dfrac{x}{a}\right)^n + \left(\dfrac{y}{b}\right)^n = 2$ touches the straight line $\dfrac{x}{a} + \dfrac{y}{b} = 2$ at the point $(a, b)$ whatever be the value of $n$.
+\end{probbox}
+\solhead
+Let $a \ne 0$, $b \ne 0$, and $n \ne 0$ (if $n = 0$, the equation degenerates identically to $1 + 1 = 2$). For the curve and the straight line to touch at $(a, b)$, we must show that:
+\begin{enumerate}
+  \item $(a, b)$ lies on both the curve and the line;
+  \item the tangent line to the curve at $(a, b)$ coincides with the given line $\dfrac{x}{a} + \dfrac{y}{b} = 2$.
+\end{enumerate}
+
+\textbf{Step 1: Verify incidence at $(a, b)$.}
+Substituting $(x, y) = (a, b)$ into the curve equation gives
+\[
+  \left(\frac{a}{a}\right)^n + \left(\frac{b}{b}\right)^n = 1^n + 1^n = 2,
+\]
+and into the line equation gives $\dfrac{a}{a} + \dfrac{b}{b} = 1 + 1 = 2$. Thus $(a, b)$ is a common point for every $n$.
+
+\textbf{Step 2: Find the tangent to the curve at $(a, b)$.}
+Differentiating $\left(\dfrac{x}{a}\right)^n + \left(\dfrac{y}{b}\right)^n = 2$ implicitly with respect to $x$:
+\[
+  n\left(\frac{x}{a}\right)^{n-1}\frac{1}{a} + n\left(\frac{y}{b}\right)^{n-1}\frac{1}{b}\dv{y}{x} = 0.
+\]
+Dividing through by $n \ne 0$ and solving for $\dv{y}{x}$:
+\[
+  \dv{y}{x} = -\frac{b}{a}\left(\frac{x/a}{y/b}\right)^{n-1}.
+\]
+Evaluating at $(x, y) = (a, b)$:
+\[
+  m = \dv{y}{x}\bigg|_{(a,b)} = -\frac{b}{a}\left(\frac{1}{1}\right)^{n-1} = -\frac{b}{a},
+\]
+which is completely independent of $n$.
+
+Therefore, the equation of the tangent to the curve at $(a, b)$ is
+\[
+  y - b = -\frac{b}{a}(x - a) \implies \frac{y}{b} - 1 = -\frac{x}{a} + 1 \implies \frac{x}{a} + \frac{y}{b} = 2.
+\]
+Since this is identically the given straight line for every nonzero value of $n$, the curve touches the line $\dfrac{x}{a} + \dfrac{y}{b} = 2$ at $(a, b)$ regardless of $n$.
+\finalans{\begin{tabular}[t]{@{}l@{}}Proved: $(a, b)$ lies on the curve and its tangent at $(a, b)$ is\\ $\dfrac{x}{a} + \dfrac{y}{b} = 2$, independent of $n$ ($n \ne 0$).\end{tabular}}
+
+%======================================================================
+% Problem 6.3
+%======================================================================
+\begin{probbox}{Problem 6.3}{BUET 2018--19 Q3(c)}
+Find the condition that the conics $ax^2 + by^2 = 1$ and $a_1 x^2 + b_1 y^2 = 1$ shall cut orthogonally.
+\end{probbox}
+\solhead
+Assume the two central conics (with $a, b, a_1, b_1 \ne 0$ and $(a, b) \ne (a_1, b_1)$) intersect at a point $(x_1, y_1)$. Then $(x_1, y_1)$ satisfies both equations:
+\begin{align}
+  a x_1^2 + b y_1^2 &= 1, \label{eq:63a} \\
+  a_1 x_1^2 + b_1 y_1^2 &= 1. \label{eq:63b}
+\end{align}
+Subtracting \eqref{eq:63b} from \eqref{eq:63a} gives
+\begin{equation}
+  (a - a_1)x_1^2 + (b - b_1)y_1^2 = 0. \label{eq:63c}
+\end{equation}
+Note that for an orthogonal intersection, neither $x_1 = 0$ nor $y_1 = 0$ is possible (at an axis intercept both conics share the same vertical or horizontal tangent, so they would touch rather than cut orthogonally). Thus $x_1 \ne 0$ and $y_1 \ne 0$, and $a \ne a_1$, $b \ne b_1$.
+
+Differentiating each conic implicitly with respect to $x$:
+\begin{itemize}
+  \item For $ax^2 + by^2 = 1$: $2ax + 2by\dv{y}{x} = 0 \implies m_1 = \dv{y}{x}\Big|_{(x_1, y_1)} = -\dfrac{ax_1}{by_1}$.
+  \item For $a_1 x^2 + b_1 y^2 = 1$: $2a_1 x + 2b_1 y\dv{y}{x} = 0 \implies m_2 = \dv{y}{x}\Big|_{(x_1, y_1)} = -\dfrac{a_1 x_1}{b_1 y_1}$.
+\end{itemize}
+For the two curves to cut orthogonally at $(x_1, y_1)$, we require $m_1 m_2 = -1$:
+\[
+  \left(-\frac{ax_1}{by_1}\right)\!\left(-\frac{a_1 x_1}{b_1 y_1}\right) = -1 \implies a a_1 x_1^2 + b b_1 y_1^2 = 0.
+\]
+Comparing this with \eqref{eq:63c}:
+\[
+  \frac{x_1^2}{y_1^2} = -\frac{b - b_1}{a - a_1} = -\frac{b b_1}{a a_1}.
+\]
+Therefore,
+\[
+  \frac{a - a_1}{a a_1} = \frac{b - b_1}{b b_1} \implies \frac{1}{a_1} - \frac{1}{a} = \frac{1}{b_1} - \frac{1}{b} \iff \frac{1}{a} - \frac{1}{b} = \frac{1}{a_1} - \frac{1}{b_1}.
+\]
+(Geometrically, since the semi-axes squared are $\frac{1}{a}, \frac{1}{b}$ and $\frac{1}{a_1}, \frac{1}{b_1}$, this condition states that the two conics are \emph{confocal}.)
+\finalans{$\dfrac{1}{a} - \dfrac{1}{b} = \dfrac{1}{a_1} - \dfrac{1}{b_1}$.}
+
+%======================================================================
+% Problem 6.4
+%======================================================================
+\begin{probbox}{Problem 6.4}{BUET 2011--12 Q2(b)}
+Find the condition that the curves $x^{2/3} + y^{2/3} = c^{2/3}$ and $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ may touch.
+\end{probbox}
+\solhead
+Assume without loss of generality that $a > 0$, $b > 0$, and $c > 0$. Suppose the astroid $x^{2/3} + y^{2/3} = c^{2/3}$ and the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ touch smoothly at a common point $(x_1, y_1)$. (Note that at the coordinate axes the astroid has cusps whose tangents lie along the axes, whereas the ellipse's tangents are perpendicular to the axes, so smooth tangency requires $x_1 \ne 0$ and $y_1 \ne 0$.)
+
+\textbf{Step 1: Equate the tangent slopes at $(x_1, y_1)$.}
+\begin{itemize}
+  \item Differentiating $x^{2/3} + y^{2/3} = c^{2/3}$:
+  \[
+    \frac{2}{3}x^{-1/3} + \frac{2}{3}y^{-1/3}\dv{y}{x} = 0 \implies m_1 = -\left(\frac{y_1}{x_1}\right)^{1/3}.
+  \]
+  \item Differentiating $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$:
+  \[
+    \frac{2x}{a^2} + \frac{2y}{b^2}\dv{y}{x} = 0 \implies m_2 = -\frac{b^2 x_1}{a^2 y_1}.
+  \]
+\end{itemize}
+Since the two curves touch at $(x_1, y_1)$, their tangent slopes are equal ($m_1 = m_2$):
+\[
+  -\left(\frac{y_1}{x_1}\right)^{1/3} = -\frac{b^2 x_1}{a^2 y_1} \implies \left(\frac{y_1}{x_1}\right)^{4/3} = \frac{b^2}{a^2}.
+\]
+Taking the positive square root of both sides (since $x_1^{2/3}, y_1^{2/3}, a, b > 0$):
+\[
+  \frac{y_1^{2/3}}{x_1^{2/3}} = \frac{b}{a} \implies \frac{x_1^{2/3}}{a} = \frac{y_1^{2/3}}{b}.
+\]
+
+\textbf{Step 2: Use both curve equations to eliminate $(x_1, y_1)$.}
+By the property of equal ratios and the astroid equation $x_1^{2/3} + y_1^{2/3} = c^{2/3}$:
+\[
+  \frac{x_1^{2/3}}{a} = \frac{y_1^{2/3}}{b} = \frac{x_1^{2/3} + y_1^{2/3}}{a + b} = \frac{c^{2/3}}{a + b}.
+\]
+Hence
+\[
+  x_1^{2/3} = \frac{a\, c^{2/3}}{a + b}, \qquad y_1^{2/3} = \frac{b\, c^{2/3}}{a + b}.
+\]
+Cubing both equations yields
+\[
+  x_1^2 = \frac{a^3 c^2}{(a + b)^3}, \qquad y_1^2 = \frac{b^3 c^2}{(a + b)^3}.
+\]
+Substituting these into the ellipse equation $\dfrac{x_1^2}{a^2} + \dfrac{y_1^2}{b^2} = 1$:
+\[
+  \frac{a c^2}{(a + b)^3} + \frac{b c^2}{(a + b)^3} = 1 \implies \frac{(a + b) c^2}{(a + b)^3} = 1 \implies \frac{c^2}{(a + b)^2} = 1.
+\]
+Since $a, b, c > 0$, this simplifies to
+\[
+  c = a + b \qquad (\text{in general, } |c| = |a| + |b|).
+\]
+\finalans{$c = a + b$ (for $a, b, c > 0$; in general $|c| = |a| + |b|$).}
+
+%======================================================================
+% Problem 6.5
+%======================================================================
+\begin{probbox}{Problem 6.5}{BUET 2010--11 Q2(b); 2017--18 Q3(a); 2020--21 Q2(b)}
+If the normal to the curve $x^{2/3} + y^{2/3} = a^{2/3}$ makes an angle $\phi$ with the axis of $x$, show that its equation is
+\[
+  y \cos\phi - x \sin\phi = a \cos 2\phi.
+\]
+{\footnotesize\itshape (In 2017--18 Q3(a), the angle is denoted $\theta$ and the question asks for the value of $y\cos\theta - x\sin\theta$, which equals $a\cos 2\theta$.)}
+\end{probbox}
+\solhead
+Represent the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ parametrically by
+\[
+  x = a\cos^3 t, \qquad y = a\sin^3 t.
+\]
+Differentiating with respect to $t$:
+\[
+  \dv{x}{t} = -3a\cos^2 t\sin t, \qquad \dv{y}{t} = 3a\sin^2 t\cos t.
+\]
+Therefore, the slope of the tangent at parameter $t$ is
+\[
+  \dv{y}{x} = \frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t} = -\frac{\sin t}{\cos t} = -\tan t.
+\]
+Consequently, the slope of the \textbf{normal} at $(a\cos^3 t, a\sin^3 t)$ is
+\[
+  m_N = -\frac{1}{\mathrm{d}y/\mathrm{d}x} = \cot t = \tan\!\left(\frac{\pi}{2} - t\right).
+\]
+Since the normal makes an angle $\phi$ with the positive $x$-axis, its slope is $\tan\phi$, so we may take
+\[
+  \frac{\pi}{2} - t = \phi \implies t = \frac{\pi}{2} - \phi.
+\]
+Substituting $t = \dfrac{\pi}{2} - \phi$ into the point of contact $(x_0, y_0)$:
+\[
+  x_0 = a\cos^3\!\left(\frac{\pi}{2} - \phi\right) = a\sin^3\phi, \qquad y_0 = a\sin^3\!\left(\frac{\pi}{2} - \phi\right) = a\cos^3\phi.
+\]
+Now write the equation of the normal line through $(x_0, y_0)$ with slope $\tan\phi = \dfrac{\sin\phi}{\cos\phi}$:
+\[
+  y - a\cos^3\phi = \frac{\sin\phi}{\cos\phi}\bigl(x - a\sin^3\phi\bigr).
+\]
+Multiplying both sides by $\cos\phi$:
+\[
+  y\cos\phi - a\cos^4\phi = x\sin\phi - a\sin^4\phi.
+\]
+Rearranging terms and factoring the difference of squares:
+\begin{align*}
+  y\cos\phi - x\sin\phi &= a\bigl(\cos^4\phi - \sin^4\phi\bigr) \\
+                        &= a\bigl(\cos^2\phi + \sin^2\phi\bigr)\bigl(\cos^2\phi - \sin^2\phi\bigr) \\
+                        &= a(1)\cos 2\phi = a\cos 2\phi.
+\end{align*}
+Hence the equation of the normal is $y\cos\phi - x\sin\phi = a\cos 2\phi$ (and for angle $\theta$, $y\cos\theta - x\sin\theta = a\cos 2\theta$).
+\finalans{Proved: $y\cos\phi - x\sin\phi = a\cos 2\phi$ (equivalently $y\cos\theta - x\sin\theta = a\cos 2\theta$).}
+
+%======================================================================
+% Problem 6.6
+%======================================================================
+\begin{probbox}{Problem 6.6}{BUET 2013--14 Q3(a)}
+If $p_1$ and $p_2$ be the perpendiculars from the origin to the tangent and normal respectively at any point $(x, y)$ on the curve $x^{2/3} + y^{2/3} = a^{2/3}$, show that $4p_1^2 + p_2^2 = a^2$.
+\end{probbox}
+\solhead
+Use the parametric representation $x_0 = a\cos^3 t$, $y_0 = a\sin^3 t$ for any point on the astroid $x^{2/3} + y^{2/3} = a^{2/3}$. As derived in Problem~6.5,
+\[
+  \dv{y}{x} = -\frac{\sin t}{\cos t}.
+\]
+
+\textbf{Step 1: Equation of the tangent and perpendicular $p_1$.}
+The tangent at $(a\cos^3 t, a\sin^3 t)$ is
+\[
+  y - a\sin^3 t = -\frac{\sin t}{\cos t}\bigl(x - a\cos^3 t\bigr).
+\]
+Multiplying by $\cos t$ and collecting terms:
+\[
+  x\sin t + y\cos t = a\sin t\cos t\bigl(\cos^2 t + \sin^2 t\bigr) = a\sin t\cos t.
+\]
+The perpendicular distance from the origin $(0, 0)$ to the line $x\sin t + y\cos t - a\sin t\cos t = 0$ is
+\[
+  p_1 = \frac{\abs{-a\sin t\cos t}}{\sqrt{\sin^2 t + \cos^2 t}} = \abs{a\sin t\cos t} = \frac{|a|}{2}\abs{\sin 2t}.
+\]
+
+\textbf{Step 2: Equation of the normal and perpendicular $p_2$.}
+The normal at $(a\cos^3 t, a\sin^3 t)$ has slope $\dfrac{\cos t}{\sin t}$, so its equation is
+\[
+  y - a\sin^3 t = \frac{\cos t}{\sin t}\bigl(x - a\cos^3 t\bigr).
+\]
+Multiplying by $\sin t$ and rearranging:
+\[
+  x\cos t - y\sin t = a\bigl(\cos^4 t - \sin^4 t\bigr) = a\bigl(\cos^2 t + \sin^2 t\bigr)\bigl(\cos^2 t - \sin^2 t\bigr) = a\cos 2t.
+\]
+The perpendicular distance from the origin $(0, 0)$ to the line $x\cos t - y\sin t - a\cos 2t = 0$ is
+\[
+  p_2 = \frac{\abs{-a\cos 2t}}{\sqrt{\cos^2 t + \sin^2 t}} = |a|\abs{\cos 2t}.
+\]
+
+\textbf{Step 3: Combine $4p_1^2 + p_2^2$.}
+\[
+  4p_1^2 + p_2^2 = 4\!\left(\frac{a^2}{4}\sin^2 2t\right) + a^2\cos^2 2t = a^2\bigl(\sin^2 2t + \cos^2 2t\bigr) = a^2.
+\]
+\finalans{Proved: $4p_1^2 + p_2^2 = a^2\sin^2 2t + a^2\cos^2 2t = a^2$.}
+
+%======================================================================
+% Problem 6.7
+%======================================================================
+\begin{probbox}{Problem 6.7}{BUET 2014--15 Q3(b)}
+In the curve $x = \dfrac{y^2 - a^2}{4a} - \dfrac{a}{2}\log\dfrac{y}{a}$, show that the difference between the lengths of the tangent and the subtangent is constant.
+\end{probbox}
+\solhead
+Here $a > 0$ and $y > 0$ (so that $\log(y/a)$ is real). Differentiate $x$ with respect to $y$:
+\[
+  \dv{x}{y} = \frac{2y}{4a} - \frac{a}{2}\cdot\frac{1}{y} = \frac{y}{2a} - \frac{a}{2y} = \frac{y^2 - a^2}{2ay}.
+\]
+Now compute $1 + \left(\dv{x}{y}\right)^2$:
+\begin{align*}
+  1 + \left(\dv{x}{y}\right)^2 &= 1 + \frac{(y^2 - a^2)^2}{4a^2 y^2} \\
+                               &= \frac{4a^2 y^2 + y^4 - 2a^2 y^2 + a^4}{4a^2 y^2} \\
+                               &= \frac{(y^2 + a^2)^2}{4a^2 y^2}.
+\end{align*}
+Taking the positive square root (since $a > 0, y > 0$):
+\[
+  \sqrt{1 + \left(\dv{x}{y}\right)^2} = \frac{y^2 + a^2}{2ay}.
+\]
+Recall the standard formulas for the length of the tangent ($T$) and the subtangent ($S_T$) expressed in terms of $\dv{x}{y} = \frac{1}{\mathrm{d}y/\mathrm{d}x}$:
+\begin{align*}
+  \text{Length of tangent} &= y\sqrt{1 + \left(\dv{x}{y}\right)^2} = y \cdot \frac{y^2 + a^2}{2ay} = \frac{y^2 + a^2}{2a}, \\
+  \text{Subtangent} &= y\,\dv{x}{y} = y \cdot \frac{y^2 - a^2}{2ay} = \frac{y^2 - a^2}{2a}.
+\end{align*}
+(Note: $S_T = y\,\dv{x}{y} \ge 0$ for the upper branch $y \ge a$, and this uses the standard signed subtangent formula $y/y_1$.) Subtracting the two:
+\[
+  (\text{Length of tangent}) - (\text{Subtangent}) = \frac{y^2 + a^2}{2a} - \frac{y^2 - a^2}{2a} = \frac{2a^2}{2a} = a,
+\]
+which is a constant, independent of the point $(x, y)$ on the curve.
+\finalans{Proved: $(\text{Length of tangent}) - (\text{Subtangent}) = a$ (constant).}
+
+%======================================================================
+% Problem 6.8
+%======================================================================
+\begin{probbox}{Problem 6.8}{BUET 2022--23 Q3(b)}
+Show that in the curve $a^2 y^5 = k(bx + c)^4$, the cube of the subtangent varies as the fifth power of the subnormal.
+\end{probbox}
+\solhead
+Assume $a, b, k \ne 0$ and take a point $(x, y)$ on the curve $a^2 y^5 = k(bx + c)^4$ with $y \ne 0$ and $bx + c \ne 0$. Differentiating both sides implicitly with respect to $x$:
+\[
+  5a^2 y^4 \dv{y}{x} = 4kb(bx + c)^3.
+\]
+Using $a^2 y^5 = k(bx + c)^4$, divide the differentiated equation by $a^2 y^5 = k(bx + c)^4$:
+\[
+  \frac{5}{y}\dv{y}{x} = \frac{4b}{bx + c} \implies y_1 = \dv{y}{x} = \frac{4b\, y}{5(bx + c)}.
+\]
+Now compute the subtangent $S_T$ and the subnormal $S_N$:
+\begin{align*}
+  S_T &= \frac{y}{y_1} = \frac{5}{4b}(bx + c), \\
+  S_N &= y\, y_1 = \frac{4b}{5}\cdot\frac{y^2}{bx + c}.
+\end{align*}
+Raise $S_T$ to the $3^{\text{rd}}$ power and $S_N$ to the $5^{\text{th}}$ power:
+\[
+  S_T^3 = \left(\frac{5}{4b}\right)^3 (bx + c)^3, \qquad S_N^5 = \left(\frac{4b}{5}\right)^5 \frac{y^{10}}{(bx + c)^5}.
+\]
+From the given curve equation $a^2 y^5 = k(bx + c)^4$, squaring gives
+\[
+  y^{10} = \frac{k^2}{a^4}(bx + c)^8.
+\]
+Substitute $y^{10}$ into $S_N^5$:
+\[
+  S_N^5 = \left(\frac{4b}{5}\right)^5 \frac{k^2}{a^4}\cdot\frac{(bx + c)^8}{(bx + c)^5} = \left(\frac{4b}{5}\right)^5 \frac{k^2}{a^4}(bx + c)^3.
+\]
+Taking the ratio of $S_T^3$ to $S_N^5$:
+\[
+  \frac{S_T^3}{S_N^5} = \frac{\left(\frac{5}{4b}\right)^3 (bx + c)^3}{\left(\frac{4b}{5}\right)^5 \frac{k^2}{a^4}(bx + c)^3} = \left(\frac{5}{4b}\right)^8 \frac{a^4}{k^2} = \text{constant}.
+\]
+Hence $S_T^3 \propto S_N^5$, i.e., the cube of the subtangent varies as the fifth power of the subnormal.
+\finalans{Proved: $\dfrac{(\text{Subtangent})^3}{(\text{Subnormal})^5} = \left(\dfrac{5}{4b}\right)^8\dfrac{a^4}{k^2} = \text{constant}$, so $S_T^3 \propto S_N^5$.}
+
+\subsection*{Part B: Pedal Equations}
+
+%======================================================================
+% Problem 6.9
+%======================================================================
+\begin{probbox}{Problem 6.9}{BUET 2019--20 Q3(b)}
+Find the pedal equation of the parabola $y^2 = 4bx$ with respect to its focus.
+\end{probbox}
+\solhead
+Assume $b > 0$ (if $b < 0$, replace $b$ by $|b|$ below). The focus of the parabola $y^2 = 4bx$ is $S(b, 0)$. Let $P(x_1, y_1)$ be any point on the parabola ($y_1^2 = 4bx_1$, with $x_1 \ge 0$).
+
+\textbf{Step 1: Distance $r = SP$ from the focus to $P(x_1, y_1)$.}
+\[
+  r = \sqrt{(x_1 - b)^2 + y_1^2} = \sqrt{(x_1 - b)^2 + 4bx_1} = \sqrt{(x_1 + b)^2} = x_1 + b.
+\]
+
+\textbf{Step 2: Equation of the tangent at $P(x_1, y_1)$ and perpendicular distance $p$ from $S(b, 0)$.}
+Differentiating $y^2 = 4bx$ gives $2y\dv{y}{x} = 4b \implies \dv{y}{x} = \dfrac{2b}{y}$. Thus the tangent at $(x_1, y_1)$ is
+\[
+  y - y_1 = \frac{2b}{y_1}(x - x_1) \implies y y_1 - y_1^2 = 2bx - 2bx_1.
+\]
+Using $y_1^2 = 4bx_1$, this simplifies to the standard tangent equation
+\[
+  2bx - y_1 y + 2bx_1 = 0.
+\]
+The perpendicular distance $p$ from the focus $S(b, 0)$ to this tangent is
+\[
+  p = \frac{\abs{2b(b) - y_1(0) + 2bx_1}}{\sqrt{(2b)^2 + (-y_1)^2}} = \frac{2b(x_1 + b)}{\sqrt{4b^2 + 4bx_1}} = \frac{2b(x_1 + b)}{2\sqrt{b}\sqrt{x_1 + b}} = \sqrt{b(x_1 + b)}.
+\]
+
+\textbf{Step 3: Eliminate $x_1$ using $r = x_1 + b$.}
+Substituting $x_1 + b = r$ into $p = \sqrt{b(x_1 + b)}$ gives
+\[
+  p = \sqrt{br} \implies p^2 = br.
+\]
+\finalans{$p^2 = br$.}
+
+%======================================================================
+% Problem 6.10
+%======================================================================
+\begin{probbox}{Problem 6.10}{BUET 2013--14 Q4(b)}
+Find the pedal equation of the curve $\dfrac{2r}{a} = 1 - \cos\theta$.
+\end{probbox}
+\solhead
+Rewrite the polar equation of the cardioid via the half-angle identity $1 - \cos\theta = 2\sin^2(\theta/2)$:
+\[
+  r = \frac{a}{2}(1 - \cos\theta) = a\sin^2\!\left(\frac{\theta}{2}\right) \qquad (a > 0).
+\]
+Take natural logarithms (on the region $\sin(\theta/2) > 0$) and differentiate with respect to $\theta$:
+\[
+  \ln r = \ln a + 2\ln\sin\!\left(\frac{\theta}{2}\right) \implies \frac{1}{r}\dv{r}{\theta} = 2\cdot\frac{\frac{1}{2}\cos(\theta/2)}{\sin(\theta/2)} = \cot\!\left(\frac{\theta}{2}\right).
+\]
+Recall that the angle $\phi$ between the radius vector and the tangent satisfies $\cot\phi = \dfrac{1}{r}\dv{r}{\theta}$. Hence
+\[
+  \cot\phi = \cot\!\left(\frac{\theta}{2}\right) \implies \phi = \frac{\theta}{2}.
+\]
+Now use $p = r\sin\phi$:
+\[
+  p = r\sin\!\left(\frac{\theta}{2}\right).
+\]
+From $r = a\sin^2\!\left(\dfrac{\theta}{2}\right)$, we have $\sin\!\left(\dfrac{\theta}{2}\right) = \sqrt{\dfrac{r}{a}}$. Substituting into $p = r\sin\!\left(\dfrac{\theta}{2}\right)$:
+\[
+  p = r\sqrt{\frac{r}{a}} \implies p^2 = \frac{r^3}{a} \quad (\text{or } a p^2 = r^3).
+\]
+\emph{Verification via $\dfrac{1}{p^2} = \dfrac{1}{r^2} + \dfrac{1}{r^4}\left(\dv{r}{\theta}\right)^2$:}
+Since $\dv{r}{\theta} = \frac{a}{2}\sin\theta$, we get
+\[
+  \frac{1}{p^2} = \frac{1}{r^2}\!\left(1 + \cot^2\frac{\theta}{2}\right) = \frac{\cosec^2(\theta/2)}{r^2} = \frac{1}{r^2 \cdot (r/a)} = \frac{a}{r^3} \implies a p^2 = r^3.
+\]
+\finalans{$a p^2 = r^3$ (equivalently $p^2 = \dfrac{r^3}{a}$).}
+
+%======================================================================
+% Problem 6.11
+%======================================================================
+\begin{probbox}{Problem 6.11}{BUET 2021--22 Q3(b)}
+Find the pedal equation of the curve $x^{2/3} + y^{2/3} = r^{2/3}$.
+\end{probbox}
+\begin{remarkbox}[Notation Clarification]
+In the printed exam paper, the constant parameter on the right-hand side is denoted by $r$. Because $r = \sqrt{x^2 + y^2}$ is the standard variable for the radial distance from the origin in a pedal $(p, r)$ equation, we denote the constant parameter by $a > 0$ (i.e., $a = r_0$), writing the curve as $x^{2/3} + y^{2/3} = a^{2/3}$.
+\end{remarkbox}
+\solhead
+Use the parametric representation of the astroid $x^{2/3} + y^{2/3} = a^{2/3}$:
+\[
+  x = a\cos^3 t, \qquad y = a\sin^3 t.
+\]
+
+\textbf{Step 1: Express $r^2 = x^2 + y^2$ in terms of $t$.}
+\begin{align*}
+  r^2 &= x^2 + y^2 = a^2\bigl(\cos^6 t + \sin^6 t\bigr) \\
+      &= a^2\Bigl[(\cos^2 t + \sin^2 t)^3 - 3\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t)\Bigr] \\
+      &= a^2\bigl(1 - 3\sin^2 t\cos^2 t\bigr).
+\end{align*}
+
+\textbf{Step 2: Find the perpendicular distance $p$ from the origin to the tangent.}
+As shown in Problem~6.6, the tangent at $(a\cos^3 t, a\sin^3 t)$ has equation
+\[
+  x\sin t + y\cos t - a\sin t\cos t = 0.
+\]
+Therefore, the perpendicular distance from $(0, 0)$ to the tangent is
+\[
+  p = \frac{\abs{-a\sin t\cos t}}{\sqrt{\sin^2 t + \cos^2 t}} = a\abs{\sin t\cos t} \implies p^2 = a^2\sin^2 t\cos^2 t.
+\]
+
+\textbf{Step 3: Eliminate $t$ between $r^2$ and $p^2$.}
+Substituting $a^2\sin^2 t\cos^2 t = p^2$ into $r^2 = a^2 - 3a^2\sin^2 t\cos^2 t$ yields
+\[
+  r^2 = a^2 - 3p^2 \iff r^2 + 3p^2 = a^2.
+\]
+(Writing $r_0$ for the printed constant parameter $r$ on the RHS, the pedal equation is $r^2 + 3p^2 = r_0^2$.)
+\finalans{$r^2 + 3p^2 = a^2$ (where $a = r_0$ denotes the constant parameter on the RHS).}
+
+%======================================================================
+% Problem 6.12
+%======================================================================
+\begin{probbox}{Problem 6.12}{BUET 2014--15 Q4(b)}
+Show that the pedal equation of the curve $r^m = a^m \sin m\theta + b^m \cos m\theta$ is
+\[
+  r^{m+1} = p\sqrt{a^{2m} + b^{2m}}.
+\]
+\end{probbox}
+\solhead
+Let $R = \sqrt{a^{2m} + b^{2m}} > 0$ (assuming $a, b$ are not both zero) and choose a constant angle $\alpha$ such that
+\[
+  a^m = R\cos\alpha, \qquad b^m = R\sin\alpha.
+\]
+Then the given polar curve $r^m = a^m\sin m\theta + b^m\cos m\theta$ can be rewritten compactly as
+\begin{equation}
+  r^m = R\bigl(\sin m\theta\cos\alpha + \cos m\theta\sin\alpha\bigr) = R\sin(m\theta + \alpha). \label{eq:612a}
+\end{equation}
+Taking natural logarithms of \eqref{eq:612a} (assuming $r > 0$ and $\sin(m\theta + \alpha) > 0$) and differentiating with respect to $\theta$:
+\[
+  m\ln r = \ln R + \ln\sin(m\theta + \alpha) \implies \frac{m}{r}\dv{r}{\theta} = \frac{m\cos(m\theta + \alpha)}{\sin(m\theta + \alpha)} = m\cot(m\theta + \alpha).
+\]
+Dividing by $m \ne 0$:
+\[
+  \cot\phi = \frac{1}{r}\dv{r}{\theta} = \cot(m\theta + \alpha) \implies \phi = m\theta + \alpha \quad (\text{mod } \pi).
+\]
+Now substitute $\sin\phi = \sin(m\theta + \alpha) = \dfrac{r^m}{R}$ (from \eqref{eq:612a}) into the pedal relation $p = r\sin\phi$:
+\[
+  p = r\cdot\frac{r^m}{R} = \frac{r^{m+1}}{R} = \frac{r^{m+1}}{\sqrt{a^{2m} + b^{2m}}}.
+\]
+Multiplying both sides by $\sqrt{a^{2m} + b^{2m}}$ yields the desired pedal equation:
+\[
+  r^{m+1} = p\sqrt{a^{2m} + b^{2m}}.
+\]
+\finalans{Proved: $r^{m+1} = p\sqrt{a^{2m} + b^{2m}}$.}

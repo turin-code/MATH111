@@ -1,0 +1,297 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{../iam_bw}
+
+% Ensure right-aligned \qref stays flush-right even if it wraps to the next line
+\renewcommand{\qref}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip0.8em\hbox{}\nobreak\hfill%
+  {\footnotesize\sffamily\mbox{[#1]}}%
+}
+
+% Compact display math and list spacing for condensed B&W printing
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt plus 1pt}%
+}
+
+\setlist[enumerate,1]{topsep=1.2pt, itemsep=2.2pt, parsep=0.4pt, leftmargin=2.45em, labelwidth=2.05em, labelsep=0.4em, align=left}
+\setlist[enumerate,2]{topsep=1pt, itemsep=1.5pt, parsep=0pt, leftmargin=1.8em}
+
+\newcommand{\parthead}[1]{%
+  \par\vspace{0.18em}\noindent{\small\sffamily\bfseries #1}\par\nobreak\vspace{0.05em}%
+}
+\newcommand{\partheadtop}[1]{%
+  \par\vspace{-0.5em}\noindent{\small\sffamily\bfseries #1}\par\nobreak\vspace{0.05em}%
+}
+\newcommand{\qnote}[1]{{\footnotesize\itshape [Note: #1]}}
+
+\begin{document}
+
+\iamtitlebw{Integral Calculus --- 7-Day Assignment}{BUET Term Final Problem Set (2012--2025)}
+
+% ============================================================================
+% DAY 1
+% ============================================================================
+\daysec{1}{Techniques of Indefinite Integration (Substitution, Rational/Irrational, Trigonometric)}
+
+\partheadtop{Part A: Rational \& Algebraic-Radical Integrals}
+\begin{enumerate}
+  \item[\textbf{1.1}] Compute the integral: $\displaystyle \int \frac{3x + 2}{5x^2 + 2x + 3}\dd x$. \qref{BUET 2014--15, Q1(a)(i)}
+
+  \item[\textbf{1.2}] Work out the following: $\displaystyle \int \frac{x + 3}{\sqrt{4x^2 - 4x + 3}}\dd x$. \qref{BUET 2013--14, Q1(a)(i)}
+
+  \item[\textbf{1.3}] Evaluate the following: $\displaystyle \int \frac{x^3}{(x - 1)\sqrt{x - 2}}\dd x$. \qref{BUET 2019--20, Q4(a)}
+
+  \item[\textbf{1.4}] Work out the following: $\displaystyle \int \frac{\dd x}{(x^2 + 1)\sqrt{x^2 + 4}}$. \qref{BUET 2012--13, Q1(a)(i)}
+\end{enumerate}
+
+\parthead{Part B: Trigonometric Integrals}
+\begin{enumerate}
+  \item[\textbf{1.5}] Work out the following: $\displaystyle \int \frac{\cos x}{5 - 3\cos x}\dd x$. \qref{BUET 2012--13, Q1(a)(ii)}
+
+  \item[\textbf{1.6}] Evaluate the following: $\displaystyle \int \frac{2\cos x + 3\sin x}{4\cos x - 5\sin x}\dd x$. \qref{BUET 2019--20, Q4(b)}
+
+  \item[\textbf{1.7}] Work out the following: $\displaystyle \int \frac{\dd x}{\sin 2x + \sin x}$. \qref{BUET 2013--14, Q1(a)(ii)}
+\end{enumerate}
+
+% ============================================================================
+% DAY 2
+% ============================================================================
+\daysec{2}{Definite Integrals, Properties \& Limit of a Sum}
+
+\partheadtop{Part A: Definite Integrals via Substitution \& Symmetry Properties}
+\begin{enumerate}
+  \item[\textbf{2.1}] Evaluate: $\displaystyle \int_{0}^{1} x^5 \sqrt{\frac{1 + x^2}{1 - x^2}}\dd x$. \qref{BUET 2022--23, Q4(c)}
+
+  \item[\textbf{2.2}] Evaluate the integral $I$ by using suitable properties of definite integrals, where $\displaystyle I = \int_{0}^{1} \frac{\ln(1 + x)}{1 + x^2}\dd x$. \qref{BUET 2014--15, Q1(a)(ii); 2021--22, Q3(c)}
+
+  \item[\textbf{2.3}] Evaluate: $\displaystyle \int_{0}^{\pi/2} \frac{\sin^2 x\dd x}{1 + \sin x \cos x}$. \qref{BUET 2017--18, Q4(a)}
+
+  \item[\textbf{2.4}] Evaluate: $\displaystyle \int_{0}^{\pi/2} \frac{x\dd x}{\sin x + \cos x}$. \qref{BUET 2020--21, Q4(b)}
+
+  \item[\textbf{2.5}] Find the integral: $\displaystyle \int_{0}^{\pi} \frac{x}{\sin x + 1}\dd x$. \qref{BUET 2018--19, Q4(a)}
+
+  \item[\textbf{2.6}] Evaluate: $\displaystyle \int_{0}^{\pi} \frac{x \sin x}{1 + \cos^2 x}\dd x$. \qref{BUET 2012--13, Q1(b)}
+
+  \item[\textbf{2.7}] Find the value of: $\displaystyle \int_{0}^{\pi} \frac{x\dd x}{a^2 - \cos^2 x}$. \qnote{Convergence requires $|a| > 1$.} \qref{BUET 2013--14, Q1(c)}
+\end{enumerate}
+
+\parthead{Part B: Definite Integral as the Limit of a Sum (Riemann Sums \& Product Limits)}
+\begin{enumerate}
+  \item[\textbf{2.8}] Find the area under the parabola $f(x) = 9 - x^2$ over the interval $[0, 3]$ using summation of series considering the values of $f(x)$ at the midpoint of each subinterval. \qref{BUET 2020--21, Q4(c)}
+
+  \item[\textbf{2.9}] Find the value of the following series: \qref{BUET 2017--18, Q4(c)}
+  \[
+    \lim_{n \to \infty} \left[ \frac{n}{n^2 + 1^2} + \frac{n}{n^2 + 2^2} + \frac{n}{n^2 + 3^2} + \cdots + \frac{n}{n^2 + n^2} \right].
+  \]
+
+  \item[\textbf{2.10}] Define the definite integral of a function and hence evaluate
+  \[
+    \lim_{n \to \infty} \left[ \frac{\sqrt{n}}{\sqrt{n^3}} + \frac{\sqrt{n}}{\sqrt{(n + 4)^3}} + \frac{\sqrt{n}}{\sqrt{(n + 8)^3}} + \cdots + \frac{\sqrt{n}}{\sqrt{(n + 4(n - 1))^3}} \right]
+  \]
+  using the properties of definite integrals. \qnote{Last denominator printed $\sqrt{n + 4(n - 1)^3}$; intended $\sqrt{(n + 4(n - 1))^3}$.} \qref{BUET 2024--25, Q4(a)}
+
+  \item[\textbf{2.11}] Evaluate using the integral formula: \qref{BUET 2014--15, Q1(b); 2022--23, Q4(b)}
+  \[
+    \lim_{n \to \infty} \left[ \left(1 + \frac{1}{n^2}\right)\left(1 + \frac{2^2}{n^2}\right)\left(1 + \frac{3^2}{n^2}\right) \cdots \left(1 + \frac{n^2}{n^2}\right) \right]^{\frac{1}{n}}.
+  \]
+
+  \item[\textbf{2.12}] Evaluate using the properties of definite integrals: \qref{BUET 2018--19, Q4(c); 2023--24, Q4(b)}
+  \[
+    \lim_{n \to \infty} \left[ \left(1 + \frac{1}{n^2}\right)^{\frac{2}{n^2}} \left(1 + \frac{2^2}{n^2}\right)^{\frac{4}{n^2}} \left(1 + \frac{3^2}{n^2}\right)^{\frac{6}{n^2}} \cdots \left(1 + \frac{n^2}{n^2}\right)^{\frac{2n}{n^2}} \right].
+  \]
+\end{enumerate}
+
+% ============================================================================
+% DAY 3
+% ============================================================================
+\daysec{3}{Reduction Formulas \& Wallis's Formula}
+
+\partheadtop{Part A: Indefinite Reduction Formulas}
+\begin{enumerate}
+  \item[\textbf{3.1}] Derive a reduction formula for $\displaystyle \int e^{ax}\cos^n x\dd x$. \qref{BUET 2013--14, Q1(b)}
+
+  \item[\textbf{3.2}] Find the reduction formula for $\displaystyle \int e^{ax}\cos^n x\dd x$. Also verify that the reduction formula for $\displaystyle \int \cos^n x\dd x$ is a special case of the above-mentioned formula. \qref{BUET 2022--23, Q4(a)}
+
+  \item[\textbf{3.3}] Find a reduction formula for $\displaystyle \int \sin nx \sec x\dd x$ and hence find $\displaystyle \int \sin 3x \sec x\dd x$. \qref{BUET 2021--22, Q4(a)}
+
+  \item[\textbf{3.4}] Find the reduction formula for $\displaystyle \int \sin^n x \cos^m x\dd x$. Hence evaluate $\displaystyle \int \sin^3 x \cos^2 x\dd x$. \qref{BUET 2023--24, Q4(a)}
+\end{enumerate}
+
+\parthead{Part B: Definite Reduction \& Wallis's Formula}
+\begin{enumerate}
+  \item[\textbf{3.5}] Find Wallis's formula for $\displaystyle \int_{0}^{\pi/2} \sin^m x \cos^n x\dd x$. \qref{BUET 2018--19, Q4(b)}
+
+  \item[\textbf{3.6}] If $\displaystyle \int_{0}^{\pi/2} \sin^m x \cos^n x\dd x = \frac{m - 1}{m + n} I_{m-2, n}$, then evaluate $\displaystyle \int_{0}^{\pi/2} \sin^{10} x \cos^2 x\dd x$ by Wallis's formula, where $\displaystyle I_{m, n} = \int_{0}^{\pi/2} \sin^m x \cos^n x\dd x$. \qref{BUET 2024--25, Q4(b)}
+\end{enumerate}
+
+% ============================================================================
+% DAY 4
+% ============================================================================
+\daysec{4}{Improper Integrals, Beta \& Gamma Functions (Eulerian Integrals)}
+
+\partheadtop{Part A: Improper Integrals (Type II \& Type I)}
+\begin{enumerate}
+  \item[\textbf{4.1}] Evaluate: $\displaystyle \int_{0}^{3} \frac{\dd x}{\sqrt{9 - x^2}}$. \qref{BUET 2017--18, Q4(b)}
+
+  \item[\textbf{4.2}] Find the value of: $\displaystyle \int_{1}^{2} \frac{\dd x}{(1 + x)\sqrt{x^2 - 1}}$. \qref{BUET 2014--15, Q1(c)}
+
+  \item[\textbf{4.3}] Evaluate: $\displaystyle \int_{0}^{1} \frac{\dd x}{(x + 1)(x + 2)\sqrt{x(1 - x)}}$. \qref{BUET 2018--19, Q5(b)}
+
+  \item[\textbf{4.4}] Evaluate: $\displaystyle \int_{0}^{1} \frac{\dd x}{\sqrt{(1 - x^2)(1 - k^2 x^2)}}$, $k^2 < 1$. \qnote{Upper limit printed $\infty$; intended $1$ for real integrand.} \qref{BUET 2020--21, Q5(b)}
+
+  \item[\textbf{4.5}] Find the value of: $\displaystyle \int_{0}^{\infty} \frac{x\dd x}{(1 + x)(1 + x^2)}$. \qref{BUET 2012--13, Q1(c)}
+
+  \item[\textbf{4.6}] Evaluate: $\displaystyle \int_{0}^{\infty} \ln\!\left(x + \frac{1}{x}\right)\frac{\dd x}{1 + x^2}$. \qref{BUET 2021--22, Q4(b)}
+\end{enumerate}
+
+\parthead{Part B: Beta \& Gamma Functions (Eulerian Integrals)}
+\begin{enumerate}
+  \item[\textbf{4.7}] Write the first and second Eulerian integrals. Hence prove: $\displaystyle \beta(m, n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m + n)}$. \qref{BUET 2021--22, Q4(c)}
+
+  \item[\textbf{4.8}] Show that: $\displaystyle \int_{0}^{\pi/2} \sin^m \theta \cos^n \theta\dd\theta = \frac{1}{2}\beta\!\left(\frac{m + 1}{2}, \frac{n + 1}{2}\right)$; $m > -1$, $n > -1$. \qref{BUET 2017--18, Q5(a)}
+
+  \item[\textbf{4.9}] Show that: $\displaystyle \int_{0}^{\pi/2} \sin^p x \cos^q x\dd x = \frac{\Gamma\!\left(\frac{p + 1}{2}\right)\Gamma\!\left(\frac{q + 1}{2}\right)}{2\,\Gamma\!\left(\frac{p + q + 2}{2}\right)}$. \qref{BUET 2023--24, Q4(c)}
+
+  \item[\textbf{4.10}] Prove that $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$. Hence evaluate: $\displaystyle \int_{0}^{\infty} \sqrt{y}\,e^{-y^3}\dd y$. \qref{BUET 2017--18, Q5(b)}
+
+  \item[\textbf{4.11}] Show that: $\displaystyle \Gamma\!\left(n + \frac{1}{2}\right) = \frac{\Gamma(2n + 1)\sqrt{\pi}}{2^{2n}\Gamma(n + 1)}$. \qref{BUET 2019--20, Q5(a)}
+
+  \item[\textbf{4.12}] Evaluate the integral $\displaystyle \int_{0}^{a} y^4 \sqrt{a^2 - y^2}\dd y$ by the concept of the Gamma function. \qref{BUET 2024--25, Q4(c)}
+
+  \item[\textbf{4.13}] Prove that: $\displaystyle \int_{0}^{\pi/2} \frac{\dd\varphi}{\sqrt{1 - \frac{1}{2}\sin^2\varphi}} = \frac{\left\{\Gamma\!\left(\frac{1}{4}\right)\right\}^2}{4\sqrt{\pi}}$. \qref{BUET 2018--19, Q5(a)}
+
+  \item[\textbf{4.14}] Prove that: $\displaystyle \int_{0}^{1} \frac{x^{m-1}(1 - x)^{n-1}}{(a + x)^{n+m}}\dd x = \frac{\Gamma(m)\Gamma(n)}{a^n (a + 1)^m \Gamma(m + n)}$. \qref{BUET 2020--21, Q5(a)}
+\end{enumerate}
+
+% ============================================================================
+% DAY 5
+% ============================================================================
+\daysec{5}{Plane Areas \& Arc Lengths (Cartesian, Parametric \& Polar Curves)}
+
+\partheadtop{Part A: Plane Areas --- Cartesian Curves}
+\begin{enumerate}
+  \item[\textbf{5.1}] Estimate (find) the area of the region enclosed by $y^2 = 4x$ and $y = 2x - 4$. \qref{BUET 2019--20, Q6(a)}
+
+  \item[\textbf{5.2}] Find the total area interior to $y^2 = 2ax - x^2$ and exterior to $y^2 = ax$ lying in the first quadrant. \qref{BUET 2013--14, Q2(a)}
+
+  \item[\textbf{5.3}] Find the area bounded by the curve $y^2(a + x) = (a - x)^3$ and its asymptote. \qref{BUET 2012--13, Q2(a)}
+
+  \item[\textbf{5.4}] Find the area of the loop of the curve $x^3 + y^3 = 3axy$. \qref{BUET 2014--15, Q2(a)}
+\end{enumerate}
+
+\parthead{Part B: Plane Areas --- Polar Curves}
+\begin{enumerate}
+  \item[\textbf{5.5}] Find the area of the region enclosed by the rose curve $r = \cos 2\theta$. \qref{BUET 2017--18, Q6(b)}
+
+  \item[\textbf{5.6}] Find the area enclosed by the cardioid $r = a(1 + \sin\theta)$. \qref{BUET 2018--19, Q6(a)}
+
+  \item[\textbf{5.7}] Calculate the area of the inner loop of the curve $r = b(-1 + 2\cos\theta)$. \qref{BUET 2020--21, Q6(a)}
+
+  \item[\textbf{5.8}] Find the area of the region inside the circle $r = 1$ and outside the cardioid $r = 1 + \cos\theta$. \qref{BUET 2021--22, Q5(b)}
+
+  \item[\textbf{5.9}] Find the area of the region inside the circle $r = 3\sin\theta$ and outside the cardioid $r = 1 + \sin\theta$. \qref{BUET 2023--24, Q6(a)}
+
+  \item[\textbf{5.10}] Find the area of the region inside the curve $r = \sin\theta$ and outside the curve $r = 1 - \cos\theta$. \qref{BUET 2024--25, Q6(a)}
+\end{enumerate}
+
+\parthead{Part C: Arc Lengths --- Cartesian, Parametric \& Polar Curves}
+\begin{enumerate}
+  \item[\textbf{5.11}] Find the exact arc length of the curve $24xy = y^4 + 48$ from $y = 2$ to $y = 4$. \qref{BUET 2017--18, Q6(a)}
+
+  \item[\textbf{5.12}] Find the exact arc length of the curve $x = \frac{1}{8}y^4 + \frac{1}{4}y^{-2}$ from $y = 1$ to $y = 4$. \qref{BUET 2022--23, Q5(a)}
+
+  \item[\textbf{5.13}] Show that the total length of the curve $x^2(a^2 - x^2) = 8a^2 y^2$ is $\dfrac{\pi a}{\sqrt{2}}$. \qref{BUET 2018--19, Q6(b)}
+
+  \item[\textbf{5.14}] Find the length of the perimeter of the astroid $\left(\dfrac{x}{a}\right)^{2/3} + \left(\dfrac{y}{b}\right)^{2/3} = 1$. \qref{BUET 2013--14, Q2(b)}
+
+  \item[\textbf{5.15}] Find the arc length of the curve $x = e^t(\sin t + \cos t)$, $y = e^t(\cos t - \sin t)$ for $1 \le t \le 4$. \qref{BUET 2023--24, Q5(b)}
+
+  \item[\textbf{5.16}] Define arc length of a curve. Find the arc length of the cardioid $r = a(1 + \cos\theta)$. \qref{BUET 2024--25, Q5(b)}
+
+  \item[\textbf{5.17}] Find the arc length of the curve $r = \left(\sin\dfrac{\theta}{4}\right)^4$ for $\theta = 0$ to $\pi$. \qref{BUET 2020--21, Q5(c)}
+\end{enumerate}
+
+% ============================================================================
+% DAY 6
+% ============================================================================
+\daysec{6}{Volumes \& Surface Areas of Solids (Cross-Sections, Disk/Washer, Shells \& Revolution)}
+
+\partheadtop{Part A: Volumes by Known Cross-Sections (Slicing)}
+\begin{enumerate}
+  \item[\textbf{6.1}] Find the volume of the solid whose base is the region enclosed between the curve $x = 1 - y^2$ and the $y$-axis and whose cross sections perpendicular to the $y$-axis are squares. \qref{BUET 2023--24, Q5(a)}
+
+  \item[\textbf{6.2}] A solid has, as its base, the circular region in the $xy$-plane bounded by the graph of $x^2 + y^2 = r^2$ with $r > 0$. Find the volume of the solid if every cross section by a plane perpendicular to the $x$-axis is an equilateral triangle with one side in the base. \qref{BUET 2024--25, Q5(a)}
+\end{enumerate}
+
+\parthead{Part B: Volumes of Solids of Revolution (Disk/Washer, Cylindrical Shells \& Polar)}
+\begin{enumerate}
+  \item[\textbf{6.3}] Find the volume of the solid generated when the region between the graphs of the equations $f(x) = \frac{1}{2} + x^2$ and $g(x) = x$ over the interval $[0, 2]$ is revolved about the $x$-axis. \qref{BUET 2022--23, Q5(c)}
+
+  \item[\textbf{6.4}] Find the volume of the solid formed by revolving the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($a > b$) about its minor axis. \qref{BUET 2018--19, Q6(c)}
+
+  \item[\textbf{6.5}] Find the volume of the solid formed by the revolution about the $x$-axis of a loop of the curve $(x - 4a)y^2 = ax(x - 3a)$. \qref{BUET 2017--18, Q6(c)}
+
+  \item[\textbf{6.6}] Use cylindrical shells to find the volume of the solid generated when the region $R$ under $y = x^2$ over the interval $[0, 2]$ is revolved about the line $y = -1$. \qref{BUET 2024--25, Q6(b)}
+
+  \item[\textbf{6.7}] Find the volume of the solid generated by revolving the cardioid $r = a(1 - \cos\theta)$ about the initial line. \qref{BUET 2019--20, Q6(b)}
+
+  \item[\textbf{6.8}] Find the volume and the surface area of the solid generated by revolving the cardioid $r = a(1 + \cos\theta)$ about the initial line. \qref{BUET 2012--13, Q2(b)}
+\end{enumerate}
+
+\parthead{Part C: Surface Areas of Solids of Revolution (Cartesian \& Parametric)}
+\begin{enumerate}
+  \item[\textbf{6.9}] The line segment $y = 1 - x$, $0 \le y \le 1$, is revolved about the $y$-axis to generate a cone. Find its lateral surface area (excluding the base area). \qref{BUET 2023--24, Q5(c)}
+
+  \item[\textbf{6.10}] Find the area of the surface generated by revolving the curve $x^2 + y^2 = 9$ about the $y$-axis for $-2 \le y \le 2$. \qref{BUET 2021--22, Q5(a)}
+
+  \item[\textbf{6.11}] Find the area of the surface generated by revolving the curve $x = 2\sqrt{1 - y}$, $0 \le y \le 1$, about the $y$-axis. \qnote{Printed $0 \le y \le 2$; real domain of $\sqrt{1 - y}$ requires $0 \le y \le 1$.} \qref{BUET 2022--23, Q5(b)}
+
+  \item[\textbf{6.12}] Find the surface area of the solid generated by revolving the portion of the catenary $y = \dfrac{a}{2}\left(e^{x/a} + e^{-x/a}\right)$ between $x = 0$ and $x = a$ about $OY$. \qnote{Printed with minus sign $e^{x/a} - e^{-x/a}$; standard catenary has plus sign $e^{x/a} + e^{-x/a}$.} \qref{BUET 2020--21, Q6(b)}
+
+  \item[\textbf{6.13}] Find the surface area of the object formed by revolving the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ about the $y$-axis. \qref{BUET 2024--25, Q5(c)}
+
+  \item[\textbf{6.14}] Find the surface area of the solid generated by revolution of $x = a(\theta + \sin\theta)$ and $y = a(1 + \cos\theta)$ about the $x$-axis. \qref{BUET 2014--15, Q2(b)}
+\end{enumerate}
+
+% ============================================================================
+% DAY 7
+% ============================================================================
+\daysec{7}{Multiple Integrals (Double \& Triple Integrals: Cartesian, Polar, Cylindrical \& Spherical)}
+
+\partheadtop{Part A: Double Integrals (Cartesian \& Polar)}
+\begin{enumerate}
+  \item[\textbf{7.1}] Evaluate the integral: $\displaystyle \int_{1}^{2} \int_{1/y}^{y} \sqrt{\frac{y}{x}}\,e^{\sqrt{xy}}\dd x\dd y$. \qref{BUET 2023--24, Q6(b)}
+
+  \item[\textbf{7.2}] Use double integration to find the volume of the solid in the first octant bounded above by $z = 9 - x^2$, below by $z = 0$, and laterally by $y^2 = 3x$. \qref{BUET 2021--22, Q5(c)}
+
+  \item[\textbf{7.3}] Use a polar double integral to find the area enclosed by the three-petaled rose $r = \sin 3\theta$. \qref{BUET 2022--23, Q6(a)}
+\end{enumerate}
+
+\parthead{Part B: Triple Integrals in Cartesian Coordinates}
+\begin{enumerate}
+  \item[\textbf{7.4}] Evaluate: $\displaystyle \int_{0}^{\sqrt{2}} \int_{0}^{x} \int_{0}^{2 - x^2} xyz\dd z\dd y\dd x$. \qref{BUET 2017--18, Q5(c)}
+
+  \item[\textbf{7.5}] Evaluate: $\displaystyle \int_{1}^{2} \int_{0}^{z} \int_{0}^{x\sqrt{3}} \frac{x}{x^2 + y^2}\dd y\dd x\dd z$. \qref{BUET 2018--19, Q5(c)}
+
+  \item[\textbf{7.6}] Evaluate $\displaystyle \iiint_{R} \frac{1}{\sqrt{x + y}}\dd y\dd x\dd z$, where $R:\; x \le y \le z,\; 0 \le x \le z,\; 1 \le z \le 4$. \qref{BUET 2021--22, Q6(a)}
+
+  \item[\textbf{7.7}] Evaluate the triple integral: $\displaystyle \int_{0}^{2} \int_{0}^{\frac{1}{3}\sqrt{4 - x^2}} \int_{x^2 + y^2}^{4 - 8y^2} \dd z\dd y\dd x$. \qnote{Middle upper limit printed as $\frac{1}{3\sqrt{4 - x^2}}$; paraboloid intersection $x^2 + 9y^2 = 4$ gives $\frac{1}{3}\sqrt{4 - x^2}$.} \qref{BUET 2014--15, Q2(c)}
+\end{enumerate}
+
+\parthead{Part C: Triple Integrals in Cylindrical \& Spherical Coordinates}
+\begin{enumerate}
+  \item[\textbf{7.8}] Use a triple integral to find the volume of the solid within the cylinder $x^2 + y^2 = 9$ and between the planes $z = 1$ and $x + z = 5$. \qref{BUET 2019--20, Q5(b); 2024--25, Q6(c)}
+
+  \item[\textbf{7.9}] Use triple integration in cylindrical coordinates to find the volume of the solid that is bounded above by the hemisphere $z = \sqrt{25 - x^2 - y^2}$, below by the $xy$-plane, and laterally by the cylinder $x^2 + y^2 = 9$. Sketch the graph of the volume. \qref{BUET 2022--23, Q6(b)}
+
+  \item[\textbf{7.10}] Let $G$ be the solid in the first octant bounded by the sphere $x^2 + y^2 + z^2 = 4$ and the coordinate planes. Evaluate $\displaystyle \iiint_{G} xyz\dd V$ applying spherical coordinates. \qref{BUET 2023--24, Q6(c)}
+
+  \item[\textbf{7.11}] Using the spherical coordinate system, find the volume of the region common to both the sphere $x^2 + y^2 + z^2 = 4$ and the cylinder $x^2 + y^2 = 1$. \qref{BUET 2020--21, Q6(c)}
+\end{enumerate}
+
+\end{document}

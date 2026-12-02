@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../iam_notes}
+\usetikzlibrary{arrows.meta, calc}
+
+\setcounter{tocdepth}{1}
+\newcommand{\finalansmulti}[1]{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[colback=iamBgTeal, colframe=iamTeal, boxrule=0.6pt, arc=1.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+    \textbf{Answers:}\; #1
+  \end{tcolorbox}\par\smallskip
+}
+
+\begin{document}
+
+\iamtitle{Comprehensive Examination --- Set I (Solutions)}{Full Solutions to All 8 Questions (Section A \& Section B)}
+
+\begin{remarkbox}[Examination Structure \& Marking Scheme]
+Time: \textbf{3 Hours} \quad|\quad Full Marks: \textbf{210} (answer any 3 of 4 in Section~A for $105$ marks, and any 3 of 4 in Section~B for $105$ marks). This manual provides complete, step-by-step solutions to \textbf{all 8 questions (24 sub-parts)}, with every calculation verified symbolically and numerically.
+\end{remarkbox}
+
+\tableofcontents
+
+% ============================================================================
+\clearpage
+\section*{Section A: Differential Calculus}
+\addcontentsline{toc}{section}{Section A: Differential Calculus (Q1--Q4)}
+% ============================================================================
+
+% --- Q1 ---
+\begin{probbox}{Question 1}{Total: 35 Marks (12 + 10 + 13)}
+\begin{enumerate}
+  \item[(a)] Consider $f(x) = \begin{cases} x^2 + x + 1, & x < 1, \\ ax + b, & 1 \le x \le 3, \\ x^2 - 5x + 15, & x > 3. \end{cases}$ Find $a, b$ so $f$ is continuous on $\R$, and examine differentiability at $x = 1$ and $x = 3$. \hfill\textbf{[12]}
+  \item[(b)] Evaluate $\displaystyle \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^{\!1/x^2}$ using L'H\^{o}pital's rule. \hfill\textbf{[10]}
+  \item[(c)] If $y = \cos(m\sin^{-1} x)$ ($|x| < 1$), show $(1 - x^2)y_2 - xy_1 + m^2 y = 0$, apply Leibniz's theorem to find $(1 - x^2)y_{n+2} - (2n + 1)xy_{n+1} + (m^2 - n^2)y_n = 0$, and evaluate $y_n(0)$ for all $n \ge 1$. \hfill\textbf{[13]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Each branch is a polynomial, so $f$ is automatically continuous and differentiable on $(-\infty, 1)$, $(1, 3)$, and $(3, \infty)$. Continuity on $\R$ requires continuity at $x = 1$ and $x = 3$:
+\begin{align*}
+  \text{At } x = 1:\quad \lim_{x \to 1^-} f(x) &= 1^2 + 1 + 1 = 3, \qquad \lim_{x \to 1^+} f(x) = f(1) = a + b \implies a + b = 3, \\
+  \text{At } x = 3:\quad \lim_{x \to 3^-} f(x) &= f(3) = 3a + b, \qquad \lim_{x \to 3^+} f(x) = 3^2 - 5(3) + 15 = 9 \implies 3a + b = 9.
+\end{align*}
+Subtracting gives $2a = 6 \implies a = 3$, and hence $b = 3 - 3 = 0$. Thus $f(x) = 3x$ on $[1, 3]$.
+
+Since $f$ is continuous at $x = 1$ and $x = 3$ with $a = 3, b = 0$, we test the one-sided derivatives:
+\begin{align*}
+  Lf'(1) &= \lim_{h \to 0^-} \frac{f(1 + h) - f(1)}{h} = \lim_{h \to 0^-} \frac{[(1+h)^2 + (1+h) + 1] - 3}{h} = \lim_{h \to 0^-} (3 + h) = 3, \\
+  Rf'(1) &= \lim_{h \to 0^+} \frac{f(1 + h) - f(1)}{h} = \lim_{h \to 0^+} \frac{3(1 + h) - 3}{h} = 3.
+\end{align*}
+Since $Lf'(1) = Rf'(1) = 3$, $f$ is \textbf{differentiable at $x = 1$} with $f'(1) = 3$. At $x = 3$:
+\begin{align*}
+  Lf'(3) &= \lim_{h \to 0^-} \frac{3(3 + h) - 9}{h} = 3, \\
+  Rf'(3) &= \lim_{h \to 0^+} \frac{[(3+h)^2 - 5(3+h) + 15] - 9}{h} = \lim_{h \to 0^+} \frac{h + h^2}{h} = 1.
+\end{align*}
+Since $Lf'(3) = 3 \ne 1 = Rf'(3)$, $f$ is \textbf{not differentiable at $x = 3$} (a corner point).
+
+\medskip\noindent\textbf{Part (b) [10 marks]:}
+As $x \to 0$, $\frac{\sin x}{x} \to 1$ and $\frac{1}{x^2} \to +\infty$, giving the $1^\infty$ indeterminate form. Let $L = \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^{1/x^2}$. Taking natural logarithms (by continuity of $\ln$ on $(0, \infty)$):
+\[
+  \ln L = \lim_{x \to 0} \frac{\ln(\sin x) - \ln x}{x^2} = \lim_{x \to 0} \frac{\ln\!\left(\frac{\sin x}{x}\right)}{x^2} \qquad \left(\frac{0}{0}\text{ form}\right).
+\]
+Applying L'H\^{o}pital's rule once:
+\[
+  \ln L = \lim_{x \to 0} \frac{\frac{x}{\sin x}\cdot \frac{x\cos x - \sin x}{x^2}}{2x}
+  = \lim_{x \to 0} \frac{x\cos x - \sin x}{2x^2 \sin x}.
+\]
+Using $\lim_{x \to 0}\frac{\sin x}{x} = 1$, this reduces to $\frac{1}{2}\lim_{x \to 0} \frac{x\cos x - \sin x}{x^3}$ ($\frac{0}{0}$ form). Applying L'H\^{o}pital's rule twice more:
+\[
+  \ln L = \frac{1}{2}\lim_{x \to 0} \frac{\cos x - x\sin x - \cos x}{3x^2}
+  = -\frac{1}{6}\lim_{x \to 0} \frac{\sin x}{x} = -\frac{1}{6}.
+\]
+Hence $L = e^{-1/6}$.
+
+\medskip\noindent\textbf{Part (c) [13 marks]:}
+Differentiating $y = \cos(m\sin^{-1} x)$ gives
+\[
+  y_1 = -\frac{m\sin(m\sin^{-1} x)}{\sqrt{1 - x^2}} \implies (1 - x^2)y_1^2 = m^2\sin^2(m\sin^{-1} x) = m^2(1 - y^2).
+\]
+Differentiating both sides with respect to $x$:
+\[
+  (1 - x^2)\cdot 2y_1 y_2 - 2xy_1^2 = -2m^2 y y_1.
+\]
+Dividing by $2y_1$ (valid on dense open subintervals where $y_1 \ne 0$, and extending by continuity) yields
+\[
+  (1 - x^2)y_2 - xy_1 + m^2 y = 0.
+\]
+Differentiating $n$ times using Leibniz's theorem $(uv)^{(n)} = \sum_{k=0}^n \binom{n}{k} u^{(n-k)}v^{(k)}$:
+\begin{align*}
+  \bigl[(1 - x^2)y_{n+2} + n(-2x)y_{n+1} + \tfrac{n(n-1)}{2}(-2)y_n\bigr] - \bigl[xy_{n+1} + n y_n\bigr] + m^2 y_n &= 0 \\
+  \implies (1 - x^2)y_{n+2} - (2n + 1)xy_{n+1} + (m^2 - n^2)y_n &= 0.
+\end{align*}
+Evaluating at $x = 0$: $y(0) = \cos 0 = 1$, $y_1(0) = -m\sin 0 = 0$, and the recurrence gives
+\[
+  y_{n+2}(0) = (n^2 - m^2)y_n(0) = -\bigl(m^2 - n^2\bigr)y_n(0) \qquad (n \ge 0).
+\]
+Since $y_1(0) = 0$, induction gives $y_{2k+1}(0) = 0$ for all $k \ge 0$. For even indices $n = 2k$ ($k \ge 1$):
+\[
+  y_2(0) = -m^2, \quad y_4(0) = m^2(m^2 - 2^2), \quad y_{2k}(0) = (-1)^k m^2(m^2 - 2^2)(m^2 - 4^2)\cdots\bigl(m^2 - (2k - 2)^2\bigr).
+\]
+\finalansmulti{(a) $a=3,\,b=0$; differentiable at $x=1$ ($f'(1)=3$), not differentiable at $x=3$; \ (b) $e^{-1/6}$; \ (c) $y_{2k+1}(0)=0$, $y_{2k}(0)=(-1)^k \prod_{j=0}^{k-1}(m^2-4j^2)$.}
+
+% --- Q2 ---
+\begin{probbox}{Question 2}{Total: 35 Marks (11 + 12 + 12)}
+\begin{enumerate}
+  \item[(a)] State Rolle's theorem and verify it for $f(x) = e^{-x}\sin x$ on $[0, \pi]$. \hfill\textbf{[11]}
+  \item[(b)] State Cauchy's MVT and find $c \in (1, 4)$ for $f(x) = \sqrt{x}$ and $g(x) = 1/\sqrt{x}$ on $[1, 4]$. \hfill\textbf{[12]}
+  \item[(c)] State Maclaurin's theorem with Lagrange's remainder $R_n$. Expand $\ln(1 + x)$ up to $x^4$ with $R_5(x)$, approximate $\ln(1.1)$, and prove $|\text{error}| \le 2 \times 10^{-6}$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [11 marks]:}
+\emph{Rolle's Theorem:} If $f:[a, b] \to \R$ is (i) continuous on $[a, b]$, (ii) differentiable on $(a, b)$, and (iii) satisfies $f(a) = f(b)$, then there exists at least one $c \in (a, b)$ such that $f'(c) = 0$.
+
+For $f(x) = e^{-x}\sin x$ on $[0, \pi]$: (i) $e^{-x}$ and $\sin x$ are continuous on $\R$, so $f$ is continuous on $[0, \pi]$; (ii) $f'(x) = e^{-x}(\cos x - \sin x)$ exists on $(0, \pi)$; (iii) $f(0) = e^0\sin 0 = 0$ and $f(\pi) = e^{-\pi}\sin\pi = 0$. Thus all hypotheses hold. Setting $f'(c) = 0$ gives
+\[
+  e^{-c}(\cos c - \sin c) = 0 \implies \tan c = 1 \implies c = \frac{\pi}{4} \in (0, \pi).
+\]
+Hence Rolle's theorem is verified.
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+\emph{Cauchy's MVT:} If $f, g:[a, b] \to \R$ are continuous on $[a, b]$, differentiable on $(a, b)$, and $g'(x) \ne 0$ for all $x \in (a, b)$, then there exists $c \in (a, b)$ such that
+\[
+  \frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.
+\]
+On $[1, 4]$, $f(x) = \sqrt{x}$ and $g(x) = x^{-1/2}$ are continuous on $[1, 4]$ and differentiable on $(1, 4)$ with $f'(x) = \frac{1}{2\sqrt{x}}$ and $g'(x) = -\frac{1}{2x^{3/2}} \ne 0$. Thus
+\[
+  \frac{f(4) - f(1)}{g(4) - g(1)} = \frac{2 - 1}{\frac{1}{2} - 1} = -2,
+  \qquad \frac{f'(c)}{g'(c)} = \frac{1/(2\sqrt{c})}{-1/(2c^{3/2})} = -c.
+\]
+Equating gives $-c = -2 \implies c = 2 \in (1, 4)$.
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+\emph{Maclaurin's Theorem with Lagrange's Remainder:} If $f$ is $n$-times differentiable on an interval containing $0$ and $x$, with $f^{(n-1)}$ continuous on the closed interval and $f^{(n)}$ existing on the open interval, then there exists $\theta \in (0, 1)$ such that
+\[
+  f(x) = f(0) + x f'(0) + \frac{x^2}{2!}f''(0) + \cdots + \frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0) + R_n(x), \quad R_n(x) = \frac{x^n}{n!}f^{(n)}(\theta x).
+\]
+For $f(x) = \ln(1 + x)$ ($x > -1$): $f(0) = 0$, $f'(x) = (1+x)^{-1}$, $f''(x) = -(1+x)^{-2}$, $f'''(x) = 2(1+x)^{-3}$, $f^{(4)}(x) = -6(1+x)^{-4}$, and $f^{(5)}(x) = 24(1+x)^{-5}$. Evaluating at $0$ gives $f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$, $f^{(4)}(0)=-6$, so
+\[
+  \ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + R_5(x), \qquad R_5(x) = \frac{x^5}{5(1 + \theta x)^5}, \quad \theta \in (0, 1).
+\]
+Setting $x = 0.1$:
+\[
+  \ln(1.1) \approx 0.1 - \frac{0.01}{2} + \frac{0.001}{3} - \frac{0.0001}{4} = 0.1 - 0.005 + 0.000333\overline{3} - 0.000025 = 0.095308\overline{3}.
+\]
+Since $0 < \theta < 1$ and $x = 0.1 > 0$, we have $1 + \theta(0.1) > 1$, so
+\[
+  |R_5(0.1)| = \frac{(0.1)^5}{5(1 + 0.1\theta)^5} < \frac{10^{-5}}{5} = 2 \times 10^{-6}.
+\]
+\finalans{(a) $c = \pi/4$; \ (b) $c = 2$; \ (c) $\ln(1.1) \approx 0.095308\overline{3}$, $|R_5(0.1)| < 2 \times 10^{-6}$.}
+
+% --- Q3 ---
+\begin{probbox}{Question 3}{Total: 35 Marks (12 + 11 + 12)}
+\begin{enumerate}
+  \item[(a)] For $u = \sin^{-1}\!\left(\frac{x^2+y^2}{x+y}\right)$, apply Euler's theorem to $\sin u$ to prove $xu_x + yu_y = \tan u$ and $x^2u_{xx} + 2xyu_{xy} + y^2u_{yy} = \tan^3 u$. \hfill\textbf{[12]}
+  \item[(b)] If $r = \sqrt{x^2+y^2+z^2} > 0$ and $u = r^m$, prove $u_{xx}+u_{yy}+u_{zz} = m(m+1)r^{m-2}$ and deduce $\nabla^2(1/r) = 0$. \hfill\textbf{[11]}
+  \item[(c)] Minimize material cost for a closed cylindrical tank of volume $256\pi\text{ ft}^3$ if top/bottom cost $\$8/\text{ft}^2$ and side costs $\$4/\text{ft}^2$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Let $z = \sin u = \dfrac{x^2 + y^2}{x + y}$. For any $t > 0$, $z(tx, ty) = \dfrac{t^2(x^2 + y^2)}{t(x + y)} = t^1 z(x, y)$, so $z$ is homogeneous of degree $n = 1$. By Euler's first-order theorem:
+\[
+  x\pdv{z}{x} + y\pdv{z}{y} = 1\cdot z \implies x(\cos u)\,u_x + y(\cos u)\,u_y = \sin u \implies x u_x + y u_y = \tan u.
+\]
+Differentiating $x u_x + y u_y = \tan u$ partially with respect to $x$ and $y$ respectively:
+\begin{align*}
+  u_x + x u_{xx} + y u_{yx} &= (\sec^2 u)\,u_x, \\
+  x u_{xy} + u_y + y u_{yy} &= (\sec^2 u)\,u_y.
+\end{align*}
+Multiplying the first equation by $x$, the second by $y$, adding (using Clairaut's equality $u_{xy} = u_{yx}$), and substituting $x u_x + y u_y = \tan u$:
+\begin{align*}
+  (x u_x + y u_y) + x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} &= \sec^2 u\,(x u_x + y u_y) \\
+  \implies x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} &= (\sec^2 u - 1)\tan u = \tan^3 u.
+\end{align*}
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Since $r^2 = x^2 + y^2 + z^2$, differentiating w.r.t.\ $x$ gives $2r\pdv{r}{x} = 2x \implies \pdv{r}{x} = \dfrac{x}{r}$. For $u = r^m$:
+\[
+  \pdv{u}{x} = m r^{m-1}\frac{x}{r} = m x r^{m-2}.
+\]
+Differentiating again w.r.t.\ $x$:
+\[
+  \ppdv{u}{x} = m r^{m-2} + m x(m - 2)r^{m-3}\frac{x}{r} = m r^{m-2} + m(m - 2)x^2 r^{m-4}.
+\]
+By symmetry, $\ppdv{u}{y} = m r^{m-2} + m(m-2)y^2 r^{m-4}$ and $\ppdv{u}{z} = m r^{m-2} + m(m-2)z^2 r^{m-4}$. Adding all three:
+\[
+  \ppdv{u}{x} + \ppdv{u}{y} + \ppdv{u}{z} = 3m r^{m-2} + m(m - 2)(x^2 + y^2 + z^2)r^{m-4} = \bigl[3m + m(m - 2)\bigr]r^{m-2} = m(m + 1)r^{m-2}.
+\]
+Setting $m = -1$ (so $u = r^{-1} = 1/r$) gives $m(m + 1) = (-1)(0) = 0$, hence $\nabla^2(1/r) = 0$ for all $r > 0$.
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+Let radius be $r > 0$ and height be $h > 0$. Volume constraint: $\pi r^2 h = 256\pi \implies h = \dfrac{256}{r^2}$. Total cost (two circular ends at $\$8/\text{ft}^2$, curved wall of area $2\pi r h$ at $\$4/\text{ft}^2$):
+\[
+  C(r) = 8(2\pi r^2) + 4(2\pi r h) = 16\pi r^2 + 8\pi r\left(\frac{256}{r^2}\right) = 16\pi r^2 + \frac{2048\pi}{r}.
+\]
+Setting $C'(r) = 0$:
+\[
+  C'(r) = 32\pi r - \frac{2048\pi}{r^2} = 0 \implies r^3 = \frac{2048}{32} = 64 \implies r = 4\text{ ft}.
+\]
+Since $C''(r) = 32\pi + \frac{4096\pi}{r^3} > 0$ for all $r > 0$, $r = 4$ gives the global minimum. Then $h = \frac{256}{16} = 16\text{ ft}$, and
+\[
+  C_{\min} = 16\pi(16) + \frac{2048\pi}{4} = 256\pi + 512\pi = 768\pi\text{ dollars} \approx \$2412.74.
+\]
+\finalansmulti{(a) Proved via Euler's theorem; \ (b) $m(m+1)r^{m-2}$, $m=-1 \implies \nabla^2(1/r)=0$; \ (c) $r=4\text{ ft}$, $h=16\text{ ft}$, $C_{\min}=\$768\pi$.}
+
+% --- Q4 ---
+\begin{probbox}{Question 4}{Total: 35 Marks (12 + 11 + 12)}
+\begin{enumerate}
+  \item[(a)] For $f(x) = 3x^4 - 8x^3 + 6x^2 + 1$, find intervals of monotonicity, concavity, local extrema, and inflection points. \hfill\textbf{[12]}
+  \item[(b)] Derive the condition for $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ ($a>b$) and $\frac{x^2}{a_1^2}-\frac{y^2}{b_1^2}=1$ to intersect orthogonally. \hfill\textbf{[11]}
+  \item[(c)] Find the radius, centre, and equation of the circle of curvature of $y = x^3 + x^2 + x + 2$ at $(0, 2)$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Differentiating $f(x) = 3x^4 - 8x^3 + 6x^2 + 1$:
+\[
+  f'(x) = 12x^3 - 24x^2 + 12x = 12x(x - 1)^2, \qquad f''(x) = 36x^2 - 48x + 12 = 12(3x - 1)(x - 1).
+\]
+\begin{itemize}
+  \item \textbf{Monotonicity \& Extrema:} Critical points are $x = 0$ and $x = 1$. Since $(x-1)^2 \ge 0$, $f'(x) < 0$ on $(-\infty, 0)$ and $f'(x) > 0$ on $(0, 1) \cup (1, \infty)$. Thus $f$ is \textbf{decreasing on $(-\infty, 0]$} and \textbf{increasing on $[0, \infty)$}. By the first derivative test, $(0, 1)$ is a \textbf{local (and global) minimum}; $x = 1$ has no sign change in $f'$ and is not an extremum.
+  \item \textbf{Concavity \& Inflection:} $f''(x) = 0$ at $x = \frac{1}{3}$ and $x = 1$. Sign chart of $12(3x - 1)(x - 1)$:
+  $f'' > 0$ on $\bigl(-\infty, \frac{1}{3}\bigr) \cup (1, \infty)$ (\textbf{concave up}); $f'' < 0$ on $\bigl(\frac{1}{3}, 1\bigr)$ (\textbf{concave down}). Since concavity reverses at both points, the \textbf{inflection points} are $\left(\frac{1}{3}, \frac{38}{27}\right)$ and $(1, 2)$.
+\end{itemize}
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Let $(x_0, y_0)$ be a point of intersection of the ellipse and hyperbola (if they intersect at all, $x_0 \ne 0$ and $y_0 \ne 0$ unless they were tangent at an axis, which cannot be orthogonal because slopes would both be vertical/infinite). Subtracting the two equations at $(x_0, y_0)$ gives
+\[
+  \left(\frac{1}{a^2} - \frac{1}{a_1^2}\right)x_0^2 + \left(\frac{1}{b^2} + \frac{1}{b_1^2}\right)y_0^2 = 0 \implies \frac{x_0^2}{y_0^2} = \frac{\frac{1}{b^2} + \frac{1}{b_1^2}}{\frac{1}{a_1^2} - \frac{1}{a^2}} = \frac{a^2 a_1^2(b^2 + b_1^2)}{b^2 b_1^2(a^2 - a_1^2)}.
+\]
+Implicit differentiation of both conics gives the tangent slopes at $(x_0, y_0)$:
+\[
+  m_1 = -\frac{b^2 x_0}{a^2 y_0}, \qquad m_2 = \frac{b_1^2 x_0}{a_1^2 y_0}.
+\]
+Orthogonality requires $m_1 m_2 = -1$:
+\[
+  -\frac{b^2 b_1^2}{a^2 a_1^2}\cdot \frac{x_0^2}{y_0^2} = -1 \implies \frac{x_0^2}{y_0^2} = \frac{a^2 a_1^2}{b^2 b_1^2}.
+\]
+Equating the two expressions for $x_0^2/y_0^2$ and cancelling $\frac{a^2 a_1^2}{b^2 b_1^2}$ yields
+\[
+  \frac{b^2 + b_1^2}{a^2 - a_1^2} = 1 \implies b^2 + b_1^2 = a^2 - a_1^2 \implies a^2 - b^2 = a_1^2 + b_1^2,
+\]
+i.e., the two conics must be \textbf{confocal} (note $a^2 - b^2 = a_1^2 + b_1^2$ together with $a > a_1 > 0$ also guarantees real intersection points exist).
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+For $y = x^3 + x^2 + x + 2$:
+\[
+  y_1 = 3x^2 + 2x + 1 \implies y_1(0) = 1, \qquad y_2 = 6x + 2 \implies y_2(0) = 2.
+\]
+Radius of curvature at $(0, 2)$:
+\[
+  \rho = \frac{(1 + y_1^2)^{3/2}}{|y_2|} = \frac{(1 + 1^2)^{3/2}}{2} = \frac{2\sqrt{2}}{2} = \sqrt{2}.
+\]
+Centre of curvature $C(\alpha, \beta)$:
+\[
+  \alpha = x - \frac{y_1(1 + y_1^2)}{y_2} = 0 - \frac{1(2)}{2} = -1, \qquad
+  \beta = y + \frac{1 + y_1^2}{y_2} = 2 + \frac{2}{2} = 3.
+\]
+Hence the circle of curvature is $(x + 1)^2 + (y - 3)^2 = 2$.
+\finalansmulti{(a) Decreasing on $(-\infty,0]$, increasing on $[0,\infty)$; local min at $(0,1)$; inflections $(\tfrac{1}{3},\tfrac{38}{27})$ and $(1,2)$; \ (b) $a^2 - b^2 = a_1^2 + b_1^2$; \ (c) $\rho=\sqrt{2}$, $C(-1,3)$, $(x+1)^2+(y-3)^2=2$.}
+
+% ============================================================================
+\clearpage
+\section*{Section B: Integral Calculus}
+\addcontentsline{toc}{section}{Section B: Integral Calculus (Q5--Q8)}
+% ============================================================================
+
+% --- Q5 ---
+\begin{probbox}{Question 5}{Total: 35 Marks (11 + 12 + 12)}
+\begin{enumerate}
+  \item[(a)] Evaluate $\displaystyle \int \frac{2x + 5}{\sqrt{x^2 + 4x + 13}}\dd x$. \hfill\textbf{[11]}
+  \item[(b)] Prove $\displaystyle \int_0^a f(x)\dd x = \int_0^a f(a - x)\dd x$ and evaluate $\displaystyle \int_0^\pi \frac{x}{1 + \sin^2 x}\dd x$. \hfill\textbf{[12]}
+  \item[(c)] Evaluate $\displaystyle \lim_{n \to \infty} \left[ \frac{(n + 1)(n + 2)\cdots(2n)}{n^n} \right]^{1/n}$ as a definite integral. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [11 marks]:}
+Write the numerator as $2x + 5 = (2x + 4) + 1 = \dv{}{x}(x^2 + 4x + 13) + 1$:
+\[
+  I = \int \frac{2x + 4}{\sqrt{x^2 + 4x + 13}}\dd x + \int \frac{\dd x}{\sqrt{(x + 2)^2 + 3^2}} = I_1 + I_2.
+\]
+For $I_1$, let $u = x^2 + 4x + 13$, $\dd u = (2x + 4)\dd x$: $I_1 = 2\sqrt{x^2 + 4x + 13}$.
+For $I_2$, let $w = x + 2$: $I_2 = \ln\bigl(x + 2 + \sqrt{x^2 + 4x + 13}\bigr) = \sinh^{-1}\!\left(\frac{x+2}{3}\right)$ (up to an additive constant). Thus
+\[
+  I = 2\sqrt{x^2 + 4x + 13} + \ln\bigl(x + 2 + \sqrt{x^2 + 4x + 13}\bigr) + C.
+\]
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+Let $t = a - x$, so $\dd x = -\dd t$. When $x = 0$, $t = a$; when $x = a$, $t = 0$. Hence
+\[
+  \int_0^a f(x)\dd x = \int_a^0 f(a - t)(-\dd t) = \int_0^a f(a - t)\dd t = \int_0^a f(a - x)\dd x.
+\]
+Applying this with $a = \pi$ to $I = \int_0^\pi \frac{x}{1 + \sin^2 x}\dd x$:
+\[
+  I = \int_0^\pi \frac{\pi - x}{1 + \sin^2(\pi - x)}\dd x = \int_0^\pi \frac{\pi - x}{1 + \sin^2 x}\dd x
+  \implies 2I = \pi\int_0^\pi \frac{\dd x}{1 + \sin^2 x}.
+\]
+By symmetry of $\sin^2 x$ about $x = \pi/2$, $2I = 2\pi \int_0^{\pi/2} \frac{\dd x}{1 + \sin^2 x}$, so $I = \pi\int_0^{\pi/2}\frac{\dd x}{1 + \sin^2 x}$. Dividing numerator and denominator by $\cos^2 x$ and setting $u = \tan x$ ($\dd u = \sec^2 x\dd x$):
+\[
+  I = \pi\int_0^{\pi/2} \frac{\sec^2 x}{\sec^2 x + \tan^2 x}\dd x = \pi\int_0^\infty \frac{\dd u}{1 + 2u^2}
+  = \frac{\pi}{\sqrt{2}}\Bigl[\tan^{-1}(\sqrt{2}\,u)\Bigr]_0^\infty = \frac{\pi^2}{2\sqrt{2}}.
+\]
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+Let $L = \lim_{n\to\infty} P_n$, where $P_n = \left[\prod_{r=1}^n \left(1 + \frac{r}{n}\right)\right]^{1/n}$. Taking logarithms:
+\[
+  \ln P_n = \frac{1}{n}\sum_{r=1}^n \ln\!\left(1 + \frac{r}{n}\right).
+\]
+This is the right-endpoint Riemann sum of $f(x) = \ln(1 + x)$ on $[0, 1]$ with $\Delta x = \frac{1}{n}$ and $x_r = \frac{r}{n}$. Since $\ln(1 + x)$ is continuous on $[0, 1]$,
+\[
+  \ln L = \int_0^1 \ln(1 + x)\dd x = \Bigl[(1 + x)\ln(1 + x) - (1 + x)\Bigr]_0^1 = (2\ln 2 - 2) - (-1) = \ln 4 - 1 = \ln\!\left(\frac{4}{e}\right).
+\]
+Hence $L = \dfrac{4}{e}$.
+\finalans{(a) $2\sqrt{x^2+4x+13} + \ln(x+2+\sqrt{x^2+4x+13}) + C$; \ (b) $\dfrac{\pi^2}{2\sqrt{2}}$; \ (c) $\dfrac{4}{e}$.}
+
+% --- Q6 ---
+\begin{probbox}{Question 6}{Total: 35 Marks (12 + 12 + 11)}
+\begin{enumerate}
+  \item[(a)] Derive the reduction formula for $I_n = \int \sec^n x\dd x$ ($n \ge 2$) and evaluate $\int \sec^5 x\dd x$. \hfill\textbf{[12]}
+  \item[(b)] Using Wallis's formula, evaluate (i) $\int_0^{\pi/2}\sin^6 x\cos^4 x\dd x$ and (ii) $\int_0^{2a} x^2\sqrt{2ax - x^2}\dd x$ ($a > 0$). \hfill\textbf{[12]}
+  \item[(c)] Classify $\int_0^\infty \frac{\dd x}{\sqrt{x}(1+x)}$, test convergence by splitting at $x = 1$, and find its value. \hfill\textbf{[11]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Write $I_n = \int \sec^{n-2}x \cdot \sec^2 x\dd x$. Integrating by parts with $u = \sec^{n-2} x$ ($\dd u = (n - 2)\sec^{n-2} x\tan x\dd x$) and $\dd v = \sec^2 x\dd x$ ($v = \tan x$):
+\begin{align*}
+  I_n &= \sec^{n-2} x\tan x - (n - 2)\int \sec^{n-2} x\tan^2 x\dd x \\
+      &= \sec^{n-2} x\tan x - (n - 2)\int \sec^{n-2} x(\sec^2 x - 1)\dd x \\
+      &= \sec^{n-2} x\tan x - (n - 2)I_n + (n - 2)I_{n-2}.
+\end{align*}
+Collecting $I_n$ on the left gives $(n - 1)I_n = \sec^{n-2} x\tan x + (n - 2)I_{n-2}$, so
+\[
+  I_n = \frac{\sec^{n-2} x\tan x}{n - 1} + \frac{n - 2}{n - 1}I_{n-2} \qquad (n \ge 2).
+\]
+For $n = 5$, we get $I_5 = \frac{1}{4}\sec^3 x\tan x + \frac{3}{4}I_3$ and $I_3 = \frac{1}{2}\sec x\tan x + \frac{1}{2}I_1$, where $I_1 = \int \sec x\dd x = \ln\abs{\sec x + \tan x} + C$. Substituting gives:
+\[
+  \int \sec^5 x\dd x = \frac{1}{4}\sec^3 x\tan x + \frac{3}{8}\sec x\tan x + \frac{3}{8}\ln\abs{\sec x + \tan x} + C.
+\]
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+\textbf{(i)} Both exponents $m = 6$, $n = 4$ are even, so Wallis's formula includes the $\frac{\pi}{2}$ factor:
+\[
+  \int_0^{\pi/2} \sin^6 x\cos^4 x\dd x
+  = \frac{(5\cdot 3\cdot 1)(3\cdot 1)}{10\cdot 8\cdot 6\cdot 4\cdot 2}\cdot \frac{\pi}{2}
+  = \frac{45}{3840}\cdot\frac{\pi}{2} = \frac{3\pi}{512}.
+\]
+\textbf{(ii)} Substitute $x = 2a\sin^2\theta$, so $\dd x = 4a\sin\theta\cos\theta\dd\theta$, $2ax - x^2 = 4a^2\sin^2\theta\cos^2\theta$, and $\theta$ runs from $0$ to $\pi/2$:
+\[
+  \int_0^{2a} x^2\sqrt{2ax - x^2}\dd x
+  = \int_0^{\pi/2} (4a^2\sin^4\theta)(2a\sin\theta\cos\theta)(4a\sin\theta\cos\theta\dd\theta)
+  = 32a^4 \int_0^{\pi/2} \sin^6\theta\cos^2\theta\dd\theta.
+\]
+By Wallis's formula (both $6$ and $2$ even):
+\[
+  32a^4 \cdot \frac{(5\cdot 3\cdot 1)(1)}{8\cdot 6\cdot 4\cdot 2}\cdot \frac{\pi}{2}
+  = 32a^4 \cdot \frac{15}{384}\cdot\frac{\pi}{2} = \frac{5}{8}\pi a^4.
+\]
+
+\medskip\noindent\textbf{Part (c) [11 marks]:}
+The integral $\int_0^\infty \frac{\dd x}{\sqrt{x}(1+x)}$ is an improper integral of the \textbf{third kind (Type III)} because the integrand is unbounded at $x = 0^+$ (Type~II) and the interval extends to $+\infty$ (Type~I). Splitting at $x = 1$:
+\[
+  \int_0^\infty \frac{\dd x}{\sqrt{x}(1+x)} = \int_0^1 \frac{\dd x}{\sqrt{x}(1+x)} + \int_1^\infty \frac{\dd x}{\sqrt{x}(1+x)} = J_1 + J_2.
+\]
+\begin{itemize}
+  \item For $J_1$ (near $0^+$): $\frac{1}{\sqrt{x}(1+x)} \le \frac{1}{x^{1/2}}$ on $(0, 1]$, and $\int_0^1 x^{-1/2}\dd x$ converges ($p = \frac{1}{2} < 1$), so $J_1$ converges.
+  \item For $J_2$ (near $+\infty$): $\frac{1}{\sqrt{x}(1+x)} \le \frac{1}{x^{3/2}}$ on $[1, \infty)$, and $\int_1^\infty x^{-3/2}\dd x$ converges ($p = \frac{3}{2} > 1$), so $J_2$ converges.
+\end{itemize}
+Since both $J_1$ and $J_2$ converge independently, the full integral converges. Setting $x = t^2$ ($\dd x = 2t\dd t$):
+\[
+  \int_0^\infty \frac{\dd x}{\sqrt{x}(1+x)} = \lim_{\substack{a \to 0^+ \\ b \to \infty}} \int_{\sqrt{a}}^{\sqrt{b}} \frac{2t}{t(1 + t^2)}\dd t
+  = \lim_{\substack{a \to 0^+ \\ b \to \infty}} 2\bigl[\tan^{-1} t\bigr]_{\sqrt{a}}^{\sqrt{b}}
+  = 2\left(\frac{\pi}{2} - 0\right) = \pi.
+\]
+\finalans{(a) $I_n = \frac{\sec^{n-2}x\tan x}{n-1} + \frac{n-2}{n-1}I_{n-2}$; \ (b) (i) $\frac{3\pi}{512}$, (ii) $\frac{5}{8}\pi a^4$; \ (c) Type III, converges to $\pi$.}
+
+% --- Q7 ---
+\begin{probbox}{Question 7}{Total: 35 Marks (13 + 11 + 11)}
+\begin{enumerate}
+  \item[(a)] Define $\Beta(m,n)$ and $\Gamma(n)$, prove $\Beta(m,n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$, and deduce $\int_0^1 x^4(1-x^2)^{3/2}\dd x$. \hfill\textbf{[13]}
+  \item[(b)] Sketch and find the area inside $r = 3\cos\theta$ and outside $r = 1 + \cos\theta$. \hfill\textbf{[11]}
+  \item[(c)] Find the total arc length of one complete arch of $x = a(t - \sin t)$, $y = a(1 - \cos t)$, $0 \le t \le 2\pi$ ($a > 0$). \hfill\textbf{[11]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [13 marks]:}
+For $m, n > 0$, the first and second Eulerian integrals are
+\[
+  \Beta(m, n) = \int_0^1 x^{m-1}(1 - x)^{n-1}\dd x, \qquad \Gamma(n) = \int_0^\infty e^{-t} t^{n-1}\dd t.
+\]
+Substitute $t = zx$ ($z > 0$) in $\Gamma(n)$ to obtain $\dfrac{\Gamma(n)}{z^n} = \int_0^\infty e^{-zx} x^{n-1}\dd x$, and substitute $t = \frac{u}{1+u}$ in $\Beta(m,n)$ to get $\Beta(m,n) = \int_0^\infty \frac{u^{m-1}}{(1+u)^{m+n}}\dd u$. Then (for $m, n > 0$, all integrands are nonnegative so Tonelli's theorem justifies reversing the order of integration):
+\begin{align*}
+  \Gamma(m)\Gamma(n)
+  &= \int_0^\infty e^{-z} z^{m-1} \Gamma(n)\dd z
+   = \int_0^\infty e^{-z} z^{m-1} \left(z^n \int_0^\infty e^{-zx} x^{n-1}\dd x\right)\dd z \\
+  &= \int_0^\infty x^{n-1} \left(\int_0^\infty e^{-z(1+x)} z^{m+n-1}\dd z\right)\dd x
+   = \int_0^\infty x^{n-1} \frac{\Gamma(m+n)}{(1 + x)^{m+n}}\dd x
+   = \Gamma(m+n)\,\Beta(n, m).
+\end{align*}
+Since $\Beta(n, m) = \Beta(m, n)$, we get $\Beta(m, n) = \dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m + n)}$.
+
+To evaluate $\int_0^1 x^4(1 - x^2)^{3/2}\dd x$, set $x^2 = t$ ($2x\dd x = \dd t \implies x\dd x = \frac{1}{2}\dd t$):
+\[
+  \int_0^1 x^4(1 - x^2)^{3/2}\dd x = \frac{1}{2}\int_0^1 t^{3/2}(1 - t)^{3/2}\dd t = \frac{1}{2}\Beta\!\left(\frac{5}{2}, \frac{5}{2}\right)
+  = \frac{\Gamma(\frac{5}{2})\Gamma(\frac{5}{2})}{2\,\Gamma(5)}
+  = \frac{\left(\frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi}\right)^2}{2\cdot 24} = \frac{\frac{9}{16}\pi}{48} = \frac{3\pi}{256}.
+\]
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Setting $3\cos\theta = 1 + \cos\theta$ gives $\cos\theta = \frac{1}{2}$, so $\theta = \pm \frac{\pi}{3}$. Both curves are symmetric about the initial line $\theta = 0$, and on $[-\frac{\pi}{3}, \frac{\pi}{3}]$ we have $3\cos\theta \ge 1 + \cos\theta \ge 0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=stealth]
+  \draw[->, iamSlate] (-0.8,0) -- (3.5,0) node[right, font=\footnotesize] {$\theta=0$};
+  \draw[->, iamSlate] (0,-1.9) -- (0,1.9) node[above, font=\footnotesize] {$\theta=\frac{\pi}{2}$};
+  \fill[iamTeal!20]
+    plot[domain=-60:60, samples=70] ({3*cos(\x)*cos(\x)}, {3*cos(\x)*sin(\x)}) --
+    plot[domain=60:-60, samples=70] ({(1+cos(\x))*cos(\x)}, {(1+cos(\x))*sin(\x)}) -- cycle;
+  \draw[thick, iamNavy] plot[domain=0:360, samples=120, smooth] ({3*cos(\x)*cos(\x)}, {3*cos(\x)*sin(\x)});
+  \draw[thick, iamCrimson] plot[domain=0:360, samples=140, smooth] ({(1+cos(\x))*cos(\x)}, {(1+cos(\x))*sin(\x)});
+  \draw[dashed, iamSlate] (0,0) -- ({2.4*cos(60)}, {2.4*sin(60)}) node[above right, font=\scriptsize] {$\theta=\frac{\pi}{3}$};
+  \draw[dashed, iamSlate] (0,0) -- ({2.4*cos(-60)}, {2.4*sin(-60)}) node[below right, font=\scriptsize] {$\theta=-\frac{\pi}{3}$};
+  \node[iamNavy, font=\scriptsize, right] at (2.8, 0.9) {$r=3\cos\theta$};
+  \node[iamCrimson, font=\scriptsize, left] at (-0.25, 1.0) {$r=1+\cos\theta$};
+\end{tikzpicture}
+\end{center}
+
+By symmetry about $\theta = 0$:
+\begin{align*}
+  A &= 2\cdot\frac{1}{2}\int_0^{\pi/3} \Bigl[(3\cos\theta)^2 - (1 + \cos\theta)^2\Bigr]\dd\theta
+     = \int_0^{\pi/3} \bigl(8\cos^2\theta - 2\cos\theta - 1\bigr)\dd\theta \\
+    &= \int_0^{\pi/3} \bigl(4(1 + \cos 2\theta) - 2\cos\theta - 1\bigr)\dd\theta
+     = \Bigl[3\theta + 2\sin 2\theta - 2\sin\theta\Bigr]_0^{\pi/3}
+     = \pi + \sqrt{3} - \sqrt{3} = \pi.
+\end{align*}
+
+\medskip\noindent\textbf{Part (c) [11 marks]:}
+Differentiating $x = a(t - \sin t)$ and $y = a(1 - \cos t)$ gives $\dv{x}{t} = a(1 - \cos t)$ and $\dv{y}{t} = a\sin t$. Hence
+\[
+  \left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2 = a^2\bigl[(1 - \cos t)^2 + \sin^2 t\bigr] = 2a^2(1 - \cos t) = 4a^2\sin^2\frac{t}{2}.
+\]
+Since $\sin\frac{t}{2} \ge 0$ for $t \in [0, 2\pi]$, $\sqrt{(x')^2 + (y')^2} = 2a\sin\frac{t}{2}$. Therefore,
+\[
+  L = \int_0^{2\pi} 2a\sin\frac{t}{2}\dd t = \left[-4a\cos\frac{t}{2}\right]_0^{2\pi} = -4a(-1 - 1) = 8a.
+\]
+\finalans{(a) $\dfrac{3\pi}{256}$; \ (b) $\pi$ sq.\ units; \ (c) $8a$ units.}
+
+% --- Q8 ---
+\begin{probbox}{Question 8}{Total: 35 Marks (11 + 12 + 12)}
+\begin{enumerate}
+  \item[(a)] Use cylindrical shells to find the volume formed by revolving the region between $y = 4x - x^2$ and $y = x$ about the $y$-axis. \hfill\textbf{[11]}
+  \item[(b)] Find the surface area generated by revolving $y^2 = 4ax$ ($a > 0$) from $x = 0$ to $x = 3a$ about the $x$-axis. \hfill\textbf{[12]}
+  \item[(c)] Use a triple integral in cylindrical coordinates to find the volume bounded below by $z = x^2 + y^2$ and above by $z = 6 - \sqrt{x^2 + y^2}$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [11 marks]:}
+Intersections of $y = 4x - x^2$ and $y = x$: $4x - x^2 = x \implies x(3 - x) = 0 \implies x = 0, 3$. On $[0, 3]$, $4x - x^2 \ge x$. Using vertical cylindrical shells about the $y$-axis (radius $x$, height $(4x - x^2) - x = 3x - x^2$):
+\[
+  V = 2\pi\int_0^3 x(3x - x^2)\dd x = 2\pi\int_0^3 (3x^2 - x^3)\dd x = 2\pi\left[x^3 - \frac{x^4}{4}\right]_0^3 = 2\pi\left(27 - \frac{81}{4}\right) = \frac{27\pi}{2}.
+\]
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+For the upper branch $y = 2\sqrt{ax}$ ($0 \le x \le 3a$), $\dv{y}{x} = \sqrt{\frac{a}{x}}$, so
+\[
+  y\sqrt{1 + \left(\dv{y}{x}\right)^2} = 2\sqrt{ax}\sqrt{1 + \frac{a}{x}} = 2\sqrt{a}\sqrt{x + a}.
+\]
+Revolving about the $x$-axis gives
+\begin{align*}
+  S &= 2\pi\int_0^{3a} 2\sqrt{a}\sqrt{x + a}\dd x
+     = 4\pi\sqrt{a}\left[\frac{2}{3}(x + a)^{3/2}\right]_0^{3a} \\
+    &= \frac{8\pi\sqrt{a}}{3}\bigl[(4a)^{3/2} - a^{3/2}\bigr]
+     = \frac{8\pi a^2}{3}(8 - 1) = \frac{56}{3}\pi a^2.
+\end{align*}
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+In cylindrical coordinates ($x^2 + y^2 = r^2$, $\dd V = r\dd z\dd r\dd\theta$), the lower surface is $z = r^2$ and the upper surface is $z = 6 - r$. They intersect where
+\[
+  r^2 = 6 - r \implies r^2 + r - 6 = (r + 3)(r - 2) = 0 \implies r = 2 \;\;(r \ge 0).
+\]
+Thus $0 \le \theta \le 2\pi$, $0 \le r \le 2$, and $r^2 \le z \le 6 - r$:
+\begin{align*}
+  V &= \int_0^{2\pi}\int_0^2\int_{r^2}^{6-r} r\dd z\dd r\dd\theta
+     = 2\pi\int_0^2 r(6 - r - r^2)\dd r \\
+    &= 2\pi\int_0^2 (6r - r^2 - r^3)\dd r
+     = 2\pi\left[3r^2 - \frac{r^3}{3} - \frac{r^4}{4}\right]_0^2
+     = 2\pi\left(12 - \frac{8}{3} - 4\right) = \frac{32\pi}{3}.
+\end{align*}
+\finalans{(a) $\dfrac{27\pi}{2}$ cu.\ units; \ (b) $\dfrac{56}{3}\pi a^2$ sq.\ units; \ (c) $\dfrac{32\pi}{3}$ cu.\ units.}
+
+\end{document}

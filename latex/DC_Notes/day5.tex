@@ -1,0 +1,395 @@
+\daybanner{5}{Extrema, Concavity, Inflection Points \& Applied Optimization}
+
+This module develops the complete differential theory for locating local and global extrema, classifying concavity and points of inflection, sketching curves systematically, and solving applied optimization problems.
+
+\begin{formulabox}[Day 5 Formula Reference — Extrema, Concavity \& Optimization]
+\begin{itemize}
+  \item \textbf{Critical vs.\ Stationary Points:} Let $c$ be an interior point of the domain of $f$.
+  \begin{itemize}
+    \item $c$ is a \textbf{critical point} if $f'(c) = 0$ \emph{or} $f'(c)$ does not exist.
+    \item $c$ is a \textbf{stationary point} if $f'(c) = 0$ (every stationary point is critical, not conversely).
+  \end{itemize}
+  \item \textbf{Fermat's Necessary Condition:} If $f$ attains a local extremum at an interior point $c$ and $f'(c)$ exists, then $f'(c) = 0$.
+  \item \textbf{Monotonicity on an Interval $I$} (for differentiable $f$):
+  \begin{align*}
+    f'(x) > 0 &\implies \text{strictly increasing}, &
+    f'(x) < 0 &\implies \text{strictly decreasing}, \\
+    f'(x) \ge 0 &\implies \text{non-decreasing}, &
+    f'(x) \le 0 &\implies \text{non-increasing}.
+  \end{align*}
+  \item \textbf{First Derivative Test} (at a critical point $c$ where $f$ is continuous):
+  \begin{align*}
+    f' \text{ changes } + \to - &\implies \text{local max}, &
+    f' \text{ changes } - \to + &\implies \text{local min},
+  \end{align*}
+  and if $f'$ keeps the same sign on both sides of $c$, there is no local extremum at $c$.
+  \item \textbf{Second Derivative Test} (at a stationary point $c$ with $f'(c) = 0$):
+  \[
+    f''(c) < 0 \implies \text{strict local max}, \qquad
+    f''(c) > 0 \implies \text{strict local min},
+  \]
+  while $f''(c) = 0$ is inconclusive (use the First or Higher-Order Derivative Test).
+  \item \textbf{Higher-Order ($n$-th) Derivative Parity Test:} Suppose $f \in C^n$ near $c$ with $f'(c) = f''(c) = \dots = f^{(n-1)}(c) = 0$ and $f^{(n)}(c) \neq 0$ ($n \ge 2$).
+  \begin{itemize}
+    \item If $n$ is \textbf{even}: $f^{(n)}(c) > 0 \implies$ strict local minimum; \quad $f^{(n)}(c) < 0 \implies$ strict local maximum.
+    \item If $n$ is \textbf{odd}: neither maximum nor minimum (stationary point of inflection).
+  \end{itemize}
+  \item \textbf{Concavity \& Points of Inflection:}
+  \[
+    f''(x) > 0 \implies \text{concave upward}, \qquad
+    f''(x) < 0 \implies \text{concave downward}.
+  \]
+  $(c, f(c))$ is a \textbf{point of inflection} iff $f$ is continuous at $c$, has a tangent (possibly vertical) there, and $f''$ changes sign across $c$. Candidates satisfy $f''(c) = 0$ or $f''(c)$ DNE; a sufficient condition is $f''(c)=0$ and $f'''(c)\neq 0$ (or first nonzero $f^{(k)}(c)$ for $k \ge 3$ has odd $k$).
+  \item \textbf{Closed-Interval Absolute Extrema Algorithm} ($f$ continuous on $[a,b]$):
+  \begin{enumerate}
+    \item Find all critical points $c_1, \dots, c_k \in (a,b)$ where $f'(c_i) = 0$ or $f'(c_i)$ DNE.
+    \item Compute $f(a), f(b), f(c_1), \dots, f(c_k)$.
+    \item The largest value is the \textbf{absolute maximum}; the smallest is the \textbf{absolute minimum}.
+  \end{enumerate}
+\end{itemize}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Local Extrema and Fermat's Necessary Condition}
+
+A function $f : D \to \R$ has a \textbf{local maximum} at $c \in D$ if there exists $\delta > 0$ such that $f(x) \le f(c)$ for all $x \in D \cap (c-\delta, c+\delta)$, and a \textbf{local minimum} at $c$ if $f(x) \ge f(c)$ on such a neighborhood. The extreme value is \emph{strict} if the inequality is strict for $x \neq c$.
+
+\begin{theorembox}[Theorem 5.1 — Fermat's Necessary Condition for Local Extrema]
+If $f$ is defined on an open interval $(a,b)$, attains a local maximum or local minimum at $c \in (a,b)$, and is differentiable at $c$, then
+\[
+  f'(c) = 0.
+\]
+\end{theorembox}
+
+\begin{proof}
+Suppose $f$ attains a local maximum at $c \in (a,b)$. Then there exists $\delta > 0$ such that $(c-\delta, c+\delta) \subset (a,b)$ and $f(c+h) - f(c) \le 0$ whenever $|h| < \delta$.
+\begin{itemize}
+  \item For $0 < h < \delta$, dividing by $h > 0$ preserves the inequality:
+  \[
+    \frac{f(c+h) - f(c)}{h} \le 0 \implies R f'(c) = \lim_{h \to 0^+} \frac{f(c+h) - f(c)}{h} \le 0.
+  \]
+  \item For $-\delta < h < 0$, dividing by $h < 0$ reverses the inequality:
+  \[
+    \frac{f(c+h) - f(c)}{h} \ge 0 \implies L f'(c) = \lim_{h \to 0^-} \frac{f(c+h) - f(c)}{h} \ge 0.
+  \]
+\end{itemize}
+Since $f$ is differentiable at $c$, both one-sided derivatives exist and coincide with $f'(c)$. Thus $0 \le f'(c) \le 0$, which forces $f'(c) = 0$. The proof for a local minimum is identical with all inequalities reversed (or by applying the maximum case to $-f$).
+\end{proof}
+
+\begin{remarkbox}[Necessity vs.\ Sufficiency]
+Fermat's condition $f'(c)=0$ is \textbf{necessary} for a differentiable interior extremum, but neither sufficient nor exhaustive:
+\begin{itemize}
+  \item \emph{Not sufficient:} $f(x) = x^3$ satisfies $f'(0) = 0$, yet $x = 0$ is neither a local maximum nor a local minimum.
+  \item \emph{Non-differentiable critical points:} $f(x) = |x|$ attains a global minimum at $x = 0$ even though $f'(0)$ does not exist; similarly $f(x) = x^{2/3}$ has a cusp minimum at $x=0$.
+  \item \emph{Boundary points:} $f(x) = x$ on $[0,1]$ attains its extrema at $x=0$ and $x=1$ where $f'(x) = 1 \neq 0$.
+\end{itemize}
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Higher-Order Derivative Test via Taylor's Theorem}
+
+When $f'(c) = 0$ and $f''(c) = 0$, the second derivative test fails. Taylor's theorem with Lagrange remainder resolves every smooth stationary point whose first non-vanishing derivative has finite order $n$.
+
+\begin{theorembox}[Theorem 5.2 — Higher-Order ($n$-th) Derivative Parity Test]
+Let $f$ have continuous derivatives up to order $n \ge 2$ on an open interval containing $c$, such that
+\[
+  f'(c) = f''(c) = \dots = f^{(n-1)}(c) = 0 \quad \text{and} \quad f^{(n)}(c) \neq 0.
+\]
+Then:
+\begin{enumerate}
+  \item If $n$ is \textbf{even} and $f^{(n)}(c) > 0$, $f$ has a \textbf{strict local minimum} at $c$.
+  \item If $n$ is \textbf{even} and $f^{(n)}(c) < 0$, $f$ has a \textbf{strict local maximum} at $c$.
+  \item If $n$ is \textbf{odd}, $f$ has \textbf{no local extremum} at $c$ (it is a stationary point of inflection).
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+By Taylor's theorem with Lagrange's form of the remainder, for sufficiently small $h \neq 0$ there exists $\theta \in (0,1)$ (depending on $h$) such that
+\[
+  f(c+h) = f(c) + h f'(c) + \frac{h^2}{2!}f''(c) + \dots + \frac{h^{n-1}}{(n-1)!}f^{(n-1)}(c) + \frac{h^n}{n!}f^{(n)}(c + \theta h).
+\]
+Because the derivatives of orders $1$ through $n-1$ vanish at $c$, this collapses to
+\[
+  f(c+h) - f(c) = \frac{h^n}{n!} f^{(n)}(c + \theta h).
+\]
+Since $f^{(n)}$ is continuous at $c$ and $f^{(n)}(c) \neq 0$, there exists $\delta > 0$ such that for all $|h| < \delta$, the quantity $f^{(n)}(c+\theta h)$ has the \textbf{exact same strict sign} as $f^{(n)}(c)$.
+\begin{itemize}
+  \item \textbf{Case 1 ($n$ even):} For every $0 < |h| < \delta$, $h^n / n! > 0$. Hence $\sgn\bigl(f(c+h) - f(c)\bigr) = \sgn\bigl(f^{(n)}(c)\bigr)$. If $f^{(n)}(c) > 0$, then $f(c+h) > f(c)$ on both sides of $c$ (strict local minimum); if $f^{(n)}(c) < 0$, then $f(c+h) < f(c)$ on both sides of $c$ (strict local maximum).
+  \item \textbf{Case 2 ($n$ odd):} As $h$ passes from $(-\delta, 0)$ to $(0, \delta)$, $h^n / n!$ reverses sign while $f^{(n)}(c+\theta h)$ keeps the sign of $f^{(n)}(c)$. Thus $f(c+h) - f(c)$ takes both strictly positive and strictly negative values in every punctured neighborhood of $c$, precluding any local extremum.
+\end{itemize}
+Setting $n=2$ recovers the classical Second Derivative Test as a special case.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Concavity, Inflection Points, and the Cubic Symmetry Theorem}
+
+A differentiable function $f$ is \textbf{concave upward} on $I$ if $f'$ is strictly increasing on $I$ (graph lies above its tangent lines; ensured by $f''(x) > 0$), and \textbf{concave downward} on $I$ if $f'$ is strictly decreasing on $I$ (graph lies below its tangent lines; ensured by $f''(x) < 0$).
+
+\subsubsection{Independence of Inflection Points from \texorpdfstring{$f'(c)$}{f'(c)}}
+A common exam misconception is assuming that a point of inflection requires $f'(c) = 0$. In reality, inflection is governed solely by a \textbf{sign reversal of $f''$}, completely independent of $f'(c)$:
+\begin{itemize}
+  \item \textbf{Oblique inflection ($f'(c) \neq 0$):} For $f(x) = \tfrac{1}{3}x^3 - x$, we have $f''(x) = 2x$ changing from $-$ to $+$ at $x=0$, while $f'(0) = -1 \neq 0$. The tangent $y = -x$ crosses the curve obliquely at $(0,0)$.
+  \item \textbf{Stationary (horizontal) inflection ($f'(c) = 0$):} For $g(x) = x^3$, $g''(x) = 6x$ changes sign at $x=0$ and $g'(0) = 0$. The horizontal tangent $y = 0$ crosses the curve at $(0,0)$.
+  \item \textbf{Vertical-tangent inflection ($f'(c)$ DNE):} For $h(x) = x^{1/3}$, $h''(x) = -\frac{2}{9}x^{-5/3}$ changes from $+$ to $-$ across $x=0$, where the tangent is the vertical line $x = 0$.
+  \item \textbf{Non-example ($f''(c) = 0$ without inflection):} For $p(x) = x^4$, $p''(0) = 0$, but $p''(x) = 12x^2 \ge 0$ everywhere—concavity never reverses, so $(0,0)$ is a minimum, \emph{not} an inflection point.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % Left panel: f'(0) != 0 (oblique inflection + local max/min)
+  \begin{axis}[
+    name=leftplot,
+    width=0.47\linewidth,
+    height=5.8cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-2.3, xmax=2.3,
+    ymin=-1.5, ymax=1.5,
+    xtick={-1, 1}, ytick={-0.667, 0.667},
+    yticklabels={$-\tfrac{2}{3}$, $\tfrac{2}{3}$},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    title={\sffamily\bfseries\footnotesize $f(x)=\tfrac{1}{3}x^3 - x$ (Oblique Inflection, $f'(0)=-1\neq 0$)},
+    title style={color=iamNavy, yshift=2pt},
+    clip=false
+  ]
+    % Curve
+    \addplot[domain=-2.15:2.15, samples=100, very thick, iamNavy] {x^3/3 - x};
+    % Crossing tangent y = -x at (0,0)
+    \addplot[domain=-1.15:1.15, dashed, thick, iamCrimson] {-x};
+    % Horizontal tangents at local max and min
+    \addplot[domain=-1.65:-0.35, dotted, thick, iamTeal] {2/3};
+    \addplot[domain=0.35:1.65, dotted, thick, iamTeal] {-2/3};
+    % Key points
+    \fill[iamTeal] (axis cs:-1, 0.667) circle (2.2pt);
+    \fill[iamTeal] (axis cs:1, -0.667) circle (2.2pt);
+    \fill[iamCrimson] (axis cs:0, 0) circle (2.4pt);
+    % Annotations
+    \node[above, font=\scriptsize\sffamily, color=iamTeal] at (axis cs:-1, 0.78) {Local Max $(-1,\tfrac{2}{3})$};
+    \node[below, font=\scriptsize\sffamily, color=iamTeal] at (axis cs:1, -0.78) {Local Min $(1,-\tfrac{2}{3})$};
+    \node[right, font=\scriptsize\sffamily, color=iamCrimson] at (axis cs:0.15, 0.28) {Inflection $(0,0)$};
+    \node[font=\scriptsize, color=iamSlate] at (axis cs:-1.65, -0.95) {$f''<0$ (CD)};
+    \node[font=\scriptsize, color=iamSlate] at (axis cs:1.62, 0.95) {$f''>0$ (CU)};
+  \end{axis}
+
+  % Right panel: g'(0) = 0 (stationary inflection)
+  \begin{axis}[
+    at={(leftplot.east)}, anchor=west, xshift=1.1cm,
+    width=0.45\linewidth,
+    height=5.8cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-1.45, xmax=1.45,
+    ymin=-2.4, ymax=2.4,
+    xtick={-1, 1}, ytick={-1, 1},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    title={\sffamily\bfseries\footnotesize $g(x)=x^3$ (Stationary Inflection, $g'(0)=0$)},
+    title style={color=iamNavy, yshift=2pt},
+    clip=false
+  ]
+    \addplot[domain=-1.3:1.3, samples=100, very thick, iamNavy] {x^3};
+    % Horizontal crossing tangent y = 0
+    \addplot[domain=-0.95:0.95, dashed, very thick, iamCrimson] {0};
+    \fill[iamCrimson] (axis cs:0, 0) circle (2.4pt);
+    \node[above left, font=\scriptsize\sffamily, color=iamCrimson, align=center] at (axis cs:-0.05, 0.35) {Stationary Inflection\\$g'(0)=g''(0)=0,\, g'''(0)=6$};
+    \node[font=\scriptsize, color=iamSlate] at (axis cs:-0.95, -1.65) {$g''<0,\, g'>0$};
+    \node[font=\scriptsize, color=iamSlate] at (axis cs:0.9, 1.65) {$g''>0,\, g'>0$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Comparison of local extrema and points of inflection: left, $f(x)=\tfrac{1}{3}x^3-x$ exhibits local extrema at $x=\pm 1$ and an \emph{oblique} inflection point at $(0,0)$ where $f'(0)=-1 \neq 0$; right, $g(x)=x^3$ exhibits a \emph{stationary} inflection point at $(0,0)$ where $g'(0)=0$ with no extremum (CD = concave down, CU = concave up).}
+\label{fig:day5-extrema-inflection}
+\end{figure}
+
+\begin{theorembox}[Theorem 5.3 — Cubic Polynomial Single-Inflection Theorem]
+Every real cubic polynomial $f(x) = ax^3 + bx^2 + cx + d$ ($a \neq 0$) possesses a \textbf{unique point of inflection} at
+\[
+  x_0 = -\frac{b}{3a}.
+\]
+Furthermore, $(x_0, f(x_0))$ is the center of point symmetry of the graph, and whenever $f$ has two local extrema at $x_1$ and $x_2$, $x_0 = \frac{1}{2}(x_1 + x_2)$ is their exact midpoint.
+\end{theorembox}
+
+\begin{proof}
+Differentiating twice gives $f''(x) = 6ax + 2b = 6a\bigl(x + \frac{b}{3a}\bigr)$. Since $a \neq 0$, $f''(x)$ is a non-constant linear function with the unique zero $x_0 = -\frac{b}{3a}$, across which $f''$ strictly changes sign (since $f'''(x) = 6a \neq 0$). Writing $x = x_0 + u$ and expanding by Taylor's theorem about $x_0$ (using $f''(x_0) = 0$) yields
+\[
+  f(x_0 + u) - f(x_0) = f'(x_0)\,u + a u^3,
+\]
+which is an odd function of $u$; hence $f(x_0 - u) + f(x_0 + u) = 2f(x_0)$, establishing point symmetry about $(x_0, f(x_0))$. Finally, if $f'(x) = 3ax^2 + 2bx + c = 0$ has two real roots $x_1, x_2$, Vieta's formula gives $\frac{1}{2}(x_1 + x_2) = \frac{1}{2}\bigl(-\frac{2b}{3a}\bigr) = -\frac{b}{3a} = x_0$.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Systematic Curve-Sketching Checklist}
+
+To produce an accurate qualitative sketch of $y = f(x)$, proceed through seven ordered checks:
+\begin{enumerate}
+  \item \textbf{Domain \& Intercepts:} Identify excluded points (poles, branch cuts), $y$-intercept $f(0)$, and $x$-intercepts $f(x)=0$.
+  \item \textbf{Symmetry \& Periodicity:} Test evenness $f(-x)=f(x)$ ($y$-axis symmetry), oddness $f(-x)=-f(x)$ (origin symmetry), and period $T$.
+  \item \textbf{Asymptotes:} Locate vertical ($\lim_{x\to a^\pm}f(x)=\pm\infty$), horizontal ($\lim_{x\to\pm\infty}f(x)=L$), and oblique ($y=mx+c$) asymptotes.
+  \item \textbf{First Derivative ($f'$):} Find critical points, build the sign chart of $f'$, determine intervals of increase/decrease, and classify local extrema.
+  \item \textbf{Second Derivative ($f''$):} Build the sign chart of $f''$, identify intervals of concavity, and locate points of inflection.
+  \item \textbf{Key Values:} Compute coordinates of all intercepts, extrema, inflection points, and any boundary/cusp points.
+  \item \textbf{Synthesis:} Plot reference features and connect smoothly respecting monotonicity, concavity, and asymptotic trends.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 5.1 — Factored Polynomial via the First Derivative Test]
+Find the intervals of monotonicity and all local maxima, local minima, and stationary inflection points of
+\[
+  f(x) = (x - 1)^4(x + 2)^3.
+\]
+\solhead
+Differentiating by the product rule and factoring out the common powers:
+\begin{align*}
+  f'(x) &= 4(x-1)^3(x+2)^3 + 3(x-1)^4(x+2)^2 \\
+        &= (x-1)^3(x+2)^2\bigl[4(x+2) + 3(x-1)\bigr] \\
+        &= (x-1)^3(x+2)^2(7x + 5).
+\end{align*}
+Setting $f'(x) = 0$ gives three stationary points: $x = -2$, $x = -\frac{5}{7}$, and $x = 1$. Since $(x+2)^2 \ge 0$ everywhere, the sign of $f'(x)$ is controlled by the odd-power factors $(x-1)^3$ and $(7x+5)$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Interval & $(-\infty, -2)$ & $(-2, -5/7)$ & $(-5/7, 1)$ & $(1, \infty)$ \\
+\midrule
+Sign of $(x-1)^3$ & $-$ & $-$ & $-$ & $+$ \\
+Sign of $(x+2)^2$ & $+$ & $+$ & $+$ & $+$ \\
+Sign of $(7x+5)$  & $-$ & $-$ & $+$ & $+$ \\
+\midrule
+\textbf{Sign of $f'(x)$} & \textbf{$+$} & \textbf{$+$} & \textbf{$-$} & \textbf{$+$} \\
+Behavior of $f$ & Increasing & Increasing & Decreasing & Increasing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Applying the First Derivative Test:
+\begin{itemize}
+  \item At $x = -2$: $f'$ does not change sign ($+ \to +$), so $x = -2$ is \textbf{neither} a maximum nor a minimum (it is a stationary point of inflection with $f(-2)=0$).
+  \item At $x = -\frac{5}{7}$: $f'$ changes from $+$ to $-$, so $f$ attains a \textbf{local maximum}:
+  \[
+    f\!\left(-\frac{5}{7}\right) = \left(-\frac{12}{7}\right)^4 \left(\frac{9}{7}\right)^3 = \frac{12^4 \cdot 9^3}{7^7} = \frac{15\,116\,544}{823\,543} \approx 18.356.
+  \]
+  \item At $x = 1$: $f'$ changes from $-$ to $+$, so $f$ attains a \textbf{local minimum} $f(1) = 0$.
+\end{itemize}
+\finalans{Local max $f(-5/7) = \frac{12^4\cdot 9^3}{7^7}$; \; local min $f(1) = 0$; \; inflection at $x=-2$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.2 — Higher-Order Derivative Parity Test]
+Find and classify all stationary points of $f(x) = 5x^6 - 18x^5 + 15x^4 - 10$.
+
+\solhead
+Compute the first and second derivatives:
+\begin{align*}
+  f'(x)  &= 30x^5 - 90x^4 + 60x^3 = 30x^3(x^2 - 3x + 2) = 30x^3(x - 1)(x - 2), \\
+  f''(x) &= 150x^4 - 360x^3 + 180x^2 = 30x^2(5x^2 - 12x + 6).
+\end{align*}
+The stationary points ($f'(x) = 0$) are $x = 0$, $x = 1$, and $x = 2$.
+\begin{itemize}
+  \item \textbf{At $x = 1$:} $f''(1) = 30(1)(5 - 12 + 6) = -30 < 0 \implies$ \textbf{local maximum}, with
+  \[
+    f(1) = 5 - 18 + 15 - 10 = -8.
+  \]
+  \item \textbf{At $x = 2$:} $f''(2) = 30(4)(20 - 24 + 6) = 240 > 0 \implies$ \textbf{local minimum}, with
+  \[
+    f(2) = 5(64) - 18(32) + 15(16) - 10 = 320 - 576 + 240 - 10 = -26.
+  \]
+  \item \textbf{At $x = 0$:} $f''(0) = 0$, so the second derivative test is inconclusive. We evaluate successive derivatives:
+  \begin{align*}
+    f'''(x) &= 600x^3 - 1080x^2 + 360x &&\implies f'''(0) = 0, \\
+    f^{(4)}(x) &= 1800x^2 - 2160x + 360 &&\implies f^{(4)}(0) = 360 > 0.
+  \end{align*}
+  Because the first nonzero derivative at $x=0$ has \textbf{even} order $n = 4$ and $f^{(4)}(0) > 0$, Theorem 5.2 guarantees a \textbf{strict local minimum} at $x = 0$ with $f(0) = -10$.
+\end{itemize}
+\finalans{Local max: $f(1) = -8$; \; Local min: $f(0) = -10$ and $f(2) = -26$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.3 — Trigonometric Extrema]
+Find the local maxima and minima of $f(x) = 4\sin x \cos^2 x$ on the interval $(0, \pi)$.
+
+\solhead
+Differentiating with the product rule:
+\[
+  f'(x) = 4\cos^3 x - 8\sin^2 x\cos x = 4\cos x\bigl(\cos^2 x - 2\sin^2 x\bigr) = 4\cos x\bigl(1 - 3\sin^2 x\bigr).
+\]
+Setting $f'(x) = 0$ for $x \in (0, \pi)$ yields:
+\begin{enumerate}
+  \item $\cos x = 0 \implies x = \dfrac{\pi}{2}$.
+  \item $\sin^2 x = \dfrac{1}{3} \implies \sin x = \dfrac{1}{\sqrt{3}}$ (since $\sin x > 0$ on $(0,\pi)$), giving $\cos^2 x = \dfrac{2}{3}$ and $\tan x = \pm\dfrac{1}{\sqrt{2}}$. Thus
+  \[
+    x_1 = \tan^{-1}\!\left(\frac{1}{\sqrt{2}}\right) \in \left(0, \frac{\pi}{2}\right), \qquad
+    x_2 = \pi - \tan^{-1}\!\left(\frac{1}{\sqrt{2}}\right) \in \left(\frac{\pi}{2}, \pi\right).
+  \]
+\end{enumerate}
+Next, compute $f''(x)$ from $f'(x) = 4\cos x - 12\sin^2 x\cos x$:
+\begin{align*}
+  f''(x) &= -4\sin x - 24\sin x\cos^2 x + 12\sin^3 x \\
+         &= -4\sin x\bigl(1 + 6(1-\sin^2 x) - 3\sin^2 x\bigr) = -4\sin x\bigl(7 - 9\sin^2 x\bigr).
+\end{align*}
+Testing each stationary point:
+\begin{itemize}
+  \item At $x = \frac{\pi}{2}$: $\sin\frac{\pi}{2} = 1$, so $f''(\pi/2) = -4(1)(7 - 9) = +8 > 0 \implies$ \textbf{local minimum} $f(\pi/2) = 0$.
+  \item At $x = x_1, x_2$: $\sin x = \frac{1}{\sqrt{3}}$ and $\sin^2 x = \frac{1}{3}$, so
+  \[
+    f''(x_{1,2}) = -4\left(\frac{1}{\sqrt{3}}\right)\left(7 - 3\right) = -\frac{16}{\sqrt{3}} < 0 \implies \text{\textbf{local maxima}}.
+  \]
+  The corresponding maximum value is
+  \[
+    f(x_{1,2}) = 4\left(\frac{1}{\sqrt{3}}\right)\left(\frac{2}{3}\right) = \frac{8}{3\sqrt{3}} = \frac{8\sqrt{3}}{9}.
+  \]
+\end{itemize}
+\finalans{Local max $\dfrac{8}{3\sqrt{3}}$ at $x = \tan^{-1}\!\bigl(\tfrac{1}{\sqrt{2}}\bigr),\; \pi - \tan^{-1}\!\bigl(\tfrac{1}{\sqrt{2}}\bigr)$; \; local min $0$ at $x = \dfrac{\pi}{2}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.4 — Applied Optimization: Cost-Minimizing Closed Box]
+A closed rectangular box with a square base must hold a fixed volume of $2000\text{ cm}^3$. The material for the top and bottom costs $\$3/\text{cm}^2$, while the material for the four vertical sides costs $\$1.50/\text{cm}^2$. Determine the dimensions that minimize the total material cost, and find this minimum cost.
+
+\solhead
+Let $x > 0$ be the side length of the square base and $h > 0$ be the height (both in cm).
+\begin{itemize}
+  \item \textbf{Constraint:} $V = x^2 h = 2000 \implies h = \dfrac{2000}{x^2}$.
+  \item \textbf{Objective function:} Area of top and bottom is $2x^2$; area of the four sides is $4xh$. Thus
+  \[
+    C(x) = 3(2x^2) + 1.50(4xh) = 6x^2 + 6xh = 6x^2 + 6x\left(\frac{2000}{x^2}\right) = 6x^2 + \frac{12000}{x}, \qquad x \in (0, \infty).
+  \]
+  \item \textbf{Stationary point:}
+  \[
+    C'(x) = 12x - \frac{12000}{x^2} = 0 \implies x^3 = 1000 \implies x = 10\text{ cm}.
+  \]
+  \item \textbf{Global verification:}
+  \[
+    C''(x) = 12 + \frac{24000}{x^3} > 0 \qquad \text{for all } x \in (0, \infty).
+  \]
+  Because $C''(x) > 0$ across the entire domain $(0,\infty)$ (and $C(x) \to \infty$ as $x \to 0^+$ or $x \to \infty$), $x = 10\text{ cm}$ yields the \textbf{unique global minimum}.
+\end{itemize}
+The optimal height is $h = \dfrac{2000}{10^2} = 20\text{ cm}$, and the minimum cost is
+\[
+  C(10) = 6(10)^2 + \frac{12000}{10} = 600 + 1200 = \$1800.
+\]
+\finalans{Optimal dimensions: $10\text{ cm} \times 10\text{ cm} \times 20\text{ cm}$; \quad Minimum cost: $\$1800$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 5.5 — Absolute Extrema on a Closed Interval]
+Find the absolute maximum and absolute minimum values of $f(x) = 2x^3 - 15x^2 + 36x$ on the closed interval $[1, 5]$.
+
+\solhead
+Since $f$ is a polynomial, it is continuous on $[1, 5]$ and differentiable on $(1, 5)$, so the Extreme Value Theorem guarantees that both absolute extrema exist and occur at interior critical points or endpoints.
+\begin{enumerate}
+  \item \textbf{Interior critical points:}
+  \[
+    f'(x) = 6x^2 - 30x + 36 = 6(x^2 - 5x + 6) = 6(x - 2)(x - 3) = 0 \implies x = 2, \; 3.
+  \]
+  Both $x = 2$ and $x = 3$ lie inside $(1, 5)$.
+  \item \textbf{Candidate evaluation:}
+  \begin{align*}
+    f(1) &= 2(1) - 15(1) + 36(1) = 23, \\
+    f(2) &= 2(8) - 15(4) + 36(2) = 16 - 60 + 72 = 28 \quad (\text{local max}), \\
+    f(3) &= 2(27) - 15(9) + 36(3) = 54 - 135 + 108 = 27 \quad (\text{local min}), \\
+    f(5) &= 2(125) - 15(25) + 36(5) = 250 - 375 + 180 = 55.
+  \end{align*}
+\end{enumerate}
+Comparing all four values reveals that both absolute extrema occur at the \emph{endpoints}, not at the interior stationary points!
+\finalans{Absolute maximum $= 55$ at $x = 5$; \quad Absolute minimum $= 23$ at $x = 1$.}
+\end{examplebox}

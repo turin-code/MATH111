@@ -1,0 +1,328 @@
+\daybanner{2}{Definite Integrals, Properties \& Limit of a Sum}
+
+This module develops the Riemann integral from first principles as the limit of a sum, establishes the seven structural symmetry properties of definite integrals (anchored by King's reflection property), proves the Mean Value Theorem for Integrals, the Fundamental Theorem of Calculus, and the Leibniz Integral Rule, and applies them to BUET's signature limit-of-a-sum and product-limit problems.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 2 Essential Formulas: Definite Integrals, Properties \& Limit of a Sum]
+\textbf{1. Riemann Sums on $[a,b]$ (Uniform Partition $\Delta x = \frac{b-a}{n}$, $x_r = a + r\Delta x$)}
+\begin{align*}
+  \text{Left: } L_n &= \Delta x \sum_{r=0}^{n-1} f(x_r), &
+  \text{Right: } R_n &= \Delta x \sum_{r=1}^{n} f(x_r), &
+  \text{Midpoint: } M_n &= \Delta x \sum_{r=1}^{n} f\!\left(\frac{x_{r-1}+x_r}{2}\right).
+\end{align*}
+If $f$ is integrable on $[a,b]$, then $\displaystyle\lim_{n\to\infty} L_n = \lim_{n\to\infty} R_n = \lim_{n\to\infty} M_n = \int_a^b f(x)\dd x$.
+
+\medskip
+\textbf{2. Sum-to-Integral \& Log-Product Conversion Templates}
+\begin{align*}
+  \lim_{n\to\infty}\frac{1}{n}\sum_{r=\alpha n + c}^{\beta n + d} f\!\left(\frac{r}{n}\right)
+  &= \int_\alpha^\beta f(x)\dd x
+  \qquad \left(\text{in particular, }\lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^{n} f\!\left(\frac{r}{n}\right) = \int_0^1 f(x)\dd x\right), \\[4pt]
+  \lim_{n\to\infty}\left[\prod_{r=1}^{n} g\!\left(\frac{r}{n}\right)\right]^{1/n}
+  &= \exp\!\left(\lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^{n}\ln g\!\left(\frac{r}{n}\right)\right)
+   = \exp\!\left(\int_0^1 \ln g(x)\dd x\right) \qquad (g>0).
+\end{align*}
+
+\textbf{3. The Seven Core Properties of Definite Integrals}
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item \textbf{Dummy Variable Invariance:} $\displaystyle\int_a^b f(x)\dd x = \int_a^b f(t)\dd t$.
+  \item \textbf{Reversal of Limits:} $\displaystyle\int_a^b f(x)\dd x = -\int_b^a f(x)\dd x$, \quad $\displaystyle\int_a^a f(x)\dd x = 0$.
+  \item \textbf{Interval Additivity:} $\displaystyle\int_a^b f(x)\dd x = \int_a^c f(x)\dd x + \int_c^b f(x)\dd x$.
+  \item \textbf{King's Property (Reflection):} $\displaystyle\int_a^b f(x)\dd x = \int_a^b f(a+b-x)\dd x$; \quad on $[0,a]$: $\displaystyle\int_0^a f(x)\dd x = \int_0^a f(a-x)\dd x$.
+  \item \textbf{Parity on $[-a,a]$:} $\displaystyle\int_{-a}^a f(x)\dd x = \begin{cases} 2\displaystyle\int_0^a f(x)\dd x & \text{if } f(-x)=f(x)\text{ (even)}, \\[6pt] 0 & \text{if } f(-x)=-f(x)\text{ (odd)}. \end{cases}$
+  \item \textbf{Split on $[0,2a]$:} $\displaystyle\int_0^{2a} f(x)\dd x = \int_0^a \bigl[f(x)+f(2a-x)\bigr]\dd x = \begin{cases} 2\displaystyle\int_0^a f(x)\dd x & \text{if } f(2a-x)=f(x), \\[6pt] 0 & \text{if } f(2a-x)=-f(x). \end{cases}$
+  \item \textbf{Periodicity:} If $f(x+T)=f(x)$ for all $x$, then $\displaystyle\int_0^{nT} f(x)\dd x = n\int_0^T f(x)\dd x$ ($n\in\Z$) and $\displaystyle\int_a^{a+T} f(x)\dd x = \int_0^T f(x)\dd x$.
+\end{enumerate}
+
+\textbf{4. Mean Value Theorem, Fundamental Theorem of Calculus \& Leibniz Integral Rule}
+\begin{itemize}
+  \item \textbf{MVT for Integrals:} If $f \in C[a,b]$, there exists $c \in [a,b]$ such that $\displaystyle\int_a^b f(x)\dd x = f(c)(b-a)$.
+  \item \textbf{FTC Part I:} If $f \in C[a,b]$ and $F(x) = \displaystyle\int_a^x f(t)\dd t$, then $F'(x) = f(x)$ on $[a,b]$.
+  \item \textbf{FTC Part II:} If $f \in C[a,b]$ and $G'=f$, then $\displaystyle\int_a^b f(x)\dd x = G(b) - G(a)$.
+  \item \textbf{Leibniz Integral Rule (Variable Limits):} For $f$ continuous and $u,v$ differentiable,
+  \[
+    \dv{}{x}\int_{u(x)}^{v(x)} f(t)\dd t = f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x).
+  \]
+  More generally, for a parameter-dependent $C^1$ integrand $f(x,t)$,
+  \[
+    \dv{}{x}\int_{u(x)}^{v(x)} f(x,t)\dd t = f\bigl(x,v(x)\bigr)v'(x) - f\bigl(x,u(x)\bigr)u'(x) + \int_{u(x)}^{v(x)}\pdv{f}{x}(x,t)\dd t.
+  \]
+\end{itemize}
+\end{formulabox}
+
+\subsection{The Riemann Integral as a Limit of a Sum}
+
+Let $f:[a,b]\to\R$ be bounded. A \textbf{partition} $P = \{a=x_0 < x_1 < \dots < x_n = b\}$ divides $[a,b]$ into $n$ subintervals $[x_{r-1},x_r]$ of width $\Delta x_r = x_r - x_{r-1}$ with \textbf{mesh} $\|P\| = \max_r \Delta x_r$. Choosing any sample point $\xi_r \in [x_{r-1},x_r]$ forms the \textbf{Riemann sum}
+\[
+  S(f,P,\{\xi_r\}) = \sum_{r=1}^n f(\xi_r)\,\Delta x_r.
+\]
+We say $f$ is \textbf{Riemann integrable} on $[a,b]$ with value $I = \int_a^b f(x)\dd x$ if for every $\varepsilon > 0$ there exists $\delta > 0$ such that $\|P\| < \delta \implies \abs{S(f,P,\{\xi_r\}) - I} < \varepsilon$, regardless of the choice of tags $\xi_r$. Every continuous function (and every bounded function with finitely many discontinuities) on $[a,b]$ is Riemann integrable.
+
+For a uniform partition of $[0,1]$ with $\Delta x = \frac{1}{n}$ and right endpoints $\xi_r = \frac{r}{n}$ ($r=1,\dots,n$), we obtain the fundamental BUET conversion law:
+\[
+  \lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^n f\!\left(\frac{r}{n}\right) = \int_0^1 f(x)\dd x.
+\]
+More generally, when the summation runs from $r = \alpha n + c$ to $r = \beta n + d$ (fixed constants $c,d$), the variable $x = r/n$ ranges from $\lim_{n\to\infty}\frac{\alpha n+c}{n} = \alpha$ to $\lim_{n\to\infty}\frac{\beta n+d}{n} = \beta$, replacing $\frac{1}{n} \to \dd x$, $\frac{r}{n} \to x$, and $\sum \to \int_\alpha^\beta$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm, height=5.8cm,
+  axis lines=middle,
+  xmin=-0.08, xmax=1.18,
+  ymin=-0.08, ymax=1.22,
+  xtick={0,0.2,0.4,0.6,0.8,1.0},
+  xticklabels={$0$,$x_1$,$x_2$,$x_3$,$x_4$,$1$},
+  ytick={0.5,1.0},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={below right, font=\small},
+  ylabel style={above left, font=\small},
+  tick label style={font=\footnotesize},
+  clip=false
+]
+  % Right-endpoint Riemann rectangles for y = x^2 on [0,1], n = 5
+  \addplot[ybar interval, fill=iamTeal!22, draw=iamTeal, line width=0.8pt]
+    coordinates {(0,0.04) (0.2,0.16) (0.4,0.36) (0.6,0.64) (0.8,1.0) (1.0,1.0)};
+  % Smooth curve y = x^2
+  \addplot[domain=0:1.05, samples=80, color=iamNavy, line width=1.4pt] {x^2};
+  % Right-endpoint sample dots
+  \addplot[only marks, mark=*, mark size=1.8pt, color=iamCrimson]
+    coordinates {(0.2,0.04) (0.4,0.16) (0.6,0.36) (0.8,0.64) (1.0,1.0)};
+  % Annotations
+  \node[iamNavy, font=\small] at (axis cs:0.52,0.92) {$y = x^2$};
+  \node[iamTeal, font=\footnotesize, align=center] at (axis cs:0.30,0.68)
+    {Right Riemann Sum ($n=5$)\\$R_5 = \sum_{r=1}^5 f(x_r)\Delta x = 0.44$};
+  \draw[<->, color=iamCrimson, line width=0.8pt] (axis cs:0.6,-0.04) -- (axis cs:0.8,-0.04)
+    node[midway, below, font=\scriptsize, color=iamCrimson] {$\Delta x = \frac{1}{n}$};
+  \node[iamCrimson, font=\scriptsize, right] at (axis cs:1.01,1.0) {$(x_r, f(x_r))$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\color{iamSlate}\textbf{Figure 2.1:} Right-endpoint Riemann sum approximation to $\int_0^1 x^2\dd x = \frac{1}{3}$ with $n=5$ subintervals. As $n\to\infty$, the excess area vanishes and $R_n = \frac{(n+1)(2n+1)}{6n^2} \to \frac{1}{3}$.}
+\end{center}
+
+\subsection{Proofs of Symmetry Properties and Fundamental Theorems}
+
+\begin{theorembox}[King's Property (Property P4)]
+If $f$ is integrable on $[a,b]$, then
+\[
+  \int_a^b f(x)\dd x = \int_a^b f(a+b-x)\dd x.
+\]
+\end{theorembox}
+
+\begin{proof}
+Substitute $t = a + b - x$, so $x = a + b - t$ and $\dd x = -\dd t$. When $x=a$, $t=b$; when $x=b$, $t=a$. Applying Properties P2 (limit reversal) and P1 (dummy variable invariance):
+\[
+  \int_a^b f(x)\dd x
+  = \int_b^a f(a+b-t)(-\dd t)
+  = \int_a^b f(a+b-t)\dd t
+  = \int_a^b f(a+b-x)\dd x. \qedhere
+\]
+\end{proof}
+
+\begin{theorembox}[Reflection Split on {$[0,2a]$} (Property P6)]
+If $f$ is integrable on $[0,2a]$, then
+\[
+  \int_0^{2a} f(x)\dd x = \int_0^a \bigl[f(x) + f(2a-x)\bigr]\dd x.
+\]
+In particular, the integral equals $2\int_0^a f(x)\dd x$ if $f(2a-x)=f(x)$ and $0$ if $f(2a-x)=-f(x)$.
+\end{theorembox}
+
+\begin{proof}
+By interval additivity (P3), $\int_0^{2a} f(x)\dd x = \int_0^a f(x)\dd x + \int_a^{2a} f(x)\dd x$. In the second integral, let $t = 2a - x$ ($\dd x = -\dd t$; $x=a \implies t=a$, $x=2a \implies t=0$):
+\[
+  \int_a^{2a} f(x)\dd x = \int_a^0 f(2a-t)(-\dd t) = \int_0^a f(2a-t)\dd t = \int_0^a f(2a-x)\dd x.
+\]
+Adding this to $\int_0^a f(x)\dd x$ gives $\int_0^a [f(x)+f(2a-x)]\dd x$, from which both corollaries follow immediately.
+\end{proof}
+
+\begin{theorembox}[Mean Value Theorem for Integrals]
+If $f$ is continuous on $[a,b]$ ($a<b$), then there exists $c \in [a,b]$ such that
+\[
+  \int_a^b f(x)\dd x = f(c)(b-a).
+\]
+\end{theorembox}
+
+\begin{proof}
+By the Extreme Value Theorem, $f$ attains its global minimum $m$ and global maximum $M$ on $[a,b]$, so $m \le f(x) \le M$ for all $x\in[a,b]$. Integrating over $[a,b]$ gives
+\[
+  m(b-a) \le \int_a^b f(x)\dd x \le M(b-a)
+  \implies m \le \frac{1}{b-a}\int_a^b f(x)\dd x \le M.
+\]
+Since the average value $\bar{y} = \frac{1}{b-a}\int_a^b f(x)\dd x$ lies between $m$ and $M$, the Intermediate Value Theorem guarantees some $c \in [a,b]$ with $f(c) = \bar{y}$, i.e., $\int_a^b f(x)\dd x = f(c)(b-a)$.
+\end{proof}
+
+\begin{theorembox}[Fundamental Theorem of Calculus (Parts I \& II)]
+Let $f$ be continuous on $[a,b]$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Part I:} The accumulation function $F(x) = \displaystyle\int_a^x f(t)\dd t$ is differentiable on $[a,b]$ with $F'(x) = f(x)$.
+  \item \textbf{Part II:} For any antiderivative $G$ of $f$ on $[a,b]$ (i.e., $G'=f$), $\displaystyle\int_a^b f(x)\dd x = G(b) - G(a)$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+\textbf{(i)} For $x \in (a,b)$ and small $h \neq 0$ with $x+h \in [a,b]$, interval additivity and the MVT for Integrals give
+\[
+  \frac{F(x+h)-F(x)}{h} = \frac{1}{h}\int_x^{x+h} f(t)\dd t = f(c_h)
+\]
+for some $c_h$ between $x$ and $x+h$. As $h \to 0$, $c_h \to x$, so continuity of $f$ yields $F'(x) = \lim_{h\to 0} f(c_h) = f(x)$ (with one-sided derivatives at $a,b$).
+
+\textbf{(ii)} Since $F'(x) = f(x) = G'(x)$ on $[a,b]$, there exists a constant $C$ such that $F(x) = G(x) + C$. Evaluating at $x=a$ gives $0 = F(a) = G(a)+C \implies C = -G(a)$. Evaluating at $x=b$ yields $\int_a^b f(t)\dd t = F(b) = G(b) - G(a)$.
+\end{proof}
+
+\begin{theorembox}[Leibniz Integral Rule for Variable Limits]
+If $f$ is continuous on an interval containing the ranges of differentiable functions $u(x)$ and $v(x)$, then
+\[
+  \dv{}{x}\int_{u(x)}^{v(x)} f(t)\dd t = f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x).
+\]
+\end{theorembox}
+
+\begin{proof}
+Fix any $a$ in the domain of $f$ and let $F(w) = \int_a^w f(t)\dd t$, so $F'(w) = f(w)$ by FTC Part I. By additivity,
+\[
+  \int_{u(x)}^{v(x)} f(t)\dd t = \int_a^{v(x)} f(t)\dd t - \int_a^{u(x)} f(t)\dd t = F\bigl(v(x)\bigr) - F\bigl(u(x)\bigr).
+\]
+Differentiating with respect to $x$ via the chain rule yields
+\[
+  F'\bigl(v(x)\bigr)v'(x) - F'\bigl(u(x)\bigr)u'(x) = f\bigl(v(x)\bigr)v'(x) - f\bigl(u(x)\bigr)u'(x).
+\]
+\end{proof}
+
+\begin{remarkbox}[Two Frequent Traps in Limit-of-a-Sum Problems]
+(1) Check the starting and ending index carefully: a sum from $r=0$ to $n-1$ is a left Riemann sum on $[0,1]$ (same limit $\int_0^1 f(x)\dd x$), whereas a sum up to $2n$ or $3n$ changes the upper limit to $2$ or $3$. (2) For products raised to the power $1/n$, take natural logarithms \emph{first} to turn the product into a sum, evaluate the integral, and exponentiate at the very end.
+\end{remarkbox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 2.1: King's Property on Trigonometric Integrals]
+Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int_0^{\pi/2} \frac{\sin^n x}{\sin^n x + \cos^n x}\dd x$ \quad ($n \in \R$), \qquad
+  \item $\displaystyle I_2 = \int_0^{\pi} \frac{x\tan x}{\sec x + \tan x}\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Apply King's property $x \mapsto \frac{\pi}{2} - x$, under which $\sin(\frac{\pi}{2}-x) = \cos x$ and $\cos(\frac{\pi}{2}-x) = \sin x$:
+\[
+  I_1 = \int_0^{\pi/2} \frac{\cos^n x}{\cos^n x + \sin^n x}\dd x.
+\]
+Adding the original and reflected forms:
+\[
+  2I_1 = \int_0^{\pi/2} \frac{\sin^n x + \cos^n x}{\sin^n x + \cos^n x}\dd x = \int_0^{\pi/2} 1\dd x = \frac{\pi}{2} \implies I_1 = \frac{\pi}{4}.
+\]
+
+\textbf{(b)} First simplify the trigonometric ratio to remove the apparent singularity at $x = \pi/2$:
+\[
+  \frac{\tan x}{\sec x + \tan x} = \frac{\sin x / \cos x}{(1+\sin x)/\cos x} = \frac{\sin x}{1+\sin x},
+\]
+which is continuous on all of $[0,\pi]$. Applying King's property $x \mapsto \pi - x$ (noting $\sin(\pi-x)=\sin x$):
+\[
+  I_2 = \int_0^\pi \frac{(\pi-x)\sin x}{1+\sin x}\dd x
+  \implies 2I_2 = \pi \int_0^\pi \frac{\sin x}{1+\sin x}\dd x.
+\]
+Since $g(x) = \frac{\sin x}{1+\sin x}$ satisfies $g(\pi-x) = g(x)$, Property P6 on $[0,\pi]$ gives
+\[
+  2I_2 = 2\pi \int_0^{\pi/2} \frac{\sin x}{1+\sin x}\dd x
+  \implies I_2 = \pi \int_0^{\pi/2} \left(1 - \frac{1}{1+\sin x}\right)\dd x
+  = \frac{\pi^2}{2} - \pi \int_0^{\pi/2} \frac{\dd x}{1+\sin x}.
+\]
+Applying King's property on $[0,\pi/2]$ to the remaining integral avoids the endpoint blow-up of $\sec x$ and $\tan x$ at $\pi/2$:
+\[
+  \int_0^{\pi/2} \frac{\dd x}{1+\sin x}
+  = \int_0^{\pi/2} \frac{\dd x}{1+\cos x}
+  = \int_0^{\pi/2} \frac{1}{2}\sec^2\!\left(\frac{x}{2}\right)\dd x
+  = \left[\tan\frac{x}{2}\right]_0^{\pi/2} = 1 - 0 = 1.
+\]
+Hence $I_2 = \frac{\pi^2}{2} - \pi = \frac{\pi(\pi-2)}{2}$.
+\finalans{(a) $\dfrac{\pi}{4}$, \qquad (b) $\dfrac{\pi(\pi-2)}{2}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.2: Leibniz Integral Rule Differentiation and Limits]
+\begin{enumerate}[label=(\alph*)]
+  \item Compute $F'(x)$ for $\displaystyle F(x) = \int_{\sin x}^{x^2} \sqrt{1+t^3}\dd t$.
+  \item Evaluate $\displaystyle L = \lim_{x\to 0}\frac{1}{x^3}\int_0^x \sin(t^2)\dd t$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Here $f(t) = \sqrt{1+t^3}$ is continuous for $t \ge -1$, $u(x) = \sin x$ ($u'(x)=\cos x$), and $v(x) = x^2$ ($v'(x)=2x$). By the Leibniz Integral Rule,
+\[
+  F'(x) = \sqrt{1+(x^2)^3}\cdot(2x) - \sqrt{1+\sin^3 x}\cdot\cos x
+        = 2x\sqrt{1+x^6} - \cos x\sqrt{1+\sin^3 x}.
+\]
+
+\textbf{(b)} As $x \to 0$, both numerator and denominator tend to $0$ (an indeterminate $\frac{0}{0}$ form). Applying L'H\^opital's rule together with FTC Part I:
+\[
+  L = \lim_{x\to 0}\frac{\dv{}{x}\int_0^x \sin(t^2)\dd t}{\dv{}{x}(x^3)}
+    = \lim_{x\to 0}\frac{\sin(x^2)}{3x^2}
+    = \frac{1}{3}\lim_{x\to 0}\frac{\sin(x^2)}{x^2}
+    = \frac{1}{3}.
+\]
+\finalans{(a) $F'(x) = 2x\sqrt{1+x^6} - \cos x\sqrt{1+\sin^3 x}$, \qquad (b) $\dfrac{1}{3}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.3: Signature BUET Limit of a Sum (Nahid Sir's Handout)]
+Evaluate $\displaystyle L = \lim_{n\to\infty}\left[\frac{1^2}{1^3+n^3} + \frac{2^2}{2^3+n^3} + \cdots + \frac{n^2}{n^3+n^3}\right]$.
+\solhead
+Write the sum in sigma notation and factor $n^3$ out of the denominator so every occurrence of $r$ pairs with $n$ as $r/n$:
+\begin{align*}
+  L &= \lim_{n\to\infty}\sum_{r=1}^{n} \frac{r^2}{r^3+n^3}
+     = \lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^{n} \frac{(r/n)^2}{(r/n)^3 + 1}.
+\end{align*}
+This is the right-endpoint Riemann sum of $f(x) = \dfrac{x^2}{x^3+1}$ on $[0,1]$. Therefore,
+\[
+  L = \int_0^1 \frac{x^2}{x^3+1}\dd x
+    = \frac{1}{3}\Bigl[\ln(x^3+1)\Bigr]_0^1
+    = \frac{1}{3}(\ln 2 - \ln 1)
+    = \frac{1}{3}\ln 2.
+\]
+\finalans{$\dfrac{1}{3}\ln 2$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.4: Radical Limit of a Sum (Left Riemann Sum Indexing)]
+Evaluate $\displaystyle L = \lim_{n\to\infty}\left[\frac{1}{n} + \frac{1}{\sqrt{n^2-1^2}} + \frac{1}{\sqrt{n^2-2^2}} + \cdots + \frac{1}{\sqrt{n^2-(n-1)^2}}\right]$.
+\solhead
+Observe that the first term is $\frac{1}{n} = \frac{1}{\sqrt{n^2 - 0^2}}$, so the index runs from $r=0$ to $r=n-1$:
+\[
+  L = \lim_{n\to\infty}\sum_{r=0}^{n-1}\frac{1}{\sqrt{n^2-r^2}}
+    = \lim_{n\to\infty}\frac{1}{n}\sum_{r=0}^{n-1}\frac{1}{\sqrt{1-(r/n)^2}}.
+\]
+Although $f(x) = (1-x^2)^{-1/2}$ is unbounded at $x=1$, it is monotonically increasing on $[0,1)$, so the left Riemann sum $L_n$ satisfies $\int_0^{1-1/n} f(x)\dd x \le L_n \le \int_0^1 f(x)\dd x$ (by monotonicity on each subinterval) and converges to the improper Riemann integral on $[0,1]$:
+\[
+  L = \int_0^1 \frac{\dd x}{\sqrt{1-x^2}} = \Bigl[\sin^{-1} x\Bigr]_0^1 = \frac{\pi}{2} - 0 = \frac{\pi}{2}.
+\]
+\finalans{$\dfrac{\pi}{2}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 2.5: Log-Product Limits as Definite Integrals]
+Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle P_1 = \lim_{n\to\infty}\left(\frac{n!}{n^n}\right)^{1/n}$, \qquad
+  \item $\displaystyle P_2 = \lim_{n\to\infty}\left[\left(1+\frac{1^2}{n^2}\right)\left(1+\frac{2^2}{n^2}\right)\cdots\left(1+\frac{n^2}{n^2}\right)\right]^{1/n}$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Rewrite $\dfrac{n!}{n^n} = \dfrac{1}{n}\cdot\dfrac{2}{n}\cdots\dfrac{n}{n} = \displaystyle\prod_{r=1}^n \frac{r}{n}$. Taking natural logarithms converts the product into a Riemann sum:
+\[
+  \ln P_1 = \lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^{n}\ln\!\left(\frac{r}{n}\right)
+          = \int_0^1 \ln x\dd x.
+\]
+Evaluating via integration by parts ($u = \ln x$, $\dd v = \dd x$):
+\[
+  \ln P_1 = \lim_{\varepsilon\to 0^+}\Bigl[x\ln x - x\Bigr]_{\varepsilon}^{1}
+          = (0 - 1) - (0 - 0) = -1 \implies P_1 = e^{-1} = \frac{1}{e}.
+\]
+
+\textbf{(b)} Taking natural logarithms gives a smooth Riemann sum on $[0,1]$:
+\[
+  \ln P_2 = \lim_{n\to\infty}\frac{1}{n}\sum_{r=1}^{n}\ln\!\left(1+\frac{r^2}{n^2}\right)
+          = \int_0^1 \ln(1+x^2)\dd x.
+\]
+Integrate by parts with $u = \ln(1+x^2)$, $\dd v = \dd x$:
+\begin{align*}
+  \ln P_2 &= \Bigl[x\ln(1+x^2)\Bigr]_0^1 - \int_0^1 \frac{2x^2}{1+x^2}\dd x \\
+          &= \ln 2 - 2\int_0^1 \left(1 - \frac{1}{1+x^2}\right)\dd x \\
+          &= \ln 2 - 2\Bigl[x - \tan^{-1} x\Bigr]_0^1
+           = \ln 2 - 2\left(1 - \frac{\pi}{4}\right)
+           = \ln 2 - 2 + \frac{\pi}{2}.
+\end{align*}
+Exponentiating yields $P_2 = e^{\ln 2 - 2 + \pi/2} = 2e^{\frac{\pi}{2}-2}$.
+\finalans{(a) $\dfrac{1}{e}$, \qquad (b) $2e^{\frac{\pi}{2}-2}$.}
+\end{examplebox}

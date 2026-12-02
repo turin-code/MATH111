@@ -1,0 +1,517 @@
+\daybanner{7}{Curvature, Circle of Curvature \& Asymptotes}
+
+\subsection*{Part A: Radius, Centre \& Circle of Curvature}
+
+%======================================================================
+% Problem 7.1
+%======================================================================
+\begin{probbox}{Problem 7.1}{BUET 2010--11 Q4(b)}
+Find the radius of curvature and equation of the circle of curvature at the point $(3, 1)$ on the curve $y = x^2 - 6x + 10$.
+\end{probbox}
+\solhead
+First check that $(3, 1)$ lies on the curve: $3^2 - 6(3) + 10 = 9 - 18 + 10 = 1$.
+
+Differentiating $y = x^2 - 6x + 10$ twice with respect to $x$:
+\[
+  y_1 = \dv{y}{x} = 2x - 6, \qquad y_2 = \ddv{y}{x} = 2.
+\]
+Evaluating at $(x, y) = (3, 1)$:
+\[
+  y_1\big|_{(3,1)} = 2(3) - 6 = 0, \qquad y_2\big|_{(3,1)} = 2.
+\]
+
+\textbf{Step 1: Radius of curvature $\rho$.}
+\[
+  \rho = \frac{\bigl(1 + y_1^2\bigr)^{3/2}}{\abs{y_2}} = \frac{(1 + 0^2)^{3/2}}{|2|} = \frac{1}{2}.
+\]
+
+\textbf{Step 2: Centre of curvature $(\alpha, \beta)$.}
+Using the standard formulas for the centre of curvature:
+\begin{align*}
+  \alpha &= x - \frac{y_1\bigl(1 + y_1^2\bigr)}{y_2} = 3 - \frac{0\cdot(1 + 0)}{2} = 3, \\
+  \beta  &= y + \frac{1 + y_1^2}{y_2} = 1 + \frac{1 + 0}{2} = \frac{3}{2}.
+\end{align*}
+Thus the centre of curvature is $\left(3,\, \dfrac{3}{2}\right)$.
+
+\textbf{Step 3: Equation of the circle of curvature.}
+The circle with centre $(\alpha, \beta) = \left(3,\, \dfrac{3}{2}\right)$ and radius $\rho = \dfrac{1}{2}$ is
+\[
+  (x - 3)^2 + \left(y - \frac{3}{2}\right)^2 = \left(\frac{1}{2}\right)^2.
+\]
+Expanding and simplifying:
+\[
+  x^2 - 6x + 9 + y^2 - 3y + \frac{9}{4} = \frac{1}{4} \implies x^2 + y^2 - 6x - 3y + 11 = 0.
+\]
+\finalans{\begin{tabular}[t]{@{}l@{}}$\rho = \dfrac{1}{2}$; \quad Circle of curvature: $(x - 3)^2 + \left(y - \dfrac{3}{2}\right)^2 = \dfrac{1}{4}$\\ (equivalently $x^2 + y^2 - 6x - 3y + 11 = 0$).\end{tabular}}
+
+%======================================================================
+% Problem 7.2
+%======================================================================
+\begin{probbox}{Problem 7.2}{BUET 2011--12 Q2(c)}
+Find the radius of curvature of the curve $\sqrt{x} + \sqrt{y} = \sqrt{a}$ at the point where $y = x$ cuts it.
+\end{probbox}
+\solhead
+Assume $a > 0$ (so that $x \ge 0$ and $y \ge 0$).
+
+\textbf{Step 1: Point of intersection with $y = x$.}
+Substituting $y = x$ into $\sqrt{x} + \sqrt{y} = \sqrt{a}$ gives
+\[
+  2\sqrt{x} = \sqrt{a} \implies \sqrt{x} = \frac{\sqrt{a}}{2} \implies x = \frac{a}{4}, \quad y = \frac{a}{4}.
+\]
+Thus the point of intersection is $P\!\left(\dfrac{a}{4},\, \dfrac{a}{4}\right)$.
+
+\textbf{Step 2: First and second derivatives.}
+Differentiating $\sqrt{x} + \sqrt{y} = \sqrt{a}$ implicitly with respect to $x$:
+\[
+  \frac{1}{2\sqrt{x}} + \frac{1}{2\sqrt{y}}\,y_1 = 0 \implies y_1 = -\sqrt{\frac{y}{x}}.
+\]
+Differentiating again with respect to $x$:
+\begin{align*}
+  y_2 &= -\frac{\sqrt{x}\cdot\frac{y_1}{2\sqrt{y}} - \sqrt{y}\cdot\frac{1}{2\sqrt{x}}}{x}
+       = -\frac{\frac{\sqrt{x}}{2\sqrt{y}}\!\left(-\frac{\sqrt{y}}{\sqrt{x}}\right) - \frac{\sqrt{y}}{2\sqrt{x}}}{x} \\
+      &= \frac{\frac{1}{2} + \frac{\sqrt{y}}{2\sqrt{x}}}{x} = \frac{\sqrt{x} + \sqrt{y}}{2x^{3/2}} = \frac{\sqrt{a}}{2x^{3/2}}.
+\end{align*}
+
+\textbf{Step 3: Evaluate at $P\!\left(\dfrac{a}{4},\, \dfrac{a}{4}\right)$ and find $\rho$.}
+\[
+  y_1 = -\sqrt{\frac{a/4}{a/4}} = -1, \qquad y_2 = \frac{\sqrt{a}}{2(a/4)^{3/2}} = \frac{\sqrt{a}}{2\cdot\frac{a\sqrt{a}}{8}} = \frac{4}{a}.
+\]
+Therefore, the radius of curvature at $\left(\dfrac{a}{4},\, \dfrac{a}{4}\right)$ is
+\[
+  \rho = \frac{\bigl(1 + y_1^2\bigr)^{3/2}}{\abs{y_2}} = \frac{\bigl(1 + (-1)^2\bigr)^{3/2}}{4/a} = \frac{2\sqrt{2}}{4/a} = \frac{a\sqrt{2}}{2} = \frac{a}{\sqrt{2}}.
+\]
+\finalans{$\rho = \dfrac{a}{\sqrt{2}}$ (equivalently $\dfrac{a\sqrt{2}}{2}$).}
+
+%======================================================================
+% Problem 7.3
+%======================================================================
+\begin{probbox}{Problem 7.3}{BUET 2014--15 Q4(a)}
+If $(\alpha, \beta)$ be the coordinates of the centre of curvature of the curve $\sqrt{x} + \sqrt{y} = \sqrt{a}$ at $(x, y)$, show that $\alpha + \beta = 3(x + y)$.
+\end{probbox}
+\solhead
+For the curve $\sqrt{x} + \sqrt{y} = \sqrt{a}$ ($a > 0$, $x > 0$, $y > 0$), we obtained in Problem~7.2:
+\[
+  y_1 = -\frac{\sqrt{y}}{\sqrt{x}}, \qquad y_2 = \frac{\sqrt{a}}{2x^{3/2}}.
+\]
+Compute $1 + y_1^2$ and the quotient $\dfrac{1 + y_1^2}{y_2}$:
+\[
+  1 + y_1^2 = 1 + \frac{y}{x} = \frac{x + y}{x},
+\]
+\[
+  \frac{1 + y_1^2}{y_2} = \frac{(x + y)/x}{\sqrt{a}/(2x^{3/2})} = \frac{2\sqrt{x}(x + y)}{\sqrt{a}}.
+\]
+Now substitute into the standard formulas for the centre of curvature $(\alpha, \beta)$:
+\begin{align*}
+  \alpha &= x - y_1\frac{1 + y_1^2}{y_2} = x - \left(-\frac{\sqrt{y}}{\sqrt{x}}\right)\frac{2\sqrt{x}(x + y)}{\sqrt{a}} = x + \frac{2\sqrt{y}(x + y)}{\sqrt{a}}, \\
+  \beta  &= y + \frac{1 + y_1^2}{y_2} = y + \frac{2\sqrt{x}(x + y)}{\sqrt{a}}.
+\end{align*}
+Adding $\alpha$ and $\beta$ and using the curve equation $\sqrt{x} + \sqrt{y} = \sqrt{a}$:
+\begin{align*}
+  \alpha + \beta &= (x + y) + \frac{2\bigl(\sqrt{x} + \sqrt{y}\bigr)(x + y)}{\sqrt{a}} \\
+                 &= (x + y) + \frac{2\sqrt{a}\,(x + y)}{\sqrt{a}} \\
+                 &= (x + y) + 2(x + y) = 3(x + y).
+\end{align*}
+\finalans{Proved: $\alpha + \beta = 3(x + y)$.}
+
+%======================================================================
+% Problem 7.4
+%======================================================================
+\begin{probbox}{Problem 7.4}{BUET 2012--13 Q2(c)}
+Find the radii of curvature of the curve $y^2 = \dfrac{x^2(a + x)}{a - x}$ at the origin.
+\end{probbox}
+\solhead
+Assume $a > 0$ (in general replace $a$ by $|a|$ for positive radii). Clearing the denominator gives
+\[
+  a(y^2 - x^2) - x(x^2 + y^2) = 0.
+\]
+Equating the lowest-degree terms to zero gives $y^2 - x^2 = 0 \implies y = \pm x$, showing that the origin $(0, 0)$ is a double point (node) through which \textbf{two branches} of the curve pass with distinct tangents $y = x$ and $y = -x$.
+
+For $|x| < a$, solving for $y$ yields the two smooth branches through the origin:
+\[
+  y = \pm\, x\sqrt{\frac{a + x}{a - x}} = \pm\, x\left(1 + \frac{x}{a}\right)^{1/2}\left(1 - \frac{x}{a}\right)^{-1/2}.
+\]
+Using the binomial expansions for $|x| < a$:
+\begin{align*}
+  \left(1 + \frac{x}{a}\right)^{1/2} &= 1 + \frac{x}{2a} - \frac{x^2}{8a^2} + O(x^3), \\
+  \left(1 - \frac{x}{a}\right)^{-1/2} &= 1 + \frac{x}{2a} + \frac{3x^2}{8a^2} + O(x^3).
+\end{align*}
+Multiplying these two series:
+\[
+  \sqrt{\frac{a + x}{a - x}} = 1 + \left(\frac{1}{2a} + \frac{1}{2a}\right)x + \left(\frac{3}{8a^2} + \frac{1}{4a^2} - \frac{1}{8a^2}\right)x^2 + O(x^3) = 1 + \frac{x}{a} + \frac{x^2}{2a^2} + O(x^3).
+\]
+Hence the Maclaurin expansions of the two branches near $x = 0$ are
+\[
+  y = \pm\!\left(x + \frac{x^2}{a} + \frac{x^3}{2a^2} + O(x^4)\right).
+\]
+Comparing with $y = y(0) + y'(0)x + \dfrac{y''(0)}{2!}x^2 + \cdots$:
+\begin{enumerate}
+  \item \textbf{Branch 1} (tangent $y = x$): $y'(0) = 1$ and $\dfrac{y''(0)}{2} = \dfrac{1}{a} \implies y''(0) = \dfrac{2}{a}$.
+  \[
+    \rho_1 = \frac{\bigl(1 + [y'(0)]^2\bigr)^{3/2}}{\abs{y''(0)}} = \frac{(1 + 1)^{3/2}}{2/a} = \frac{2\sqrt{2}}{2/a} = a\sqrt{2}.
+  \]
+  \item \textbf{Branch 2} (tangent $y = -x$): $y'(0) = -1$ and $\dfrac{y''(0)}{2} = -\dfrac{1}{a} \implies y''(0) = -\dfrac{2}{a}$.
+  \[
+    \rho_2 = \frac{\bigl(1 + [y'(0)]^2\bigr)^{3/2}}{\abs{y''(0)}} = \frac{(1 + 1)^{3/2}}{|-2/a|} = a\sqrt{2}.
+  \]
+\end{enumerate}
+(Equivalently, using signed curvature $\rho = (1 + y_1^2)^{3/2}/y_2$, the signed radii of curvature are $+a\sqrt{2}$ and $-a\sqrt{2}$; geometrically, both branches have radius of curvature $a\sqrt{2}$.)
+\finalans{\begin{tabular}[t]{@{}l@{}}Both branches at the origin have radius of curvature $a\sqrt{2}$\\ (signed radii $\pm a\sqrt{2}$ for $a > 0$).\end{tabular}}
+
+%======================================================================
+% Problem 7.5
+%======================================================================
+\begin{probbox}{Problem 7.5}{BUET 2013--14 Q4(a)}
+If $\rho_1$ and $\rho_2$ are the radii of curvature at the ends of a focal chord of the parabola $y^2 = 4ax$, show that
+\[
+  \rho_1^{-2/3} + \rho_2^{-2/3} = (2a)^{-2/3}.
+\]
+\end{probbox}
+\solhead
+Assume $a > 0$ and use the parametric representation of the parabola $y^2 = 4ax$:
+\[
+  x = a t^2, \qquad y = 2at, \qquad t \in \R.
+\]
+
+\textbf{Step 1: Radius of curvature at a general point $P(at^2, 2at)$.}
+Differentiating with respect to $t$:
+\[
+  \dv{x}{t} = 2at, \qquad \dv{y}{t} = 2a \implies y_1 = \dv{y}{x} = \frac{2a}{2at} = \frac{1}{t}.
+\]
+Differentiating $y_1$ with respect to $x$:
+\[
+  y_2 = \dv{y_1}{t}\cdot\dv{t}{x} = \left(-\frac{1}{t^2}\right)\!\left(\frac{1}{2at}\right) = -\frac{1}{2at^3}.
+\]
+Hence the radius of curvature at parameter $t$ is
+\[
+  \rho(t) = \frac{\bigl(1 + y_1^2\bigr)^{3/2}}{\abs{y_2}} = \frac{\left(1 + \frac{1}{t^2}\right)^{3/2}}{\frac{1}{2a|t|^3}} = \frac{\frac{(1 + t^2)^{3/2}}{|t|^3}}{\frac{1}{2a|t|^3}} = 2a(1 + t^2)^{3/2}.
+\]
+
+\textbf{Step 2: Focal chord condition.}
+Let $P(a t_1^2, 2a t_1)$ and $Q(a t_2^2, 2a t_2)$ ($t_1 \ne t_2$) be the endpoints of a focal chord passing through the focus $S(a, 0)$. The slope of $SP$ equals the slope of $SQ$:
+\[
+  \frac{2a t_1 - 0}{a t_1^2 - a} = \frac{2a t_2 - 0}{a t_2^2 - a} \implies t_1(t_2^2 - 1) = t_2(t_1^2 - 1) \implies (t_1 - t_2)(t_1 t_2 + 1) = 0.
+\]
+Since $t_1 \ne t_2$, we obtain the focal chord relation
+\[
+  t_1 t_2 = -1 \implies t_2 = -\frac{1}{t_1} \qquad (t_1 \ne 0).
+\]
+
+\textbf{Step 3: Evaluate $\rho_1^{-2/3} + \rho_2^{-2/3}$.}
+At $P$ and $Q$, we have
+\[
+  \rho_1 = 2a(1 + t_1^2)^{3/2}, \qquad \rho_2 = 2a(1 + t_2^2)^{3/2} = 2a\!\left(1 + \frac{1}{t_1^2}\right)^{3/2} = 2a\,\frac{(1 + t_1^2)^{3/2}}{|t_1|^3}.
+\]
+Raising each to the power $-\dfrac{2}{3}$:
+\[
+  \rho_1^{-2/3} = (2a)^{-2/3}\,\frac{1}{1 + t_1^2}, \qquad \rho_2^{-2/3} = (2a)^{-2/3}\,\frac{t_1^2}{1 + t_1^2}.
+\]
+Adding the two expressions:
+\[
+  \rho_1^{-2/3} + \rho_2^{-2/3} = (2a)^{-2/3}\left(\frac{1}{1 + t_1^2} + \frac{t_1^2}{1 + t_1^2}\right) = (2a)^{-2/3}\cdot 1 = (2a)^{-2/3}.
+\]
+\finalans{Proved: $\rho_1^{-2/3} + \rho_2^{-2/3} = (2a)^{-2/3}$.}
+
+\subsection*{Part B: Asymptotes}
+
+%======================================================================
+% Problem 7.6
+%======================================================================
+\begin{probbox}{Problem 7.6}{BUET 2010--11 Q4(c)}
+Find the asymptotes of the curve $x^3 - 2y^3 + xy(2x - y) + y(x - y) + 1 = 0$.
+\end{probbox}
+\solhead
+Expanding the curve equation and grouping terms by homogeneous degree:
+\[
+  \underbrace{\bigl(x^3 + 2x^2 y - xy^2 - 2y^3\bigr)}_{\text{degree } 3} + \underbrace{\bigl(xy - y^2\bigr)}_{\text{degree } 2} + \underbrace{1}_{\text{degree } 0} = 0.
+\]
+
+\textbf{Step 1: Asymptotes parallel to the coordinate axes.}
+The coefficient of the highest power $x^3$ is $1$ (a nonzero constant), and the coefficient of the highest power $y^3$ is $-2$ (a nonzero constant). Therefore, there are \textbf{no asymptotes parallel to the $x$-axis or $y$-axis}.
+
+\textbf{Step 2: Oblique asymptotes $y = mx + c$.}
+Setting $x = 1, y = m$ in the homogeneous parts of degree $3$ and degree $2$:
+\begin{align*}
+  \phi_3(m) &= 1 + 2m - m^2 - 2m^3 = (1 + 2m)(1 - m^2) = -(2m + 1)(m - 1)(m + 1), \\
+  \phi_2(m) &= m - m^2.
+\end{align*}
+Differentiating $\phi_3(m)$:
+\[
+  \phi_3'(m) = 2 - 2m - 6m^2.
+\]
+Setting $\phi_3(m) = 0$ yields three distinct real slopes:
+\[
+  m = 1, \qquad m = -1, \qquad m = -\frac{1}{2}.
+\]
+Since all roots are simple ($\phi_3'(m) \ne 0$), each corresponding intercept is given by $c = -\dfrac{\phi_2(m)}{\phi_3'(m)}$:
+\begin{enumerate}
+  \item \textbf{For $m = 1$:}
+  \[
+    c = -\frac{\phi_2(1)}{\phi_3'(1)} = -\frac{1 - 1}{2 - 2 - 6} = 0 \implies y = x \quad (\text{or } x - y = 0).
+  \]
+  \item \textbf{For $m = -1$:}
+  \[
+    c = -\frac{\phi_2(-1)}{\phi_3'(-1)} = -\frac{-1 - 1}{2 + 2 - 6} = -\frac{-2}{-2} = -1 \implies y = -x - 1 \quad (\text{or } x + y + 1 = 0).
+  \]
+  \item \textbf{For $m = -\dfrac{1}{2}$:}
+  \[
+    c = -\frac{\phi_2(-1/2)}{\phi_3'(-1/2)} = -\frac{-\frac{1}{2} - \frac{1}{4}}{2 + 1 - \frac{3}{2}} = -\frac{-3/4}{3/2} = \frac{1}{2} \implies y = -\frac{1}{2}x + \frac{1}{2} \quad (\text{or } x + 2y - 1 = 0).
+  \]
+\end{enumerate}
+Since a degree-$3$ curve has at most $3$ asymptotes, these are all the asymptotes.
+\finalans{$x - y = 0$, \quad $x + y + 1 = 0$, \quad $x + 2y - 1 = 0$.}
+
+%======================================================================
+% Problem 7.7
+%======================================================================
+\begin{probbox}{Problem 7.7}{BUET 2013--14 Q4(c)}
+Find all the asymptotes of the curve $x^3 + 3x^2y - xy^2 - 3y^3 + x^2 - 2xy + 3y^2 + 4x + 5 = 0$.
+\end{probbox}
+\solhead
+Group the curve equation by homogeneous degree:
+\[
+  \underbrace{\bigl(x^3 + 3x^2 y - xy^2 - 3y^3\bigr)}_{\text{degree } 3} + \underbrace{\bigl(x^2 - 2xy + 3y^2\bigr)}_{\text{degree } 2} + \underbrace{4x}_{\text{degree } 1} + 5 = 0.
+\]
+
+\textbf{Step 1: Asymptotes parallel to the coordinate axes.}
+The coefficients of $x^3$ and $y^3$ are $1$ and $-3$ (both nonzero constants), so there are \textbf{no asymptotes parallel to either axis}.
+
+\textbf{Step 2: Oblique asymptotes $y = mx + c$.}
+Setting $x = 1, y = m$ in the homogeneous parts of degrees $3$ and $2$:
+\begin{align*}
+  \phi_3(m) &= 1 + 3m - m^2 - 3m^3 = (1 + 3m)(1 - m^2) = -(3m + 1)(m - 1)(m + 1), \\
+  \phi_2(m) &= 1 - 2m + 3m^2.
+\end{align*}
+Differentiating $\phi_3(m)$:
+\[
+  \phi_3'(m) = 3 - 2m - 9m^2.
+\]
+The roots of $\phi_3(m) = 0$ are three distinct real slopes:
+\[
+  m = 1, \qquad m = -1, \qquad m = -\frac{1}{3}.
+\]
+Using $c = -\dfrac{\phi_2(m)}{\phi_3'(m)}$ for each simple root:
+\begin{enumerate}
+  \item \textbf{For $m = 1$:}
+  \[
+    c = -\frac{1 - 2 + 3}{3 - 2 - 9} = -\frac{2}{-8} = \frac{1}{4} \implies y = x + \frac{1}{4} \quad (\text{or } 4x - 4y + 1 = 0).
+  \]
+  \item \textbf{For $m = -1$:}
+  \[
+    c = -\frac{1 + 2 + 3}{3 + 2 - 9} = -\frac{6}{-4} = \frac{3}{2} \implies y = -x + \frac{3}{2} \quad (\text{or } 2x + 2y - 3 = 0).
+  \]
+  \item \textbf{For $m = -\dfrac{1}{3}$:}
+  \[
+    c = -\frac{1 + \frac{2}{3} + \frac{1}{3}}{3 + \frac{2}{3} - 1} = -\frac{2}{8/3} = -\frac{3}{4} \implies y = -\frac{1}{3}x - \frac{3}{4} \quad (\text{or } 4x + 12y + 9 = 0).
+  \]
+\end{enumerate}
+These three lines constitute all asymptotes of the cubic curve.
+\finalans{$4x - 4y + 1 = 0$, \quad $2x + 2y - 3 = 0$, \quad $4x + 12y + 9 = 0$.}
+
+%======================================================================
+% Problem 7.8
+%======================================================================
+\begin{probbox}{Problem 7.8}{BUET 2014--15 Q4(c)}
+Find all the asymptotes of the curve $x^3 - x^2y - xy^2 + y^3 + 2x^2 - 4y^2 + 2xy + x + y + 1 = 0$.
+\end{probbox}
+\solhead
+Group the equation by homogeneous degree:
+\[
+  \underbrace{\bigl(x^3 - x^2 y - xy^2 + y^3\bigr)}_{\text{degree } 3} + \underbrace{\bigl(2x^2 + 2xy - 4y^2\bigr)}_{\text{degree } 2} + \underbrace{\bigl(x + y\bigr)}_{\text{degree } 1} + 1 = 0.
+\]
+
+\textbf{Step 1: Asymptotes parallel to the coordinate axes.}
+The coefficients of $x^3$ and $y^3$ are both $1$ (nonzero constants), so there are \textbf{no vertical or horizontal asymptotes}.
+
+\textbf{Step 2: Slopes from $\phi_3(m) = 0$.}
+Setting $x = 1, y = m$ in the homogeneous parts of degrees $3, 2, 1$:
+\begin{align*}
+  \phi_3(m) &= 1 - m - m^2 + m^3 = (1 - m) - m^2(1 - m) = (1 - m)^2(1 + m) = (m - 1)^2(m + 1), \\
+  \phi_2(m) &= 2 + 2m - 4m^2 = -2(m - 1)(2m + 1), \\
+  \phi_1(m) &= 1 + m.
+\end{align*}
+Compute the required derivatives:
+\[
+  \phi_3'(m) = -1 - 2m + 3m^2, \qquad \phi_3''(m) = -2 + 6m, \qquad \phi_2'(m) = 2 - 8m.
+\]
+Setting $\phi_3(m) = 0$ gives $m = -1$ (simple root) and $m = 1$ (double root).
+
+\textbf{Step 3: Intercept for the simple root $m = -1$.}
+\[
+  c = -\frac{\phi_2(-1)}{\phi_3'(-1)} = -\frac{2 - 2 - 4}{-1 + 2 + 3} = -\frac{-4}{4} = 1,
+\]
+giving the asymptote
+\[
+  y = -x + 1 \quad (\text{or } x + y - 1 = 0).
+\]
+
+\textbf{Step 4: Intercepts for the repeated root $m = 1$ (parallel asymptotes).}
+Since $\phi_3'(1) = 0$ and $\phi_2(1) = 2 + 2 - 4 = 0$, the values of $c$ are determined by the quadratic equation
+\[
+  \frac{c^2}{2!}\,\phi_3''(1) + c\,\phi_2'(1) + \phi_1(1) = 0.
+\]
+Evaluating the coefficients at $m = 1$:
+\[
+  \phi_3''(1) = -2 + 6 = 4, \qquad \phi_2'(1) = 2 - 8 = -6, \qquad \phi_1(1) = 1 + 1 = 2.
+\]
+Substituting into the quadratic:
+\[
+  \frac{c^2}{2}(4) + c(-6) + 2 = 0 \implies 2c^2 - 6c + 2 = 0 \implies c^2 - 3c + 1 = 0.
+\]
+Solving by the quadratic formula:
+\[
+  c = \frac{3 \pm \sqrt{9 - 4}}{2} = \frac{3 \pm \sqrt{5}}{2}.
+\]
+Thus there are two parallel asymptotes of slope $m = 1$:
+\[
+  y = x + \frac{3 + \sqrt{5}}{2} \qquad \text{and} \qquad y = x + \frac{3 - \sqrt{5}}{2}.
+\]
+\finalans{$x + y - 1 = 0$, \quad $y = x + \dfrac{3 + \sqrt{5}}{2}$, \quad $y = x + \dfrac{3 - \sqrt{5}}{2}$.}
+
+%======================================================================
+% Problem 7.9
+%======================================================================
+\begin{probbox}{Problem 7.9}{BUET 2011--12 Q4(a)}
+Find the area of the triangle formed by the asymptotes of the curve
+\[
+  (x^2 - y^2) y - 2ay^2 + 5x - 7 = 0.
+\]
+\end{probbox}
+\solhead
+Expand the curve equation and arrange by degree:
+\[
+  \underbrace{\bigl(x^2 y - y^3\bigr)}_{\text{degree } 3} + \underbrace{\bigl(-2ay^2\bigr)}_{\text{degree } 2} + \underbrace{5x}_{\text{degree } 1} - 7 = 0.
+\]
+
+\textbf{Step 1: Find all asymptotes.}
+\begin{itemize}
+  \item \emph{Asymptotes parallel to the $x$-axis:} The highest power of $x$ is $x^2$, whose coefficient is $y$. Equating this coefficient to zero gives the horizontal asymptote
+  \[
+    y = 0.
+  \]
+  \item \emph{Asymptotes parallel to the $y$-axis:} The coefficient of $y^3$ is $-1$ (constant), so there are no vertical asymptotes.
+  \item \emph{Oblique asymptotes $y = mx + c$:} Set $x = 1, y = m$ in degrees $3$ and $2$:
+  \[
+    \phi_3(m) = m - m^3 = -m(m - 1)(m + 1), \qquad \phi_2(m) = -2am^2, \qquad \phi_3'(m) = 1 - 3m^2.
+  \]
+  Setting $\phi_3(m) = 0$ gives three distinct roots: $m = 0$ (which recovers $c = 0$, i.e., $y = 0$), $m = 1$, and $m = -1$.
+  \begin{itemize}
+    \item For $m = 1$: $c = -\dfrac{\phi_2(1)}{\phi_3'(1)} = -\dfrac{-2a}{1 - 3} = -a \implies y = x - a$.
+    \item For $m = -1$: $c = -\dfrac{\phi_2(-1)}{\phi_3'(-1)} = -\dfrac{-2a}{1 - 3} = -a \implies y = -x - a$.
+  \end{itemize}
+\end{itemize}
+Hence the three asymptotes are:
+\[
+  L_1:\; y = 0, \qquad L_2:\; y = x - a, \qquad L_3:\; y = -x - a.
+\]
+
+\textbf{Step 2: Vertices and area of the triangle.}
+Finding the pairwise intersections of $L_1, L_2, L_3$:
+\begin{itemize}
+  \item $L_1 \cap L_2$: $y = 0$ and $x - a = 0 \implies A(a, 0)$.
+  \item $L_1 \cap L_3$: $y = 0$ and $-x - a = 0 \implies B(-a, 0)$.
+  \item $L_2 \cap L_3$: $x - a = -x - a \implies x = 0,\; y = -a \implies C(0, -a)$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \fill[iamBgTeal] (-1.5,0) -- (1.5,0) -- (0,-1.5) -- cycle;
+  \draw[->, iamSlate] (-2.3,0) -- (2.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, iamSlate] (0,-2.1) -- (0,0.7) node[above, font=\footnotesize] {$y$};
+  \draw[iamNavy, very thick] (-2.1,0) -- (2.1,0);
+  \draw[iamNavy, very thick] (-0.5,-2.0) -- (2.0,0.5) node[above right, font=\scriptsize] {$y = x - a$};
+  \draw[iamNavy, very thick] (-2.0,0.5) -- (0.5,-2.0) node[below right, font=\scriptsize] {$y = -x - a$};
+  \fill[iamCrimson] (-1.5,0) circle (1.6pt) node[above left, font=\scriptsize] {$B(-a,0)$};
+  \fill[iamCrimson] (1.5,0) circle (1.6pt) node[above right, font=\scriptsize] {$A(a,0)$};
+  \fill[iamCrimson] (0,-1.5) circle (1.6pt) node[below left, font=\scriptsize] {$C(0,-a)$};
+  \node[iamTeal, font=\footnotesize\bfseries] at (0,-0.52) {Area $= a^2$};
+\end{tikzpicture}
+\end{center}
+
+The base $AB$ lies along the $x$-axis with length $|a - (-a)| = 2|a|$, and the perpendicular height from $C(0, -a)$ to the $x$-axis is $|a|$. Therefore,
+\[
+  \text{Area}(\triangle ABC) = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2}(2|a|)(|a|) = a^2\text{ square units}.
+\]
+(Note: if $a = 0$, the three lines concur at the origin and the area degenerates to $0$.)
+\finalans{Area $= a^2$ square units (asymptotes: $y = 0$, $y = x - a$, $y = -x - a$).}
+
+%======================================================================
+% Problem 7.10
+%======================================================================
+\begin{probbox}{Problem 7.10}{BUET 2012--13 Q2(b)}
+Find the area of the region formed by the asymptotes of the curve
+\[
+  (x^2 - y^2)^2 = 2(x^2 + y^2).
+\]
+\end{probbox}
+\solhead
+Rewrite the degree-$4$ equation as
+\[
+  (x^2 - y^2)^2 - 2(x^2 + y^2) = 0,
+\]
+or expanded into homogeneous parts:
+\[
+  \underbrace{\bigl(x^4 - 2x^2 y^2 + y^4\bigr)}_{\text{degree } 4} + \underbrace{\bigl(-2x^2 - 2y^2\bigr)}_{\text{degree } 2} = 0.
+\]
+
+\textbf{Step 1: Find all asymptotes.}
+The coefficients of $x^4$ and $y^4$ are both $1$, so there are \textbf{no asymptotes parallel to the coordinate axes}.
+
+Setting $x = 1, y = m$ in the homogeneous parts of degrees $4, 3, 2$:
+\begin{align*}
+  \phi_4(m) &= (1 - m^2)^2 = (m - 1)^2(m + 1)^2, \\
+  \phi_3(m) &= 0, \\
+  \phi_2(m) &= -2(1 + m^2).
+\end{align*}
+Setting $\phi_4(m) = 0$ gives two repeated roots: $m = 1$ (multiplicity $2$) and $m = -1$ (multiplicity $2$). Compute $\phi_4''(m)$:
+\[
+  \phi_4'(m) = 4m(m^2 - 1) = 4m^3 - 4m, \qquad \phi_4''(m) = 12m^2 - 4.
+\]
+Since $\phi_3(m) \equiv 0$, both $\phi_3(m) = 0$ and $\phi_3'(m) = 0$ hold identically, so the intercepts $c$ for each double root satisfy
+\[
+  \frac{c^2}{2!}\,\phi_4''(m) + c\,\phi_3'(m) + \phi_2(m) = 0 \implies \frac{c^2}{2}(12m^2 - 4) - 2(1 + m^2) = 0.
+\]
+\begin{enumerate}
+  \item \textbf{For $m = 1$:} $\phi_4''(1) = 8$, $\phi_2(1) = -4$:
+  \[
+    \frac{c^2}{2}(8) - 4 = 0 \implies 4c^2 = 4 \implies c = \pm 1 \implies y = x + 1 \;\text{ and }\; y = x - 1.
+  \]
+  \item \textbf{For $m = -1$:} $\phi_4''(-1) = 8$, $\phi_2(-1) = -4$:
+  \[
+    \frac{c^2}{2}(8) - 4 = 0 \implies 4c^2 = 4 \implies c = \pm 1 \implies y = -x + 1 \;\text{ and }\; y = -x - 1.
+  \]
+\end{enumerate}
+(Quick inspection check: $(x - y)^2(x + y)^2 = 2(x^2 + y^2)$; as $x, y \to \infty$ with $y/x \to 1$, $(x - y)^2 = \dfrac{2(1 + y^2/x^2)}{(1 + y/x)^2} \to \dfrac{4}{4} = 1 \implies y - x = \pm 1$, and symmetrically $y + x = \pm 1$.)
+
+\textbf{Step 2: Region and its area.}
+The four asymptotes are two pairs of parallel lines:
+\[
+  x - y = \pm 1 \qquad (\text{slope } 1) \qquad \text{and} \qquad x + y = \pm 1 \qquad (\text{slope } -1).
+\]
+Since $1 \cdot (-1) = -1$, the two pairs are mutually perpendicular, and the perpendicular distance between each parallel pair is
+\[
+  d = \frac{\abs{1 - (-1)}}{\sqrt{1^2 + 1^2}} = \frac{2}{\sqrt{2}} = \sqrt{2}.
+\]
+Thus the four asymptotes enclose a \textbf{square} of side length $\sqrt{2}$ with vertices $(1, 0)$, $(0, 1)$, $(-1, 0)$, and $(0, -1)$:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+  \fill[iamBgTeal] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \draw[->, iamSlate] (-1.8,0) -- (1.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, iamSlate] (0,-1.8) -- (0,1.8) node[above, font=\footnotesize] {$y$};
+  \draw[iamNavy, very thick] (-1.4,-0.4) -- (0.4,1.4) node[right, font=\scriptsize] {$y = x + 1$};
+  \draw[iamNavy, very thick] (-0.4,-1.4) -- (1.4,0.4) node[right, font=\scriptsize] {$y = x - 1$};
+  \draw[iamNavy, very thick] (-0.4,1.4) -- (1.4,-0.4) node[below right, font=\scriptsize] {$y = -x + 1$};
+  \draw[iamNavy, very thick] (-1.4,0.4) -- (0.4,-1.4) node[below right, font=\scriptsize] {$y = -x - 1$};
+  \fill[iamCrimson] (1,0) circle (1.5pt) node[below right, font=\scriptsize] {$(1,0)$};
+  \fill[iamCrimson] (0,1) circle (1.5pt) node[above left, font=\scriptsize] {$(0,1)$};
+  \fill[iamCrimson] (-1,0) circle (1.5pt) node[above left, font=\scriptsize] {$(-1,0)$};
+  \fill[iamCrimson] (0,-1) circle (1.5pt) node[below left, font=\scriptsize] {$(0,-1)$};
+  \node[iamTeal, font=\footnotesize\bfseries] at (0,0) {Area $= 2$};
+\end{tikzpicture}
+\end{center}
+
+Hence the area of the enclosed region is
+\[
+  \text{Area} = d^2 = (\sqrt{2})^2 = 2\text{ square units}.
+\]
+\finalans{Area $= 2$ square units (square bounded by $y = x \pm 1$ and $y = -x \pm 1$).}

@@ -1,0 +1,652 @@
+\daybanner{5}{Plane Areas \& Arc Lengths}
+
+% ============================================================================
+\subsection*{Part A: Plane Areas --- Cartesian Curves}
+% ============================================================================
+
+% --- Problem 5.1 ---
+\begin{probbox}{Problem 5.1}{BUET 2019--20 Q6(a)}
+Estimate (find) the area of the region enclosed by $y^2 = 4x$ and $y = 2x - 4$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Find the intersection points.}
+Express both curves in terms of $y$: the parabola is $x = \dfrac{y^2}{4}$ and the line is $x = \dfrac{y + 4}{2}$. Equating $x$ gives
+\[
+\frac{y^2}{4} = \frac{y + 4}{2} \implies y^2 - 2y - 8 = 0 \implies (y - 4)(y + 2) = 0,
+\]
+so $y = -2$ (giving $x = 1$) and $y = 4$ (giving $x = 4$). The intersection points are $(1, -2)$ and $(4, 4)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=stealth]
+  \fill[iamBgTeal] plot[domain=-2:4, samples=60] ({\x*\x/4}, \x) -- (4, 4) -- (1, -2) -- cycle;
+  \draw[->, iamSlate] (-0.8, 0) -- (5.5, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -3.2) -- (0, 5.0) node[above] {$y$};
+  \draw[thick, iamNavy] plot[domain=-2.7:4.5, samples=70] ({\x*\x/4}, \x) node[above left, font=\footnotesize] {$y^2 = 4x$};
+  \draw[thick, iamTeal] (0.2, -3.6) -- (4.7, 5.4) node[right, font=\footnotesize] {$y = 2x - 4$};
+  % Horizontal strip
+  \draw[very thick, iamCrimson] (0.5625, 1.5) -- (2.75, 1.5);
+  \fill[iamCrimson] (0.5625, 1.5) circle (2.2pt) (2.75, 1.5) circle (2.2pt);
+  \node[iamCrimson, above, font=\footnotesize] at (1.75, 1.55) {$\dd y$};
+  % Intersections
+  \fill[iamNavy] (1, -2) circle (2.5pt) node[below right, font=\footnotesize] {$(1, -2)$};
+  \fill[iamNavy] (4, 4) circle (2.5pt) node[below right, font=\footnotesize] {$(4, 4)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Integrate using horizontal strips.}
+For $-2 \le y \le 4$, the line lies to the right of the parabola ($\frac{y + 4}{2} \ge \frac{y^2}{4}$). Hence
+\begin{align*}
+A &= \int_{-2}^{4} \left(\frac{y + 4}{2} - \frac{y^2}{4}\right)\dd y
+= \left[\frac{y^2}{4} + 2y - \frac{y^3}{12}\right]_{-2}^{4} \\
+&= \left(4 + 8 - \frac{16}{3}\right) - \left(1 - 4 + \frac{2}{3}\right)
+= \frac{20}{3} - \left(-\frac{7}{3}\right) = \frac{27}{3} = 9.
+\end{align*}
+\finalans{$A = 9$ square units}
+
+% --- Problem 5.2 ---
+\begin{probbox}{Problem 5.2}{BUET 2013--14 Q2(a)}
+Find the total area interior to $y^2 = 2ax - x^2$ and exterior to $y^2 = ax$ lying in the first quadrant.
+\end{probbox}
+\solhead
+\textbf{Step 1: Identify the curves and intersection points ($a > 0$).}
+Completing the square in $y^2 = 2ax - x^2$ gives
+\[
+(x - a)^2 + y^2 = a^2,
+\]
+which is a circle of radius $a$ centered at $(a, 0)$. In the first quadrant ($x \ge 0, y \ge 0$), the circle is the semicircle $y = \sqrt{2ax - x^2}$ for $0 \le x \le 2a$, while the parabola $y^2 = ax$ has upper branch $y = \sqrt{ax}$. Solving them simultaneously:
+\[
+2ax - x^2 = ax \implies x(a - x) = 0 \implies x = 0 \quad \text{or} \quad x = a.
+\]
+The curves intersect in the first quadrant at $(0, 0)$ and $(a, a)$. Notice that for $a < x \le 2a$, $2ax - x^2 < ax$, so the entire right half of the semicircle ($a \le x \le 2a$) satisfies $y^2 < ax$ and therefore lies \emph{interior} to the parabola. Only for $0 \le x \le a$ does the circle rise above the parabola ($\sqrt{2ax - x^2} \ge \sqrt{ax}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.55, >=stealth]
+  \fill[iamBgTeal] plot[domain=0:1, samples=60] (\x, {sqrt(2*\x - \x*\x)})
+    -- plot[domain=1:0, samples=60] (\x, {sqrt(\x)}) -- cycle;
+  \draw[->, iamSlate] (-0.25, 0) -- (2.35, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.25) -- (0, 1.35) node[above] {$y$};
+  \draw[thick, iamNavy] plot[domain=0:2, samples=100] (\x, {sqrt(max(0, 2*\x - \x*\x))});
+  \draw[thick, iamTeal] plot[domain=0:1.65, samples=80] (\x, {sqrt(\x)}) node[right, font=\footnotesize] {$y^2 = ax$};
+  \draw[dashed, iamSlate] (1, 0) -- (1, 1);
+  \fill[iamNavy] (0, 0) circle (1.3pt) node[below left, font=\footnotesize] {$O$};
+  \fill[iamNavy] (1, 1) circle (1.3pt) node[above, font=\footnotesize] {$(a, a)$};
+  \node[iamSlate, below, font=\footnotesize] at (1, 0) {$a$};
+  \node[iamSlate, below, font=\footnotesize] at (2, 0) {$2a$};
+  \node[iamNavy, above right, font=\footnotesize] at (1.55, 0.85) {$y^2 = 2ax - x^2$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Set up and evaluate the area integral.}
+The required region is $\bigl\{(x, y) : 0 \le x \le a,\; \sqrt{ax} \le y \le \sqrt{2ax - x^2}\bigr\}$, so
+\[
+A = \int_{0}^{a} \sqrt{2ax - x^2}\dd x - \int_{0}^{a} \sqrt{ax}\dd x = I_1 - I_2.
+\]
+For $I_1$, the integral $\displaystyle \int_{0}^{a} \sqrt{a^2 - (x - a)^2}\dd x$ represents the area of one quarter of a disk of radius $a$ (equivalently, substituting $x - a = -a\cos\theta$ gives $a^2\int_0^{\pi/2}\sin^2\theta\dd\theta$), so
+\[
+I_1 = \frac{\pi a^2}{4}.
+\]
+For $I_2$,
+\[
+I_2 = \sqrt{a}\int_{0}^{a} x^{1/2}\dd x = \sqrt{a}\left[\frac{2}{3}x^{3/2}\right]_{0}^{a} = \frac{2}{3}a^2.
+\]
+Combining both terms yields
+\[
+A = \frac{\pi a^2}{4} - \frac{2}{3}a^2 = \left(\frac{\pi}{4} - \frac{2}{3}\right)a^2.
+\]
+\finalans{$\displaystyle A = \left(\frac{\pi}{4} - \frac{2}{3}\right)a^2$ square units}
+
+% --- Problem 5.3 ---
+\begin{probbox}{Problem 5.3}{BUET 2012--13 Q2(a)}
+Find the area bounded by the curve $y^2(a + x) = (a - x)^3$ and its asymptote.
+\end{probbox}
+\solhead
+\textbf{Step 1: Analyze symmetry, domain, and asymptote ($a > 0$).}
+Solving for $y^2$ gives $y^2 = \dfrac{(a - x)^3}{a + x}$. For real $y$, we require $a + x > 0$ and $(a - x)^3 \ge 0$, so $-a < x \le a$. As $x \to (-a)^+$, $y \to \pm\infty$, so the vertical asymptote is $x = -a$. The curve is symmetric about the $x$-axis and meets $(a, 0)$ at a cusp.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=stealth]
+  \fill[iamBgTeal] plot[domain=-0.82:1, samples=80] (\x, {pow(1 - \x, 1.5)/sqrt(1 + \x)})
+    -- plot[domain=1:-0.82, samples=80] (\x, {-pow(1 - \x, 1.5)/sqrt(1 + \x)}) -- cycle;
+  \draw[->, iamSlate] (-1.5, 0) -- (1.6, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -2.5) -- (0, 2.5) node[above] {$y$};
+  \draw[dashed, thick, iamCrimson] (-1, -2.4) -- (-1, 2.4);
+  \node[iamCrimson, left, font=\footnotesize] at (-1, 1.9) {$x = -a$};
+  \draw[thick, iamNavy] plot[domain=-0.82:1, samples=80] (\x, {pow(1 - \x, 1.5)/sqrt(1 + \x)});
+  \draw[thick, iamNavy] plot[domain=-0.82:1, samples=80] (\x, {-pow(1 - \x, 1.5)/sqrt(1 + \x)});
+  \fill[iamNavy] (1, 0) circle (1.5pt) node[below right, font=\footnotesize] {$(a, 0)$};
+  \node[iamNavy, right, font=\footnotesize] at (0.25, 1.05) {$y^2(a+x) = (a-x)^3$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Set up and evaluate the improper area integral.}
+By symmetry about the $x$-axis,
+\[
+A = 2\int_{-a}^{a} \frac{(a - x)^{3/2}}{\sqrt{a + x}}\dd x.
+\]
+Substitute $x = a\cos 2\theta$ for $\theta \in \left(0, \frac{\pi}{2}\right]$, so that $a - x = 2a\sin^2\theta$, $a + x = 2a\cos^2\theta$, and $\dd x = -4a\sin\theta\cos\theta\dd\theta$. As $x$ goes from $-a$ to $a$, $\theta$ goes from $\frac{\pi}{2}$ to $0$:
+\begin{align*}
+A
+&= 2\int_{\pi/2}^{0} \frac{(2a\sin^2\theta)^{3/2}}{\sqrt{2a}\cos\theta}\cdot\bigl(-4a\sin\theta\cos\theta\dd\theta\bigr) \\
+&= 2\int_{0}^{\pi/2} \frac{2\sqrt{2}\,a^{3/2}\sin^3\theta}{\sqrt{2}\,a^{1/2}\cos\theta}\cdot 4a\sin\theta\cos\theta\dd\theta \\
+&= 16a^2\int_{0}^{\pi/2} \sin^4\theta\dd\theta.
+\end{align*}
+Applying Wallis's formula $\displaystyle \int_{0}^{\pi/2} \sin^4\theta\dd\theta = \frac{3\cdot 1}{4\cdot 2}\cdot\frac{\pi}{2} = \frac{3\pi}{16}$:
+\[
+A = 16a^2 \cdot \frac{3\pi}{16} = 3\pi a^2.
+\]
+\finalans{$\displaystyle A = 3\pi a^2$ square units}
+
+% --- Problem 5.4 ---
+\begin{probbox}{Problem 5.4}{BUET 2014--15 Q2(a)}
+Find the area of the loop of the curve $x^3 + y^3 = 3axy$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Convert the Folium of Descartes to polar coordinates ($a > 0$).}
+Setting $x = r\cos\theta$ and $y = r\sin\theta$ in $x^3 + y^3 = 3axy$ yields
+\[
+r^3(\cos^3\theta + \sin^3\theta) = 3a r^2\sin\theta\cos\theta \implies r = \frac{3a\sin\theta\cos\theta}{\cos^3\theta + \sin^3\theta}.
+\]
+The loop lies entirely in the first quadrant, starting at the origin when $\theta = 0$ and returning to the origin when $\theta = \frac{\pi}{2}$ (reaching its vertex $(\frac{3}{2}a, \frac{3}{2}a)$ at $\theta = \frac{\pi}{4}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=stealth]
+  % Folium loop parameterized by t in [0, inf): x = 3t/(1+t^3), y = 3t^2/(1+t^3)
+  \fill[iamBgTeal] plot[domain=0:6, samples=120] ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)}) -- (0, 0) -- cycle;
+  \draw[->, iamSlate] (-0.7, 0) -- (2.2, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.7) -- (0, 2.2) node[above] {$y$};
+  \draw[thick, iamNavy] plot[domain=0:6, samples=120] ({3*\x/(1+\x*\x*\x)}, {3*\x*\x/(1+\x*\x*\x)});
+  \draw[thick, iamNavy, dashed] plot[domain=0.18:0.78, samples=40] ({3*(-\x)/(1-\x*\x*\x)}, {3*\x*\x/(1-\x*\x*\x)});
+  \draw[thick, iamNavy, dashed] plot[domain=1.28:4.5, samples=40] ({3*(-\x)/(1-\x*\x*\x)}, {3*\x*\x/(1-\x*\x*\x)});
+  \draw[dashed, iamSlate] (-0.6, -0.6) -- (1.85, 1.85);
+  \fill[iamNavy] (1.5, 1.5) circle (1.5pt) node[above right, font=\footnotesize] {$\left(\frac{3a}{2}, \frac{3a}{2}\right)$};
+  \node[iamNavy, right, font=\footnotesize] at (1.55, 0.75) {$x^3 + y^3 = 3axy$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Integrate in polar coordinates.}
+The area of the loop ($0 \le \theta \le \frac{\pi}{2}$) is
+\begin{align*}
+A
+&= \frac{1}{2}\int_{0}^{\pi/2} r^2\dd\theta
+= \frac{9a^2}{2}\int_{0}^{\pi/2} \frac{\sin^2\theta\cos^2\theta}{\bigl(\cos^3\theta + \sin^3\theta\bigr)^2}\dd\theta.
+\end{align*}
+Dividing numerator and denominator by $\cos^6\theta$:
+\[
+A = \frac{9a^2}{2}\int_{0}^{\pi/2} \frac{\tan^2\theta\sec^2\theta}{\bigl(1 + \tan^3\theta\bigr)^2}\dd\theta.
+\]
+Substitute $u = \tan^3\theta$, so $\dd u = 3\tan^2\theta\sec^2\theta\dd\theta$; as $\theta$ runs from $0$ to $\left(\frac{\pi}{2}\right)^-$, $u$ runs from $0$ to $\infty$:
+\[
+A = \frac{9a^2}{2} \cdot \frac{1}{3}\int_{0}^{\infty} \frac{\dd u}{(1 + u)^2}
+= \frac{3a^2}{2}\left[-\frac{1}{1 + u}\right]_{0}^{\infty} = \frac{3a^2}{2}(0 - (-1)) = \frac{3}{2}a^2.
+\]
+\finalans{$\displaystyle A = \frac{3}{2}a^2$ square units}
+
+% ============================================================================
+\subsection*{Part B: Plane Areas --- Polar Curves}
+% ============================================================================
+
+% --- Problem 5.5 ---
+\begin{probbox}{Problem 5.5}{BUET 2017--18 Q6(b)}
+Find the area of the region enclosed by the rose curve $r = \cos 2\theta$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the petals and symmetry.}
+Since $n = 2$ is even, the polar curve $r = \cos 2\theta$ is a four-petaled rose. One complete petal (the rightmost petal) is traced as $2\theta$ goes from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, i.e., for $-\frac{\pi}{4} \le \theta \le \frac{\pi}{4}$ (where $r = \cos 2\theta \ge 0$). All four petals are congruent.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.55, >=stealth]
+  \fill[iamBgTeal] plot[domain=0:360, samples=240] ({cos(2*\x)*cos(\x)}, {cos(2*\x)*sin(\x)});
+  \draw[->, iamSlate] (-1.3, 0) -- (1.35, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -1.3) -- (0, 1.35) node[above] {$y$};
+  \draw[dashed, iamSlate] (-0.95, -0.95) -- (0.95, 0.95);
+  \draw[dashed, iamSlate] (-0.95, 0.95) -- (0.95, -0.95);
+  \draw[thick, iamNavy] plot[domain=0:360, samples=240] ({cos(2*\x)*cos(\x)}, {cos(2*\x)*sin(\x)});
+  \node[iamSlate, above right, font=\footnotesize] at (0.72, 0.72) {$\theta = \frac{\pi}{4}$};
+  \node[iamNavy, above right, font=\footnotesize] at (0.85, 0.04) {$1$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Compute the total area.}
+Using four-fold symmetry of the four petals (and evenness on $[-\frac{\pi}{4}, \frac{\pi}{4}]$):
+\begin{align*}
+A
+&= 4 \cdot \frac{1}{2}\int_{-\pi/4}^{\pi/4} r^2\dd\theta
+= 4\int_{0}^{\pi/4} \cos^2 2\theta\dd\theta \\
+&= 4\int_{0}^{\pi/4} \frac{1 + \cos 4\theta}{2}\dd\theta
+= 2\left[\theta + \frac{\sin 4\theta}{4}\right]_{0}^{\pi/4}
+= 2\left(\frac{\pi}{4} + 0\right) = \frac{\pi}{2}.
+\end{align*}
+\finalans{$\displaystyle A = \frac{\pi}{2}$ square units}
+
+% --- Problem 5.6 ---
+\begin{probbox}{Problem 5.6}{BUET 2018--19 Q6(a)}
+Find the area enclosed by the cardioid $r = a(1 + \sin\theta)$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Trace the cardioid ($a > 0$).}
+Because $1 + \sin\theta \ge 0$ for all $\theta$, the curve is traced once as $\theta$ ranges over $[0, 2\pi]$, with $\theta = \frac{\pi}{2}$ giving $r = 2a$ and $\theta = \frac{3\pi}{2}$ giving the cusp at the pole $r = 0$. Replacing $\theta$ by $\pi - \theta$ leaves $r$ unchanged, so the cardioid is symmetric about the vertical axis ($\theta = \frac{\pi}{2}$).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=stealth]
+  \fill[iamBgTeal] plot[domain=0:360, samples=180] ({(1+sin(\x))*cos(\x)}, {(1+sin(\x))*sin(\x)});
+  \draw[->, iamSlate] (-1.7, 0) -- (1.7, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.65) -- (0, 2.35) node[above] {$y$};
+  \draw[thick, iamNavy] plot[domain=0:360, samples=180] ({(1+sin(\x))*cos(\x)}, {(1+sin(\x))*sin(\x)});
+  \node[iamNavy, above right, font=\footnotesize] at (0, 2.0) {$2a$};
+  \node[iamSlate, below right, font=\footnotesize] at (1.0, 0) {$a$};
+  \node[iamSlate, below left, font=\footnotesize] at (-1.0, 0) {$-a$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Evaluate the polar area integral.}
+\begin{align*}
+A
+&= \frac{1}{2}\int_{0}^{2\pi} r^2\dd\theta
+= \frac{a^2}{2}\int_{0}^{2\pi} (1 + \sin\theta)^2\dd\theta \\
+&= \frac{a^2}{2}\int_{0}^{2\pi} \bigl(1 + 2\sin\theta + \sin^2\theta\bigr)\dd\theta \\
+&= \frac{a^2}{2}\int_{0}^{2\pi} \left(1 + 2\sin\theta + \frac{1 - \cos 2\theta}{2}\right)\dd\theta \\
+&= \frac{a^2}{2}\left[\frac{3}{2}\theta - 2\cos\theta - \frac{\sin 2\theta}{4}\right]_{0}^{2\pi}
+= \frac{a^2}{2}(3\pi) = \frac{3\pi a^2}{2}.
+\end{align*}
+\finalans{$\displaystyle A = \frac{3\pi a^2}{2}$ square units}
+
+% --- Problem 5.7 ---
+\begin{probbox}{Problem 5.7}{BUET 2020--21 Q6(a)}
+Calculate the area of the inner loop of the curve $r = b(-1 + 2\cos\theta)$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Locate the parameter interval for the inner loop ($b > 0$).}
+Setting $r = 0$ finds where the limaçon passes through the pole:
+\[
+-1 + 2\cos\theta = 0 \implies \cos\theta = \frac{1}{2} \implies \theta = -\frac{\pi}{3},\; \frac{\pi}{3} \pmod{2\pi}.
+\]
+Notice that for $-\frac{\pi}{3} \le \theta \le \frac{\pi}{3}$, we have $r = b(-1 + 2\cos\theta) \ge 0$ (with $r(0) = b$), tracing the inner loop completely once, whereas on $[\frac{\pi}{3}, \frac{5\pi}{3}]$, $r \le 0$ (with $r(\pi) = -3b$), tracing the outer loop.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=stealth]
+  % Inner loop: theta in [-60, 60]
+  \fill[iamBgTeal] plot[domain=-60:60, samples=90] ({(-1+2*cos(\x))*cos(\x)}, {(-1+2*cos(\x))*sin(\x)}) -- (0, 0) -- cycle;
+  \draw[->, iamSlate] (-3.4, 0) -- (1.6, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -2.5) -- (0, 2.5) node[above] {$y$};
+  % Tangent lines at pole
+  \draw[dashed, iamSlate] (0, 0) -- (1.1, 1.905);
+  \draw[dashed, iamSlate] (0, 0) -- (1.1, -1.905);
+  % Outer loop
+  \draw[thick, iamNavy] plot[domain=60:300, samples=160] ({(-1+2*cos(\x))*cos(\x)}, {(-1+2*cos(\x))*sin(\x)});
+  % Inner loop
+  \draw[very thick, iamCrimson] plot[domain=-60:60, samples=90] ({(-1+2*cos(\x))*cos(\x)}, {(-1+2*cos(\x))*sin(\x)});
+  \node[iamSlate, below left, font=\footnotesize] at (-3.0, 0) {$-3b$};
+  \node[iamCrimson, below right, font=\footnotesize] at (1.0, 0) {$b$};
+  \node[iamSlate, above right, font=\footnotesize] at (0.85, 1.45) {$\theta = \frac{\pi}{3}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Integrate over the inner loop.}
+By symmetry about the polar axis ($\theta = 0$),
+\begin{align*}
+A
+&= \frac{1}{2}\int_{-\pi/3}^{\pi/3} b^2(-1 + 2\cos\theta)^2\dd\theta
+= b^2\int_{0}^{\pi/3} \bigl(1 - 4\cos\theta + 4\cos^2\theta\bigr)\dd\theta \\
+&= b^2\int_{0}^{\pi/3} \bigl(1 - 4\cos\theta + 2(1 + \cos 2\theta)\bigr)\dd\theta \\
+&= b^2\int_{0}^{\pi/3} \bigl(3 - 4\cos\theta + 2\cos 2\theta\bigr)\dd\theta \\
+&= b^2\bigl[3\theta - 4\sin\theta + \sin 2\theta\bigr]_{0}^{\pi/3} \\
+&= b^2\left(\pi - 4\cdot\frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2}\right)
+= b^2\left(\pi - \frac{3\sqrt{3}}{2}\right).
+\end{align*}
+\finalans{$\displaystyle A = b^2\left(\pi - \frac{3\sqrt{3}}{2}\right)$ square units}
+
+% --- Problem 5.8 ---
+\begin{probbox}{Problem 5.8}{BUET 2021--22 Q5(b)}
+Find the area of the region inside the circle $r = 1$ and outside the cardioid $r = 1 + \cos\theta$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Find the intersections and determine which curve is outer.}
+Equating the radii gives
+\[
+1 + \cos\theta = 1 \implies \cos\theta = 0 \implies \theta = \frac{\pi}{2},\; \frac{3\pi}{2}.
+\]
+For $\theta \in \left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$, $\cos\theta \le 0$, so $0 \le 1 + \cos\theta \le 1$; hence the cardioid lies inside the circle $r = 1$ on this angular interval (while for $\theta \in (-\frac{\pi}{2}, \frac{\pi}{2})$, $1 + \cos\theta > 1$ so the circle lies inside the cardioid).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25, >=stealth]
+  % Region: 90 to 270 degrees, outer r=1, inner r=1+cos(theta)
+  \fill[iamBgTeal] plot[domain=90:270, samples=90] ({cos(\x)}, {sin(\x)})
+    -- plot[domain=270:90, samples=90] ({(1+cos(\x))*cos(\x)}, {(1+cos(\x))*sin(\x)}) -- cycle;
+  \draw[->, iamSlate] (-1.35, 0) -- (2.3, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -1.55) -- (0, 1.55) node[above] {$y$};
+  \draw[thick, iamNavy] (0, 0) circle (1);
+  \draw[thick, iamTeal] plot[domain=0:360, samples=180] ({(1+cos(\x))*cos(\x)}, {(1+cos(\x))*sin(\x)});
+  \fill[iamNavy] (0, 1) circle (1.5pt) (0, -1) circle (1.5pt);
+  \node[iamNavy, below left, font=\footnotesize] at (-0.75, -0.75) {$r = 1$};
+  \node[iamTeal, above right, font=\footnotesize] at (1.15, 0.9) {$r = 1 + \cos\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Set up and evaluate the area integral.}
+By symmetry about the polar axis ($\theta = \pi$):
+\begin{align*}
+A
+&= \frac{1}{2}\int_{\pi/2}^{3\pi/2} \Bigl[1^2 - (1 + \cos\theta)^2\Bigr]\dd\theta
+= 2 \cdot \frac{1}{2}\int_{\pi/2}^{\pi} \bigl(-2\cos\theta - \cos^2\theta\bigr)\dd\theta \\
+&= \int_{\pi/2}^{\pi} \left(-2\cos\theta - \frac{1 + \cos 2\theta}{2}\right)\dd\theta \\
+&= \left[-2\sin\theta - \frac{\theta}{2} - \frac{\sin 2\theta}{4}\right]_{\pi/2}^{\pi} \\
+&= \left(0 - \frac{\pi}{2} - 0\right) - \left(-2 - \frac{\pi}{4} - 0\right)
+= 2 - \frac{\pi}{4}.
+\end{align*}
+\finalans{$\displaystyle A = 2 - \frac{\pi}{4}$ square units}
+
+% --- Problem 5.9 ---
+\begin{probbox}{Problem 5.9}{BUET 2023--24 Q6(a)}
+Find the area of the region inside the circle $r = 3\sin\theta$ and outside the cardioid $r = 1 + \sin\theta$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Find the points of intersection.}
+Equating the two polar equations:
+\[
+3\sin\theta = 1 + \sin\theta \implies 2\sin\theta = 1 \implies \sin\theta = \frac{1}{2} \implies \theta = \frac{\pi}{6},\; \frac{5\pi}{6}.
+\]
+On the interval $\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]$, $\sin\theta \ge \frac{1}{2}$, so $3\sin\theta \ge 1 + \sin\theta > 0$. Thus the circle forms the outer boundary and the cardioid forms the inner boundary.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \fill[iamBgTeal] plot[domain=30:150, samples=90] ({3*sin(\x)*cos(\x)}, {3*sin(\x)*sin(\x)})
+    -- plot[domain=150:30, samples=90] ({(1+sin(\x))*cos(\x)}, {(1+sin(\x))*sin(\x)}) -- cycle;
+  \draw[->, iamSlate] (-2.0, 0) -- (2.0, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.5) -- (0, 3.35) node[above] {$y$};
+  \draw[thick, iamNavy] (0, 1.5) circle (1.5);
+  \draw[thick, iamTeal] plot[domain=0:360, samples=180] ({(1+sin(\x))*cos(\x)}, {(1+sin(\x))*sin(\x)});
+  \draw[dashed, iamSlate] (0, 0) -- (1.6, 0.924) node[right, font=\footnotesize] {$\theta = \frac{\pi}{6}$};
+  \draw[dashed, iamSlate] (0, 0) -- (-1.6, 0.924) node[left, font=\footnotesize] {$\theta = \frac{5\pi}{6}$};
+  \fill[iamNavy] ({1.5*cos(30)}, {1.5*sin(30)}) circle (2pt) ({1.5*cos(150)}, {1.5*sin(150)}) circle (2pt);
+  \node[iamNavy, above right, font=\footnotesize] at (1.15, 2.55) {$r = 3\sin\theta$};
+  \node[iamTeal, below right, font=\footnotesize] at (1.05, 0.25) {$r = 1 + \sin\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Integrate using symmetry about $\theta = \frac{\pi}{2}$.}
+\begin{align*}
+A
+&= \frac{1}{2}\int_{\pi/6}^{5\pi/6} \Bigl[(3\sin\theta)^2 - (1 + \sin\theta)^2\Bigr]\dd\theta \\
+&= \int_{\pi/6}^{\pi/2} \bigl(8\sin^2\theta - 2\sin\theta - 1\bigr)\dd\theta \\
+&= \int_{\pi/6}^{\pi/2} \bigl(4(1 - \cos 2\theta) - 2\sin\theta - 1\bigr)\dd\theta \\
+&= \int_{\pi/6}^{\pi/2} \bigl(3 - 4\cos 2\theta - 2\sin\theta\bigr)\dd\theta \\
+&= \bigl[3\theta - 2\sin 2\theta + 2\cos\theta\bigr]_{\pi/6}^{\pi/2} \\
+&= \left(\frac{3\pi}{2} - 0 + 0\right) - \left(\frac{\pi}{2} - 2\cdot\frac{\sqrt{3}}{2} + 2\cdot\frac{\sqrt{3}}{2}\right) = \pi.
+\end{align*}
+\finalans{$\displaystyle A = \pi$ square units}
+
+% --- Problem 5.10 ---
+\begin{probbox}{Problem 5.10}{BUET 2024--25 Q6(a)}
+Find the area of the region inside the curve $r = \sin\theta$ and outside the curve $r = 1 - \cos\theta$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Analyze the two curves and find intersections.}
+The circle $r = \sin\theta$ (centered at $(0, \frac{1}{2})$ with radius $\frac{1}{2}$) is traced once for $0 \le \theta \le \pi$. Equating the two equations:
+\[
+\sin\theta = 1 - \cos\theta \implies \sin\theta + \cos\theta = 1 \implies \sqrt{2}\sin\!\left(\theta + \frac{\pi}{4}\right) = 1 \implies \sin\!\left(\theta + \frac{\pi}{4}\right) = \frac{1}{\sqrt{2}}.
+\]
+For $\theta \in [0, \pi]$, this yields $\theta + \frac{\pi}{4} = \frac{\pi}{4}$ or $\frac{3\pi}{4}$, i.e., $\theta = 0$ and $\theta = \frac{\pi}{2}$.
+\begin{itemize}
+  \item On $\left(0, \frac{\pi}{2}\right)$, $\sin\theta > 1 - \cos\theta > 0$ (e.g., at $\theta = \frac{\pi}{4}$, $\frac{1}{\sqrt{2}} > 1 - \frac{1}{\sqrt{2}}$), so the region is inside $r = \sin\theta$ and outside $r = 1 - \cos\theta$.
+  \item On $\left(\frac{\pi}{2}, \pi\right)$, $\cos\theta < 0$, so $1 - \cos\theta > 1 \ge \sin\theta$; hence that half of the circle lies \emph{inside} the cardioid.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.9, >=stealth]
+  \fill[iamBgTeal] plot[domain=0:90, samples=70] ({sin(\x)*cos(\x)}, {sin(\x)*sin(\x)})
+    -- plot[domain=90:0, samples=70] ({(1-cos(\x))*cos(\x)}, {(1-cos(\x))*sin(\x)}) -- cycle;
+  \draw[->, iamSlate] (-1.85, 0) -- (0.75, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.75) -- (0, 1.35) node[above] {$y$};
+  \draw[thick, iamNavy] (0, 0.5) circle (0.5);
+  \draw[thick, iamTeal] plot[domain=0:360, samples=180] ({(1-cos(\x))*cos(\x)}, {(1-cos(\x))*sin(\x)});
+  \fill[iamNavy] (0, 0) circle (1pt) (0, 1) circle (1pt);
+  \node[iamNavy, right, font=\footnotesize] at (0.48, 0.6) {$r = \sin\theta$};
+  \node[iamTeal, above left, font=\footnotesize] at (-1.15, 0.85) {$r = 1 - \cos\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Evaluate the area integral over $\left[0, \frac{\pi}{2}\right]$.}
+\begin{align*}
+A
+&= \frac{1}{2}\int_{0}^{\pi/2} \Bigl[\sin^2\theta - (1 - \cos\theta)^2\Bigr]\dd\theta \\
+&= \frac{1}{2}\int_{0}^{\pi/2} \Bigl[(1 - \cos^2\theta) - (1 - 2\cos\theta + \cos^2\theta)\Bigr]\dd\theta \\
+&= \frac{1}{2}\int_{0}^{\pi/2} \bigl(2\cos\theta - 2\cos^2\theta\bigr)\dd\theta \\
+&= \int_{0}^{\pi/2} \left(\cos\theta - \frac{1 + \cos 2\theta}{2}\right)\dd\theta \\
+&= \left[\sin\theta - \frac{\theta}{2} - \frac{\sin 2\theta}{4}\right]_{0}^{\pi/2} = 1 - \frac{\pi}{4}.
+\end{align*}
+\finalans{$\displaystyle A = 1 - \frac{\pi}{4}$ square units}
+
+% ============================================================================
+\subsection*{Part C: Arc Lengths --- Cartesian, Parametric \& Polar Curves}
+% ============================================================================
+
+% --- Problem 5.11 ---
+\begin{probbox}{Problem 5.11}{BUET 2017--18 Q6(a)}
+Find the exact arc length of the curve $24xy = y^4 + 48$ from $y = 2$ to $y = 4$.
+\end{probbox}
+\solhead
+Solve the curve for $x$ as a function of $y$ on $[2, 4]$:
+\[
+x = \frac{y^4 + 48}{24y} = \frac{y^3}{24} + \frac{2}{y}.
+\]
+Differentiating with respect to $y$:
+\[
+\dv{x}{y} = \frac{y^2}{8} - \frac{2}{y^2}.
+\]
+Compute $1 + \left(\dv{x}{y}\right)^2$, noting that the cross term switches sign to form a perfect square:
+\[
+1 + \left(\dv{x}{y}\right)^2
+= 1 + \left(\frac{y^2}{8} - \frac{2}{y^2}\right)^2
+= 1 + \frac{y^4}{64} - \frac{1}{2} + \frac{4}{y^4}
+= \frac{y^4}{64} + \frac{1}{2} + \frac{4}{y^4}
+= \left(\frac{y^2}{8} + \frac{2}{y^2}\right)^2.
+\]
+Since $\dfrac{y^2}{8} + \dfrac{2}{y^2} > 0$ on $[2, 4]$, the arc length is
+\begin{align*}
+L &= \int_{2}^{4} \sqrt{1 + \left(\dv{x}{y}\right)^2}\dd y
+= \int_{2}^{4} \left(\frac{y^2}{8} + \frac{2}{y^2}\right)\dd y \\
+&= \left[\frac{y^3}{24} - \frac{2}{y}\right]_{2}^{4}
+= \left(\frac{64}{24} - \frac{2}{4}\right) - \left(\frac{8}{24} - \frac{2}{2}\right) \\
+&= \left(\frac{8}{3} - \frac{1}{2}\right) - \left(\frac{1}{3} - 1\right)
+= \frac{7}{3} + \frac{1}{2} = \frac{17}{6}.
+\end{align*}
+\finalans{$\displaystyle L = \frac{17}{6}$ units}
+
+% --- Problem 5.12 ---
+\begin{probbox}{Problem 5.12}{BUET 2022--23 Q5(a)}
+Find the exact arc length of the curve
+\[
+x = \frac{1}{8}y^4 + \frac{1}{4}y^{-2} \quad \text{from } y = 1 \text{ to } y = 4.
+\]
+\end{probbox}
+\solhead
+Differentiate $x(y) = \frac{1}{8}y^4 + \frac{1}{4}y^{-2}$ with respect to $y$ on $[1, 4]$:
+\[
+\dv{x}{y} = \frac{1}{2}y^3 - \frac{1}{2}y^{-3}.
+\]
+Form the arc-length radicand:
+\[
+1 + \left(\dv{x}{y}\right)^2
+= 1 + \left(\frac{y^3}{2} - \frac{1}{2y^3}\right)^2
+= 1 + \frac{y^6}{4} - \frac{1}{2} + \frac{1}{4y^6}
+= \frac{y^6}{4} + \frac{1}{2} + \frac{1}{4y^6}
+= \left(\frac{y^3}{2} + \frac{1}{2y^3}\right)^2.
+\]
+Because $\dfrac{y^3}{2} + \dfrac{1}{2y^3} > 0$ on $[1, 4]$,
+\begin{align*}
+L &= \int_{1}^{4} \left(\frac{y^3}{2} + \frac{1}{2}y^{-3}\right)\dd y
+= \left[\frac{y^4}{8} - \frac{1}{4y^2}\right]_{1}^{4} \\
+&= \left(\frac{256}{8} - \frac{1}{64}\right) - \left(\frac{1}{8} - \frac{1}{4}\right) \\
+&= 32 - \frac{1}{64} + \frac{1}{8} = 32 + \frac{7}{64} = \frac{2055}{64}.
+\end{align*}
+\finalans{$\displaystyle L = \frac{2055}{64}$ units}
+
+% --- Problem 5.13 ---
+\begin{probbox}{Problem 5.13}{BUET 2018--19 Q6(b)}
+Show that the total length of the curve $x^2(a^2 - x^2) = 8a^2 y^2$ is $\dfrac{\pi a}{\sqrt{2}}$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Analyze symmetry and compute the derivative ($a > 0$).}
+For real $y$, we need $x^2(a^2 - x^2) \ge 0$, so $-a \le x \le a$. The curve is symmetric about both coordinate axes and the origin, forming two symmetric loops (one over $0 \le x \le a$ and one over $-a \le x \le 0$). In the first quadrant ($0 \le x \le a$, $y \ge 0$):
+\[
+y = \frac{x\sqrt{a^2 - x^2}}{2\sqrt{2}\,a}.
+\]
+Differentiating with respect to $x$ for $0 \le x < a$:
+\[
+\dv{y}{x} = \frac{1}{2\sqrt{2}\,a}\left(\sqrt{a^2 - x^2} - \frac{x^2}{\sqrt{a^2 - x^2}}\right) = \frac{a^2 - 2x^2}{2\sqrt{2}\,a\sqrt{a^2 - x^2}}.
+\]
+Compute $1 + \left(\dv{y}{x}\right)^2$:
+\begin{align*}
+1 + \left(\dv{y}{x}\right)^2
+&= 1 + \frac{(a^2 - 2x^2)^2}{8a^2(a^2 - x^2)} \\
+&= \frac{8a^4 - 8a^2 x^2 + a^4 - 4a^2 x^2 + 4x^4}{8a^2(a^2 - x^2)} \\
+&= \frac{9a^4 - 12a^2 x^2 + 4x^4}{8a^2(a^2 - x^2)}
+= \frac{(3a^2 - 2x^2)^2}{8a^2(a^2 - x^2)}.
+\end{align*}
+Since $3a^2 - 2x^2 \ge a^2 > 0$ on $[0, a]$, taking the positive square root yields
+\[
+\sqrt{1 + \left(\dv{y}{x}\right)^2} = \frac{3a^2 - 2x^2}{2\sqrt{2}\,a\sqrt{a^2 - x^2}}.
+\]
+
+\textbf{Step 2: Compute the arc length.}
+Let $L_1$ be the length of the first-quadrant arc ($0 \le x \le a$, $y \ge 0$). Substituting $x = a\sin\theta$ ($\dd x = a\cos\theta\dd\theta$, $\sqrt{a^2 - x^2} = a\cos\theta$, with $\theta: 0 \to \frac{\pi}{2}$):
+\begin{align*}
+L_1
+&= \int_{0}^{a} \frac{3a^2 - 2x^2}{2\sqrt{2}\,a\sqrt{a^2 - x^2}}\dd x
+= \frac{1}{2\sqrt{2}\,a}\int_{0}^{\pi/2} \frac{3a^2 - 2a^2\sin^2\theta}{a\cos\theta}\cdot a\cos\theta\dd\theta \\
+&= \frac{a}{2\sqrt{2}}\int_{0}^{\pi/2} \bigl(3 - 2\sin^2\theta\bigr)\dd\theta
+= \frac{a}{2\sqrt{2}}\left(3\cdot\frac{\pi}{2} - 2\cdot\frac{\pi}{4}\right)
+= \frac{\pi a}{2\sqrt{2}}.
+\end{align*}
+Hence the length of \emph{one complete loop} ($0 \le x \le a$, upper and lower branches) is
+\[
+L_{\text{loop}} = 2L_1 = 2\cdot\frac{\pi a}{2\sqrt{2}} = \frac{\pi a}{\sqrt{2}}.
+\]
+\begin{remarkbox}[Convention Note on ``Total Length'']
+Because $x^2(a^2 - x^2) = 8a^2 y^2$ has two symmetric loops ($0 \le x \le a$ and $-a \le x \le 0$, i.e., four congruent quadrant arcs), one loop has length $2L_1 = \dfrac{\pi a}{\sqrt{2}}$ (matching the target stated in the exam), whereas the full two-loop figure-eight curve across $[-a, a]$ has total length $4L_1 = \sqrt{2}\,\pi a$. Standard textbook statements of this problem quote $\dfrac{\pi a}{\sqrt{2}}$ for one loop.
+\end{remarkbox}
+\finalans{$\displaystyle L_{\text{loop}} = 2L_1 = \frac{\pi a}{\sqrt{2}}$ (shown); full two-loop curve has length $4L_1 = \sqrt{2}\,\pi a$}
+
+% --- Problem 5.14 ---
+\begin{probbox}{Problem 5.14}{BUET 2013--14 Q2(b)}
+Find the length of the perimeter of the astroid $\left(\dfrac{x}{a}\right)^{2/3} + \left(\dfrac{y}{b}\right)^{2/3} = 1$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Parametrize the generalized astroid ($a > 0, b > 0$).}
+Using $\cos^2 t + \sin^2 t = 1$, parametrize the curve by
+\[
+x = a\cos^3 t, \qquad y = b\sin^3 t, \qquad t \in [0, 2\pi].
+\]
+By symmetry across both coordinate axes, the full perimeter is $4$ times the length of the first-quadrant arc $0 \le t \le \frac{\pi}{2}$. Differentiating:
+\[
+\dv{x}{t} = -3a\cos^2 t\sin t, \qquad \dv{y}{t} = 3b\sin^2 t\cos t.
+\]
+Hence, on $\left[0, \frac{\pi}{2}\right]$ (where $\sin t \ge 0$ and $\cos t \ge 0$),
+\begin{align*}
+\sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2}
+&= \sqrt{9a^2\cos^4 t\sin^2 t + 9b^2\sin^4 t\cos^2 t} \\
+&= 3\sin t\cos t\sqrt{a^2\cos^2 t + b^2\sin^2 t}.
+\end{align*}
+
+\textbf{Step 2: Evaluate the perimeter integral.}
+\[
+L = 4\int_{0}^{\pi/2} 3\sin t\cos t\sqrt{a^2\cos^2 t + b^2\sin^2 t}\dd t = 12\int_{0}^{\pi/2} \sin t\cos t\sqrt{a^2\cos^2 t + b^2\sin^2 t}\dd t.
+\]
+\begin{itemize}
+  \item \textbf{Case 1 ($a \ne b$):} Substitute $u = a^2\cos^2 t + b^2\sin^2 t$, so $\dd u = 2(b^2 - a^2)\sin t\cos t\dd t$. At $t = 0$, $u = a^2$; at $t = \frac{\pi}{2}$, $u = b^2$. Thus
+  \begin{align*}
+  L &= \frac{12}{2(b^2 - a^2)}\int_{a^2}^{b^2} u^{1/2}\dd u
+  = \frac{6}{b^2 - a^2}\left[\frac{2}{3}u^{3/2}\right]_{a^2}^{b^2} \\
+  &= \frac{4(b^3 - a^3)}{b^2 - a^2}
+  = \frac{4(b - a)(a^2 + ab + b^2)}{(b - a)(b + a)}
+  = 4\cdot\frac{a^2 + ab + b^2}{a + b}.
+  \end{align*}
+  \item \textbf{Case 2 ($a = b$):} The radical simplifies directly to $a$, giving
+  \[
+  L = 12a\int_{0}^{\pi/2} \sin t\cos t\dd t = 12a\left[\frac{\sin^2 t}{2}\right]_{0}^{\pi/2} = 6a,
+  \]
+  which agrees with $4\cdot\dfrac{a^2 + a^2 + a^2}{a + a} = 6a$.
+\end{itemize}
+\finalans{$\displaystyle L = 4\,\frac{a^2 + ab + b^2}{a + b}$ units (which reduces to $6a$ when $a = b$)}
+
+% --- Problem 5.15 ---
+\begin{probbox}{Problem 5.15}{BUET 2023--24 Q5(b)}
+Find the arc length of the curve $x = e^t(\sin t + \cos t)$, $y = e^t(\cos t - \sin t)$ for $1 \le t \le 4$.
+\end{probbox}
+\solhead
+Differentiate $x(t)$ and $y(t)$ with respect to $t$:
+\begin{align*}
+\dv{x}{t} &= e^t(\sin t + \cos t) + e^t(\cos t - \sin t) = 2e^t\cos t, \\
+\dv{y}{t} &= e^t(\cos t - \sin t) + e^t(-\sin t - \cos t) = -2e^t\sin t.
+\end{align*}
+Compute the speed:
+\[
+\sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2}
+= \sqrt{4e^{2t}\cos^2 t + 4e^{2t}\sin^2 t}
+= 2e^t\sqrt{\cos^2 t + \sin^2 t} = 2e^t.
+\]
+Integrating from $t = 1$ to $t = 4$ gives
+\[
+L = \int_{1}^{4} 2e^t\dd t = \bigl[2e^t\bigr]_{1}^{4} = 2(e^4 - e).
+\]
+\finalans{$\displaystyle L = 2(e^4 - e)$ units}
+
+% --- Problem 5.16 ---
+\begin{probbox}{Problem 5.16}{BUET 2024--25 Q5(b)}
+Define arc length of a curve. Find the arc length of the cardioid $r = a(1 + \cos\theta)$.
+\end{probbox}
+\solhead
+\textbf{Definition (Arc Length of a Curve):}
+Let $C$ be a smooth plane curve given parametrically by $\mathbf{r}(t) = (x(t), y(t))$ for $t \in [\alpha, \beta]$. Partition $[\alpha, \beta]$ by $\alpha = t_0 < t_1 < \dots < t_n = \beta$ and form the inscribed polygonal chain joining $\mathbf{r}(t_{i-1})$ to $\mathbf{r}(t_i)$. The \emph{arc length} $L$ of $C$ is the limit of the polygonal lengths as the partition mesh $\max_i \Delta t_i \to 0$ (equivalently, the supremum over all partitions):
+\[
+L = \lim_{\max \Delta t_i \to 0} \sum_{i=1}^{n} \sqrt{\bigl(x(t_i) - x(t_{i-1})\bigr)^2 + \bigl(y(t_i) - y(t_{i-1})\bigr)^2} = \int_{\alpha}^{\beta} \sqrt{\left(\dv{x}{t}\right)^2 + \left(\dv{y}{t}\right)^2}\dd t.
+\]
+In polar coordinates $r = f(\theta)$ ($\alpha \le \theta \le \beta$), where $x = r\cos\theta$ and $y = r\sin\theta$, this becomes
+\[
+L = \int_{\alpha}^{\beta} \sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}\dd\theta.
+\]
+
+\textbf{Arc length of the cardioid $r = a(1 + \cos\theta)$ ($a > 0$):}
+The cardioid is symmetric about the polar axis ($\theta = 0$), with the upper half traced over $0 \le \theta \le \pi$. Differentiating $r = a(1 + \cos\theta)$ gives $\dv{r}{\theta} = -a\sin\theta$, so
+\begin{align*}
+\sqrt{r^2 + \left(\dv{r}{\theta}\right)^2}
+&= \sqrt{a^2(1 + \cos\theta)^2 + a^2\sin^2\theta} \\
+&= a\sqrt{1 + 2\cos\theta + \cos^2\theta + \sin^2\theta} \\
+&= a\sqrt{2(1 + \cos\theta)} = a\sqrt{4\cos^2\frac{\theta}{2}} = 2a\cos\frac{\theta}{2},
+\end{align*}
+since $\cos\frac{\theta}{2} \ge 0$ for $\theta \in [0, \pi]$. Therefore, by symmetry,
+\[
+L = 2\int_{0}^{\pi} 2a\cos\frac{\theta}{2}\dd\theta = 4a\left[2\sin\frac{\theta}{2}\right]_{0}^{\pi} = 8a(1 - 0) = 8a.
+\]
+\finalans{$\displaystyle L = 8a$ units}
+
+% --- Problem 5.17 ---
+\begin{probbox}{Problem 5.17}{BUET 2020--21 Q5(c)}
+Find the arc length of the curve $r = \left(\sin\dfrac{\theta}{4}\right)^4$ for $\theta = 0$ to $\pi$.
+\end{probbox}
+\solhead
+Differentiate $r = \sin^4\!\left(\dfrac{\theta}{4}\right)$ with respect to $\theta$:
+\[
+\dv{r}{\theta} = 4\sin^3\!\left(\frac{\theta}{4}\right)\cos\!\left(\frac{\theta}{4}\right)\cdot\frac{1}{4} = \sin^3\!\left(\frac{\theta}{4}\right)\cos\!\left(\frac{\theta}{4}\right).
+\]
+Compute the polar arc-length element:
+\begin{align*}
+r^2 + \left(\dv{r}{\theta}\right)^2
+&= \sin^8\!\left(\frac{\theta}{4}\right) + \sin^6\!\left(\frac{\theta}{4}\right)\cos^2\!\left(\frac{\theta}{4}\right) \\
+&= \sin^6\!\left(\frac{\theta}{4}\right)\left[\sin^2\!\left(\frac{\theta}{4}\right) + \cos^2\!\left(\frac{\theta}{4}\right)\right] = \sin^6\!\left(\frac{\theta}{4}\right).
+\end{align*}
+For $\theta \in [0, \pi]$, we have $\frac{\theta}{4} \in \left[0, \frac{\pi}{4}\right]$, where $\sin\frac{\theta}{4} \ge 0$. Hence $\sqrt{r^2 + (r')^2} = \sin^3\!\left(\frac{\theta}{4}\right)$, and
+\[
+L = \int_{0}^{\pi} \sin^3\!\left(\frac{\theta}{4}\right)\dd\theta.
+\]
+Substitute $u = \dfrac{\theta}{4}$, so $\dd\theta = 4\dd u$ and $u$ runs from $0$ to $\dfrac{\pi}{4}$:
+\begin{align*}
+L
+&= 4\int_{0}^{\pi/4} \sin^3 u\dd u
+= 4\int_{0}^{\pi/4} (1 - \cos^2 u)\sin u\dd u \\
+&= 4\left[-\cos u + \frac{\cos^3 u}{3}\right]_{0}^{\pi/4} \\
+&= 4\left[\left(-\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{12}\right) - \left(-1 + \frac{1}{3}\right)\right] \\
+&= 4\left(\frac{2}{3} - \frac{5\sqrt{2}}{12}\right)
+= \frac{8 - 5\sqrt{2}}{3}.
+\end{align*}
+\finalans{$\displaystyle L = \frac{8 - 5\sqrt{2}}{3}$ units}

@@ -1,0 +1,470 @@
+\daybanner{7}{Multiple Integrals}
+
+% ============================================================================
+\subsection*{Part A: Double Integrals (Cartesian \& Polar)}
+% ============================================================================
+
+% --- Problem 7.1 ---
+\begin{probbox}{Problem 7.1}{BUET 2023--24 Q6(b)}
+Evaluate the integral:
+\[
+\int_{1}^{2} \int_{1/y}^{y} \sqrt{\frac{y}{x}}\,e^{\sqrt{xy}}\dd x\dd y.
+\]
+\end{probbox}
+\solhead
+\textbf{Step 1: Inspect the domain of integration.}
+The region of integration is $R = \bigl\{(x, y) : 1 \le y \le 2,\; \frac{1}{y} \le x \le y\bigr\}$. On $[1, 2]$, we have $\frac{1}{y} \le 1 \le y$, so horizontal slices at fixed $y$ run cleanly from $x = \frac{1}{y}$ on the left to $x = y$ on the right.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35, >=stealth]
+  \fill[iamBgTeal] plot[domain=1:2, samples=50] ({1/\x}, \x) -- (2, 2) -- (1, 1) -- cycle;
+  \draw[->, iamSlate] (-0.2, 0) -- (2.5, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -0.2) -- (0, 2.45) node[above] {$y$};
+  \draw[thick, iamNavy] plot[domain=0.45:2.15, samples=60] ({1/\x}, \x) node[above right, font=\footnotesize] {$x = \frac{1}{y}$};
+  \draw[thick, iamTeal] (0.5, 0.5) -- (2.25, 2.25) node[above right, font=\footnotesize] {$x = y$};
+  \draw[dashed, iamSlate] (0, 2) -- (2, 2);
+  \draw[very thick, iamCrimson] ({1/1.55}, 1.55) -- (1.55, 1.55);
+  \fill[iamCrimson] ({1/1.55}, 1.55) circle (1.3pt) (1.55, 1.55) circle (1.3pt);
+  \node[iamCrimson, above, font=\footnotesize] at (1.1, 1.56) {$\dd x$};
+  \fill[iamNavy] (1, 1) circle (1.4pt) node[below right, font=\footnotesize] {$(1, 1)$};
+  \node[iamSlate, left, font=\footnotesize] at (0, 1) {$1$};
+  \node[iamSlate, left, font=\footnotesize] at (0, 2) {$2$};
+  \draw[dashed, iamSlate] (0, 1) -- (1, 1);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Evaluate the inner integral with respect to $x$.}
+For a fixed $y \in [1, 2]$, substitute $u = \sqrt{xy} > 0$, so $xy = u^2$, $x = \dfrac{u^2}{y}$, and $\dd x = \dfrac{2u}{y}\dd u$. Because $\sqrt{\dfrac{y}{x}} = \dfrac{y}{\sqrt{xy}} = \dfrac{y}{u}$, the factor $\dfrac{y}{u}$ cancels completely:
+\[
+\sqrt{\frac{y}{x}}\dd x = \frac{y}{u} \cdot \frac{2u}{y}\dd u = 2\dd u.
+\]
+At $x = \dfrac{1}{y}$, $u = \sqrt{\frac{1}{y}\cdot y} = 1$; at $x = y$, $u = \sqrt{y\cdot y} = y$. Hence the inner integral becomes
+\[
+\int_{1/y}^{y} \sqrt{\frac{y}{x}}\,e^{\sqrt{xy}}\dd x
+= \int_{1}^{y} 2e^{u}\dd u
+= \bigl[2e^{u}\bigr]_{1}^{y}
+= 2\bigl(e^{y} - e\bigr).
+\]
+
+\textbf{Step 3: Evaluate the outer integral with respect to $y$.}
+\begin{align*}
+I &= \int_{1}^{2} 2\bigl(e^{y} - e\bigr)\dd y
+= 2\bigl[e^{y} - ey\bigr]_{1}^{2} \\
+&= 2\Bigl[\bigl(e^{2} - 2e\bigr) - \bigl(e - e\bigr)\Bigr]
+= 2\bigl(e^{2} - 2e\bigr) = 2e(e - 2).
+\end{align*}
+\finalans{$\displaystyle 2e(e - 2)$}
+
+% --- Problem 7.2 ---
+\begin{probbox}{Problem 7.2}{BUET 2021--22 Q5(c)}
+Use double integration to find the volume of the solid in the first octant bounded above by $z = 9 - x^2$, below by $z = 0$, and laterally by $y^2 = 3x$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the base region $D$ in the $xy$-plane.}
+In the first octant ($x \ge 0, y \ge 0, z \ge 0$), the upper surface $z = 9 - x^2$ meets the $xy$-plane ($z = 0$) along the line $x = 3$, and the lateral parabolic cylinder $y^2 = 3x$ (with $y \ge 0$) gives $y = \sqrt{3x}$. Thus the base projection onto the $xy$-plane is
+\[
+D = \bigl\{(x, y) : 0 \le x \le 3,\; 0 \le y \le \sqrt{3x}\bigr\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Left: Base region D in xy-plane
+  \begin{scope}
+    \fill[iamBgTeal] plot[domain=0:3, samples=60] (\x, {sqrt(3*\x)}) -- (3, 0) -- (0, 0) -- cycle;
+    \draw[->, iamSlate] (-0.3, 0) -- (3.65, 0) node[right] {$x$};
+    \draw[->, iamSlate] (0, -0.3) -- (0, 3.55) node[above] {$y$};
+    \draw[thick, iamNavy] plot[domain=0:3.2, samples=60] (\x, {sqrt(3*\x)}) node[above, font=\footnotesize] {$y = \sqrt{3x}$};
+    \draw[thick, iamTeal] (3, 0) -- (3, 3.0) node[right, font=\footnotesize] {$x = 3$};
+    \draw[very thick, iamCrimson] (1.6, 0) -- (1.6, {sqrt(4.8)});
+    \node[iamSlate, below, font=\footnotesize] at (3, 0) {$3$};
+    \node[iamSlate, left, font=\footnotesize] at (0, 3) {$3$};
+    \draw[dashed, iamSlate] (0, 3) -- (3, 3);
+    \node[font=\footnotesize\sffamily, iamSlate] at (1.7, -0.7) {(a) Base region $D$ in $xy$-plane};
+  \end{scope}
+
+  % Right: 3D oblique view
+  \begin{scope}[xshift=5.6cm, yshift=0.35cm, scale=0.85]
+    % Axes: y right, x down-left, z up
+    \draw[->, iamSlate] (0, 0) -- (3.5, 0) node[right] {$y$};
+    \draw[->, iamSlate] (0, 0) -- (-1.65, -1.2) node[below left] {$x$};
+    \draw[->, iamSlate] (0, 0) -- (0, 3.3) node[above] {$z$};
+    % Base curve y = sqrt(3x) mapped to oblique: (y - 0.55*x, -0.4*x)
+    \fill[iamBgTeal, opacity=0.7] plot[domain=0:3, samples=50] ({sqrt(3*\x) - 0.55*\x}, {-0.4*\x}) -- (-1.65, -1.2) -- (0, 0) -- cycle;
+    \draw[thick, iamNavy] plot[domain=0:3, samples=50] ({sqrt(3*\x) - 0.55*\x}, {-0.4*\x});
+    % Top ridge z = 9 - x^2 (scaled z by 0.32) along y=0
+    \draw[thick, iamTeal] plot[domain=0:3, samples=50] ({-0.55*\x}, {-0.4*\x + 0.32*(9 - \x*\x)});
+    % Top boundary over y = sqrt(3x)
+    \draw[thick, iamNavy] plot[domain=0:3, samples=50] ({sqrt(3*\x) - 0.55*\x}, {-0.4*\x + 0.32*(9 - \x*\x)});
+    % Vertical edges at x=0 (y=0, z=9*0.32=2.88) and x=3 (y=3, z=0)
+    \node[iamSlate, left, font=\footnotesize] at (0, 2.88) {$9$};
+    \node[iamSlate, below right, font=\footnotesize] at (1.35, -1.2) {$(3, 3, 0)$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0.8, -1.85) {(b) Solid bounded by $z = 9 - x^2$ and $y^2 = 3x$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Evaluate the volume by double integration.}
+\begin{align*}
+V &= \iint_{D} (9 - x^2)\dd A
+= \int_{0}^{3}\int_{0}^{\sqrt{3x}} (9 - x^2)\dd y\dd x \\
+&= \int_{0}^{3} (9 - x^2)\sqrt{3x}\dd x
+= \sqrt{3}\int_{0}^{3} \bigl(9x^{1/2} - x^{5/2}\bigr)\dd x \\
+&= \sqrt{3}\left[9\cdot\frac{2}{3}x^{3/2} - \frac{2}{7}x^{7/2}\right]_{0}^{3}
+= \sqrt{3}\left(6\cdot 3\sqrt{3} - \frac{2}{7}\cdot 27\sqrt{3}\right) \\
+&= 3\left(18 - \frac{54}{7}\right)
+= 3\cdot\frac{126 - 54}{7} = \frac{216}{7}.
+\end{align*}
+\finalans{$\displaystyle V = \frac{216}{7}$ cubic units}
+
+% --- Problem 7.3 ---
+\begin{probbox}{Problem 7.3}{BUET 2022--23 Q6(a)}
+Use a polar double integral to find the area enclosed by the three-petaled rose $r = \sin 3\theta$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the petals and limits.}
+The three-petaled rose $r = \sin 3\theta$ has three congruent petals. The first petal in the first quadrant begins at the pole ($r = 0$) when $3\theta = 0$ ($\theta = 0$) and returns to the pole when $3\theta = \pi$ ($\theta = \frac{\pi}{3}$), reaching $r = 1$ at $\theta = \frac{\pi}{6}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.65, >=stealth]
+  \fill[iamBgTeal] plot[domain=0:60, samples=80] ({sin(3*\x)*cos(\x)}, {sin(3*\x)*sin(\x)}) -- (0, 0) -- cycle;
+  \draw[->, iamSlate] (-1.2, 0) -- (1.2, 0) node[right] {$x$};
+  \draw[->, iamSlate] (0, -1.2) -- (0, 1.25) node[above] {$y$};
+  \draw[dashed, iamSlate] (0, 0) -- ({1.15*cos(60)}, {1.15*sin(60)}) node[above right, font=\footnotesize] {$\theta = \frac{\pi}{3}$};
+  \draw[thick, iamNavy] plot[domain=0:180, samples=240] ({sin(3*\x)*cos(\x)}, {sin(3*\x)*sin(\x)});
+  \node[iamNavy, right, font=\footnotesize] at (0.85, 0.55) {$r = \sin 3\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Step 2: Compute the total area via a polar double integral.}
+Since the polar area element is $\dd A = r\dd r\dd\theta$, the area of all three congruent petals is
+\begin{align*}
+A
+&= 3\int_{0}^{\pi/3}\int_{0}^{\sin 3\theta} r\dd r\dd\theta \\
+&= 3\int_{0}^{\pi/3} \left[\frac{r^2}{2}\right]_{0}^{\sin 3\theta}\dd\theta
+= \frac{3}{2}\int_{0}^{\pi/3} \sin^2 3\theta\dd\theta \\
+&= \frac{3}{2}\int_{0}^{\pi/3} \frac{1 - \cos 6\theta}{2}\dd\theta
+= \frac{3}{4}\left[\theta - \frac{\sin 6\theta}{6}\right]_{0}^{\pi/3} \\
+&= \frac{3}{4}\left(\frac{\pi}{3} - 0\right) = \frac{\pi}{4}.
+\end{align*}
+\finalans{$\displaystyle A = \frac{\pi}{4}$ square units}
+
+% ============================================================================
+\subsection*{Part B: Triple Integrals in Cartesian Coordinates}
+% ============================================================================
+
+% --- Problem 7.4 ---
+\begin{probbox}{Problem 7.4}{BUET 2017--18 Q5(c)}
+Evaluate:
+\[
+\int_{0}^{\sqrt{2}} \int_{0}^{x} \int_{0}^{2 - x^2} xyz\dd z\dd y\dd x.
+\]
+\end{probbox}
+\solhead
+Evaluate the iterated integral from inside out:
+\begin{align*}
+I
+&= \int_{0}^{\sqrt{2}} \int_{0}^{x} xy\left[\frac{z^2}{2}\right]_{0}^{2 - x^2}\dd y\dd x \\
+&= \frac{1}{2}\int_{0}^{\sqrt{2}} x(2 - x^2)^2 \left(\int_{0}^{x} y\dd y\right)\dd x \\
+&= \frac{1}{2}\int_{0}^{\sqrt{2}} x(2 - x^2)^2 \left[\frac{y^2}{2}\right]_{0}^{x}\dd x \\
+&= \frac{1}{4}\int_{0}^{\sqrt{2}} x^3 (2 - x^2)^2\dd x.
+\end{align*}
+Substitute $u = 2 - x^2$, so $\dd u = -2x\dd x$ and $x^2 = 2 - u$. At $x = 0$, $u = 2$; at $x = \sqrt{2}$, $u = 0$:
+\begin{align*}
+I
+&= \frac{1}{4}\int_{2}^{0} (2 - u)u^2\left(-\frac{1}{2}\dd u\right)
+= \frac{1}{8}\int_{0}^{2} \bigl(2u^2 - u^3\bigr)\dd u \\
+&= \frac{1}{8}\left[\frac{2}{3}u^3 - \frac{1}{4}u^4\right]_{0}^{2}
+= \frac{1}{8}\left(\frac{16}{3} - 4\right)
+= \frac{1}{8}\cdot\frac{4}{3} = \frac{1}{6}.
+\end{align*}
+\finalans{$\displaystyle \frac{1}{6}$}
+
+% --- Problem 7.5 ---
+\begin{probbox}{Problem 7.5}{BUET 2018--19 Q5(c)}
+Evaluate:
+\[
+\int_{1}^{2} \int_{0}^{z} \int_{0}^{x\sqrt{3}} \frac{x}{x^2 + y^2}\dd y\dd x\dd z.
+\]
+\end{probbox}
+\solhead
+Holding $z \in [1, 2]$ and $x \in (0, z]$ fixed, integrate with respect to $y$ first using $\displaystyle \int \frac{\dd y}{x^2 + y^2} = \frac{1}{x}\tan^{-1}\!\left(\frac{y}{x}\right)$:
+\begin{align*}
+\int_{0}^{x\sqrt{3}} \frac{x}{x^2 + y^2}\dd y
+&= x\left[\frac{1}{x}\tan^{-1}\!\left(\frac{y}{x}\right)\right]_{0}^{x\sqrt{3}} \\
+&= \tan^{-1}(\sqrt{3}) - \tan^{-1}(0) = \frac{\pi}{3}.
+\end{align*}
+Now integrate with respect to $x$ and then $z$:
+\begin{align*}
+I
+&= \int_{1}^{2} \int_{0}^{z} \frac{\pi}{3}\dd x\dd z
+= \int_{1}^{2} \frac{\pi}{3}z\dd z
+= \frac{\pi}{3}\left[\frac{z^2}{2}\right]_{1}^{2}
+= \frac{\pi}{6}(4 - 1) = \frac{\pi}{2}.
+\end{align*}
+\finalans{$\displaystyle \frac{\pi}{2}$}
+
+% --- Problem 7.6 ---
+\begin{probbox}{Problem 7.6}{BUET 2021--22 Q6(a)}
+Evaluate $\displaystyle \iiint_{R} \frac{1}{\sqrt{x + y}}\dd y\dd x\dd z$, where $R:\; x \le y \le z,\; 0 \le x \le z,\; 1 \le z \le 4$.
+\end{probbox}
+\solhead
+Write the triple integral in the specified order $\dd y\dd x\dd z$:
+\[
+I = \int_{1}^{4} \int_{0}^{z} \int_{x}^{z} (x + y)^{-1/2}\dd y\dd x\dd z.
+\]
+\textbf{Inner integral ($y$):}
+\[
+\int_{x}^{z} (x + y)^{-1/2}\dd y = \Bigl[2\sqrt{x + y}\Bigr]_{y=x}^{y=z} = 2\bigl(\sqrt{x + z} - \sqrt{2x}\bigr).
+\]
+\textbf{Middle integral ($x$):}
+\begin{align*}
+\int_{0}^{z} 2\bigl[(x + z)^{1/2} - \sqrt{2}\,x^{1/2}\bigr]\dd x
+&= 2\left[\frac{2}{3}(x + z)^{3/2} - \frac{2\sqrt{2}}{3}x^{3/2}\right]_{0}^{z} \\
+&= \frac{4}{3}\Bigl[\bigl((2z)^{3/2} - \sqrt{2}\,z^{3/2}\bigr) - \bigl(z^{3/2} - 0\bigr)\Bigr] \\
+&= \frac{4}{3}\bigl(2\sqrt{2} - \sqrt{2} - 1\bigr)z^{3/2}
+= \frac{4(\sqrt{2} - 1)}{3}z^{3/2}.
+\end{align*}
+\textbf{Outer integral ($z$):}
+\begin{align*}
+I
+&= \frac{4(\sqrt{2} - 1)}{3}\int_{1}^{4} z^{3/2}\dd z
+= \frac{4(\sqrt{2} - 1)}{3}\left[\frac{2}{5}z^{5/2}\right]_{1}^{4} \\
+&= \frac{8(\sqrt{2} - 1)}{15}\bigl(4^{5/2} - 1^{5/2}\bigr)
+= \frac{8(\sqrt{2} - 1)}{15}(32 - 1)
+= \frac{248(\sqrt{2} - 1)}{15}.
+\end{align*}
+\finalans{$\displaystyle \frac{248\bigl(\sqrt{2} - 1\bigr)}{15}$}
+
+% --- Problem 7.7 ---
+\begin{probbox}{Problem 7.7}{BUET 2014--15 Q2(c)}
+Evaluate the triple integral:
+\[
+\int_{0}^{2} \int_{0}^{\frac{1}{3}\sqrt{4 - x^2}} \int_{x^2 + y^2}^{4 - 8y^2} \dd z\dd y\dd x.
+\]
+\end{probbox}
+\begin{remarkbox}[Exam Paper Misprint Note]
+The original examination paper prints the middle upper limit verbatim as $\dfrac{1}{3\sqrt{4 - x^2}}$. Geometrically, the integral computes the first-octant volume between the two elliptic paraboloids $z = x^2 + y^2$ and $z = 4 - 8y^2$. Their curve of intersection is $x^2 + y^2 = 4 - 8y^2 \iff x^2 + 9y^2 = 4$, which in the first quadrant ($x \ge 0, y \ge 0$) gives $y = \frac{1}{3}\sqrt{4 - x^2}$. Hence $\frac{1}{3}\sqrt{4 - x^2}$ is the intended upper limit.
+\end{remarkbox}
+\solhead
+Evaluating the innermost integral with respect to $z$ gives
+\[
+I = \int_{0}^{2}\int_{0}^{\frac{1}{3}\sqrt{4 - x^2}} \bigl(4 - x^2 - 9y^2\bigr)\dd y\dd x.
+\]
+The $xy$-domain is the first-quadrant quarter-ellipse $D = \bigl\{(x, y) : x \ge 0,\; y \ge 0,\; \frac{x^2}{4} + \frac{9y^2}{4} \le 1\bigr\}$. Apply the elliptic (scaled polar) change of variables
+\[
+x = 2r\cos\theta, \qquad y = \frac{2}{3}r\sin\theta, \qquad 0 \le r \le 1,\; 0 \le \theta \le \frac{\pi}{2}.
+\]
+The Jacobian determinant is
+\[
+\frac{\partial(x, y)}{\partial(r, \theta)}
+= \begin{vmatrix} 2\cos\theta & -2r\sin\theta \\ \frac{2}{3}\sin\theta & \frac{2}{3}r\cos\theta \end{vmatrix}
+= \frac{4}{3}r\cos^2\theta + \frac{4}{3}r\sin^2\theta = \frac{4}{3}r,
+\]
+and the integrand simplifies to $4 - x^2 - 9y^2 = 4 - 4r^2\cos^2\theta - 4r^2\sin^2\theta = 4(1 - r^2)$. Therefore,
+\begin{align*}
+I
+&= \int_{0}^{\pi/2}\int_{0}^{1} 4(1 - r^2)\cdot\frac{4}{3}r\dd r\dd\theta \\
+&= \left(\int_{0}^{\pi/2} \dd\theta\right)\cdot\frac{16}{3}\int_{0}^{1} (r - r^3)\dd r \\
+&= \frac{\pi}{2}\cdot\frac{16}{3}\left[\frac{r^2}{2} - \frac{r^4}{4}\right]_{0}^{1}
+= \frac{8\pi}{3}\left(\frac{1}{2} - \frac{1}{4}\right) = \frac{2\pi}{3}.
+\end{align*}
+\finalans{$\displaystyle \frac{2\pi}{3}$}
+
+% ============================================================================
+\subsection*{Part C: Triple Integrals in Cylindrical \& Spherical Coordinates}
+% ============================================================================
+
+% --- Problem 7.8 ---
+\begin{probbox}{Problem 7.8}{BUET 2019--20 Q5(b); 2024--25 Q6(c)}
+Use a triple integral to find the volume of the solid within the cylinder $x^2 + y^2 = 9$ and between the planes $z = 1$ and $x + z = 5$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Set up the cylindrical limits.}
+Inside the cylinder $x^2 + y^2 = 9$ (radius $3$), we have $\abs{x} \le 3$, so the upper plane $z = 5 - x$ satisfies $z = 5 - x \ge 5 - 3 = 2 > 1$ everywhere on the disk $D: x^2 + y^2 \le 9$. Thus the slanted plane $z = 5 - x$ lies strictly above $z = 1$ throughout $D$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8, >=stealth]
+  % Oblique 3D cylinder x^2+y^2=9 between z=1 and z=5-x (x in [-3,3])
+  % Base ellipse at z=1 (shift y by +0.4)
+  \draw[->, iamSlate] (0, 0) -- (2.9, 0) node[right] {$y$};
+  \draw[->, iamSlate] (0, 0) -- (-1.6, -1.05) node[below left] {$x$};
+  \draw[->, iamSlate] (0, 0) -- (0, 3.85) node[above] {$z$};
+  % Cylinder sides (x=0, y=+/- 2.0)
+  \draw[thick, iamNavy] (-2.0, 0.55) -- (-2.0, 2.25);
+  \draw[thick, iamNavy] (2.0, 0.55) -- (2.0, 2.25);
+  % Bottom z=1 ellipse
+  \fill[iamBgTeal, opacity=0.7] (0, 0.55) ellipse (2.0 and 0.65);
+  \draw[thick, iamNavy] (0, 0.55) ellipse (2.0 and 0.65);
+  % Top slanted ellipse z = 5 - x
+  \fill[iamBgWarm, opacity=0.7] plot[domain=0:360, samples=90] ({2.0*sin(\x) - 0.55*cos(\x)}, {0.55*(5 - 1.5*cos(\x)) - 0.35*cos(\x)});
+  \draw[thick, iamCrimson] plot[domain=0:360, samples=90] ({2.0*sin(\x) - 0.55*cos(\x)}, {0.55*(5 - 1.5*cos(\x)) - 0.35*cos(\x)});
+  \node[iamSlate, left, font=\footnotesize] at (-2.05, 1.4) {$x^2 + y^2 = 9$};
+  \node[iamNavy, below right, font=\footnotesize] at (1.5, 0.35) {$z = 1$};
+  \node[iamCrimson, above right, font=\footnotesize] at (1.3, 2.95) {$x + z = 5$};
+\end{tikzpicture}
+\end{center}
+
+In cylindrical coordinates ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$, $\dd V = r\dd z\dd r\dd\theta$):
+\[
+0 \le \theta \le 2\pi, \qquad 0 \le r \le 3, \qquad 1 \le z \le 5 - r\cos\theta.
+\]
+
+\textbf{Step 2: Evaluate the triple integral.}
+\begin{align*}
+V
+&= \int_{0}^{2\pi}\int_{0}^{3}\int_{1}^{5 - r\cos\theta} r\dd z\dd r\dd\theta \\
+&= \int_{0}^{2\pi}\int_{0}^{3} r\bigl(4 - r\cos\theta\bigr)\dd r\dd\theta \\
+&= \int_{0}^{2\pi} \left[2r^2 - \frac{r^3}{3}\cos\theta\right]_{0}^{3}\dd\theta \\
+&= \int_{0}^{2\pi} \bigl(18 - 9\cos\theta\bigr)\dd\theta \\
+&= \bigl[18\theta - 9\sin\theta\bigr]_{0}^{2\pi} = 36\pi.
+\end{align*}
+\finalans{$\displaystyle V = 36\pi$ cubic units}
+
+% --- Problem 7.9 ---
+\begin{probbox}{Problem 7.9}{BUET 2022--23 Q6(b)}
+Use triple integration in cylindrical coordinates to find the volume of the solid that is bounded above by the hemisphere $z = \sqrt{25 - x^2 - y^2}$, below by the $xy$-plane, and laterally by the cylinder $x^2 + y^2 = 9$. Sketch the graph of the volume.
+\end{probbox}
+\solhead
+\textbf{Step 1: Sketch the solid and identify the cylindrical limits.}
+The solid lies inside the cylinder $x^2 + y^2 = 9$ (radius $3$), above the $xy$-plane ($z = 0$), and below the hemisphere $z = \sqrt{25 - x^2 - y^2}$ (radius $5$). Along the cylinder boundary $r = 3$, the height is $z = \sqrt{25 - 9} = 4$, rising to $z = 5$ at the center $r = 0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72, >=stealth]
+  % Left: 3D oblique sketch of the solid
+  \begin{scope}
+    \draw[->, iamSlate] (-3.5, 0) -- (3.8, 0) node[right] {$y$};
+    \draw[->, iamSlate] (0, 0) -- (-1.9, -1.35) node[below left] {$x$};
+    \draw[->, iamSlate] (0, 0) -- (0, 4.4) node[above] {$z$};
+    % Outer hemisphere reference (radius 3.33 scaled for 5, so 3 -> 2.0)
+    \draw[dashed, iamSlate] (3.33, 0) arc[start angle=0, end angle=180, radius=3.33];
+    % Cylinder walls up to z=4 (scale 0.667 -> 2.67)
+    \fill[iamBgTeal, opacity=0.65] (-2.0, 0) -- (-2.0, 2.67) arc[start angle=127, end angle=53, radius=3.33] -- (2.0, 0) arc[start angle=0, end angle=-180, x radius=2.0, y radius=0.6] -- cycle;
+    \draw[thick, iamNavy] (-2.0, 0) -- (-2.0, 2.67);
+    \draw[thick, iamNavy] (2.0, 0) -- (2.0, 2.67);
+    % Base disk r = 3
+    \draw[thick, iamNavy] (0, 0) ellipse (2.0 and 0.6);
+    % Top cap at z=4
+    \draw[thick, iamTeal] (0, 2.67) ellipse (2.0 and 0.55);
+    \draw[thick, iamCrimson] (-2.0, 2.67) arc[start angle=127, end angle=53, radius=3.33];
+    \fill[iamCrimson] (0, 3.33) circle (1.8pt) node[above right, font=\footnotesize] {$(0,0,5)$};
+    \node[iamSlate, below right, font=\footnotesize] at (2.0, 0) {$3$};
+    \node[iamSlate, below right, font=\footnotesize] at (3.33, 0) {$5$};
+    \node[iamCrimson, above right, font=\footnotesize] at (1.5, 3.05) {$z = \sqrt{25 - r^2}$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (0.1, -1.75) {(a) 3D solid inside $r = 3$ under $r^2 + z^2 = 25$};
+  \end{scope}
+
+  % Right: rz cross-section
+  \begin{scope}[xshift=7.3cm]
+    \fill[iamBgTeal] (0, 0) -- (2.0, 0) -- (2.0, 2.67) arc[start angle=53.13, end angle=90, radius=3.33] -- cycle;
+    \draw[->, iamSlate] (-0.3, 0) -- (3.7, 0) node[right] {$r$};
+    \draw[->, iamSlate] (0, -0.3) -- (0, 4.1) node[above] {$z$};
+    \draw[dashed, iamSlate] (3.33, 0) arc[start angle=0, end angle=90, radius=3.33];
+    \draw[thick, iamNavy] (2.0, 0) -- (2.0, 2.67);
+    \draw[thick, iamCrimson] (2.0, 2.67) arc[start angle=53.13, end angle=90, radius=3.33];
+    \draw[dashed, iamSlate] (0, 2.67) -- (2.0, 2.67);
+    \node[iamSlate, below, font=\footnotesize] at (2.0, 0) {$3$};
+    \node[iamSlate, below, font=\footnotesize] at (3.33, 0) {$5$};
+    \node[iamSlate, left, font=\footnotesize] at (0, 2.67) {$4$};
+    \node[iamSlate, left, font=\footnotesize] at (0, 3.33) {$5$};
+    \node[font=\footnotesize\sffamily, iamSlate] at (1.6, -1.75) {(b) Meridian $rz$-profile ($0 \le r \le 3$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+In cylindrical coordinates ($x = r\cos\theta$, $y = r\sin\theta$, $z = z$):
+\[
+0 \le \theta \le 2\pi, \qquad 0 \le r \le 3, \qquad 0 \le z \le \sqrt{25 - r^2}.
+\]
+
+\textbf{Step 2: Evaluate the triple integral.}
+\[
+V = \int_{0}^{2\pi}\int_{0}^{3}\int_{0}^{\sqrt{25 - r^2}} r\dd z\dd r\dd\theta
+= 2\pi\int_{0}^{3} r\sqrt{25 - r^2}\dd r.
+\]
+Substitute $u = 25 - r^2$, so $\dd u = -2r\dd r \implies r\dd r = -\frac{1}{2}\dd u$. At $r = 0$, $u = 25$; at $r = 3$, $u = 16$:
+\begin{align*}
+V
+&= 2\pi\int_{25}^{16} u^{1/2}\left(-\frac{1}{2}\dd u\right)
+= \pi\int_{16}^{25} u^{1/2}\dd u \\
+&= \pi\left[\frac{2}{3}u^{3/2}\right]_{16}^{25}
+= \frac{2\pi}{3}\bigl(25^{3/2} - 16^{3/2}\bigr)
+= \frac{2\pi}{3}(125 - 64) = \frac{122\pi}{3}.
+\end{align*}
+\finalans{$\displaystyle V = \frac{122\pi}{3}$ cubic units}
+
+% --- Problem 7.10 ---
+\begin{probbox}{Problem 7.10}{BUET 2023--24 Q6(c)}
+Let $G$ be the solid in the first octant bounded by the sphere $x^2 + y^2 + z^2 = 4$ and the coordinate planes. Evaluate $\displaystyle \iiint_{G} xyz\dd V$ applying spherical coordinates.
+\end{probbox}
+\solhead
+In spherical coordinates $(\rho, \phi, \theta)$:
+\[
+x = \rho\sin\phi\cos\theta, \qquad y = \rho\sin\phi\sin\theta, \qquad z = \rho\cos\phi, \qquad \dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta.
+\]
+For the solid $G$ in the first octant inside the sphere $\rho = 2$, the coordinate bounds are
+\[
+0 \le \rho \le 2, \qquad 0 \le \phi \le \frac{\pi}{2}, \qquad 0 \le \theta \le \frac{\pi}{2}.
+\]
+The integrand becomes
+\[
+xyz\dd V = \bigl(\rho\sin\phi\cos\theta\bigr)\bigl(\rho\sin\phi\sin\theta\bigr)\bigl(\rho\cos\phi\bigr)\,\rho^2\sin\phi\dd\rho\dd\phi\dd\theta
+= \rho^5\sin^3\phi\cos\phi\sin\theta\cos\theta\dd\rho\dd\phi\dd\theta.
+\]
+Because the box of limits is constant and the integrand factors completely, the triple integral separates into a product of three one-dimensional integrals:
+\begin{align*}
+\iiint_{G} xyz\dd V
+&= \left(\int_{0}^{2} \rho^5\dd\rho\right)\left(\int_{0}^{\pi/2} \sin^3\phi\cos\phi\dd\phi\right)\left(\int_{0}^{\pi/2} \sin\theta\cos\theta\dd\theta\right) \\
+&= \left[\frac{\rho^6}{6}\right]_{0}^{2} \cdot \left[\frac{\sin^4\phi}{4}\right]_{0}^{\pi/2} \cdot \left[\frac{\sin^2\theta}{2}\right]_{0}^{\pi/2} \\
+&= \frac{64}{6} \cdot \frac{1}{4} \cdot \frac{1}{2} = \frac{32}{3} \cdot \frac{1}{8} = \frac{4}{3}.
+\end{align*}
+\finalans{$\displaystyle \frac{4}{3}$}
+
+% --- Problem 7.11 ---
+\begin{probbox}{Problem 7.11}{BUET 2020--21 Q6(c)}
+Using the spherical coordinate system, find the volume of the region common to both the sphere $x^2 + y^2 + z^2 = 4$ and the cylinder $x^2 + y^2 = 1$.
+\end{probbox}
+\solhead
+\textbf{Step 1: Determine the spherical coordinate bounds.}
+In spherical coordinates, the sphere $x^2 + y^2 + z^2 = 4$ is $\rho = 2$, and the cylinder $x^2 + y^2 = 1$ is $\rho^2\sin^2\phi = 1 \implies \rho = \csc\phi$ (for $0 < \phi < \pi$). In the upper half-space ($0 \le \phi \le \frac{\pi}{2}$), the sphere and cylinder intersect where
+\[
+2\sin\phi = 1 \implies \sin\phi = \frac{1}{2} \implies \phi = \frac{\pi}{6}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=stealth]
+  % rz-meridian cross-section of sphere rho=2 and cylinder r=1
+  \fill[iamBgTeal] (0, 0) -- (1, 0) -- (1, 1.732) arc[start angle=60, end angle=90, radius=2] -- cycle;
+  \draw[->, iamSlate] (-0.25, 0) -- (2.4, 0) node[right] {$r$};
+  \draw[->, iamSlate] (0, -0.25) -- (0, 2.4) node[above] {$z$};
+  % Sphere arc
+  \draw[dashed, iamSlate] (2, 0) arc[start angle=0, end angle=90, radius=2];
+  \draw[thick, iamCrimson] (1, 1.732) arc[start angle=60, end angle=90, radius=2];
+  % Cylinder line r=1
+  \draw[thick, iamNavy] (1, 0) -- (1, 1.732);
+  % Separating ray phi = pi/6
+  \draw[dashed, iamTeal] (0, 0) -- (1, 1.732);
+  \draw[iamTeal] (0, 0.55) arc[start angle=90, end angle=60, radius=0.55];
+  \node[iamTeal, above right, font=\footnotesize] at (0.06, 0.52) {$\frac{\pi}{6}$};
+  \fill[iamNavy] (1, 1.732) circle (1.3pt) node[right, font=\footnotesize] {$(1, \sqrt{3})$};
+  \node[iamSlate, below, font=\footnotesize] at (1, 0) {$1$};
+  \node[iamSlate, below, font=\footnotesize] at (2, 0) {$2$};
+  \node[iamSlate, left, font=\footnotesize] at (0, 2) {$2$};
+  \node[iamTeal, font=\footnotesize] at (0.35, 1.35) {$\rho \le 2$};
+  \node[iamNavy, font=\footnotesize] at (0.68, 0.55) {$\rho \le \csc\phi$};
+\end{tikzpicture}
+\end{center}
+By symmetry across the $xy$-plane ($z = 0$), the total volume is twice the volume in the upper half-space ($0 \le \phi \le \frac{\pi}{2}$), which splits at $\phi = \frac{\pi}{6}$ into two sub-regions:
+\begin{itemize}
+  \item \textbf{Polar cone ($0 \le \phi \le \frac{\pi}{6}$):} $0 \le \rho \le 2$, $0 \le \theta \le 2\pi$.
+  \item \textbf{Outer belt ($\frac{\pi}{6} \le \phi \le \frac{\pi}{2}$):} $0 \le \rho \le \csc\phi$, $0 \le \theta \le 2\pi$.
+\end{itemize}
+
+\textbf{Step 2: Evaluate both integrals.}
+\begin{align*}
+V &= 2\left[\int_{0}^{2\pi}\int_{0}^{\pi/6}\int_{0}^{2} \rho^2\sin\phi\dd\rho\dd\phi\dd\theta + \int_{0}^{2\pi}\int_{\pi/6}^{\pi/2}\int_{0}^{\csc\phi} \rho^2\sin\phi\dd\rho\dd\phi\dd\theta\right] \\
+&= 4\pi\left[\int_{0}^{\pi/6} \frac{8}{3}\sin\phi\dd\phi + \int_{\pi/6}^{\pi/2} \frac{1}{3}\csc^3\phi\cdot\sin\phi\dd\phi\right] \\
+&= \frac{32\pi}{3}\bigl[-\cos\phi\bigr]_{0}^{\pi/6} + \frac{4\pi}{3}\int_{\pi/6}^{\pi/2} \csc^2\phi\dd\phi \\
+&= \frac{32\pi}{3}\left(1 - \frac{\sqrt{3}}{2}\right) + \frac{4\pi}{3}\bigl[-\cot\phi\bigr]_{\pi/6}^{\pi/2} \\
+&= \frac{32\pi - 16\sqrt{3}\,\pi}{3} + \frac{4\pi}{3}\bigl(0 - (-\sqrt{3})\bigr) \\
+&= \frac{32\pi - 12\sqrt{3}\,\pi}{3} = \frac{4\pi}{3}\bigl(8 - 3\sqrt{3}\bigr).
+\end{align*}
+\finalans{$\displaystyle V = \frac{4\pi}{3}\bigl(8 - 3\sqrt{3}\bigr)$ cubic units}

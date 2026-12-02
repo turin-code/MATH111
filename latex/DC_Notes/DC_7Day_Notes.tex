@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../iam_notes}
+\usetikzlibrary{arrows.meta, calc}
+
+\setcounter{tocdepth}{1}
+
+\begin{document}
+
+\iamtitle{Differential Calculus}{7-Day Comprehensive Academic Notes}
+
+\begin{center}
+  \small\color{iamSlate}
+  Complete 7-day lecture notes for \textbf{MATH 111} covering foundational limits and continuity through multivariable differential operators and plane curve geometry. Each module includes a formula reference, full proofs, geometric diagrams, and five worked problems.
+\end{center}
+
+\vspace{0.3em}
+{\large\sffamily\bfseries\color{iamNavy}7-Day Curriculum Overview}
+\vspace{0.35em}
+
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\sffamily\bfseries Day & \sffamily\bfseries Module Title & \sffamily\bfseries Core Topics \& Key Theorems \\
+\midrule
+\textbf{1} & Limits, Continuity, Differentiability \& Indeterminate Forms &
+$\varepsilon$--$\delta$ limits, continuity breakdown modes, differentiability $\Rightarrow$ continuity, all 7 indeterminate forms, L'H\^opital's rule, Maclaurin series limits. \\
+\textbf{2} & Successive Differentiation \& Leibniz's Theorem &
+Standard $n$-th derivatives, partial fractions, De Moivre's theorem for $\frac{1}{x^2+a^2}$, Leibniz's theorem, higher-order ODE recurrences, $(y_n)_0$. \\
+\textbf{3} & Mean Value Theorems \& Series Expansions (Taylor \& Maclaurin) &
+Rolle's theorem, Lagrange MVT, Cauchy MVT, MVT inequalities, finite Taylor/Maclaurin theorems with Lagrange and Cauchy remainders. \\
+\textbf{4} & Partial Differentiation, Chain Rule \& Euler's Theorem &
+First-principle partial derivatives, Clairaut's theorem, multivariable chain rule, Laplace/Wave/Cauchy--Riemann PDEs, 1st \& 2nd-order Euler's theorem. \\
+\textbf{5} & Extrema, Concavity, Inflection Points \& Applied Optimization &
+Fermat's theorem, 1st/2nd/$n$-th derivative parity test, concavity \& inflection points, cubic symmetry, curve sketching, optimization \& closed-interval extrema. \\
+\textbf{6} & Tangents, Normals, Subtangent, Subnormal \& Pedal Equations &
+Cartesian/implicit/parametric tangents \& normals, orthogonality, Cartesian \& polar subtangent/subnormal, $\tan\phi = r\frac{\mathrm{d}\theta}{\mathrm{d}r}$, $\mathrm{d}s$, pedal ($p$--$r$) equations. \\
+\textbf{7} & Curvature, Asymptotes \& Envelopes &
+All 5 radius-of-curvature formulas, Newton's origin formula, centre \& circle of curvature, parallel/oblique asymptotes, 1- and 2-parameter envelopes. \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}
+
+\vspace{0.6em}
+\tableofcontents
+
+\input{day1}
+\input{day2}
+\input{day3}
+\input{day4}
+\input{day5}
+\input{day6}
+\input{day7}
+
+\end{document}

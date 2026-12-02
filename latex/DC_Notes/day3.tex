@@ -1,0 +1,450 @@
+\daybanner{3}{Mean Value Theorems \& Series Expansions (Taylor \& Maclaurin)}
+
+Mean Value Theorems form the theoretical bridge between local derivative behavior and global function variation—powering inequality proofs, L'H\^opital's rule, monotonicity tests, and finite-form \textbf{Taylor and Maclaurin expansions} with exact \textbf{Lagrange} and \textbf{Cauchy} remainders.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 3 Essential Formulas: Mean Value Theorems \& Taylor/Maclaurin Expansions]
+\textbf{1. The Three Mean Value Theorems (on $[a, b]$ with $b = a + h$)}
+\begin{itemize}
+  \item \textbf{Rolle's Theorem:} $f$ continuous on $[a,b]$, differentiable on $(a,b)$, $f(a)=f(b)$ $\implies \exists\,c\in(a,b)$ with $f'(c)=0$.
+  \item \textbf{Lagrange's MVT:} $f$ continuous on $[a,b]$, differentiable on $(a,b)$ $\implies \exists\,c\in(a,b)$ (or $\theta\in(0,1)$) with
+  \[
+    \frac{f(b) - f(a)}{b - a} = f'(c)
+    \qquad\Longleftrightarrow\qquad
+    f(a + h) = f(a) + h\,f'(a + \theta h), \quad 0 < \theta < 1.
+  \]
+  \item \textbf{Cauchy's MVT:} $f, g$ continuous on $[a,b]$, differentiable on $(a,b)$, $g'(x) \neq 0$ on $(a,b)$ $\implies \exists\,c\in(a,b)$ with
+  \[
+    \frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.
+  \]
+\end{itemize}
+
+\medskip
+\textbf{2. Taylor's \& Maclaurin's Theorem in Finite Form (after $n$ terms, up to degree $n-1$)}
+If $f^{(n-1)}$ is continuous on $[a, a+h]$ and $f^{(n)}$ exists on $(a, a+h)$, then
+\begin{align*}
+  f(a + h) &= \sum_{k=0}^{n-1} \frac{h^k}{k!}\,f^{(k)}(a) + R_n, \\
+  f(x)     &= \sum_{k=0}^{n-1} \frac{(x - a)^k}{k!}\,f^{(k)}(a) + R_n \qquad (h = x - a),
+\end{align*}
+where, for some $\theta \in (0, 1)$, the remainder $R_n$ admits:
+\begin{align*}
+  \textbf{Lagrange's Form:} \quad & R_n = \frac{h^n}{n!}\,f^{(n)}(a + \theta h), &
+  \textbf{Cauchy's Form:} \quad & R_n = \frac{h^n (1 - \theta)^{n-1}}{(n - 1)!}\,f^{(n)}(a + \theta h).
+\end{align*}
+Setting $a = 0$ and $h = x$ gives \textbf{Maclaurin's Finite Form}:
+\[
+  f(x) = f(0) + x f'(0) + \frac{x^2}{2!}f''(0) + \cdots + \frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0) + R_n.
+\]
+The infinite Taylor/Maclaurin series converges to $f(x)$ iff $\lim_{n\to\infty} R_n = 0$.
+
+\medskip
+\textbf{3. Standard Maclaurin Expansions \& Convergence Domains}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{} l X l @{}}
+  \toprule
+  \textbf{Function} & \textbf{Maclaurin Series} & \textbf{Convergence} \\
+  \midrule
+  $e^x$ & $1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots = \displaystyle\sum_{k=0}^{\infty}\frac{x^k}{k!}$ & $x \in \R$ ($R=\infty$) \\
+  $\sin x$ & $x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots = \displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+1}}{(2k+1)!}$ & $x \in \R$ ($R=\infty$) \\
+  $\cos x$ & $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots = \displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k}}{(2k)!}$ & $x \in \R$ ($R=\infty$) \\
+  $\sinh x \;/\; \cosh x$ & $\displaystyle\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}$ \;/\; $\displaystyle\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}$ & $x \in \R$ ($R=\infty$) \\
+  $\dfrac{1}{1 - x}$ & $1 + x + x^2 + x^3 + \cdots = \displaystyle\sum_{k=0}^{\infty} x^k$ & $\abs{x} < 1$ ($R=1$) \\
+  $\ln(1 + x)$ & $x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dfrac{x^4}{4} + \cdots = \displaystyle\sum_{k=1}^{\infty}\frac{(-1)^{k-1}x^k}{k}$ & $-1 < x \le 1$ ($R=1$) \\
+  $(1 + x)^m$ & $1 + mx + \dfrac{m(m-1)}{2!}x^2 + \dfrac{m(m-1)(m-2)}{3!}x^3 + \cdots$ & $\abs{x} < 1$ ($R=1$, $m\notin\N_0$) \\
+  $\tan^{-1} x$ & $x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dfrac{x^7}{7} + \cdots$ & $\abs{x} \le 1$ ($R=1$) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\end{formulabox}
+
+\subsection{The Three Mean Value Theorems: Complete Proofs}
+
+\begin{theorembox}[Rolle's Theorem]
+Let $f : [a, b] \to \R$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is continuous on the closed interval $[a, b]$,
+  \item $f$ is differentiable on the open interval $(a, b)$, and
+  \item $f(a) = f(b)$.
+\end{enumerate}
+Then there exists at least one point $c \in (a, b)$ such that $f'(c) = 0$.
+\end{theorembox}
+
+\begin{proof}
+Since $f$ is continuous on the closed and bounded interval $[a, b]$, by the Extreme Value Theorem $f$ attains its absolute maximum $M$ and absolute minimum $m$ on $[a, b]$.
+
+\textbf{Case 1 ($M = m$):} Then $f(x)$ is constant on $[a, b]$, so $f'(c) = 0$ for every $c \in (a, b)$.
+
+\textbf{Case 2 ($M \neq m$):} Since $f(a) = f(b)$, at least one of $M$ or $m$ must differ from the common endpoint value $f(a) = f(b)$, and is therefore attained at an interior point $c \in (a, b)$. Suppose without loss of generality that $f(c) = M$ (the case $f(c) = m$ is analogous with reversed inequalities). Then for every $h$ with $c + h \in [a, b]$, we have $f(c + h) - f(c) \le 0$. Dividing by $h$:
+\[
+  \frac{f(c + h) - f(c)}{h} \le 0 \quad (h > 0), \qquad
+  \frac{f(c + h) - f(c)}{h} \ge 0 \quad (h < 0).
+\]
+Taking right-hand and left-hand limits as $h \to 0$ (both of which exist and equal $f'(c)$ since $f$ is differentiable at $c \in (a, b)$):
+\[
+  Rf'(c) = \lim_{h \to 0^+} \frac{f(c + h) - f(c)}{h} \le 0, \qquad
+  Lf'(c) = \lim_{h \to 0^-} \frac{f(c + h) - f(c)}{h} \ge 0.
+\]
+Since $Lf'(c) = Rf'(c) = f'(c)$, we have $0 \le f'(c) \le 0$, and therefore $f'(c) = 0$.
+\end{proof}
+
+\begin{theorembox}[Lagrange's First Mean Value Theorem]
+If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there exists $c \in (a, b)$ such that
+\[
+  f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+\end{theorembox}
+
+\begin{proof}
+Define the auxiliary function $\varphi : [a, b] \to \R$ by
+\[
+  \varphi(x) = f(x) - A x, \qquad\text{where } A = \frac{f(b) - f(a)}{b - a}.
+\]
+Because $f(x)$ and $A x$ are continuous on $[a, b]$ and differentiable on $(a, b)$, so is $\varphi(x)$. Moreover,
+\[
+  \varphi(b) - \varphi(a) = \bigl[f(b) - f(a)\bigr] - A(b - a) = \bigl[f(b) - f(a)\bigr] - \bigl[f(b) - f(a)\bigr] = 0,
+\]
+so $\varphi(a) = \varphi(b)$. By Rolle's Theorem, there exists $c \in (a, b)$ such that $\varphi'(c) = 0$. Since $\varphi'(x) = f'(x) - A$, this yields
+\[
+  f'(c) = A = \frac{f(b) - f(a)}{b - a}.
+\]
+Setting $b = a + h$ and writing $c = a + \theta h$ with $0 < \theta < 1$ gives $f(a + h) = f(a) + h f'(a + \theta h)$.
+\end{proof}
+
+\noindent\textbf{Geometric \& Physical Interpretation:} Geometrically, Lagrange's MVT guarantees at least one interior point $c \in (a, b)$ where the tangent line is \emph{parallel to the secant chord} joining $(a, f(a))$ and $(b, f(b))$. Physically, if $s(t)$ is a car's position along a highway, its instantaneous velocity $s'(c)$ must equal its average velocity $\frac{s(b)-s(a)}{b-a}$ at some instant $c \in (a, b)$—for example, covering $5\text{ miles}$ in $5\text{ minutes}$ guarantees an average speed of $60\text{ mph}$, proving the driver exceeded a $55\text{ mph}$ limit at some moment even without direct radar measurement!
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % Left Panel: Rolle's Theorem
+  \begin{axis}[
+    width=7.4cm, height=4.8cm,
+    at={(0cm,0cm)},
+    axis lines=middle,
+    xmin=0, xmax=4.5, ymin=0, ymax=3.2,
+    xtick={0.8, 2.3, 3.8},
+    xticklabels={$a$, $c$, $b$},
+    ytick=\empty,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south east},
+    title={\small\sffamily\bfseries (a) Rolle's Theorem: $f'(c) = 0$},
+    title style={color=iamNavy, yshift=-2pt},
+    clip=false
+  ]
+    % Curve y = 2.5 - 0.6*(x-2.3)^2
+    \addplot[domain=0.8:3.8, samples=60, very thick, iamNavy] {2.5 - 0.6*(x-2.3)^2};
+    % Horizontal line y = f(a) = f(b) = 2.5 - 0.6*2.25 = 1.15
+    \draw[iamSlate, dashed] (axis cs:0.8,1.15) -- (axis cs:3.8,1.15);
+    % Vertical drop lines
+    \draw[iamRule, dotted, thick] (axis cs:0.8,0) -- (axis cs:0.8,1.15);
+    \draw[iamRule, dotted, thick] (axis cs:3.8,0) -- (axis cs:3.8,1.15);
+    \draw[iamCrimson, dotted, thick] (axis cs:2.3,0) -- (axis cs:2.3,2.5);
+    % Horizontal tangent at c
+    \draw[iamCrimson, very thick] (axis cs:1.3,2.5) -- (axis cs:3.3,2.5);
+    % Points
+    \fill[iamNavy] (axis cs:0.8,1.15) circle (2.2pt);
+    \fill[iamNavy] (axis cs:3.8,1.15) circle (2.2pt);
+    \fill[iamCrimson] (axis cs:2.3,2.5) circle (2.4pt);
+    % Labels
+    \node[font=\scriptsize, iamNavy, below left] at (axis cs:0.8,1.15) {$f(a)$};
+    \node[font=\scriptsize, iamNavy, below right] at (axis cs:3.8,1.15) {$f(b)$};
+    \node[font=\scriptsize, iamCrimson, above] at (axis cs:2.3,2.55) {Horizontal tangent ($f'(c)=0$)};
+  \end{axis}
+
+  % Right Panel: Lagrange's MVT
+  \begin{axis}[
+    width=7.4cm, height=4.8cm,
+    at={(8.3cm,0cm)},
+    axis lines=middle,
+    xmin=0, xmax=4.5, ymin=0, ymax=3.4,
+    xtick={0.7, 2.2, 3.7},
+    xticklabels={$a$, $c$, $b$},
+    ytick=\empty,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south east},
+    title={\small\sffamily\bfseries (b) Lagrange's MVT: Parallel Tangent \& Secant},
+    title style={color=iamNavy, yshift=-2pt},
+    clip=false
+  ]
+    % Curve y = 0.6 + 0.55*(x-0.7) + 0.38*(x-0.7)*(3.7-x)
+    % At x=0.7: y=0.6. At x=3.7: y=0.6+1.65=2.25. Secant slope = 0.55.
+    % Derivative: 0.55 + 0.38*(4.4 - 2x) = 0.55 => x = 2.2.
+    % At c=2.2: y = 0.6 + 0.825 + 0.38*(1.5)*(1.5) = 1.425 + 0.855 = 2.28.
+    \addplot[domain=0.7:3.7, samples=60, very thick, iamTeal] {0.6 + 0.55*(x-0.7) + 0.38*(x-0.7)*(3.7-x)};
+    % Secant line
+    \draw[iamNavy, thick, dashed] (axis cs:0.7,0.6) -- (axis cs:3.7,2.25);
+    % Parallel tangent at c=2.2, y=2.28, slope=0.55
+    \draw[iamCrimson, very thick] (axis cs:1.1,1.675) -- (axis cs:3.3,2.885);
+    % Drop lines
+    \draw[iamRule, dotted, thick] (axis cs:0.7,0) -- (axis cs:0.7,0.6);
+    \draw[iamRule, dotted, thick] (axis cs:3.7,0) -- (axis cs:3.7,2.25);
+    \draw[iamCrimson, dotted, thick] (axis cs:2.2,0) -- (axis cs:2.2,2.28);
+    % Points
+    \fill[iamNavy] (axis cs:0.7,0.6) circle (2.2pt);
+    \fill[iamNavy] (axis cs:3.7,2.25) circle (2.2pt);
+    \fill[iamCrimson] (axis cs:2.2,2.28) circle (2.4pt);
+    % Labels
+    \node[font=\scriptsize, iamNavy, right] at (axis cs:2.35,1.28) {Secant: $\frac{f(b)-f(a)}{b-a}$};
+    \node[font=\scriptsize, iamCrimson, above left] at (axis cs:2.25,2.45) {Tangent: $f'(c)$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Geometric meaning of (a)~Rolle's Theorem and (b)~Lagrange's Mean Value Theorem.}
+\end{figure}
+
+\begin{theorembox}[Cauchy's Mean Value Theorem]
+Let $f$ and $g$ be continuous on $[a, b]$ and differentiable on $(a, b)$, with $g'(x) \neq 0$ for all $x \in (a, b)$. Then $g(b) \neq g(a)$ and there exists $c \in (a, b)$ such that
+\[
+  \frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.
+\]
+\end{theorembox}
+
+\begin{proof}
+First, $g(b) \neq g(a)$: if $g(b) = g(a)$, then Rolle's Theorem would guarantee some $c_0 \in (a, b)$ with $g'(c_0) = 0$, contradicting the hypothesis $g'(x) \neq 0$ on $(a, b)$. Now define the auxiliary function
+\[
+  \varphi(x) = f(x) - A\,g(x), \qquad\text{where } A = \frac{f(b) - f(a)}{g(b) - g(a)}.
+\]
+Then $\varphi$ is continuous on $[a, b]$, differentiable on $(a, b)$, and satisfies
+\[
+  \varphi(b) - \varphi(a) = \bigl[f(b) - f(a)\bigr] - A\bigl[g(b) - g(a)\bigr] = 0 \implies \varphi(a) = \varphi(b).
+\]
+By Rolle's Theorem, there exists $c \in (a, b)$ such that $\varphi'(c) = f'(c) - A\,g'(c) = 0$. Since $g'(c) \neq 0$, dividing by $g'(c)$ yields
+\[
+  \frac{f'(c)}{g'(c)} = A = \frac{f(b) - f(a)}{g(b) - g(a)}.
+\]
+(Setting $g(x) = x$ recovers Lagrange's MVT as a special case.)
+\end{proof}
+
+\subsection{Taylor's Theorem with Lagrange and Cauchy Remainders: Unified Proof}
+
+\begin{theorembox}[Taylor's Theorem in Finite Form (Unified Schl\"omilch--Roche Proof)]
+Suppose $f, f', \dots, f^{(n-1)}$ are continuous on $[a, b]$ (with $b = a + h$) and $f^{(n)}$ exists on $(a, b)$. Then for any chosen positive integer $p$, there exists $\theta \in (0, 1)$ such that
+\[
+  f(a + h) = f(a) + h f'(a) + \frac{h^2}{2!}f''(a) + \cdots + \frac{h^{n-1}}{(n-1)!}f^{(n-1)}(a) + R_n,
+\]
+where the remainder is
+\[
+  R_n = \frac{h^n(1 - \theta)^{n-p}}{p\,(n-1)!}\,f^{(n)}(a + \theta h).
+\]
+In particular:
+\begin{itemize}
+  \item Putting $p = n$ yields \textbf{Lagrange's Form of Remainder:} $R_n = \dfrac{h^n}{n!}\,f^{(n)}(a + \theta h)$.
+  \item Putting $p = 1$ yields \textbf{Cauchy's Form of Remainder:} $R_n = \dfrac{h^n(1 - \theta)^{n-1}}{(n - 1)!}\,f^{(n)}(a + \theta h)$.
+\end{itemize}
+\end{theorembox}
+
+\begin{proof}
+Define a constant $A$ by the equation
+\[
+  f(b) = f(a) + (b - a)f'(a) + \frac{(b - a)^2}{2!}f''(a) + \cdots + \frac{(b - a)^{n-1}}{(n-1)!}f^{(n-1)}(a) + A(b - a)^p,
+\]
+so that the remainder we seek is $R_n = A(b - a)^p = A h^p$. Now introduce the auxiliary function $F : [a, b] \to \R$ by replacing $a$ with the variable $x$:
+\[
+  F(x) = f(b) - f(x) - (b - x)f'(x) - \frac{(b - x)^2}{2!}f''(x) - \cdots - \frac{(b - x)^{n-1}}{(n-1)!}f^{(n-1)}(x) - A(b - x)^p.
+\]
+By hypothesis, $F$ is continuous on $[a, b]$ and differentiable on $(a, b)$. Moreover, $F(b) = 0$ directly, and $F(a) = 0$ by the defining choice of $A$. Hence $F$ satisfies all hypotheses of Rolle's Theorem on $[a, b]$.
+
+Differentiating $F(x)$ term by term using the product rule, observe that for each $k = 1, \dots, n-1$,
+\[
+  \dv{}{x}\!\left[-\frac{(b-x)^k}{k!}f^{(k)}(x)\right]
+  = \frac{(b-x)^{k-1}}{(k-1)!}f^{(k)}(x) - \frac{(b-x)^k}{k!}f^{(k+1)}(x).
+\]
+Summing from $k = 1$ to $n-1$ along with $-f'(x)$ and $+pA(b-x)^{p-1}$, all intermediate terms telescope cleanly:
+\begin{align*}
+  F'(x) &= -f'(x) + \bigl[f'(x) - (b-x)f''(x)\bigr] + \cdots
+           + \left[\frac{(b-x)^{n-2}}{(n-2)!}f^{(n-1)}(x) - \frac{(b-x)^{n-1}}{(n-1)!}f^{(n)}(x)\right] \\
+        &\quad + pA(b-x)^{p-1} \\
+        &= -\frac{(b-x)^{n-1}}{(n-1)!}f^{(n)}(x) + pA(b-x)^{p-1}.
+\end{align*}
+By Rolle's Theorem, there exists $c \in (a, b)$ such that $F'(c) = 0$. Writing $c = a + \theta h$ with $0 < \theta < 1$, we have $b - c = (1 - \theta)h \neq 0$, so
+\[
+  pA\bigl[(1-\theta)h\bigr]^{p-1} = \frac{\bigl[(1-\theta)h\bigr]^{n-1}}{(n-1)!}\,f^{(n)}(a + \theta h)
+  \implies A = \frac{h^{n-p}(1-\theta)^{n-p}}{p\,(n-1)!}\,f^{(n)}(a + \theta h).
+\]
+Therefore
+\[
+  R_n = A h^p = \frac{h^n(1-\theta)^{n-p}}{p\,(n-1)!}\,f^{(n)}(a + \theta h).
+\]
+Setting $p = n$ yields Lagrange's form $R_n = \frac{h^n}{n!}f^{(n)}(a+\theta h)$, while setting $p = 1$ yields Cauchy's form $R_n = \frac{h^n(1-\theta)^{n-1}}{(n-1)!}f^{(n)}(a+\theta h)$.
+\end{proof}
+
+\begin{remarkbox}[Indexing Alert: ``After $n$ Terms'' vs.\ ``After $(n+1)$ Terms'']
+In BUET exams, read the wording carefully!
+\begin{itemize}
+  \item \textbf{After $n$ terms} ($k = 0, 1, \dots, n-1$): the remainder is $R_n = \dfrac{x^n}{n!}f^{(n)}(\theta x)$ (Lagrange) or $\dfrac{x^n(1-\theta)^{n-1}}{(n-1)!}f^{(n)}(\theta x)$ (Cauchy).
+  \item \textbf{After $(n+1)$ terms} ($k = 0, 1, \dots, n$, i.e., up to $x^n$): replace $n$ by $n+1$ to get $R_{n+1} = \dfrac{x^{n+1}}{(n+1)!}f^{(n+1)}(\theta x)$.
+\end{itemize}
+\end{remarkbox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 3.1: Rolle's Theorem Verification and Failure on $x^{2/3}$]
+\begin{enumerate}[label=(\alph*)]
+  \item Verify Rolle's Theorem for $f(x) = x(x - 1)^2$ on $[0, 1]$ and $g(x) = e^{-x}\sin x$ on $[0, \pi]$.
+  \item Discuss the applicability of Rolle's Theorem to $h(x) = x^{2/3}$ on $[-1, 1]$.
+\end{enumerate}
+\solhead
+\textbf{(a)} For $f(x) = x(x - 1)^2$ on $[0, 1]$:
+\begin{enumerate}[label=(\roman*)]
+  \item $f$ is a polynomial, hence continuous on $[0, 1]$ and differentiable on $(0, 1)$.
+  \item $f(0) = 0$ and $f(1) = 0$, so $f(0) = f(1)$.
+\end{enumerate}
+Differentiating gives $f'(x) = (x - 1)^2 + 2x(x - 1) = (x - 1)(3x - 1)$. Setting $f'(c) = 0$ yields $c = 1$ or $c = \frac{1}{3}$. Since $c = \frac{1}{3} \in (0, 1)$, Rolle's Theorem is verified.
+
+For $g(x) = e^{-x}\sin x$ on $[0, \pi]$: $g$ is continuous on $[0, \pi]$, differentiable on $(0, \pi)$, and $g(0) = g(\pi) = 0$. Solving $g'(c) = e^{-c}(\cos c - \sin c) = 0$ gives $\tan c = 1$, hence $c = \frac{\pi}{4} \in (0, \pi)$.
+
+\medskip
+\textbf{(b)} For $h(x) = x^{2/3}$ on $[-1, 1]$: $h$ is continuous on $[-1, 1]$ and $h(-1) = (-1)^{2/3} = 1 = h(1)$. However,
+\[
+  h'(x) = \frac{2}{3}x^{-1/3} = \frac{2}{3\sqrt[3]{x}},
+\]
+which does \emph{not} exist at $x = 0 \in (-1, 1)$ (cusp singularity). Because hypothesis~(ii) (differentiability on $(-1, 1)$) fails, Rolle's Theorem is \textbf{not applicable}; indeed, $h'(x) \neq 0$ for every $x \neq 0$, so no point $c \in (-1, 1)$ satisfies $h'(c) = 0$.
+\finalans{(a) $c = \tfrac{1}{3} \in (0,1)$ and $c = \tfrac{\pi}{4} \in (0,\pi)$; \quad (b) Fails since $h'(0)$ does not exist.}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.2: Classic BUET MVT Inequality Proof]
+Using Lagrange's Mean Value Theorem, prove that for all $0 < x < 1$,
+\[
+  \sqrt{\frac{1 - x}{1 + x}} < \frac{\ln(1 + x)}{\sin^{-1} x} < 1.
+\]
+\solhead
+Fix $x \in (0, 1)$ and apply Lagrange's MVT separately to $f(t) = \ln(1 + t)$ and $g(t) = \sin^{-1} t$ on the closed interval $[0, x]$.
+
+\textbf{1. Bounds on $\ln(1 + x)$:} On $[0, x]$, $f(t) = \ln(1 + t)$ is continuous and differentiable with $f(0) = 0$ and $f'(t) = \frac{1}{1+t}$. By Lagrange's MVT, there exists $c_1 \in (0, x)$ such that
+\[
+  \frac{\ln(1 + x) - \ln 1}{x - 0} = \frac{1}{1 + c_1} \implies \ln(1 + x) = \frac{x}{1 + c_1}.
+\]
+Since $0 < c_1 < x$, we have $1 < 1 + c_1 < 1 + x$, and taking reciprocals gives
+\[
+  \frac{1}{1 + x} < \frac{1}{1 + c_1} < 1 \implies \frac{x}{1 + x} < \ln(1 + x) < x. \tag{1}
+\]
+
+\textbf{2. Bounds on $\sin^{-1} x$:} On $[0, x]$ (with $x < 1$), $g(t) = \sin^{-1} t$ is continuous and differentiable with $g(0) = 0$ and $g'(t) = \frac{1}{\sqrt{1 - t^2}}$. By Lagrange's MVT, there exists $c_2 \in (0, x)$ such that
+\[
+  \frac{\sin^{-1} x - \sin^{-1} 0}{x - 0} = \frac{1}{\sqrt{1 - c_2^2}} \implies \sin^{-1} x = \frac{x}{\sqrt{1 - c_2^2}}.
+\]
+Since $0 < c_2 < x < 1$, we have $\sqrt{1 - x^2} < \sqrt{1 - c_2^2} < 1$, so taking reciprocals yields
+\[
+  1 < \frac{1}{\sqrt{1 - c_2^2}} < \frac{1}{\sqrt{1 - x^2}} \implies x < \sin^{-1} x < \frac{x}{\sqrt{1 - x^2}}. \tag{2}
+\]
+
+\textbf{3. Combining (1) and (2):} All quantities are strictly positive on $(0, 1)$. Dividing the upper bound of~(1) by the lower bound of~(2) gives the upper estimate, and dividing the lower bound of~(1) by the upper bound of~(2) gives the lower estimate:
+\[
+  \frac{x / (1 + x)}{x / \sqrt{1 - x^2}} < \frac{\ln(1 + x)}{\sin^{-1} x} < \frac{x}{x}.
+\]
+Simplifying the left-hand side using $1 - x^2 = (1 - x)(1 + x)$:
+\[
+  \frac{\sqrt{1 - x^2}}{1 + x} = \frac{\sqrt{(1 - x)(1 + x)}}{1 + x} = \sqrt{\frac{1 - x}{1 + x}}.
+\]
+Hence $\displaystyle \sqrt{\frac{1 - x}{1 + x}} < \frac{\ln(1 + x)}{\sin^{-1} x} < 1$ for all $0 < x < 1$.
+\finalans{Inequality proved via Lagrange's MVT on $[0, x]$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.3: Verification of Cauchy's Mean Value Theorem]
+Verify Cauchy's Mean Value Theorem for:
+\begin{enumerate}[label=(\alph*)]
+  \item $f(x) = x^2$ and $g(x) = x^3$ on $[1, 2]$;
+  \item $f(x) = e^x$ and $g(x) = e^{-x}$ on $[a, b]$ ($a < b$).
+\end{enumerate}
+\solhead
+\textbf{(a)} Both $f$ and $g$ are polynomials, hence continuous on $[1, 2]$ and differentiable on $(1, 2)$, with $g'(x) = 3x^2 \neq 0$ on $(1, 2)$. Evaluating Cauchy's ratio:
+\[
+  \frac{f(2) - f(1)}{g(2) - g(1)} = \frac{4 - 1}{8 - 1} = \frac{3}{7}, \qquad
+  \frac{f'(c)}{g'(c)} = \frac{2c}{3c^2} = \frac{2}{3c}.
+\]
+Setting $\frac{2}{3c} = \frac{3}{7}$ gives $c = \frac{14}{9} \approx 1.556 \in (1, 2)$. Cauchy's MVT is verified.
+
+\medskip
+\textbf{(b)} Both $e^x$ and $e^{-x}$ are continuous on $[a, b]$ and differentiable on $(a, b)$, with $g'(x) = -e^{-x} \neq 0$ everywhere. Evaluating Cauchy's ratio:
+\[
+  \frac{f(b) - f(a)}{g(b) - g(a)}
+  = \frac{e^b - e^a}{e^{-b} - e^{-a}}
+  = \frac{e^b - e^a}{e^{-(a+b)}(e^a - e^b)} = -e^{a+b}, \qquad
+  \frac{f'(c)}{g'(c)} = \frac{e^c}{-e^{-c}} = -e^{2c}.
+\]
+Equating $-e^{2c} = -e^{a+b}$ yields $2c = a + b \implies c = \dfrac{a + b}{2} \in (a, b)$ (the arithmetic mean of $a$ and $b$).
+\finalans{(a) $c = \dfrac{14}{9} \in (1, 2)$; \qquad (b) $c = \dfrac{a + b}{2} \in (a, b)$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.4: Maclaurin Expansion of $e^x\cos x$ with Lagrange's Remainder]
+Expand $f(x) = e^x \cos x$ in Maclaurin's finite form with Lagrange's remainder after $n$ terms, write out the polynomial explicitly through degree $5$, and verify convergence of the infinite series for all $x \in \R$.
+\solhead
+Using the Day~2 successive derivative formula for $e^{ax}\cos bx$ with $a = b = 1$ ($r = \sqrt{1^2+1^2} = \sqrt{2}$, $\phi = \tan^{-1}(1) = \frac{\pi}{4}$):
+\[
+  f^{(k)}(x) = 2^{k/2}\,e^x\cos\!\left(x + \frac{k\pi}{4}\right) \qquad (k = 0, 1, 2, \dots).
+\]
+Evaluating at $x = 0$:
+\[
+  f^{(k)}(0) = 2^{k/2}\cos\!\left(\frac{k\pi}{4}\right).
+\]
+Explicitly for $k = 0, 1, 2, 3, 4, 5$:
+\begin{align*}
+  f(0) &= 1, & f'(0) &= \sqrt{2}\cdot\frac{1}{\sqrt{2}} = 1, & f''(0) &= 2\cdot 0 = 0, \\
+  f'''(0) &= 2\sqrt{2}\left(-\frac{1}{\sqrt{2}}\right) = -2, & f^{(4)}(0) &= 4(-1) = -4, & f^{(5)}(0) &= 4\sqrt{2}\left(-\frac{1}{\sqrt{2}}\right) = -4.
+\end{align*}
+Hence Maclaurin's expansion with Lagrange's remainder after $n$ terms ($0 < \theta < 1$) is
+\[
+  e^x\cos x = \sum_{k=0}^{n-1} \frac{2^{k/2}\cos(k\pi/4)}{k!}\,x^k
+              + \frac{2^{n/2}\,x^n}{n!}\,e^{\theta x}\cos\!\left(\theta x + \frac{n\pi}{4}\right).
+\]
+Writing out the first terms through degree $5$:
+\[
+  e^x\cos x = 1 + x - \frac{x^3}{3} - \frac{x^4}{6} - \frac{x^5}{30} + \cdots + R_n.
+\]
+Finally, since $\abs{\cos(\theta x + n\pi/4)} \le 1$ and $e^{\theta x} \le e^{\abs{x}}$, we have
+\[
+  \abs{R_n} \le e^{\abs{x}}\,\frac{(\sqrt{2}\abs{x})^n}{n!} \xrightarrow[n\to\infty]{} 0 \qquad \forall\,x \in \R,
+\]
+so the infinite Maclaurin series converges to $e^x\cos x$ for every $x \in \R$.
+\finalans{$e^x\cos x = 1 + x - \dfrac{x^3}{3} - \dfrac{x^4}{6} - \dfrac{x^5}{30} + \cdots + \dfrac{2^{n/2}x^n}{n!}e^{\theta x}\cos\!\left(\theta x + \dfrac{n\pi}{4}\right)$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.5: Explicit $\theta$ for $\dfrac{1}{1-x}$ and Cauchy's Remainder for $\ln(1+\sin x)$]
+\begin{enumerate}[label=(\alph*)]
+  \item Expand $f(x) = \dfrac{1}{1 - x}$ ($x < 1,\, x \neq 0$) in Maclaurin's finite form with Lagrange's remainder after $n$ terms, and find $\theta$ explicitly as a function of $x$ and $n$.
+  \item Expand $g(x) = \ln(1 + \sin x)$ up to $x^2$ with Cauchy's form of remainder $R_3$ ($0 < \theta < 1$).
+\end{enumerate}
+\solhead
+\textbf{(a)} For $f(x) = (1 - x)^{-1}$, successive differentiation gives
+\[
+  f^{(k)}(x) = \frac{k!}{(1 - x)^{k+1}} \implies f^{(k)}(0) = k! \qquad (k \ge 0).
+\]
+By Maclaurin's theorem with Lagrange's remainder after $n$ terms ($k = 0, \dots, n-1$):
+\[
+  \frac{1}{1 - x} = 1 + x + x^2 + \cdots + x^{n-1} + R_n,
+  \qquad\text{where } R_n = \frac{x^n}{n!}\,f^{(n)}(\theta x) = \frac{x^n}{(1 - \theta x)^{n+1}}.
+\]
+On the other hand, by the finite geometric series identity,
+\[
+  1 + x + x^2 + \cdots + x^{n-1} = \frac{1 - x^n}{1 - x} = \frac{1}{1 - x} - \frac{x^n}{1 - x}
+  \implies R_n = \frac{x^n}{1 - x}.
+\]
+Equating the two expressions for $R_n$ (canceling $x^n \neq 0$):
+\[
+  \frac{1}{(1 - \theta x)^{n+1}} = \frac{1}{1 - x}
+  \implies (1 - \theta x)^{n+1} = 1 - x
+  \implies 1 - \theta x = (1 - x)^{\frac{1}{n+1}}.
+\]
+Solving for $\theta$ gives
+\[
+  \theta = \frac{1 - (1 - x)^{\frac{1}{n+1}}}{x}.
+\]
+
+\medskip
+\textbf{(b)} For $g(x) = \ln(1 + \sin x)$, compute the first three derivatives carefully:
+\begin{align*}
+  g(x)   &= \ln(1 + \sin x) && \implies g(0) = 0, \\
+  g'(x)  &= \frac{\cos x}{1 + \sin x} && \implies g'(0) = 1, \\
+  g''(x) &= \frac{-\sin x(1 + \sin x) - \cos^2 x}{(1 + \sin x)^2}
+          = \frac{-(1 + \sin x)}{(1 + \sin x)^2}
+          = -\frac{1}{1 + \sin x} && \implies g''(0) = -1, \\
+  g'''(x) &= \dv{}{x}\bigl[-(1 + \sin x)^{-1}\bigr] = \frac{\cos x}{(1 + \sin x)^2}.
+\end{align*}
+Applying Maclaurin's finite form with Cauchy's remainder $R_3 = \dfrac{x^3(1-\theta)^{3-1}}{(3-1)!}\,g'''(\theta x)$:
+\[
+  \ln(1 + \sin x) = x - \frac{x^2}{2!} + \frac{x^3(1 - \theta)^2}{2!}\cdot\frac{\cos(\theta x)}{\bigl(1 + \sin(\theta x)\bigr)^2}, \qquad 0 < \theta < 1.
+\]
+\finalans{(a) $\theta = \dfrac{1 - (1 - x)^{\frac{1}{n+1}}}{x}$; \qquad (b) $\ln(1+\sin x) = x - \dfrac{x^2}{2!} + \dfrac{x^3(1-\theta)^2}{2!}\dfrac{\cos(\theta x)}{(1+\sin\theta x)^2}$.}
+\end{examplebox}

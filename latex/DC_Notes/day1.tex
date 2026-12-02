@@ -1,0 +1,446 @@
+\daybanner{1}{Limits, Continuity, Differentiability \& Indeterminate Forms}
+
+This opening lecture builds the analytical foundation of Differential Calculus: rigorous $\varepsilon$--$\delta$ limits, continuity and its breakdown modes, the relationship between differentiability and continuity, and systematic evaluation of all seven indeterminate forms via L'H\^opital's rule and Maclaurin series expansions.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 1 Essential Formulas: Limits, Continuity, Differentiability \& Indeterminate Forms]
+\textbf{1. $\varepsilon$--$\delta$ Definition \& One-Sided Limits}
+\[
+  \lim_{x \to a} f(x) = L \iff \forall\,\varepsilon > 0,\;\exists\,\delta > 0 \text{ such that } 0 < \abs{x - a} < \delta \implies \abs{f(x) - L} < \varepsilon.
+\]
+Existence criterion: $\lim_{x \to a} f(x) = L \iff \text{LHL} = \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = \text{RHL} = L$ (finite).
+
+\medskip
+\textbf{2. Standard Fundamental Limits}
+\begin{align*}
+  &\lim_{x \to a}\frac{x^n - a^n}{x - a} = n a^{n-1} \quad (n \in \R,\; a > 0), &&
+   \lim_{x \to -a}\frac{x^n + a^n}{x + a} = n a^{n-1} \quad (n \text{ odd}), \\
+  &\lim_{x \to 0}\frac{\sin x}{x} = 1, \qquad \lim_{x \to 0}\frac{\tan x}{x} = 1, &&
+   \lim_{x \to 0}\frac{1 - \cos x}{x^2} = \frac{1}{2}, \\
+  &\lim_{x \to 0}\frac{e^x - 1}{x} = 1, \qquad \lim_{x \to 0}\frac{a^x - 1}{x} = \ln a \; (a>0), &&
+   \lim_{x \to 0}\frac{\ln(1+x)}{x} = 1, \\
+  &\lim_{x \to 0}(1 + x)^{1/x} = e, &&
+   \lim_{x \to \infty}\left(1 + \frac{a}{x}\right)^x = e^a.
+\end{align*}
+
+\medskip
+\textbf{3. Continuity \& Differentiability at $x = a$}
+\begin{itemize}
+  \item \textbf{Continuous at $a$:} (i) $f(a)$ is defined, (ii) $\lim_{x\to a} f(x)$ exists finitely, and (iii) $\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = f(a)$.
+  \item \textbf{Left- and Right-Hand Derivatives:}
+  \[
+    Lf'(a) = \lim_{h \to 0^-} \frac{f(a+h) - f(a)}{h}, \qquad
+    Rf'(a) = \lim_{h \to 0^+} \frac{f(a+h) - f(a)}{h}.
+  \]
+  $f$ is \textbf{differentiable at $a$} iff $Lf'(a) = Rf'(a) = f'(a)$ exists as a finite real number.
+\end{itemize}
+
+\medskip
+\textbf{4. The Seven Indeterminate Forms \& L'H\^opital Conversion Table}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{} l l X @{}}
+  \toprule
+  \textbf{Form} & \textbf{Archetype} & \textbf{Reduction to $\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$ for L'H\^opital's Rule} \\
+  \midrule
+  $\frac{0}{0},\; \frac{\infty}{\infty}$ & $\frac{f(x)}{g(x)}$ & Direct: $\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}$ (when hypotheses hold) \\
+  $0 \cdot \infty$ & $f(x)\,g(x)$ & Rewrite as $\dfrac{f(x)}{1/g(x)}$ ($\frac{0}{0}$) or $\dfrac{g(x)}{1/f(x)}$ ($\frac{\infty}{\infty}$) \\
+  $\infty - \infty$ & $f(x) - g(x)$ & Combine over a common denominator, rationalize, or factor out dominant term \\
+  $0^0,\; 1^\infty,\; \infty^0$ & $[f(x)]^{g(x)}$ & Set $y = f(x)^{g(x)}$, take $\ln y = g(x)\ln f(x)$ ($0\cdot\infty$), then $L = e^{\lim \ln y}$ \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\end{formulabox}
+
+\subsection{Limits: Rigorous Definition and Existence Criteria}
+
+\subsubsection{The \texorpdfstring{$\varepsilon$--$\delta$}{epsilon-delta} Framework}
+Intuitively, $\lim_{x \to a} f(x) = L$ means we can force $f(x)$ arbitrarily close to $L$ (within any tolerance $\varepsilon > 0$) by restricting $x$ sufficiently close to $a$ (within a punctured neighborhood $0 < \abs{x - a} < \delta$), without ever evaluating $f$ at $x = a$ itself.
+
+\begin{theorembox}[Uniqueness of Limits]
+If $\lim_{x \to a} f(x) = L_1$ and $\lim_{x \to a} f(x) = L_2$, then $L_1 = L_2$.
+\end{theorembox}
+
+\begin{proof}
+Suppose for contradiction that $L_1 \neq L_2$, and set $\varepsilon = \frac{1}{2}\abs{L_1 - L_2} > 0$. By definition of limits, there exist $\delta_1 > 0$ and $\delta_2 > 0$ such that
+\[
+  0 < \abs{x - a} < \delta_1 \implies \abs{f(x) - L_1} < \varepsilon, \qquad
+  0 < \abs{x - a} < \delta_2 \implies \abs{f(x) - L_2} < \varepsilon.
+\]
+Choose $x$ with $0 < \abs{x - a} < \min(\delta_1, \delta_2)$. By the triangle inequality,
+\[
+  \abs{L_1 - L_2} = \abs{(L_1 - f(x)) + (f(x) - L_2)} \le \abs{f(x) - L_1} + \abs{f(x) - L_2} < \varepsilon + \varepsilon = \abs{L_1 - L_2},
+\]
+a contradiction. Hence $L_1 = L_2$.
+\end{proof}
+
+\subsubsection{Non-Existence via One-Sided Limits}
+Whenever a function involves absolute values, piecewise branches, or exponential compositions with vertical asymptotes, one-sided limits must be tested explicitly:
+\begin{enumerate}
+  \item \textbf{Signum / Jump:} For $f(x) = \dfrac{\abs{x}}{x}$ ($x \neq 0$),
+  \[
+    \lim_{x \to 0^-} \frac{\abs{x}}{x} = \lim_{x \to 0^-} \frac{-x}{x} = -1 \;\neq\; +1 = \lim_{x \to 0^+} \frac{x}{x}.
+  \]
+  Since $\text{LHL} \neq \text{RHL}$, $\lim_{x \to 0} \frac{\abs{x}}{x}$ does not exist.
+  \item \textbf{Exponential Singularity ($e^{\tan x}$ as $x \to \frac{\pi}{2}$):}
+  As $x \to (\frac{\pi}{2})^-$, $\tan x \to +\infty$, so $\lim_{x \to (\pi/2)^-} e^{\tan x} = +\infty$.
+  As $x \to (\frac{\pi}{2})^+$, $\tan x \to -\infty$, so $\lim_{x \to (\pi/2)^+} e^{\tan x} = 0$.
+  Hence $\lim_{x \to \pi/2} e^{\tan x}$ does not exist. Similarly, $\lim_{x\to 0^-} e^{1/x} = 0$ whereas $\lim_{x\to 0^+} e^{1/x} = +\infty$.
+\end{enumerate}
+
+\subsection{Continuity and Classification of Discontinuities}
+
+A function $f$ is \textbf{continuous on an open interval $(a,b)$} if it is continuous at every point of $(a,b)$, and \textbf{continuous on a closed interval $[a,b]$} if it is continuous on $(a,b)$, right-continuous at $a$ ($\lim_{x\to a^+} f(x) = f(a)$), and left-continuous at $b$ ($\lim_{x\to b^-} f(x) = f(b)$).
+
+When continuity fails at $x = a$, discontinuities fall into four standard types:
+\begin{itemize}
+  \item \textbf{Removable discontinuity:} $\lim_{x \to a} f(x) = L$ exists finitely, but either $f(a)$ is undefined or $f(a) \neq L$ (e.g., $f(x) = \frac{\sin x}{x}$ at $x=0$). Redefining $f(a) = L$ repairs continuity.
+  \item \textbf{Jump (first-kind) discontinuity:} Both LHL and RHL exist finitely, but $\text{LHL} \neq \text{RHL}$ (e.g., $\frac{\abs{x}}{x}$ or $\lfloor x \rfloor$ at integers).
+  \item \textbf{Infinite discontinuity:} At least one one-sided limit is $+\infty$ or $-\infty$ (e.g., $\frac{1}{x}$ at $0$, or $e^{\tan x}$ at $\frac{\pi}{2}$).
+  \item \textbf{Oscillatory (essential) discontinuity:} At least one one-sided limit fails to exist even as $\pm\infty$ due to bounded or unbounded oscillation (e.g., $\sin(1/x)$ at $x=0$).
+\end{itemize}
+
+\subsection{Differentiability and Its Relationship to Continuity}
+
+\begin{theorembox}[Differentiability Implies Continuity]
+If $f$ is differentiable at $x = a$, then $f$ is continuous at $x = a$.
+\end{theorembox}
+
+\begin{proof}
+Since $f$ is differentiable at $a$, the limit $f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ exists and is finite. For $x \neq a$, write
+\[
+  f(x) - f(a) = \frac{f(x) - f(a)}{x - a}\,(x - a).
+\]
+Taking the limit as $x \to a$ and applying the product rule for limits:
+\[
+  \lim_{x \to a} \bigl[f(x) - f(a)\bigr]
+  = \left(\lim_{x \to a} \frac{f(x) - f(a)}{x - a}\right)\!\left(\lim_{x \to a} (x - a)\right)
+  = f'(a) \cdot 0 = 0.
+\]
+Hence $\lim_{x \to a} f(x) = f(a)$, proving that $f$ is continuous at $a$.
+\end{proof}
+
+\subsubsection{Why the Converse Fails: Geometric \& Analytic Counterexamples}
+A function can be continuous at $x = a$ yet fail to be differentiable there in four canonical ways:
+\begin{enumerate}
+  \item \textbf{Corner point (finite but unequal slopes):} $f(x) = \abs{x}$ is continuous at $0$, yet $Lf'(0) = -1 \neq +1 = Rf'(0)$. Likewise, for the piecewise tent
+  \[
+    f(x) = \begin{cases} 3 + 2x, & -\tfrac{3}{2} < x \le 0, \\ 3 - 2x, & 0 < x < \tfrac{3}{2}, \end{cases}
+  \]
+  $\lim_{x\to 0^-} f(x) = \lim_{x\to 0^+} f(x) = f(0) = 3$, so $f$ is continuous at $0$, but $Lf'(0) = 2 \neq -2 = Rf'(0)$.
+  \item \textbf{Cusp (opposite infinite slopes):} $f(x) = x^{2/3}$ is continuous at $0$, but
+  \[
+    Lf'(0) = \lim_{h \to 0^-} h^{-1/3} = -\infty, \qquad Rf'(0) = \lim_{h \to 0^+} h^{-1/3} = +\infty.
+  \]
+  \item \textbf{Vertical tangent (matching infinite slopes):} $f(x) = x^{1/3}$ is continuous at $0$, yet $\lim_{h \to 0} \frac{h^{1/3}}{h} = \lim_{h \to 0} h^{-2/3} = +\infty$ (not finite).
+  \item \textbf{Oscillatory non-differentiability vs.\ differentiable oscillation:}
+  $g(x) = x\cos(1/x)$ ($g(0)=0$) is continuous at $0$ since $\abs{x\cos(1/x)} \le \abs{x} \to 0$, yet $\frac{g(h)-g(0)}{h} = \cos(1/h)$ oscillates between $-1$ and $1$ as $h \to 0$, so $g'(0)$ does not exist. By contrast, multiplying by another factor of $x$ gives $f(x) = x^2\cos(1/x)$ ($f(0)=0$), which \emph{is} differentiable at $0$ with $f'(0) = 0$ (see Example~1.2).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  % Panel 1: Jump discontinuity |x|/x
+  \begin{axis}[
+    width=4.0cm, height=3.8cm,
+    at={(0cm,0cm)},
+    axis lines=middle,
+    xmin=-1.6, xmax=1.6, ymin=-1.6, ymax=1.6,
+    xtick=\empty, ytick={-1,1},
+    ticklabel style={font=\scriptsize},
+    title={\footnotesize\sffamily\bfseries (a) Jump: $\abs{x}/x$},
+    title style={yshift=-4pt, color=iamNavy},
+    clip=false
+  ]
+    \addplot[domain=-1.5:-0.02, samples=20, very thick, iamNavy] {-1};
+    \addplot[domain=0.02:1.5, samples=20, very thick, iamNavy] {1};
+    \draw[iamCrimson, fill=white, thick] (axis cs:0,-1) circle (2pt);
+    \draw[iamCrimson, fill=white, thick] (axis cs:0,1) circle (2pt);
+  \end{axis}
+
+  % Panel 2: Corner |x|
+  \begin{axis}[
+    width=4.0cm, height=3.8cm,
+    at={(4.3cm,0cm)},
+    axis lines=middle,
+    xmin=-1.6, xmax=1.6, ymin=-0.3, ymax=1.7,
+    xtick=\empty, ytick=\empty,
+    title={\footnotesize\sffamily\bfseries (b) Corner: $\abs{x}$},
+    title style={yshift=-4pt, color=iamNavy},
+    clip=false
+  ]
+    \addplot[domain=-1.5:0, samples=20, very thick, iamTeal] {-x};
+    \addplot[domain=0:1.5, samples=20, very thick, iamTeal] {x};
+    \draw[iamCrimson, fill=iamCrimson] (axis cs:0,0) circle (2pt);
+    \node[font=\scriptsize, iamSlate] at (axis cs:-0.95,1.35) {$m=-1$};
+    \node[font=\scriptsize, iamSlate] at (axis cs:0.95,1.35) {$m=+1$};
+  \end{axis}
+
+  % Panel 3: Cusp x^(2/3)
+  \begin{axis}[
+    width=4.0cm, height=3.8cm,
+    at={(8.6cm,0cm)},
+    axis lines=middle,
+    xmin=-1.6, xmax=1.6, ymin=-0.3, ymax=1.7,
+    xtick=\empty, ytick=\empty,
+    title={\footnotesize\sffamily\bfseries (c) Cusp: $x^{2/3}$},
+    title style={yshift=-4pt, color=iamNavy},
+    clip=false
+  ]
+    \addplot[domain=0:1.5, samples=60, very thick, iamNavy] {x^(2/3)};
+    \addplot[domain=0:1.5, samples=60, very thick, iamNavy] ({-x},{x^(2/3)});
+    \draw[iamCrimson, dashed, thick] (axis cs:0,0) -- (axis cs:0,1.45);
+    \draw[iamCrimson, fill=iamCrimson] (axis cs:0,0) circle (2pt);
+  \end{axis}
+
+  % Panel 4: Vertical tangent x^(1/3)
+  \begin{axis}[
+    width=4.0cm, height=3.8cm,
+    at={(12.9cm,0cm)},
+    axis lines=middle,
+    xmin=-1.6, xmax=1.6, ymin=-1.5, ymax=1.5,
+    xtick=\empty, ytick=\empty,
+    title={\footnotesize\sffamily\bfseries (d) Vert.\ Tangent: $x^{1/3}$},
+    title style={yshift=-4pt, color=iamNavy},
+    clip=false
+  ]
+    \addplot[domain=0:1.5, samples=60, very thick, iamTeal] {x^(1/3)};
+    \addplot[domain=0:1.5, samples=60, very thick, iamTeal] ({-x},{-x^(1/3)});
+    \draw[iamCrimson, dashed, thick] (axis cs:0,-1.3) -- (axis cs:0,1.3);
+    \draw[iamCrimson, fill=iamCrimson] (axis cs:0,0) circle (2pt);
+  \end{axis}
+\end{tikzpicture}
+\caption{Canonical failures of differentiability at $x=0$: (a)~jump discontinuity (neither continuous nor differentiable); (b)~corner, (c)~cusp, and (d)~vertical tangent (all continuous at $0$, yet non-differentiable).}
+\end{figure}
+
+\subsection{Indeterminate Forms, L'H\^opital's Rule \& Series Limits}
+
+\begin{theorembox}[L'H\^opital's Rule]
+Let $f$ and $g$ be differentiable on a punctured open interval $(a-\delta, a+\delta) \setminus \{a\}$ with $g'(x) \neq 0$ there. Suppose either
+\[
+  \lim_{x \to a} f(x) = \lim_{x \to a} g(x) = 0 \quad \left(\tfrac{0}{0}\right)
+  \qquad\text{or}\qquad
+  \lim_{x \to a} \abs{f(x)} = \lim_{x \to a} \abs{g(x)} = \infty \quad \left(\tfrac{\infty}{\infty}\right).
+\]
+If $\lim_{x \to a} \dfrac{f'(x)}{g'(x)} = L$ (where $L \in \R$ or $L = \pm\infty$), then
+\[
+  \lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)} = L.
+\]
+The same statement holds for one-sided limits ($x \to a^\pm$) and limits at infinity ($x \to \pm\infty$).
+\end{theorembox}
+
+\noindent\textbf{Proof Idea ($\tfrac{0}{0}$ case via Cauchy's MVT):} Setting $f(a)=g(a)=0$ makes $f,g$ continuous on $[a,x]$. By Cauchy's Mean Value Theorem (proved in Day~3), for each $x$ near $a$ there exists $c$ strictly between $a$ and $x$ such that
+\[
+  \frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c)}{g'(c)}.
+\]
+As $x \to a$, $c \to a$, so $\lim_{x\to a} \frac{f(x)}{g(x)} = \lim_{c\to a}\frac{f'(c)}{g'(c)} = L$.
+
+\begin{remarkbox}[Critical Exam Traps with L'H\^opital's Rule]
+\begin{enumerate}
+  \item \textbf{Always verify indeterminacy at EVERY step!} For instance, $\lim_{x\to 0}\frac{x+1}{x+2} = \frac{1}{2}$ directly; blindly differentiating gives $\frac{1}{1} = 1$ (wrong!).
+  \item \textbf{Non-existence of $\lim \frac{f'}{g'}$ does NOT imply $\lim \frac{f}{g}$ fails to exist.} For $\lim_{x\to\infty}\frac{x+\sin x}{x} = \lim_{x\to\infty}\bigl(1 + \frac{\sin x}{x}\bigr) = 1$, applying L'H\^opital yields $\lim_{x\to\infty}(1+\cos x)$, which oscillates and does not exist.
+  \item \textbf{Prefer Maclaurin series over repeated L'H\^opital when denominators have high powers ($x^3, x^4, x^5$):} Substituting
+  \begin{align*}
+    \sin x &= x - \frac{x^3}{6} + \frac{x^5}{120} - \cdots, &
+    \cos x &= 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots, \\
+    \tan x &= x + \frac{x^3}{3} + \cdots, &
+    e^x    &= 1 + x + \frac{x^2}{2} + \cdots
+  \end{align*}
+  reduces 5th-order L'H\^opital limits and parameter-finding problems to elementary algebra!
+\end{enumerate}
+\end{remarkbox}
+
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 1.1: Piecewise Parameter-Finding for Continuity and Differentiability]
+Find the values of $a$ and $b$ such that the piecewise function
+\[
+  f(x) = \begin{cases}
+    2x + 1, & x < 1, \\
+    ax^2 + b, & 1 \le x \le 2, \\
+    5x - 1, & x > 2
+  \end{cases}
+\]
+is continuous for all $x \in \R$. Then test whether $f$ is differentiable at $x = 1$ and $x = 2$.
+\solhead
+Each branch is a polynomial, so $f$ is automatically continuous on $(-\infty,1)$, $(1,2)$, and $(2,\infty)$. Continuity on $\R$ therefore requires matching one-sided limits at the transition points $x = 1$ and $x = 2$:
+\begin{itemize}
+  \item \textbf{At $x = 1$:}
+  \[
+    \lim_{x\to 1^-} f(x) = 2(1) + 1 = 3, \qquad
+    \lim_{x\to 1^+} f(x) = f(1) = a(1)^2 + b = a + b.
+  \]
+  Equating gives $a + b = 3$.
+  \item \textbf{At $x = 2$:}
+  \[
+    \lim_{x\to 2^-} f(x) = f(2) = 4a + b, \qquad
+    \lim_{x\to 2^+} f(x) = 5(2) - 1 = 9.
+  \]
+  Equating gives $4a + b = 9$.
+\end{itemize}
+Subtracting the first equation from the second gives $3a = 6 \implies a = 2$, and hence $b = 3 - 2 = 1$. Thus the middle branch is $2x^2 + 1$.
+
+Now test differentiability at $x = 1$ and $x = 2$:
+\begin{align*}
+  Lf'(1) &= \lim_{h\to 0^-}\frac{[2(1+h)+1] - 3}{h} = 2, &
+  Rf'(1) &= \lim_{h\to 0^+}\frac{[2(1+h)^2+1] - 3}{h} = \lim_{h\to 0^+}(4 + 2h) = 4.
+\end{align*}
+Since $Lf'(1) = 2 \neq 4 = Rf'(1)$, $f$ is \emph{not differentiable} at $x = 1$. Similarly, at $x = 2$,
+\begin{align*}
+  Lf'(2) &= \lim_{h\to 0^-}\frac{[2(2+h)^2+1] - 9}{h} = \lim_{h\to 0^-}(8 + 2h) = 8, &
+  Rf'(2) &= \lim_{h\to 0^+}\frac{[5(2+h)-1] - 9}{h} = 5.
+\end{align*}
+Since $Lf'(2) = 8 \neq 5 = Rf'(2)$, $f$ is \emph{not differentiable} at $x = 2$ either (both points are corners).
+\finalans{$a = 2,\; b = 1$; continuous on $\R$, non-differentiable at $x = 1, 2$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.2: Oscillatory Continuity and Differentiability of $x^2\cos(1/x)$]
+Test the continuity and differentiability at $x = 0$ of
+\[
+  f(x) = \begin{cases}
+    x^2 \cos\!\left(\dfrac{1}{x}\right), & x \neq 0, \\[6pt]
+    0, & x = 0.
+  \end{cases}
+\]
+Also check whether $f'(x)$ is continuous at $x = 0$.
+\solhead
+\textbf{1. Continuity at $x = 0$:} For all $x \neq 0$, since $\abs{\cos(1/x)} \le 1$, we have
+\[
+  0 \le \abs{x^2\cos\!\left(\frac{1}{x}\right)} \le x^2.
+\]
+Because $\lim_{x\to 0} x^2 = 0$, the Squeeze Theorem yields $\lim_{x\to 0} f(x) = 0 = f(0)$. Hence $f$ is continuous at $x = 0$.
+
+\textbf{2. Differentiability at $x = 0$:} Computing the derivative directly from first principles,
+\[
+  f'(0) = \lim_{h \to 0} \frac{f(0+h) - f(0)}{h}
+        = \lim_{h \to 0} \frac{h^2\cos(1/h) - 0}{h}
+        = \lim_{h \to 0} h\cos\!\left(\frac{1}{h}\right).
+\]
+Since $0 \le \abs{h\cos(1/h)} \le \abs{h}$ and $\lim_{h\to 0}\abs{h} = 0$, the Squeeze Theorem gives $f'(0) = 0$. Thus $f$ is differentiable at $x = 0$.
+
+\textbf{3. Discontinuity of $f'$ at $x = 0$:} For $x \neq 0$, the product and chain rules give
+\[
+  f'(x) = 2x\cos\!\left(\frac{1}{x}\right) + x^2\!\left[-\sin\!\left(\frac{1}{x}\right)\right]\!\left(-\frac{1}{x^2}\right)
+        = 2x\cos\!\left(\frac{1}{x}\right) + \sin\!\left(\frac{1}{x}\right).
+\]
+As $x \to 0$, $2x\cos(1/x) \to 0$, whereas $\sin(1/x)$ oscillates indefinitely between $-1$ and $1$. Therefore $\lim_{x\to 0} f'(x)$ does not exist, so $f'$ is \emph{discontinuous} at $x = 0$.
+\finalans{Continuous and differentiable at $0$ ($f'(0)=0$), but $f'$ is discontinuous at $0$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.3: $\tfrac{0}{0}$ and $\tfrac{\infty}{\infty}$ Forms via L'H\^opital and Series]
+Evaluate the following limits:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle \lim_{x \to 0} \frac{\ln(1 - x^2)}{\ln(\cos x)}$ \qquad
+  \item $\displaystyle \lim_{x \to 0^+} \frac{\ln(\sin 2x)}{\ln(\sin x)}$ \qquad
+  \item $\displaystyle \lim_{x \to 0} \frac{x - \sin x}{\tan^3 x}$
+\end{enumerate}
+\solhead
+\textbf{(a)} Direct substitution gives $\frac{\ln 1}{\ln 1} = \frac{0}{0}$. Applying L'H\^opital's rule:
+\[
+  \lim_{x \to 0} \frac{\ln(1 - x^2)}{\ln(\cos x)}
+  \stackrel{\text{L'H}}{=} \lim_{x \to 0} \frac{-2x/(1 - x^2)}{-\sin x / \cos x}
+  = \lim_{x \to 0} \frac{2}{1 - x^2} \cdot \frac{x}{\tan x}
+  = 2 \cdot 1 = 2.
+\]
+
+\textbf{(b)} As $x \to 0^+$, $\sin 2x \to 0^+$ and $\sin x \to 0^+$, giving $\frac{-\infty}{-\infty}$. Applying L'H\^opital's rule:
+\[
+  \lim_{x \to 0^+} \frac{\ln(\sin 2x)}{\ln(\sin x)}
+  \stackrel{\text{L'H}}{=} \lim_{x \to 0^+} \frac{2\cos 2x / \sin 2x}{\cos x / \sin x}
+  = \lim_{x \to 0^+} \frac{2\cos 2x\,\sin x}{(2\sin x\cos x)\cos x}
+  = \lim_{x \to 0^+} \frac{\cos 2x}{\cos^2 x} = \frac{1}{1} = 1.
+\]
+
+\textbf{(c)} Direct substitution yields $\frac{0}{0}$. Rather than differentiating $\tan^3 x$ three times, use Maclaurin series (or simplify $\frac{\tan x}{x} \to 1$ first):
+\[
+  \lim_{x \to 0} \frac{x - \sin x}{\tan^3 x}
+  = \lim_{x \to 0} \left(\frac{x - \sin x}{x^3}\right)\!\left(\frac{x}{\tan x}\right)^3
+  = \lim_{x \to 0} \frac{x - \left(x - \frac{x^3}{6} + O(x^5)\right)}{x^3} \cdot 1^3
+  = \frac{1}{6}.
+\]
+\emph{(Verification by L'H\^opital on $\frac{x-\sin x}{x^3}$: $\frac{1-\cos x}{3x^2} \to \frac{\sin x}{6x} \to \frac{1}{6}$. Note: some printed slide exercises mistakenly state $\frac{1}{3}$ for this problem; the true value is $\frac{1}{6}$.)}
+\finalans{(a) $2$, \qquad (b) $1$, \qquad (c) $\dfrac{1}{6}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.4: Converting $0\cdot\infty$, $\infty-\infty$, $1^\infty$, and $0^0$ Indeterminate Forms]
+Evaluate each limit:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle \lim_{x \to 0^+} \sin x\,\ln x$ \quad ($0\cdot\infty$) \qquad
+  \item $\displaystyle \lim_{x \to 1} \left(\frac{x}{x-1} - \frac{1}{\ln x}\right)$ \quad ($\infty-\infty$)
+  \item $\displaystyle \lim_{x \to 0} (\cos x)^{\cot^2 x}$ \quad ($1^\infty$) \qquad
+  \item $\displaystyle \lim_{x \to 0^+} x^x$ \quad ($0^0$)
+\end{enumerate}
+\solhead
+\textbf{(a)} Rewrite as $\frac{\infty}{\infty}$ by placing $\sin x$ in the denominator as $\cosec x$:
+\[
+  \lim_{x\to 0^+} \sin x\,\ln x
+  = \lim_{x\to 0^+} \frac{\ln x}{\cosec x}
+  \stackrel{\text{L'H}}{=} \lim_{x\to 0^+} \frac{1/x}{-\cosec x\cot x}
+  = \lim_{x\to 0^+} \left(-\frac{\sin x}{x}\cdot\frac{\sin x}{\cos x}\right)
+  = -1 \cdot 0 = 0.
+\]
+
+\textbf{(b)} Combine over a common denominator to obtain $\frac{0}{0}$:
+\begin{align*}
+  \lim_{x\to 1}\left(\frac{x}{x-1} - \frac{1}{\ln x}\right)
+  &= \lim_{x\to 1}\frac{x\ln x - x + 1}{(x-1)\ln x}
+   \stackrel{\text{L'H}}{=} \lim_{x\to 1}\frac{(\ln x + 1) - 1}{\ln x + (x-1)/x} \\
+  &= \lim_{x\to 1}\frac{\ln x}{\ln x + 1 - x^{-1}}
+   \stackrel{\text{L'H}}{=} \lim_{x\to 1}\frac{x^{-1}}{x^{-1} + x^{-2}} = \frac{1}{1+1} = \frac{1}{2}.
+\end{align*}
+
+\textbf{(c)} Let $y = (\cos x)^{\cot^2 x}$. Taking natural logarithms gives a $\frac{0}{0}$ form:
+\[
+  \lim_{x\to 0} \ln y
+  = \lim_{x\to 0} \cot^2 x\,\ln(\cos x)
+  = \lim_{x\to 0} \frac{\ln(\cos x)}{\tan^2 x}
+  \stackrel{\text{L'H}}{=} \lim_{x\to 0} \frac{-\tan x}{2\tan x\sec^2 x}
+  = \lim_{x\to 0} \left(-\frac{1}{2}\cos^2 x\right) = -\frac{1}{2}.
+\]
+Exponentiating both sides yields $\lim_{x\to 0}(\cos x)^{\cot^2 x} = e^{-1/2}$.
+
+\textbf{(d)} Let $y = x^x$ ($x>0$). Then
+\[
+  \lim_{x\to 0^+}\ln y = \lim_{x\to 0^+} x\ln x = \lim_{x\to 0^+}\frac{\ln x}{1/x}
+  \stackrel{\text{L'H}}{=} \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0,
+\]
+so $\lim_{x\to 0^+} x^x = e^0 = 1$.
+\finalans{(a) $0$, \qquad (b) $\dfrac{1}{2}$, \qquad (c) $e^{-1/2}$, \qquad (d) $1$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 1.5: Parameter-Finding via Maclaurin Series Expansion (Classic BUET Problem)]
+Find the constants $a, b, c \in \R$ such that
+\[
+  \lim_{x \to 0} \frac{x(a + b\cos x) - c\sin x}{x^5} = 1.
+\]
+\solhead
+Applying L'H\^opital's rule five times is tedious and error-prone; instead, expand $\cos x$ and $\sin x$ in Maclaurin series up to $x^5$:
+\begin{align*}
+  \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots = 1 - \frac{x^2}{2} + \frac{x^4}{24} + O(x^6), \\
+  \sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots = x - \frac{x^3}{6} + \frac{x^5}{120} + O(x^7).
+\end{align*}
+Substitute these into the numerator $N(x) = x(a + b\cos x) - c\sin x$:
+\begin{align*}
+  N(x) &= x\left(a + b - \frac{b}{2}x^2 + \frac{b}{24}x^4 + O(x^6)\right)
+          - c\left(x - \frac{x^3}{6} + \frac{x^5}{120} + O(x^7)\right) \\
+       &= (a + b - c)x + \left(-\frac{b}{2} + \frac{c}{6}\right)x^3
+          + \left(\frac{b}{24} - \frac{c}{120}\right)x^5 + O(x^7).
+\end{align*}
+Dividing by $x^5$,
+\[
+  \frac{N(x)}{x^5} = \frac{a + b - c}{x^4} + \frac{-b/2 + c/6}{x^2} + \left(\frac{b}{24} - \frac{c}{120}\right) + O(x^2).
+\]
+For this limit as $x \to 0$ to exist finitely and equal $1$, the coefficients of $x^{-4}$ and $x^{-2}$ must both vanish, and the constant term must equal $1$:
+\begin{align*}
+  a + b - c &= 0, &
+  -\frac{b}{2} + \frac{c}{6} &= 0 \implies c = 3b, &
+  \frac{b}{24} - \frac{c}{120} &= 1.
+\end{align*}
+Substituting $c = 3b$ into the third equation gives
+\[
+  \frac{b}{24} - \frac{3b}{120} = \frac{5b - 3b}{120} = \frac{b}{60} = 1 \implies b = 60.
+\]
+Hence $c = 3(60) = 180$ and $a = c - b = 180 - 60 = 120$.
+\finalans{$a = 120$, \quad $b = 60$, \quad $c = 180$.}
+\end{examplebox}

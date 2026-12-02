@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../iam_notes}
+\usetikzlibrary{arrows.meta, calc}
+
+\setcounter{tocdepth}{1}
+\newcommand{\finalansmulti}[1]{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[colback=iamBgTeal, colframe=iamTeal, boxrule=0.6pt, arc=1.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt]
+    \textbf{Answers:}\; #1
+  \end{tcolorbox}\par\smallskip
+}
+
+\begin{document}
+
+\iamtitle{Comprehensive Examination --- Set II (Solutions)}{Full Solutions to All 8 Questions (Section A \& Section B)}
+
+\begin{remarkbox}[Examination Structure \& Marking Scheme]
+Time: \textbf{3 Hours} \quad|\quad Full Marks: \textbf{210} (answer any 3 of 4 in Section~A for $105$ marks, and any 3 of 4 in Section~B for $105$ marks). This manual provides complete, step-by-step solutions to \textbf{all 8 questions (24 sub-parts)}, with every calculation verified symbolically and numerically.
+\end{remarkbox}
+
+\tableofcontents
+
+% ============================================================================
+\clearpage
+\section*{Section A: Differential Calculus}
+\addcontentsline{toc}{section}{Section A: Differential Calculus (Q1--Q4)}
+% ============================================================================
+
+% --- Q1 ---
+\begin{probbox}{Question 1}{Total: 35 Marks (11 + 11 + 13)}
+\begin{enumerate}
+  \item[(a)] (i) Using $\varepsilon$--$\delta$, prove $\lim_{x \to 3}(x^2 - 2x + 4) = 7$. (ii) For $g(x) = x^2\sin(1/x)$ ($x \ne 0$), $g(0)=0$, prove $g$ is continuous and differentiable at $0$ with $g'(0)=0$, yet $g'$ is discontinuous at $0$. \hfill\textbf{[11]}
+  \item[(b)] Determine $a, b, c$ so $\displaystyle \lim_{x \to 0}\frac{a\sin 2x + bx\cos 2x + cx}{x^5} = 8$. \hfill\textbf{[11]}
+  \item[(c)] (i) Use De Moivre's theorem to find $\ndv{}{x}{n}\!\left(\frac{1}{x^2+a^2}\right)$ ($a>0$). (ii) For $y = \ln(x+\sqrt{x^2+a^2})$, prove $(x^2+a^2)y_2 + xy_1 = 0$, apply Leibniz's theorem, and find $y_n(0)$. \hfill\textbf{[13]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [11 marks]:}
+\textbf{(i)} Given $\varepsilon > 0$, we seek $\delta > 0$ such that $0 < |x - 3| < \delta \implies |(x^2 - 2x + 4) - 7| < \varepsilon$. Factoring:
+\[
+  |(x^2 - 2x + 4) - 7| = |x^2 - 2x - 3| = |x - 3|\,|x + 1|.
+\]
+Restrict $|x - 3| < 1$, so $2 < x < 4$ and $|x + 1| < 5$. Choosing $\delta = \min\!\left(1, \frac{\varepsilon}{5}\right)$ ensures $0 < |x - 3| < \delta \implies |x - 3|\,|x + 1| < 5\cdot \frac{\varepsilon}{5} = \varepsilon$.
+
+\textbf{(ii)} Since $|\sin(1/x)| \le 1$, we have $-x^2 \le g(x) \le x^2$ for $x \ne 0$. By the Squeeze Theorem, $\lim_{x \to 0} g(x) = 0 = g(0)$, so $g$ is continuous at $0$. Next,
+\[
+  g'(0) = \lim_{h \to 0} \frac{g(h) - g(0)}{h} = \lim_{h \to 0} h\sin\!\left(\frac{1}{h}\right) = 0 \qquad \bigl(\text{since } |h\sin(1/h)| \le |h| \to 0\bigr).
+\]
+For $x \ne 0$, $g'(x) = 2x\sin(1/x) - \cos(1/x)$. As $x \to 0$, $2x\sin(1/x) \to 0$ whereas $\cos(1/x)$ oscillates between $-1$ and $1$, so $\lim_{x \to 0} g'(x)$ does not exist. Hence $g'$ is discontinuous at $x = 0$.
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Expand $\sin 2x$ and $\cos 2x$ in Maclaurin series up to $x^5$:
+\[
+  \sin 2x = 2x - \frac{(2x)^3}{3!} + \frac{(2x)^5}{5!} + O(x^7) = 2x - \frac{4}{3}x^3 + \frac{4}{15}x^5 + O(x^7),
+\]
+\[
+  \cos 2x = 1 - \frac{(2x)^2}{2!} + \frac{(2x)^4}{4!} + O(x^6) = 1 - 2x^2 + \frac{2}{3}x^4 + O(x^6).
+\]
+Substituting into the numerator gives
+\[
+  a\sin 2x + bx\cos 2x + cx = (2a + b + c)x + \left(-\frac{4}{3}a - 2b\right)x^3 + \left(\frac{4}{15}a + \frac{2}{3}b\right)x^5 + O(x^7).
+\]
+For the limit divided by $x^5$ to equal $8$ (finite), the $x$ and $x^3$ coefficients must vanish, and the $x^5$ coefficient must equal $8$:
+\[
+  2a + b + c = 0, \qquad -\frac{4}{3}a - 2b = 0 \implies b = -\frac{2}{3}a, \qquad \frac{4}{15}a + \frac{2}{3}\left(-\frac{2}{3}a\right) = 8.
+\]
+From the third equation, $\left(\frac{4}{15} - \frac{4}{9}\right)a = -\frac{8}{45}a = 8 \implies a = -45$. Then $b = -\frac{2}{3}(-45) = 30$, and $c = -2a - b = 90 - 30 = 60$.
+
+\medskip\noindent\textbf{Part (c) [13 marks]:}
+\textbf{(i)} Decompose into complex partial fractions:
+\[
+  \frac{1}{x^2 + a^2} = \frac{1}{2ia}\left(\frac{1}{x - ia} - \frac{1}{x + ia}\right).
+\]
+Using $\ndv{}{x}{n}(x \mp ia)^{-1} = (-1)^n n!\,(x \mp ia)^{-(n+1)}$ and setting $x = r\cos\theta$, $a = r\sin\theta$ (so $r = \sqrt{x^2 + a^2}$, $\sin\theta = \frac{a}{r}$, $\theta = \cot^{-1}(x/a)$):
+\[
+  (x - ia)^{-(n+1)} = r^{-(n+1)}e^{i(n+1)\theta}, \qquad (x + ia)^{-(n+1)} = r^{-(n+1)}e^{-i(n+1)\theta}.
+\]
+By De Moivre's theorem, $(x - ia)^{-(n+1)} - (x + ia)^{-(n+1)} = 2i\,r^{-(n+1)}\sin\bigl((n + 1)\theta\bigr)$. Since $r = a/\sin\theta$,
+\[
+  \ndv{}{x}{n}\!\left(\frac{1}{x^2 + a^2}\right) = \frac{(-1)^n n!}{a}\,r^{-(n+1)}\sin\bigl((n+1)\theta\bigr) = \frac{(-1)^n n!}{a^{n+2}}\sin^{n+1}\theta\sin\bigl((n+1)\theta\bigr), \quad \theta = \cot^{-1}\!\left(\frac{x}{a}\right).
+\]
+
+\textbf{(ii)} Differentiating $y = \ln\bigl(x + \sqrt{x^2 + a^2}\bigr)$ gives $y_1 = \frac{1}{\sqrt{x^2 + a^2}} \implies (x^2 + a^2)y_1^2 = 1$. Differentiating again and dividing by $2y_1$ yields $(x^2 + a^2)y_2 + xy_1 = 0$. Applying Leibniz's theorem $n$ times:
+\begin{align*}
+  (x^2 + a^2)y_{n+2} + 2nx y_{n+1} + n(n - 1)y_n + xy_{n+1} + n y_n &= 0 \\
+  \implies (x^2 + a^2)y_{n+2} + (2n + 1)xy_{n+1} + n^2 y_n &= 0.
+\end{align*}
+At $x = 0$: $y_0(0) = \ln a$, $y_1(0) = \frac{1}{a}$, and $y_{n+2}(0) = -\frac{n^2}{a^2}y_n(0)$.
+\[
+  y_{2k}(0) = 0 \;\;(k \ge 1), \qquad
+  y_{2k+1}(0) = \frac{(-1)^k \bigl[(2k - 1)!!\bigr]^2}{a^{2k+1}} \;\;(k \ge 0).
+\]
+\finalansmulti{(a) Proved; \ (b) $a=-45,\,b=30,\,c=60$; \ (c) (i) $\dfrac{(-1)^n n!}{a^{n+2}}\sin^{n+1}\theta\sin((n+1)\theta)$, (ii) $y_{2k}(0)=0$ ($k\ge 1$), $y_{2k+1}(0)=\dfrac{(-1)^k[(2k-1)!!]^2}{a^{2k+1}}$.}
+
+% --- Q2 ---
+\begin{probbox}{Question 2}{Total: 35 Marks (12 + 12 + 11)}
+\begin{enumerate}
+  \item[(a)] State Lagrange's MVT. (i) Prove a car travelling $120\text{ km}$ in $1.5\text{ h}$ reaches $80\text{ km/h}$. (ii) Prove $\sqrt{\frac{1-x}{1+x}} < \frac{\ln(1+x)}{\sin^{-1} x} < 1$ for $0 < x < 1$. \hfill\textbf{[12]}
+  \item[(b)] State finite Taylor's theorem with Cauchy's remainder. Expand $\ln(1+\sin x)$ to $x^2$ plus $R_3(x)$, and solve for $\theta \in (0,1)$ in Cauchy's $R_2$ for $f(x) = x^3$ about $0$. \hfill\textbf{[12]}
+  \item[(c)] State the higher-order parity test. Classify stationary points of $f(x)=5x^6-18x^5+15x^4-10$, and show $g(x)=x^3-3x^2+3x+4$ has an inflection point at $x=1$. \hfill\textbf{[11]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+\emph{Lagrange's MVT:} If $s:[a, b] \to \R$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there exists $c \in (a, b)$ with $s'(c) = \frac{s(b) - s(a)}{b - a}$.
+
+\textbf{(i)} Let $s(t)$ be the position at time $t \in [0, 1.5]$ (differentiable for smooth motion). By Lagrange's MVT, there exists $c \in (0, 1.5)$ where $s'(c) = \frac{120 - 0}{1.5 - 0} = 80\text{ km/h}$.
+
+\textbf{(ii)} Fix $x \in (0, 1)$ and apply Cauchy's MVT to $f(t) = \ln(1 + t)$ and $g(t) = \sin^{-1} t$ on $[0, x]$. Both are continuous on $[0, x]$ and differentiable on $(0, x)$ with $g'(t) = (1 - t^2)^{-1/2} \ne 0$. Hence there exists $c \in (0, x)$ such that
+\[
+  \frac{\ln(1 + x)}{\sin^{-1} x} = \frac{f(x) - f(0)}{g(x) - g(0)} = \frac{f'(c)}{g'(c)} = \frac{\frac{1}{1+c}}{\frac{1}{\sqrt{1-c^2}}} = \frac{\sqrt{1 - c^2}}{1 + c} = \sqrt{\frac{1 - c}{1 + c}}.
+\]
+Since $t \mapsto \sqrt{\frac{1 - t}{1 + t}} = \sqrt{\frac{2}{1 + t} - 1}$ is strictly decreasing on $[0, 1)$ and $0 < c < x < 1$:
+\[
+  \sqrt{\frac{1 - x}{1 + x}} < \sqrt{\frac{1 - c}{1 + c}} < \sqrt{\frac{1 - 0}{1 + 0}} = 1 \implies \sqrt{\frac{1 - x}{1 + x}} < \frac{\ln(1 + x)}{\sin^{-1} x} < 1.
+\]
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+\emph{Finite Taylor's Theorem with Cauchy's Remainder:} Under the standard regularity assumptions on $[a, a + h]$,
+\[
+  f(a + h) = \sum_{k=0}^{n-1} \frac{h^k}{k!}f^{(k)}(a) + R_n, \qquad R_n = \frac{h^n(1 - \theta)^{n-1}}{(n - 1)!}f^{(n)}(a + \theta h), \quad \theta \in (0, 1).
+\]
+For $f(x) = \ln(1 + \sin x)$ about $a = 0$ ($h = x$):
+\begin{align*}
+  f(0) &= 0, \qquad f'(x) = \frac{\cos x}{1 + \sin x} \implies f'(0) = 1, \\
+  f''(x) &= \frac{-\sin x(1+\sin x) - \cos^2 x}{(1 + \sin x)^2} = \frac{-1}{1 + \sin x} \implies f''(0) = -1,
+\end{align*}
+and $f'''(x) = \dfrac{\cos x}{(1 + \sin x)^2}$. With $n = 3$:
+\[
+  \ln(1 + \sin x) = x - \frac{x^2}{2!} + \frac{x^3(1 - \theta)^2}{2!}\cdot\frac{\cos(\theta x)}{(1 + \sin(\theta x))^2}, \qquad \theta \in (0, 1).
+\]
+For $f(x) = x^3$ about $0$ with $n = 2$: $f(0) = f'(0) = 0$ and $f''(t) = 6t$. Thus $x^3 = 0 + 0 + R_2$ gives
+\[
+  x^3 = \frac{x^2(1 - \theta)^1}{1!}\cdot 6(\theta x) = 6x^3\theta(1 - \theta).
+\]
+For $x \ne 0$, $6\theta^2 - 6\theta + 1 = 0 \implies \theta = \dfrac{6 \pm \sqrt{36 - 24}}{12} = \dfrac{1}{2} \pm \dfrac{\sqrt{3}}{6}$, both of which lie in $(0, 1)$.
+
+\medskip\noindent\textbf{Part (c) [11 marks]:}
+\emph{Higher-Order Parity Test:} If $f'(c) = f''(c) = \cdots = f^{(n-1)}(c) = 0$ and $f^{(n)}(c) \ne 0$ (continuous near $c$), then: (i) if $n$ is \textbf{even}, $c$ is a local minimum when $f^{(n)}(c) > 0$ and a local maximum when $f^{(n)}(c) < 0$; (ii) if $n$ is \textbf{odd}, $c$ is neither an extremum nor a flat plateau (it is a point of inflection).
+
+For $f(x) = 5x^6 - 18x^5 + 15x^4 - 10$:
+\[
+  f'(x) = 30x^5 - 90x^4 + 60x^3 = 30x^3(x - 1)(x - 2) = 0 \implies x \in \{0, 1, 2\}.
+\]
+Computing higher derivatives: $f''(x) = 30x^2(5x^2 - 12x + 6)$, $f'''(x) = 60x(10x^2 - 18x + 6)$, $f^{(4)}(x) = 1800x^2 - 2160x + 360$.
+\begin{itemize}
+  \item At $x = 1$: $f''(1) = -30 < 0 \implies$ \textbf{local maximum} ($f(1) = -8$).
+  \item At $x = 2$: $f''(2) = 240 > 0 \implies$ \textbf{local minimum} ($f(2) = -26$).
+  \item At $x = 0$: $f'(0) = f''(0) = f'''(0) = 0$, while $f^{(4)}(0) = 360 > 0$ ($n = 4$ even) $\implies$ \textbf{local minimum} ($f(0) = -10$).
+\end{itemize}
+For $g(x) = x^3 - 3x^2 + 3x + 4$: $g'(x) = 3(x - 1)^2$, $g''(x) = 6(x - 1)$, $g'''(x) = 6$. At $x = 1$, $g'(1) = g''(1) = 0$ and $g'''(1) = 6 \ne 0$ ($n = 3$ odd), so $(1, 5)$ is an \textbf{inflection point} with no extremum.
+\finalansmulti{(a) Proved; \ (b) $\theta = \frac{1}{2} \pm \frac{\sqrt{3}}{6}$; \ (c) $f$: local min at $x=0,2$, local max at $x=1$; $g$: inflection at $(1,5)$.}
+
+% --- Q3 ---
+\begin{probbox}{Question 3}{Total: 35 Marks (12 + 12 + 11)}
+\begin{enumerate}
+  \item[(a)] Under $x = e^r\cosh\theta$, $y = e^r\sinh\theta$, prove $u_r^2 - u_\theta^2 = (x^2 - y^2)(u_x^2 - u_y^2)$ and $u_{rr} - u_{\theta\theta} = e^{2r}(u_{xx} - u_{yy})$. \hfill\textbf{[12]}
+  \item[(b)] For $u = \ln(x^3 + y^3 + z^3 - 3xyz)$, prove $(\partial_x + \partial_y + \partial_z)u = \frac{3}{x+y+z}$, $(\partial_x + \partial_y + \partial_z)^2 u = -\frac{9}{(x+y+z)^2}$, and verify $xu_x + yu_y + zu_z = 3$. \hfill\textbf{[12]}
+  \item[(c)] Find the dimensions and maximum volume of the largest right-circular cone inscribed in a sphere of radius $R$. \hfill\textbf{[11]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+We have $x_r = e^r\cosh\theta = x$, $y_r = e^r\sinh\theta = y$, $x_\theta = e^r\sinh\theta = y$, $y_\theta = e^r\cosh\theta = x$, and $x^2 - y^2 = e^{2r}(\cosh^2\theta - \sinh^2\theta) = e^{2r}$. By the chain rule:
+\[
+  u_r = x u_x + y u_y, \qquad u_\theta = y u_x + x u_y.
+\]
+Squaring and subtracting:
+\[
+  u_r^2 - u_\theta^2 = (x u_x + y u_y)^2 - (y u_x + x u_y)^2 = (x^2 - y^2)u_x^2 + (y^2 - x^2)u_y^2 = (x^2 - y^2)(u_x^2 - u_y^2).
+\]
+Differentiating $u_r$ w.r.t.\ $r$ and $u_\theta$ w.r.t.\ $\theta$:
+\begin{align*}
+  u_{rr} &= x u_x + y u_y + x(x u_{xx} + y u_{xy}) + y(x u_{xy} + y u_{yy}) = x u_x + y u_y + x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}, \\
+  u_{\theta\theta} &= x u_x + y u_y + y(y u_{xx} + x u_{xy}) + x(y u_{xy} + x u_{yy}) = x u_x + y u_y + y^2 u_{xx} + 2xy u_{xy} + x^2 u_{yy}.
+\end{align*}
+Subtracting cancels the first-derivative and mixed-derivative terms:
+\[
+  u_{rr} - u_{\theta\theta} = (x^2 - y^2)(u_{xx} - u_{yy}) = e^{2r}(u_{xx} - u_{yy}).
+\]
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+Factor $x^3 + y^3 + z^3 - 3xyz = (x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)$:
+\[
+  u = \ln(x + y + z) + \ln(x^2 + y^2 + z^2 - xy - yz - zx).
+\]
+Alternatively, differentiating directly with $D = x^3 + y^3 + z^3 - 3xyz$:
+\[
+  u_x = \frac{3(x^2 - yz)}{D}, \quad u_y = \frac{3(y^2 - zx)}{D}, \quad u_z = \frac{3(z^2 - xy)}{D}.
+\]
+Summing gives
+\[
+  \left(\pdv{}{x} + \pdv{}{y} + \pdv{}{z}\right)u = \frac{3(x^2 + y^2 + z^2 - xy - yz - zx)}{(x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)} = \frac{3}{x + y + z}.
+\]
+Applying $(\partial_x + \partial_y + \partial_z)$ again:
+\[
+  \left(\pdv{}{x} + \pdv{}{y} + \pdv{}{z}\right)^{\!2} u = \left(\pdv{}{x} + \pdv{}{y} + \pdv{}{z}\right)\left(\frac{3}{x + y + z}\right) = 3\cdot(-3)(x + y + z)^{-2} = -\frac{9}{(x + y + z)^2}.
+\]
+For Euler's theorem, note $e^u = D$ is homogeneous of degree $3$: by Euler's theorem on $D$, $x D_x + y D_y + z D_z = 3D$. Dividing by $D$ gives $x u_x + y u_y + z u_z = 3$.
+
+\medskip\noindent\textbf{Part (c) [11 marks]:}
+Place the sphere of radius $R$ at the origin, with the cone's apex at $(0, 0, R)$ and its circular base at height $z = -x$ ($-R < x < R$), so the cone's height is $h = R + x$ and its base radius squared is $r^2 = R^2 - x^2$. The cone's volume is
+\[
+  V(x) = \frac{1}{3}\pi r^2 h = \frac{\pi}{3}(R^2 - x^2)(R + x), \qquad x \in (-R, R).
+\]
+Setting $V'(x) = 0$:
+\[
+  V'(x) = \frac{\pi}{3}\bigl[-2x(R + x) + (R^2 - x^2)\bigr] = \frac{\pi}{3}(R + x)(R - 3x) = 0 \implies x = \frac{R}{3} \;\;(x \ne -R).
+\]
+Since $V''(R/3) = \frac{\pi}{3}(-2R - 6(R/3)) = -\frac{4}{3}\pi R < 0$, $x = \frac{R}{3}$ maximizes $V$. Thus
+\[
+  h = R + \frac{R}{3} = \frac{4R}{3}, \qquad r = \sqrt{R^2 - \frac{R^2}{9}} = \frac{2\sqrt{2}}{3}R, \qquad V_{\max} = \frac{\pi}{3}\left(\frac{8R^2}{9}\right)\left(\frac{4R}{3}\right) = \frac{32\pi R^3}{81}.
+\]
+\finalansmulti{(a) Proved via chain rule; \ (b) $\frac{3}{x+y+z},\; -\frac{9}{(x+y+z)^2},\; x u_x + y u_y + z u_z = 3$; \ (c) $h=\frac{4R}{3},\; r=\frac{2\sqrt{2}R}{3},\; V_{\max}=\frac{32\pi R^3}{81}$.}
+
+% --- Q4 ---
+\begin{probbox}{Question 4}{Total: 35 Marks (12 + 11 + 12)}
+\begin{enumerate}
+  \item[(a)] Derive $\tan\phi = r\dv{\theta}{r}$ and prove $r = a(1+\cos\theta)$ and $r = b(1-\cos\theta)$ ($a,b>0$) intersect orthogonally. \hfill\textbf{[12]}
+  \item[(b)] Derive $\frac{1}{p^2} = \frac{1}{r^2} + \frac{1}{r^4}\left(\dv{r}{\theta}\right)^2$ and find the pedal equation of $r^2 = a^2\cos 2\theta$. \hfill\textbf{[11]}
+  \item[(c)] Find all asymptotes of $y^3 - x^2 y - x^2 + 2xy - 3y^2 + 2x - y + 5 = 0$ and the area of the triangle they form. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Using $x = r\cos\theta$, $y = r\sin\theta$, the tangent inclination $\psi$ satisfies $\tan\psi = \frac{\dd y/\dd\theta}{\dd x/\dd\theta} = \frac{r'\sin\theta + r\cos\theta}{r'\cos\theta - r\sin\theta}$. Dividing numerator and denominator by $r'\cos\theta$:
+\[
+  \tan\psi = \frac{\tan\theta + \frac{r}{r'}}{1 - \frac{r}{r'}\tan\theta}.
+\]
+Since the angle $\phi$ from the radius vector (angle $\theta$) to the tangent satisfies $\psi = \theta + \phi$, $\tan(\psi - \theta) = \tan\phi$, giving $\tan\phi = \dfrac{r}{r'} = r\dv{\theta}{r}$.
+
+For $r_1 = a(1 + \cos\theta)$ and $r_2 = b(1 - \cos\theta)$ at any intersection point ($\theta \ne 0, \pi$, and excluding the pole cusp):
+\[
+  \tan\phi_1 = \frac{a(1 + \cos\theta)}{-a\sin\theta} = -\cot\frac{\theta}{2}, \qquad
+  \tan\phi_2 = \frac{b(1 - \cos\theta)}{b\sin\theta} = \tan\frac{\theta}{2}.
+\]
+Thus $\tan\phi_1 \tan\phi_2 = -\cot\frac{\theta}{2}\tan\frac{\theta}{2} = -1$, proving the cardioids intersect orthogonally at all non-pole intersection points ($\phi_1 - \phi_2 = \pm\frac{\pi}{2}$).
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+The perpendicular distance $p$ from the pole to the tangent satisfies $p = r\sin\phi$, so
+\[
+  \frac{1}{p^2} = \frac{1}{r^2\sin^2\phi} = \frac{\cosec^2\phi}{r^2} = \frac{1 + \cot^2\phi}{r^2} = \frac{1}{r^2}\left[1 + \left(\frac{1}{r}\dv{r}{\theta}\right)^2\right] = \frac{1}{r^2} + \frac{1}{r^4}\left(\dv{r}{\theta}\right)^2.
+\]
+For $r^2 = a^2\cos 2\theta$, differentiating gives $2r\dv{r}{\theta} = -2a^2\sin 2\theta \implies \dv{r}{\theta} = -\dfrac{a^2\sin 2\theta}{r}$. Substituting:
+\[
+  \frac{1}{p^2} = \frac{1}{r^2} + \frac{a^4\sin^2 2\theta}{r^6} = \frac{r^4 + a^4(1 - \cos^2 2\theta)}{r^6} = \frac{r^4 + a^4\left(1 - \frac{r^4}{a^4}\right)}{r^6} = \frac{a^4}{r^6}.
+\]
+Taking positive square roots ($p, r, a > 0$) gives $r^3 = a^2 p$.
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+The cubic terms are $\phi_3(x, y) = y^3 - x^2 y = y(y - x)(y + x)$ (no $x^3$ term, and highest $y$-power $y^3$ has constant coefficient $1$, so no vertical asymptote). Setting $y = mx + c$, $\phi_3(m) = m(m - 1)(m + 1) = 0$ gives $m = 0, 1, -1$, with $\phi_3'(m) = 3m^2 - 1$ and $\phi_2(m) = -1 + 2m - 3m^2$. Using $c = -\dfrac{\phi_2(m)}{\phi_3'(m)}$:
+\begin{itemize}
+  \item $m = 0$: $c = -\dfrac{-1}{-1} = -1 \implies \mathbf{y = -1}$;
+  \item $m = 1$: $c = -\dfrac{-1 + 2 - 3}{3 - 1} = 1 \implies \mathbf{y = x + 1}$;
+  \item $m = -1$: $c = -\dfrac{-1 - 2 - 3}{3 - 1} = 3 \implies \mathbf{y = -x + 3}$.
+\end{itemize}
+(Indeed, $F(x,y) = (y+1)(y-x-1)(y+x-3) + 2x - y + 5$, confirming the exact asymptotes.) Their pairwise intersections are $A(-2, -1)$, $B(4, -1)$, and $C(1, 2)$. Base $AB = 4 - (-2) = 6$, height $= 2 - (-1) = 3$, so
+\[
+  \text{Area} = \frac{1}{2}(6)(3) = 9\text{ sq.\ units}.
+\]
+\finalansmulti{(a) $\tan\phi_1\tan\phi_2 = -1$; \ (b) $r^3 = a^2 p$; \ (c) $y=-1,\; y=x+1,\; y=-x+3$; triangle area $= 9$.}
+
+% ============================================================================
+\clearpage
+\section*{Section B: Integral Calculus}
+\addcontentsline{toc}{section}{Section B: Integral Calculus (Q5--Q8)}
+% ============================================================================
+
+% --- Q5 ---
+\begin{probbox}{Question 5}{Total: 35 Marks (13 + 11 + 11)}
+\begin{enumerate}
+  \item[(a)] Evaluate: (i) $\displaystyle \int \frac{\dd x}{(x^2 + 4)\sqrt{x^2 + 13}}$ and (ii) $\displaystyle \int \frac{\dd x}{5 + 4\cos x}$. \hfill\textbf{[13]}
+  \item[(b)] Evaluate $\displaystyle \int_0^1 x^3\sqrt{\frac{1 - x^2}{1 + x^2}}\dd x$. \hfill\textbf{[11]}
+  \item[(c)] Using the limit of a Riemann sum, evaluate $\displaystyle \lim_{n \to \infty} \sum_{r=1}^{n} \frac{1}{\sqrt{4n^2 - r^2}}$. \hfill\textbf{[11]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [13 marks]:}
+\textbf{(i)} For $x > 0$, substitute $x = \frac{1}{t}$ ($\dd x = -\frac{\dd t}{t^2}$):
+\[
+  I_1 = \int \frac{-\dd t/t^2}{(t^{-2} + 4)\sqrt{t^{-2} + 13}} = -\int \frac{t\dd t}{(1 + 4t^2)\sqrt{1 + 13t^2}}.
+\]
+Let $u = \sqrt{1 + 13t^2}$, so $u^2 = 1 + 13t^2$, $t^2 = \frac{u^2 - 1}{13}$, and $t\dd t = \frac{u\dd u}{13}$:
+\[
+  I_1 = -\int \frac{u\dd u / 13}{\left(1 + \frac{4(u^2 - 1)}{13}\right)u}
+  = -\int \frac{\dd u}{4u^2 + 9}
+  = -\frac{1}{6}\tan^{-1}\!\left(\frac{2u}{3}\right) + C'
+  = -\frac{1}{6}\tan^{-1}\!\left(\frac{2\sqrt{x^2 + 13}}{3x}\right) + C',
+\]
+which using $\tan^{-1}(1/w) = \frac{\pi}{2} - \tan^{-1} w$ ($w > 0$) also writes cleanly as $\dfrac{1}{6}\tan^{-1}\!\left(\dfrac{3x}{2\sqrt{x^2 + 13}}\right) + C$ (valid for all $x \in \R$ by differentiation!).
+
+\textbf{(ii)} Use the Weierstrass substitution $t = \tan\frac{x}{2}$, $\cos x = \frac{1 - t^2}{1 + t^2}$, $\dd x = \frac{2\dd t}{1 + t^2}$:
+\[
+  I_2 = \int \frac{2\dd t/(1 + t^2)}{5 + 4\frac{1 - t^2}{1 + t^2}} = \int \frac{2\dd t}{9 + t^2} = \frac{2}{3}\tan^{-1}\!\left(\frac{t}{3}\right) + C = \frac{2}{3}\tan^{-1}\!\left(\frac{1}{3}\tan\frac{x}{2}\right) + C.
+\]
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Substitute $x^2 = \cos 2\theta$, so $2x\dd x = -2\sin 2\theta\dd\theta \implies x\dd x = -\sin 2\theta\dd\theta$. As $x$ runs from $0$ to $1$, $2\theta$ runs from $\frac{\pi}{2}$ to $0$, i.e., $\theta$ runs from $\frac{\pi}{4}$ to $0$. Note $\sqrt{\frac{1-\cos 2\theta}{1+\cos 2\theta}} = \tan\theta$:
+\begin{align*}
+  I &= \int_{\pi/4}^0 \cos 2\theta \cdot \tan\theta \cdot (-2\sin\theta\cos\theta\dd\theta)
+     = 2\int_0^{\pi/4} \cos 2\theta\,\sin^2\theta\dd\theta
+     = \int_0^{\pi/4} \cos 2\theta(1 - \cos 2\theta)\dd\theta \\
+    &= \int_0^{\pi/4} \left(\cos 2\theta - \frac{1 + \cos 4\theta}{2}\right)\dd\theta
+     = \left[\frac{\sin 2\theta}{2} - \frac{\theta}{2} - \frac{\sin 4\theta}{8}\right]_0^{\pi/4}
+     = \frac{1}{2} - \frac{\pi}{8} = \frac{4 - \pi}{8}.
+\end{align*}
+
+\medskip\noindent\textbf{Part (c) [11 marks]:}
+Factor $n$ out of the radical:
+\[
+  \sum_{r=1}^n \frac{1}{\sqrt{4n^2 - r^2}} = \frac{1}{n}\sum_{r=1}^n \frac{1}{\sqrt{4 - (r/n)^2}}.
+\]
+This is the right-endpoint Riemann sum of $f(x) = \frac{1}{\sqrt{4 - x^2}}$ on $[0, 1]$ with $\Delta x = \frac{1}{n}$. Since $f$ is continuous on $[0, 1]$,
+\[
+  \lim_{n\to\infty}\sum_{r=1}^n \frac{1}{\sqrt{4n^2 - r^2}} = \int_0^1 \frac{\dd x}{\sqrt{4 - x^2}} = \left[\sin^{-1}\!\left(\frac{x}{2}\right)\right]_0^1 = \sin^{-1}\!\left(\frac{1}{2}\right) - 0 = \frac{\pi}{6}.
+\]
+\finalans{(a) (i) $\frac{1}{6}\tan^{-1}\!\left(\frac{3x}{2\sqrt{x^2+13}}\right)+C$, (ii) $\frac{2}{3}\tan^{-1}\!\left(\frac{1}{3}\tan\frac{x}{2}\right)+C$; \ (b) $\dfrac{4-\pi}{8}$; \ (c) $\dfrac{\pi}{6}$.}
+
+% --- Q6 ---
+\begin{probbox}{Question 6}{Total: 35 Marks (12 + 11 + 12)}
+\begin{enumerate}
+  \item[(a)] Derive the reduction formula for $I_n = \int \frac{\dd x}{(x^2+a^2)^n}$ by parts, verify via $x = a\tan\theta$, and evaluate $\int \frac{\dd x}{(x^2+4)^3}$. \hfill\textbf{[12]}
+  \item[(b)] State Dirichlet's test and prove that the Fresnel integral $\int_0^\infty \sin(x^2)\dd x$ converges. \hfill\textbf{[11]}
+  \item[(c)] Give the non-circular 2D Polar Jacobian proof that $\Gamma(1/2)=\sqrt{\pi}$, and prove Legendre's duplication formula $\Gamma(m)\Gamma(m+\frac{1}{2}) = \frac{\sqrt{\pi}}{2^{2m-1}}\Gamma(2m)$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+Write $I_{n-1} = \int (x^2 + a^2)^{-(n-1)}\cdot 1\dd x$. Integrating by parts with $u = (x^2+a^2)^{-(n-1)}$ and $\dd v = \dd x$:
+\[
+  I_{n-1} = \frac{x}{(x^2+a^2)^{n-1}} + 2(n - 1)\int \frac{x^2}{(x^2+a^2)^n}\dd x
+          = \frac{x}{(x^2+a^2)^{n-1}} + 2(n - 1)\bigl(I_{n-1} - a^2 I_n\bigr).
+\]
+Solving for $I_n$ yields
+\[
+  I_n = \frac{x}{2(n - 1)a^2(x^2 + a^2)^{n-1}} + \frac{2n - 3}{2(n - 1)a^2}I_{n-1} \qquad (n \ge 2).
+\]
+\emph{Verification via $x = a\tan\theta$ ($\dd x = a\sec^2\theta\dd\theta$):} $I_n = \frac{1}{a^{2n-1}}\int \cos^{2n-2}\theta\dd\theta$. Applying the $\cos^k\theta$ reduction with $k = 2n - 2$:
+\[
+  \int \cos^{2n-2}\theta\dd\theta = \frac{\cos^{2n-3}\theta\sin\theta}{2n - 2} + \frac{2n - 3}{2n - 2}\int \cos^{2n-4}\theta\dd\theta,
+\]
+and substituting $\cos\theta = \frac{a}{\sqrt{x^2+a^2}}$, $\sin\theta = \frac{x}{\sqrt{x^2+a^2}}$ reproduces the identical formula.
+
+For $a = 2$ and $n = 3$ ($a^2 = 4$), with $I_1 = \frac{1}{2}\tan^{-1}\!\left(\frac{x}{2}\right) + C$:
+\begin{align*}
+  I_2 &= \frac{x}{8(x^2 + 4)} + \frac{1}{8}I_1, \\
+  I_3 &= \frac{x}{16(x^2 + 4)^2} + \frac{3}{16}I_2 = \frac{x}{16(x^2 + 4)^2} + \frac{3x}{128(x^2 + 4)} + \frac{3}{256}\tan^{-1}\!\left(\frac{x}{2}\right) + C.
+\end{align*}
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+\emph{Dirichlet's Test:} If $f(x)$ is bounded and monotonic on $[a, \infty)$ with $\lim_{x \to \infty} f(x) = 0$, and $g(x)$ is locally integrable with $\left|\int_a^X g(x)\dd x\right| \le M$ for all $X \ge a$, then $\int_a^\infty f(x)g(x)\dd x$ converges.
+
+Split $\int_0^\infty \sin(x^2)\dd x = \int_0^1 \sin(x^2)\dd x + \int_1^\infty \sin(x^2)\dd x$. The first integral is proper ($\sin(x^2)$ is continuous on $[0, 1]$). For the second, rewrite
+\[
+  \int_1^\infty \sin(x^2)\dd x = \int_1^\infty \left(\frac{1}{2x}\right)\bigl(2x\sin(x^2)\bigr)\dd x.
+\]
+Here $f(x) = \frac{1}{2x}$ is strictly decreasing on $[1, \infty)$ with $\lim_{x \to \infty} f(x) = 0$, and for every $X \ge 1$,
+\[
+  \left|\int_1^X 2x\sin(x^2)\dd x\right| = \Bigl|-\cos(X^2) + \cos 1\Bigr| \le 2.
+\]
+By Dirichlet's test, $\int_1^\infty \sin(x^2)\dd x$ converges, and hence $\int_0^\infty \sin(x^2)\dd x$ converges.
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+In $\Gamma\!\left(\frac{1}{2}\right) = \int_0^\infty e^{-t} t^{-1/2}\dd t$, set $t = x^2$ ($\dd t = 2x\dd x$) to get $\Gamma\!\left(\frac{1}{2}\right) = 2\int_0^\infty e^{-x^2}\dd x$. Squaring and applying Tonelli's theorem over the first quadrant $Q_1 = [0, \infty) \times [0, \infty)$:
+\[
+  \left[\Gamma\!\left(\frac{1}{2}\right)\right]^2 = 4\left(\int_0^\infty e^{-x^2}\dd x\right)\left(\int_0^\infty e^{-y^2}\dd y\right) = 4\iint_{Q_1} e^{-(x^2 + y^2)}\dd x\dd y.
+\]
+Transforming to polar coordinates $x = r\cos\theta$, $y = r\sin\theta$ with Jacobian $\left|\pdv{(x,y)}{(r,\theta)}\right| = \begin{vmatrix}\cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta\end{vmatrix} = r$:
+\[
+  \left[\Gamma\!\left(\frac{1}{2}\right)\right]^2 = 4\int_0^{\pi/2}\int_0^\infty e^{-r^2} r\dd r\dd\theta = 4\cdot\frac{\pi}{2}\cdot\left[-\frac{1}{2}e^{-r^2}\right]_0^\infty = 2\pi\cdot\frac{1}{2} = \pi \implies \Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}.
+\]
+For Legendre's duplication formula, evaluate $\Beta(m, m)$ in two ways:
+\begin{enumerate}
+  \item Using $\Beta(m, m) = \dfrac{\Gamma(m)^2}{\Gamma(2m)}$.
+  \item Using the trigonometric form $\Beta(m, m) = 2\int_0^{\pi/2} (\sin\theta\cos\theta)^{2m-1}\dd\theta = \dfrac{2}{2^{2m-1}}\int_0^{\pi/2} (\sin 2\theta)^{2m-1}\dd\theta$. Setting $u = 2\theta$ and using symmetry of $\sin^{2m-1} u$ on $[0, \pi]$ about $\frac{\pi}{2}$:
+  \begin{align*}
+    \Beta(m, m) &= \frac{1}{2^{2m-1}}\int_0^\pi \sin^{2m-1} u\dd u = \frac{2}{2^{2m-1}}\int_0^{\pi/2} \sin^{2m-1} u\dd u \\
+                &= \frac{1}{2^{2m-1}}\Beta\!\left(m, \frac{1}{2}\right) = \frac{\Gamma(m)\Gamma(\frac{1}{2})}{2^{2m-1}\Gamma(m + \frac{1}{2})}.
+  \end{align*}
+\end{enumerate}
+Equating both expressions for $\Beta(m, m)$ and cancelling $\Gamma(m) > 0$ gives $\Gamma(m)\Gamma\!\left(m + \frac{1}{2}\right) = \dfrac{\sqrt{\pi}}{2^{2m-1}}\Gamma(2m)$.
+\finalansmulti{(a) $I_3 = \frac{x}{16(x^2+4)^2} + \frac{3x}{128(x^2+4)} + \frac{3}{256}\tan^{-1}\!\left(\frac{x}{2}\right)+C$; \ (b) Converges by Dirichlet's test; \ (c) Proved.}
+
+% --- Q7 ---
+\begin{probbox}{Question 7}{Total: 35 Marks (12 + 11 + 12)}
+\begin{enumerate}
+  \item[(a)] Trace the right strophoid $y^2(a + x) = x^2(a - x)$ ($a > 0$) and find the area of its loop. \hfill\textbf{[12]}
+  \item[(b)] Find the total arc length of $r = a\sin^3(\theta/3)$ for $0 \le \theta \le 3\pi$ ($a > 0$). \hfill\textbf{[11]}
+  \item[(c)] A solid has base $\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1$, and cross sections $\perp x$-axis are isosceles right triangles with hypotenuse in the base. Find its volume. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [12 marks]:}
+\emph{Curve Tracing for $y^2 = x^2\frac{a - x}{a + x}$:}
+\begin{itemize}
+  \item Symmetric about the $x$-axis ($y \mapsto -y$ leaves equation unchanged).
+  \item Origin $(0, 0)$ is a node with tangents $y^2 = x^2 \implies y = \pm x$. Intercepts: $(0, 0)$ and $(a, 0)$ (vertical tangent at $x = a$).
+  \item Real existence requires $\frac{a - x}{a + x} \ge 0$, so $-a < x \le a$. As $x \to -a^+$, $y \to \pm\infty$, so $x = -a$ is a vertical asymptote.
+  \item The loop lies in $0 \le x \le a$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+  \draw[->, iamSlate] (-1.6,0) -- (1.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, iamSlate] (0,-1.8) -- (0,1.8) node[above, font=\footnotesize] {$y$};
+  \draw[dashed, iamCrimson] (-1.0,-1.7) -- (-1.0,1.7) node[above, font=\scriptsize] {$x=-a$};
+  \fill[iamTeal!18] plot[domain=0:1, samples=70] (\x, {\x*sqrt((1-\x)/(1+\x))}) --
+                    plot[domain=1:0, samples=70] (\x, {-\x*sqrt((1-\x)/(1+\x))}) -- cycle;
+  \draw[thick, iamNavy] plot[domain=-0.76:1, samples=90] (\x, {\x*sqrt((1-\x)/(1+\x))});
+  \draw[thick, iamNavy] plot[domain=-0.76:1, samples=90] (\x, {-\x*sqrt((1-\x)/(1+\x))});
+  \node[font=\scriptsize, below right, iamSlate] at (1.0, 0) {$a$};
+\end{tikzpicture}
+\end{center}
+
+By symmetry about the $x$-axis, the loop area is
+\[
+  A = 2\int_0^a x\sqrt{\frac{a - x}{a + x}}\dd x.
+\]
+Substitute $x = a\cos 2\theta$, so $\dd x = -2a\sin 2\theta\dd\theta$, $\sqrt{\frac{a-x}{a+x}} = \tan\theta$, and $\theta$ goes from $\frac{\pi}{4}$ to $0$:
+\begin{align*}
+  A &= 2\int_{\pi/4}^0 (a\cos 2\theta)\tan\theta(-2a\sin 2\theta\dd\theta)
+     = 8a^2\int_0^{\pi/4} \cos 2\theta\,\sin^2\theta\dd\theta \\
+    &= 4a^2\int_0^{\pi/4} \cos 2\theta(1 - \cos 2\theta)\dd\theta
+     = 4a^2\left[\frac{\sin 2\theta}{2} - \frac{\theta}{2} - \frac{\sin 4\theta}{8}\right]_0^{\pi/4}
+     = 4a^2\left(\frac{1}{2} - \frac{\pi}{8}\right) = \frac{a^2}{2}(4 - \pi).
+\end{align*}
+
+\medskip\noindent\textbf{Part (b) [11 marks]:}
+Differentiating $r = a\sin^3(\theta/3)$ gives $\dv{r}{\theta} = a\sin^2(\theta/3)\cos(\theta/3)$. Hence
+\[
+  r^2 + \left(\dv{r}{\theta}\right)^2
+  = a^2\sin^6\!\left(\frac{\theta}{3}\right) + a^2\sin^4\!\left(\frac{\theta}{3}\right)\cos^2\!\left(\frac{\theta}{3}\right)
+  = a^2\sin^4\!\left(\frac{\theta}{3}\right).
+\]
+For $0 \le \theta \le 3\pi$, $\frac{\theta}{3} \in [0, \pi]$, so $\sin(\theta/3) \ge 0$ and $\sqrt{r^2 + (r')^2} = a\sin^2(\theta/3)$. Thus
+\[
+  L = \int_0^{3\pi} a\sin^2\!\left(\frac{\theta}{3}\right)\dd\theta
+    = \frac{a}{2}\int_0^{3\pi} \left(1 - \cos\frac{2\theta}{3}\right)\dd\theta
+    = \frac{a}{2}\left[\theta - \frac{3}{2}\sin\frac{2\theta}{3}\right]_0^{3\pi} = \frac{3}{2}\pi a.
+\]
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+At $x \in [-a, a]$, the base chord perpendicular to the $x$-axis has length (hypotenuse)
+\[
+  c(x) = 2y = 2b\sqrt{1 - \frac{x^2}{a^2}}.
+\]
+An isosceles right triangle with hypotenuse $c$ has legs $c/\sqrt{2}$, so its area is $A(x) = \frac{1}{2}\left(\frac{c}{\sqrt{2}}\right)^2 = \frac{c^2}{4} = b^2\left(1 - \frac{x^2}{a^2}\right)$. Integrating from $-a$ to $a$:
+\[
+  V = 2\int_0^a b^2\left(1 - \frac{x^2}{a^2}\right)\dd x = 2b^2\left[x - \frac{x^3}{3a^2}\right]_0^a = 2b^2\left(\frac{2a}{3}\right) = \frac{4}{3}ab^2.
+\]
+\finalans{(a) $\dfrac{a^2}{2}(4-\pi)$ sq.\ units; \ (b) $\dfrac{3}{2}\pi a$ units; \ (c) $\dfrac{4}{3}ab^2$ cu.\ units.}
+
+% --- Q8 ---
+\begin{probbox}{Question 8}{Total: 35 Marks (11 + 12 + 12)}
+\begin{enumerate}
+  \item[(a)] Find the surface area generated by revolving the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ ($a > 0$) about the $x$-axis. \hfill\textbf{[11]}
+  \item[(b)] Sketch the region, reverse the order of integration, and evaluate $\displaystyle \int_0^4 \int_{\sqrt{y}}^2 \sqrt{x^3 + 1}\dd x\dd y$. \hfill\textbf{[12]}
+  \item[(c)] Use spherical coordinates to find the volume bounded below by $z = \sqrt{x^2 + y^2}$ and above by $x^2 + y^2 + z^2 = 4z$. \hfill\textbf{[12]}
+\end{enumerate}
+\end{probbox}
+
+\solhead \textbf{Part (a) [11 marks]:}
+Parametrize the astroid by $x = a\cos^3 t$, $y = a\sin^3 t$. By symmetry about the $y$-axis, revolving the upper half ($0 \le t \le \pi$) gives twice the surface area from $0 \le t \le \frac{\pi}{2}$. Here $\dv{x}{t} = -3a\cos^2 t\sin t$, $\dv{y}{t} = 3a\sin^2 t\cos t$, so on $[0, \pi/2]$:
+\[
+  \dd s = \sqrt{(x')^2 + (y')^2}\dd t = 3a\sin t\cos t\dd t.
+\]
+Hence
+\begin{align*}
+  S &= 2\cdot 2\pi\int_0^{\pi/2} y\,\dd s = 4\pi\int_0^{\pi/2} (a\sin^3 t)(3a\sin t\cos t)\dd t \\
+    &= 12\pi a^2\int_0^{\pi/2} \sin^4 t\cos t\dd t = 12\pi a^2\left[\frac{\sin^5 t}{5}\right]_0^{\pi/2} = \frac{12}{5}\pi a^2.
+\end{align*}
+
+\medskip\noindent\textbf{Part (b) [12 marks]:}
+The region $R$ is given by $0 \le y \le 4$ and $\sqrt{y} \le x \le 2$, i.e., bounded below by $y = 0$, on the right by $x = 2$, and on the left/above by $y = x^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, >=stealth]
+  \draw[->, iamSlate] (-0.4,0) -- (2.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, iamSlate] (0,-0.4) -- (0,4.5) node[above, font=\footnotesize] {$y$};
+  \fill[iamTeal!18] (0,0) -- (2,0) -- (2,4) -- plot[domain=2:0, samples=50] (\x, {\x*\x}) -- cycle;
+  \draw[thick, iamNavy] plot[domain=0:2.1, samples=50] (\x, {\x*\x});
+  \draw[thick, iamNavy] (0,0) -- (2,0) -- (2,4);
+  \draw[very thick, iamCrimson, ->] (1.35, 0) -- (1.35, 1.82);
+  \node[font=\scriptsize, left, iamNavy] at (1.15, 2.2) {$y = x^2$};
+  \node[font=\scriptsize, below] at (2, 0) {$2$};
+  \node[font=\scriptsize, left] at (0, 4) {$4$};
+\end{tikzpicture}
+\end{center}
+
+Reversing to $y$-inner, $x$-outer: $0 \le x \le 2$ and $0 \le y \le x^2$. Then
+\[
+  I = \int_0^2 \int_0^{x^2} \sqrt{x^3 + 1}\dd y\dd x = \int_0^2 x^2\sqrt{x^3 + 1}\dd x.
+\]
+Let $u = x^3 + 1$, $\dd u = 3x^2\dd x$ ($u$ runs from $1$ to $9$):
+\[
+  I = \frac{1}{3}\int_1^9 u^{1/2}\dd u = \frac{2}{9}\Bigl[u^{3/2}\Bigr]_1^9 = \frac{2}{9}(27 - 1) = \frac{52}{9}.
+\]
+
+\medskip\noindent\textbf{Part (c) [12 marks]:}
+In spherical coordinates ($\rho, \phi, \theta$ with $\dd V = \rho^2\sin\phi\dd\rho\dd\phi\dd\theta$):
+\begin{itemize}
+  \item The cone $z = \sqrt{x^2 + y^2}$ corresponds to $\rho\cos\phi = \rho\sin\phi \implies \phi = \frac{\pi}{4}$ (interior: $0 \le \phi \le \frac{\pi}{4}$).
+  \item The sphere $x^2 + y^2 + z^2 = 4z$ (centre $(0,0,2)$, radius $2$) becomes $\rho^2 = 4\rho\cos\phi \implies \rho = 4\cos\phi$.
+\end{itemize}
+Thus $0 \le \theta \le 2\pi$, $0 \le \phi \le \frac{\pi}{4}$, and $0 \le \rho \le 4\cos\phi$:
+\begin{align*}
+  V &= \int_0^{2\pi}\int_0^{\pi/4}\int_0^{4\cos\phi} \rho^2\sin\phi\dd\rho\dd\phi\dd\theta
+     = 2\pi\int_0^{\pi/4} \left[\frac{\rho^3}{3}\right]_0^{4\cos\phi}\sin\phi\dd\phi \\
+    &= \frac{128\pi}{3}\int_0^{\pi/4} \cos^3\phi\sin\phi\dd\phi
+     = \frac{128\pi}{3}\left[-\frac{\cos^4\phi}{4}\right]_0^{\pi/4}
+     = \frac{32\pi}{3}\left(1 - \frac{1}{4}\right) = 8\pi.
+\end{align*}
+\finalans{(a) $\dfrac{12}{5}\pi a^2$ sq.\ units; \ (b) $\dfrac{52}{9}$; \ (c) $8\pi$ cu.\ units.}
+
+\end{document}

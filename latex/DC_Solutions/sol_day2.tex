@@ -1,0 +1,659 @@
+\daybanner{2}{Successive Differentiation \& Leibniz's Theorem}
+
+% ============================================================================
+\subsection*{Part A: Direct $n$-th Derivative}
+% ============================================================================
+
+% --- Problem 2.1 ---
+\begin{probbox}{Problem 2.1}{BUET 2013--14 Q1(c)}
+Find the $n$-th derivative of the function $y = \tan^{-1}\!\left(\dfrac{1 + x}{1 - x}\right)$.
+\end{probbox}
+\solhead
+Differentiating $y = \tan^{-1}\!\left(\dfrac{1 + x}{1 - x}\right)$ with respect to $x$ (for $x \ne 1$):
+\begin{align*}
+y_1 &= \frac{1}{1 + \left(\dfrac{1 + x}{1 - x}\right)^2} \cdot \frac{(1 - x)(1) - (1 + x)(-1)}{(1 - x)^2} \\
+    &= \frac{2}{(1 - x)^2 + (1 + x)^2}
+     = \frac{2}{2(1 + x^2)}
+     = \frac{1}{1 + x^2}.
+\end{align*}
+\textit{(Equivalently, $\tan^{-1}\!\left(\frac{1+x}{1-x}\right) = \frac{\pi}{4} + \tan^{-1} x$ for $x < 1$ and $-\frac{3\pi}{4} + \tan^{-1} x$ for $x > 1$, so $y_1 = \frac{1}{1+x^2}$ on each connected component.)}
+
+Decompose $y_1$ into partial fractions over $\mathbb{C}$:
+\[
+y_1 = \frac{1}{(x - i)(x + i)} = \frac{1}{2i}\left(\frac{1}{x - i} - \frac{1}{x + i}\right).
+\]
+Using the standard formula $\dfrac{\mathrm{d}^k}{\mathrm{d}x^k}(x - c)^{-1} = (-1)^k k!\,(x - c)^{-(k+1)}$ with $k = n - 1$ (for $n \ge 1$), we differentiate $(n - 1)$ times:
+\[
+y_n = \frac{(-1)^{n-1}(n - 1)!}{2i} \left[\frac{1}{(x - i)^n} - \frac{1}{(x + i)^n}\right].
+\]
+Now put $x = r\cos\theta$ and $1 = r\sin\theta$, where $r = \sqrt{x^2 + 1}$, $\sin\theta = \dfrac{1}{\sqrt{x^2 + 1}}$, and $\theta = \cot^{-1} x \in (0, \pi)$ (equivalently $x = \cot\theta$, so $r = \cosec\theta$). Then
+\[
+x \pm i = r(\cos\theta \pm i\sin\theta) = r e^{\pm i\theta} = \frac{e^{\pm i\theta}}{\sin\theta},
+\]
+and by De Moivre's theorem,
+\[
+\frac{1}{(x - i)^n} - \frac{1}{(x + i)^n}
+= \sin^n\theta \left(e^{in\theta} - e^{-in\theta}\right)
+= 2i \sin^n\theta \sin(n\theta).
+\]
+Substituting this back into $y_n$ cancels the factor $2i$:
+\[
+y_n = (-1)^{n-1}(n - 1)!\,\sin^n\theta \sin(n\theta), \qquad \text{where } \theta = \cot^{-1} x \;\; (x \ne 1,\; n \ge 1).
+\]
+\finalans{$y_n = (-1)^{n-1}(n - 1)!\,\sin^n\theta \sin(n\theta)$ ($n \ge 1,\; x \ne 1$), where $\theta = \cot^{-1} x$.}
+
+% ============================================================================
+\subsection*{Part B: Leibniz's Theorem --- Inverse Trigonometric \& Algebraic Functions}
+% ============================================================================
+
+% --- Problem 2.2 ---
+\begin{probbox}{Problem 2.2}{BUET 2018--19 Q1(b)}
+State and prove Leibniz's theorem. If $y = \sin^{-1} x$, then find $y_n$ for $x = 0$.
+\end{probbox}
+\solhead
+\textbf{Part 1: Statement and Proof of Leibniz's Theorem.}
+
+\begin{theorembox}[Leibniz's Theorem]
+If $u(x)$ and $v(x)$ are two functions having derivatives up to order $n$, then the $n$-th derivative of their product $uv$ is given by
+\[
+(uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r
+       = u_n v + \binom{n}{1} u_{n-1} v_1 + \binom{n}{2} u_{n-2} v_2 + \cdots + \binom{n}{r} u_{n-r} v_r + \cdots + u v_n,
+\]
+where $u_k = \dfrac{\mathrm{d}^k u}{\mathrm{d}x^k}$, $v_k = \dfrac{\mathrm{d}^k v}{\mathrm{d}x^k}$, and $u_0 = u$, $v_0 = v$.
+\end{theorembox}
+
+\textit{Proof (by Mathematical Induction):}
+\begin{itemize}
+  \item \textbf{Base case ($n = 1$):} By the product rule of differentiation,
+  \[
+  (uv)_1 = u_1 v + u v_1 = \binom{1}{0} u_1 v_0 + \binom{1}{1} u_0 v_1,
+  \]
+  so the theorem holds for $n = 1$.
+  \item \textbf{Inductive hypothesis:} Assume the formula holds for some positive integer $n = k$:
+  \[
+  (uv)_k = \sum_{r=0}^{k} \binom{k}{r} u_{k-r} v_r.
+  \]
+  \item \textbf{Inductive step ($n = k + 1$):} Differentiating both sides with respect to $x$:
+  \begin{align*}
+  (uv)_{k+1} &= \sum_{r=0}^{k} \binom{k}{r} \bigl(u_{k+1-r} v_r + u_{k-r} v_{r+1}\bigr) \\
+             &= \sum_{r=0}^{k} \binom{k}{r} u_{k+1-r} v_r + \sum_{r=0}^{k} \binom{k}{r} u_{k-r} v_{r+1}.
+  \end{align*}
+  Re-index the second sum via $j = r + 1$ (so $r = j - 1$, running from $j = 1$ to $k + 1$):
+  \begin{align*}
+  (uv)_{k+1} &= \binom{k}{0} u_{k+1} v_0
+                + \sum_{r=1}^{k} \left[\binom{k}{r} + \binom{k}{r-1}\right] u_{k+1-r} v_r
+                + \binom{k}{k} u_0 v_{k+1}.
+  \end{align*}
+  Using Pascal's identity $\binom{k}{r} + \binom{k}{r-1} = \binom{k+1}{r}$ together with $\binom{k}{0} = \binom{k+1}{0} = 1$ and $\binom{k}{k} = \binom{k+1}{k+1} = 1$:
+  \[
+  (uv)_{k+1} = \sum_{r=0}^{k+1} \binom{k+1}{r} u_{k+1-r} v_r.
+  \]
+\end{itemize}
+By mathematical induction, Leibniz's theorem holds for all $n \in \N$. \hfill $\square$
+
+\medskip
+\textbf{Part 2: Finding $(y_n)_0$ for $y = \sin^{-1} x$.}
+
+Differentiating $y = \sin^{-1} x$ gives
+\[
+y_1 = \frac{1}{\sqrt{1 - x^2}} \implies (1 - x^2) y_1^2 = 1.
+\]
+Differentiating once more with respect to $x$:
+\[
+(1 - x^2)(2 y_1 y_2) - 2x y_1^2 = 0.
+\]
+Dividing by $2 y_1 \ne 0$ yields the second-order linear differential equation
+\[
+(1 - x^2) y_2 - x y_1 = 0.
+\]
+Applying Leibniz's theorem $n$ times to each term (noting $(1 - x^2)' = -2x$, $(1 - x^2)'' = -2$, and higher derivatives vanish):
+\[
+\left[(1 - x^2) y_{n+2} + \binom{n}{1}(-2x) y_{n+1} + \binom{n}{2}(-2) y_n\right]
+- \left[x y_{n+1} + \binom{n}{1}(1) y_n\right] = 0.
+\]
+Simplifying:
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - \bigl[n(n - 1) + n\bigr] y_n = 0
+\implies (1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - n^2 y_n = 0.
+\]
+Setting $x = 0$ gives the recurrence relation
+\[
+(y_{n+2})_0 = n^2 (y_n)_0 \qquad (n \ge 0).
+\]
+Evaluating the initial values at $x = 0$:
+\[
+(y)_0 = \sin^{-1}(0) = 0, \qquad
+(y_1)_0 = \frac{1}{\sqrt{1 - 0}} = 1, \qquad
+(y_2)_0 = 0 \cdot (y_1)_0 = 0.
+\]
+Applying the recurrence repeatedly:
+\begin{itemize}
+  \item \textbf{When $n$ is even:} $(y_2)_0 = 0 \implies (y_4)_0 = 2^2(y_2)_0 = 0 \implies \cdots \implies (y_n)_0 = 0$.
+  \item \textbf{When $n$ is odd:}
+  \begin{align*}
+  (y_1)_0 &= 1, \\
+  (y_3)_0 &= 1^2 (y_1)_0 = 1^2, \\
+  (y_5)_0 &= 3^2 (y_3)_0 = 1^2 \cdot 3^2, \\
+  &\;\;\vdots \\
+  (y_n)_0 &= 1^2 \cdot 3^2 \cdot 5^2 \cdots (n - 2)^2 \qquad (\text{odd } n \ge 3).
+  \end{align*}
+\end{itemize}
+\finalans{$(y_n)_0 = \begin{cases} 0, & n \text{ even}, \\ 1, & n = 1, \\ 1^2 \cdot 3^2 \cdot 5^2 \cdots (n - 2)^2, & n \ge 3 \text{ odd}. \end{cases}$}
+
+% --- Problem 2.3 ---
+\begin{probbox}{Problem 2.3}{BUET 2017--18 Q1(b)}
+If $x = \tan u$, find the value of
+\[
+(1 + x^2) u_{n+2} + 2(n + 1) x u_{n+1} + n(n + 1) u_n
+\]
+and hence find $(u_n)_0$.
+\end{probbox}
+\solhead
+Since $x = \tan u$, we have $u = \tan^{-1} x$ (on the principal branch). Differentiating with respect to $x$:
+\[
+u_1 = \frac{1}{1 + x^2} \implies (1 + x^2) u_1 = 1.
+\]
+Differentiating once more:
+\[
+(1 + x^2) u_2 + 2x u_1 = 0.
+\]
+Applying Leibniz's theorem $n$ times to both terms:
+\[
+\left[(1 + x^2) u_{n+2} + \binom{n}{1}(2x) u_{n+1} + \binom{n}{2}(2) u_n\right]
++ 2\left[x u_{n+1} + \binom{n}{1}(1) u_n\right] = 0.
+\]
+Combining like terms:
+\[
+(1 + x^2) u_{n+2} + (2n + 2) x u_{n+1} + \bigl[n(n - 1) + 2n\bigr] u_n = 0
+\]
+\[
+\implies (1 + x^2) u_{n+2} + 2(n + 1) x u_{n+1} + n(n + 1) u_n = 0.
+\]
+Hence the required expression equals $0$.
+
+\textbf{Finding $(u_n)_0$:} Setting $x = 0$ in the identity gives the recurrence
+\[
+(u_{n+2})_0 = -n(n + 1) (u_n)_0 \qquad (n \ge 0).
+\]
+From $u = \tan^{-1} x$ and $(1 + x^2)u_2 + 2x u_1 = 0$, the initial values at $x = 0$ are
+\[
+(u)_0 = \tan^{-1} 0 = 0, \qquad
+(u_1)_0 = \frac{1}{1 + 0} = 1, \qquad
+(u_2)_0 = 0.
+\]
+Iterating the recurrence:
+\begin{itemize}
+  \item \textbf{When $n$ is even:} $(u_2)_0 = 0 \implies (u_4)_0 = -2\cdot 3\,(u_2)_0 = 0 \implies \cdots \implies (u_n)_0 = 0$.
+  \item \textbf{When $n$ is odd:}
+  \begin{align*}
+  (u_1)_0 &= 1 = (-1)^0\, 0!, \\
+  (u_3)_0 &= -(1 \cdot 2)(u_1)_0 = -2! = (-1)^1\, 2!, \\
+  (u_5)_0 &= -(3 \cdot 4)(u_3)_0 = +4! = (-1)^2\, 4!, \\
+  &\;\;\vdots \\
+  (u_n)_0 &= (-1)^{\frac{n-1}{2}} (n - 1)! \qquad (\text{odd } n \ge 1).
+  \end{align*}
+\end{itemize}
+\finalans{Value $= 0$; \quad $(u_n)_0 = \begin{cases} 0, & n \text{ even}, \\ (-1)^{\frac{n-1}{2}}(n - 1)!, & n \text{ odd}. \end{cases}$}
+
+% --- Problem 2.4 ---
+\begin{probbox}{Problem 2.4}{BUET 2012--13 Q2(a); 2022--23 Q1(c)}
+State Leibniz's theorem \textit{[2012--13 Q2(a)]}. For the function $y = \dfrac{1}{2}(\tan^{-1} x)^2$, use Leibniz's theorem to prove that
+\[
+y_{n+2}(0) + 2n^2 y_n(0) + n(n - 1)^2(n - 2) y_{n-2}(0) = 0.
+\]
+\end{probbox}
+\solhead
+\textbf{Statement of Leibniz's Theorem:} If $u(x)$ and $v(x)$ are $n$-times differentiable functions, then
+\[
+(uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r.
+\]
+
+\textbf{Proof of the Identity:} Given $y = \dfrac{1}{2}(\tan^{-1} x)^2$, differentiate with respect to $x$:
+\[
+y_1 = \frac{\tan^{-1} x}{1 + x^2} \implies (1 + x^2) y_1 = \tan^{-1} x.
+\]
+Differentiating a second time:
+\[
+(1 + x^2) y_2 + 2x y_1 = \frac{1}{1 + x^2}.
+\]
+Multiplying both sides by $(1 + x^2)$:
+\[
+(1 + x^2)^2 y_2 + 2x(1 + x^2) y_1 = 1.
+\]
+Let $P(x) = (1 + x^2)^2 = 1 + 2x^2 + x^4$ and $Q(x) = 2x(1 + x^2) = 2x + 2x^3$. Their successive derivatives are:
+\begin{align*}
+P(x) &= 1 + 2x^2 + x^4, & P'(x) &= 4x + 4x^3, & P''(x) &= 4 + 12x^2, & P'''(x) &= 24x, & P^{(4)}(x) &= 24, \\
+Q(x) &= 2x + 2x^3, & Q'(x) &= 2 + 6x^2, & Q''(x) &= 12x, & Q'''(x) &= 12,
+\end{align*}
+with $P^{(k)}(x) \equiv 0$ for $k \ge 5$ and $Q^{(k)}(x) \equiv 0$ for $k \ge 4$.
+
+Applying Leibniz's theorem $n$ times ($n \ge 2$) to $P(x) y_2 + Q(x) y_1 = 1$ (whose right-hand side differentiates to $0$):
+\begin{align*}
+&\left[P y_{n+2} + \binom{n}{1} P' y_{n+1} + \binom{n}{2} P'' y_n + \binom{n}{3} P''' y_{n-1} + \binom{n}{4} P^{(4)} y_{n-2}\right] \\
+&\quad + \left[Q y_{n+1} + \binom{n}{1} Q' y_n + \binom{n}{2} Q'' y_{n-1} + \binom{n}{3} Q''' y_{n-2}\right] = 0.
+\end{align*}
+Now evaluate at $x = 0$, where $P(0) = 1$, $P'(0) = 0$, $P''(0) = 4$, $P'''(0) = 0$, $P^{(4)}(0) = 24$ and $Q(0) = 0$, $Q'(0) = 2$, $Q''(0) = 0$, $Q'''(0) = 12$:
+\[
+y_{n+2}(0) + \left[4\binom{n}{2} + 2\binom{n}{1}\right] y_n(0) + \left[24\binom{n}{4} + 12\binom{n}{3}\right] y_{n-2}(0) = 0.
+\]
+Simplifying the two bracketed coefficients:
+\begin{align*}
+4\binom{n}{2} + 2\binom{n}{1}
+  &= 4 \cdot \frac{n(n - 1)}{2} + 2n = 2n^2 - 2n + 2n = 2n^2, \\[4pt]
+24\binom{n}{4} + 12\binom{n}{3}
+  &= n(n - 1)(n - 2)(n - 3) + 2n(n - 1)(n - 2) \\
+  &= n(n - 1)(n - 2)\bigl[(n - 3) + 2\bigr]
+   = n(n - 1)^2(n - 2).
+\end{align*}
+Substituting back gives
+\[
+y_{n+2}(0) + 2n^2 y_n(0) + n(n - 1)^2(n - 2) y_{n-2}(0) = 0. \qquad \square
+\]
+\finalans{$y_{n+2}(0) + 2n^2 y_n(0) + n(n - 1)^2(n - 2) y_{n-2}(0) = 0$ \quad (Proved).}
+
+% --- Problem 2.5 ---
+\begin{probbox}{Problem 2.5}{BUET 2011--12 Q2(a)}
+If $y = \sin(a \sin^{-1} x)$, show that
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 - a^2) y_n = 0
+\]
+and find the value of $(y_n)_0$.
+\end{probbox}
+\solhead
+Differentiating $y = \sin(a \sin^{-1} x)$ with respect to $x$:
+\[
+y_1 = \cos(a \sin^{-1} x) \cdot \frac{a}{\sqrt{1 - x^2}}
+\implies (1 - x^2) y_1^2 = a^2 \cos^2(a \sin^{-1} x) = a^2(1 - y^2).
+\]
+Differentiating again with respect to $x$:
+\[
+(1 - x^2)(2 y_1 y_2) - 2x y_1^2 = -2 a^2 y y_1.
+\]
+Dividing through by $2 y_1$ (valid on any open interval where $y_1 \ne 0$, and everywhere by continuity):
+\[
+(1 - x^2) y_2 - x y_1 + a^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times:
+\[
+\left[(1 - x^2) y_{n+2} + n(-2x) y_{n+1} + \frac{n(n - 1)}{2}(-2) y_n\right]
+- \bigl[x y_{n+1} + n y_n\bigr] + a^2 y_n = 0.
+\]
+Collecting coefficients of $y_{n+2}$, $y_{n+1}$, and $y_n$:
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 - a^2) y_n = 0. \qquad \text{(Proved)}
+\]
+
+\textbf{Finding $(y_n)_0$:} Putting $x = 0$ yields the recurrence
+\[
+(y_{n+2})_0 = (n^2 - a^2)(y_n)_0 \qquad (n \ge 0).
+\]
+The initial values at $x = 0$ are
+\[
+(y)_0 = \sin 0 = 0, \qquad
+(y_1)_0 = a\cos 0 = a, \qquad
+(y_2)_0 = -a^2 (y)_0 = 0.
+\]
+Hence:
+\begin{itemize}
+  \item \textbf{When $n$ is even:} $(y_n)_0 = 0$.
+  \item \textbf{When $n$ is odd:}
+  \begin{align*}
+  (y_1)_0 &= a, \\
+  (y_3)_0 &= (1^2 - a^2) a, \\
+  (y_5)_0 &= (3^2 - a^2)(1^2 - a^2) a, \\
+  &\;\;\vdots \\
+  (y_n)_0 &= a(1^2 - a^2)(3^2 - a^2)\cdots\bigl((n - 2)^2 - a^2\bigr) \qquad (\text{odd } n \ge 3).
+  \end{align*}
+\end{itemize}
+\finalans{$(y_n)_0 = \begin{cases} 0, & n \text{ even}, \\ a, & n = 1, \\ a(1^2 - a^2)(3^2 - a^2)\cdots\bigl((n - 2)^2 - a^2\bigr), & n \ge 3 \text{ odd}. \end{cases}$}
+
+% --- Problem 2.6 ---
+\begin{probbox}{Problem 2.6}{BUET 2013--14 Q2(a)}
+Use Leibniz's theorem to find the value of
+\[
+\bigl\{1 - (ax + b)^2\bigr\} y_{n+2} - (2n + 1) a(ax + b) y_{n+1} + (m^2 - n^2) a^2 y_n
+\]
+if $y = A \sin\!\bigl\{m \sin^{-1}(ax + b)\bigr\}$.
+\end{probbox}
+\solhead
+Let $u = ax + b$, so $\dfrac{\mathrm{d}u}{\mathrm{d}x} = a$ and $y = A \sin(m \sin^{-1} u)$. Differentiating with respect to $x$:
+\[
+y_1 = A m \cos(m \sin^{-1} u) \cdot \frac{a}{\sqrt{1 - u^2}}.
+\]
+Squaring both sides and using $\cos^2(m \sin^{-1} u) = 1 - \sin^2(m \sin^{-1} u) = 1 - \dfrac{y^2}{A^2}$:
+\[
+(1 - u^2) y_1^2 = a^2 m^2 A^2 \left(1 - \frac{y^2}{A^2}\right) = a^2 m^2 (A^2 - y^2).
+\]
+Differentiating with respect to $x$:
+\[
+(1 - u^2)(2 y_1 y_2) + (-2 a u) y_1^2 = -2 a^2 m^2 y y_1.
+\]
+Dividing by $2 y_1$:
+\[
+(1 - u^2) y_2 - a u y_1 + a^2 m^2 y = 0.
+\]
+Note the successive derivatives of the polynomial coefficients with respect to $x$:
+\begin{align*}
+\dv{}{x}(1 - u^2) &= -2a u, & \ddv{}{x}(1 - u^2) &= -2a^2, & \ndv{}{x}{k}(1 - u^2) &= 0 \;\;(k \ge 3), \\
+\dv{}{x}(au) &= a^2, & \ndv{}{x}{k}(au) &= 0 \;\;(k \ge 2).
+\end{align*}
+Applying Leibniz's theorem $n$ times to $(1 - u^2) y_2 - a u y_1 + a^2 m^2 y = 0$:
+\[
+\left[(1 - u^2) y_{n+2} + n(-2a u) y_{n+1} + \frac{n(n - 1)}{2}(-2a^2) y_n\right]
+- \bigl[a u y_{n+1} + n a^2 y_n\bigr] + a^2 m^2 y_n = 0.
+\]
+Combining like terms:
+\[
+(1 - u^2) y_{n+2} - (2n + 1) a u y_{n+1} + \bigl(m^2 - n(n - 1) - n\bigr) a^2 y_n = 0.
+\]
+Substituting back $u = ax + b$ and simplifying $m^2 - n(n - 1) - n = m^2 - n^2$:
+\[
+\bigl\{1 - (ax + b)^2\bigr\} y_{n+2} - (2n + 1) a(ax + b) y_{n+1} + (m^2 - n^2) a^2 y_n = 0.
+\]
+\finalans{The value of the expression is $0$.}
+
+% --- Problem 2.7 ---
+\begin{probbox}{Problem 2.7}{BUET 2020--21 Q2(a)}
+If $y = e^{a \sin^{-1} x}$, show that
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 + a^2) y_n = 0
+\]
+and find the value of $y_n$ at $x = 0$.
+\end{probbox}
+\solhead
+Differentiating $y = e^{a \sin^{-1} x}$ with respect to $x$:
+\[
+y_1 = e^{a \sin^{-1} x} \cdot \frac{a}{\sqrt{1 - x^2}} = \frac{a y}{\sqrt{1 - x^2}}
+\implies (1 - x^2) y_1^2 = a^2 y^2.
+\]
+Differentiating again with respect to $x$:
+\[
+(1 - x^2)(2 y_1 y_2) - 2x y_1^2 = 2 a^2 y y_1.
+\]
+Dividing by $2 y_1$:
+\[
+(1 - x^2) y_2 - x y_1 - a^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times:
+\[
+\left[(1 - x^2) y_{n+2} + n(-2x) y_{n+1} + \frac{n(n - 1)}{2}(-2) y_n\right]
+- \bigl[x y_{n+1} + n y_n\bigr] - a^2 y_n = 0.
+\]
+Collecting like terms gives
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 + a^2) y_n = 0. \qquad \text{(Proved)}
+\]
+
+\textbf{Finding $(y_n)_0$:} Setting $x = 0$ yields
+\[
+(y_{n+2})_0 = (n^2 + a^2)(y_n)_0 \qquad (n \ge 0).
+\]
+Computing the initial values at $x = 0$:
+\[
+(y)_0 = e^0 = 1, \qquad
+(y_1)_0 = a(y)_0 = a, \qquad
+(y_2)_0 = a^2 (y)_0 = a^2.
+\]
+Iterating separately for even and odd $n$:
+\begin{itemize}
+  \item \textbf{When $n$ is even ($n \ge 2$):}
+  \begin{align*}
+  (y_2)_0 &= a^2, \\
+  (y_4)_0 &= (2^2 + a^2) a^2, \\
+  (y_6)_0 &= (4^2 + a^2)(2^2 + a^2) a^2, \\
+  &\;\;\vdots \\
+  (y_n)_0 &= a^2 (a^2 + 2^2)(a^2 + 4^2)\cdots\bigl(a^2 + (n - 2)^2\bigr).
+  \end{align*}
+  \item \textbf{When $n$ is odd ($n \ge 1$):}
+  \begin{align*}
+  (y_1)_0 &= a, \\
+  (y_3)_0 &= (1^2 + a^2) a, \\
+  (y_5)_0 &= (3^2 + a^2)(1^2 + a^2) a, \\
+  &\;\;\vdots \\
+  (y_n)_0 &= a (a^2 + 1^2)(a^2 + 3^2)\cdots\bigl(a^2 + (n - 2)^2\bigr) \qquad (n \ge 3).
+  \end{align*}
+\end{itemize}
+\finalans{$(y_n)_0 = \begin{cases} a^2(a^2 + 2^2)(a^2 + 4^2)\cdots\bigl(a^2 + (n - 2)^2\bigr), & n \ge 2 \text{ even}, \\ a(a^2 + 1^2)(a^2 + 3^2)\cdots\bigl(a^2 + (n - 2)^2\bigr), & n \ge 3 \text{ odd} \;\; \bigl((y_1)_0 = a\bigr). \end{cases}$}
+
+% --- Problem 2.8 ---
+\begin{probbox}{Problem 2.8}{BUET 2010--11 Q2(a)}
+If $y = e^{m \cos^{-1} x}$, show that
+\[
+(1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 + m^2) y_n = 0
+\]
+and find the value of $y_n$ at $x = 0$.
+\end{probbox}
+\solhead
+Differentiating $y = e^{m \cos^{-1} x}$ with respect to $x$:
+\[
+y_1 = e^{m \cos^{-1} x} \cdot \left(-\frac{m}{\sqrt{1 - x^2}}\right) = -\frac{m y}{\sqrt{1 - x^2}}
+\implies (1 - x^2) y_1^2 = m^2 y^2.
+\]
+Differentiating again with respect to $x$:
+\[
+(1 - x^2)(2 y_1 y_2) - 2x y_1^2 = 2 m^2 y y_1.
+\]
+Dividing by $2 y_1$:
+\[
+(1 - x^2) y_2 - x y_1 - m^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times:
+\[
+\left[(1 - x^2) y_{n+2} + n(-2x) y_{n+1} + \frac{n(n - 1)}{2}(-2) y_n\right]
+- \bigl[x y_{n+1} + n y_n\bigr] - m^2 y_n = 0
+\]
+\[
+\implies (1 - x^2) y_{n+2} - (2n + 1) x y_{n+1} - (n^2 + m^2) y_n = 0. \qquad \text{(Proved)}
+\]
+
+\textbf{Finding $(y_n)_0$:} Setting $x = 0$ gives
+\[
+(y_{n+2})_0 = (n^2 + m^2)(y_n)_0 \qquad (n \ge 0).
+\]
+Evaluating the initial values at $x = 0$ (using $\cos^{-1}(0) = \frac{\pi}{2}$):
+\[
+(y)_0 = e^{m\pi/2}, \qquad
+(y_1)_0 = -m e^{m\pi/2}, \qquad
+(y_2)_0 = m^2 (y)_0 = m^2 e^{m\pi/2}.
+\]
+Applying the recurrence for even and odd $n$:
+\begin{itemize}
+  \item \textbf{When $n$ is even ($n \ge 2$):}
+  \[
+  (y_n)_0 = e^{m\pi/2}\, m^2 (m^2 + 2^2)(m^2 + 4^2)\cdots\bigl(m^2 + (n - 2)^2\bigr).
+  \]
+  \item \textbf{When $n$ is odd ($n \ge 1$):}
+  \[
+  (y_1)_0 = -m e^{m\pi/2}, \qquad
+  (y_n)_0 = -e^{m\pi/2}\, m (m^2 + 1^2)(m^2 + 3^2)\cdots\bigl(m^2 + (n - 2)^2\bigr) \;\; (n \ge 3).
+  \]
+\end{itemize}
+\finalans{$(y_n)_0 = \begin{cases} e^{m\pi/2}\, m^2(m^2 + 2^2)\cdots\bigl(m^2 + (n - 2)^2\bigr), & n \ge 2 \text{ even}, \\ -e^{m\pi/2}\, m(m^2 + 1^2)\cdots\bigl(m^2 + (n - 2)^2\bigr), & n \ge 3 \text{ odd} \;\; \bigl((y_1)_0 = -m e^{m\pi/2}\bigr). \end{cases}$}
+
+% --- Problem 2.9 ---
+\begin{probbox}{Problem 2.9}{BUET 2014--15 Q1(c)}
+Use Leibniz's theorem to find $y_n(x)$ at $x = 0$ both for even and odd $n$, where
+\[
+y = \left(x + \sqrt{1 + x^2}\right)^m.
+\]
+\end{probbox}
+\solhead
+Differentiating $y = \left(x + \sqrt{1 + x^2}\right)^m$ with respect to $x$:
+\[
+y_1 = m\left(x + \sqrt{1 + x^2}\right)^{m-1} \left(1 + \frac{x}{\sqrt{1 + x^2}}\right)
+    = m\left(x + \sqrt{1 + x^2}\right)^{m-1} \frac{\sqrt{1 + x^2} + x}{\sqrt{1 + x^2}}
+    = \frac{m y}{\sqrt{1 + x^2}}.
+\]
+Squaring both sides:
+\[
+(1 + x^2) y_1^2 = m^2 y^2.
+\]
+Differentiating with respect to $x$:
+\[
+(1 + x^2)(2 y_1 y_2) + 2x y_1^2 = 2 m^2 y y_1.
+\]
+Dividing by $2 y_1$:
+\[
+(1 + x^2) y_2 + x y_1 - m^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times:
+\[
+\left[(1 + x^2) y_{n+2} + n(2x) y_{n+1} + \frac{n(n - 1)}{2}(2) y_n\right]
++ \bigl[x y_{n+1} + n y_n\bigr] - m^2 y_n = 0
+\]
+\[
+\implies (1 + x^2) y_{n+2} + (2n + 1) x y_{n+1} + (n^2 - m^2) y_n = 0.
+\]
+Setting $x = 0$ yields the recurrence relation
+\[
+(y_{n+2})_0 = (m^2 - n^2)(y_n)_0 \qquad (n \ge 0).
+\]
+Evaluating the initial values at $x = 0$:
+\[
+(y)_0 = (0 + 1)^m = 1, \qquad
+(y_1)_0 = \frac{m(1)}{1} = m, \qquad
+(y_2)_0 = m^2 (y)_0 = m^2.
+\]
+Iterating the recurrence:
+\begin{itemize}
+  \item \textbf{When $n$ is even ($n \ge 2$):}
+  \begin{align*}
+  (y_2)_0 &= m^2, \\
+  (y_4)_0 &= m^2(m^2 - 2^2), \\
+  (y_6)_0 &= m^2(m^2 - 2^2)(m^2 - 4^2), \\
+  &\;\;\vdots \\
+  (y_n)_0 &= m^2 (m^2 - 2^2)(m^2 - 4^2)\cdots\bigl(m^2 - (n - 2)^2\bigr).
+  \end{align*}
+  \item \textbf{When $n$ is odd ($n \ge 1$):}
+  \begin{align*}
+  (y_1)_0 &= m, \\
+  (y_3)_0 &= m(m^2 - 1^2), \\
+  (y_5)_0 &= m(m^2 - 1^2)(m^2 - 3^2), \\
+  &\;\;\vdots \\
+  (y_n)_0 &= m (m^2 - 1^2)(m^2 - 3^2)\cdots\bigl(m^2 - (n - 2)^2\bigr) \qquad (n \ge 3).
+  \end{align*}
+\end{itemize}
+\finalans{$(y_n)_0 = \begin{cases} m^2(m^2 - 2^2)(m^2 - 4^2)\cdots\bigl(m^2 - (n - 2)^2\bigr), & n \ge 2 \text{ even}, \\ m(m^2 - 1^2)(m^2 - 3^2)\cdots\bigl(m^2 - (n - 2)^2\bigr), & n \ge 3 \text{ odd} \;\; \bigl((y_1)_0 = m\bigr). \end{cases}$}
+
+% ============================================================================
+\subsection*{Part C: Leibniz's Theorem --- Logarithmic-Trigonometric Functions}
+% ============================================================================
+
+% --- Problem 2.10 ---
+\begin{probbox}{Problem 2.10}{BUET 2019--20 Q2(a); 2023--24 Q1(b)}
+State Leibniz's theorem \textit{[2023--24 Q1(b)]}. If $y = a \cos(\ln x) + b \sin(\ln x)$ \textit{[2019--20: $m \sin(\ln x) + r \cos(\ln x)$]}, prove that
+\[
+x^2 y_{n+2} + (2n + 1) x y_{n+1} + (n^2 + 1) y_n = 0.
+\]
+\end{probbox}
+\begin{remarkbox}[Exam Print Note]
+Both exam papers contain slight printing typos in the final identity: 2023--24 printed $n(n+1)y_n$ instead of $(n^2 + 1)y_n$ (notice that $n(n-1) + n + 1 = n^2 + 1 \ne n(n+1)$), while 2019--20 omitted the factor $x$ in $(2n+1) x y_{n+1}$. The exact mathematical identity derived below is $x^2 y_{n+2} + (2n+1) x y_{n+1} + (n^2+1) y_n = 0$.
+\end{remarkbox}
+\solhead
+\textbf{Statement of Leibniz's Theorem:} If $u(x)$ and $v(x)$ are $n$-times differentiable functions, then
+\[
+(uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r.
+\]
+
+\textbf{Proof:} For $x > 0$, differentiate $y = a \cos(\ln x) + b \sin(\ln x)$ with respect to $x$:
+\[
+y_1 = \frac{-a \sin(\ln x) + b \cos(\ln x)}{x}
+\implies x y_1 = -a \sin(\ln x) + b \cos(\ln x).
+\]
+Differentiating a second time with respect to $x$:
+\[
+x y_2 + y_1 = \frac{-a \cos(\ln x) - b \sin(\ln x)}{x} = -\frac{y}{x}.
+\]
+Multiplying both sides by $x$ yields the Cauchy--Euler differential equation
+\[
+x^2 y_2 + x y_1 + y = 0.
+\]
+Now apply Leibniz's theorem $n$ times to each term (noting $(x^2)' = 2x$, $(x^2)'' = 2$, $(x)' = 1$, and all higher derivatives vanish):
+\[
+\left[x^2 y_{n+2} + \binom{n}{1}(2x) y_{n+1} + \binom{n}{2}(2) y_n\right]
++ \left[x y_{n+1} + \binom{n}{1}(1) y_n\right] + y_n = 0.
+\]
+Combining like terms:
+\begin{align*}
+x^2 y_{n+2} + (2n + 1) x y_{n+1} + \bigl[n(n - 1) + n + 1\bigr] y_n &= 0 \\
+\implies x^2 y_{n+2} + (2n + 1) x y_{n+1} + (n^2 + 1) y_n &= 0. \qquad \square
+\end{align*}
+\finalans{$x^2 y_{n+2} + (2n + 1) x y_{n+1} + (n^2 + 1) y_n = 0$ \quad (Proved).}
+
+% --- Problem 2.11 ---
+\begin{probbox}{Problem 2.11}{BUET 2021--22 Q1(b)}
+State Leibniz's theorem. If $y = \sin\!\bigl(a \ln(x + b)\bigr)$, prove that
+\[
+(b + x)^2 y_{n+2} + (2n + 1)(x + b) y_{n+1} + (n^2 + a^2) y_n = 0.
+\]
+\end{probbox}
+\solhead
+\textbf{Statement of Leibniz's Theorem:} If $u(x)$ and $v(x)$ are $n$-times differentiable functions, then
+\[
+(uv)_n = \sum_{r=0}^{n} \binom{n}{r} u_{n-r} v_r.
+\]
+
+\textbf{Proof:} For $x + b > 0$, differentiate $y = \sin\!\bigl(a \ln(x + b)\bigr)$ with respect to $x$:
+\[
+y_1 = \cos\!\bigl(a \ln(x + b)\bigr) \cdot \frac{a}{x + b}
+\implies (x + b) y_1 = a \cos\!\bigl(a \ln(x + b)\bigr).
+\]
+Differentiating a second time with respect to $x$:
+\[
+(x + b) y_2 + y_1 = -a \sin\!\bigl(a \ln(x + b)\bigr) \cdot \frac{a}{x + b} = -\frac{a^2 y}{x + b}.
+\]
+Multiplying both sides by $(x + b)$:
+\[
+(b + x)^2 y_2 + (x + b) y_1 + a^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times (using $\dv{}{x}(b+x)^2 = 2(x+b)$, $\ddv{}{x}(b+x)^2 = 2$, and $\dv{}{x}(x+b) = 1$):
+\[
+\left[(b + x)^2 y_{n+2} + n \cdot 2(x + b) y_{n+1} + \frac{n(n - 1)}{2}(2) y_n\right]
++ \bigl[(x + b) y_{n+1} + n y_n\bigr] + a^2 y_n = 0.
+\]
+Collecting coefficients of $y_{n+2}$, $y_{n+1}$, and $y_n$:
+\[
+(b + x)^2 y_{n+2} + (2n + 1)(x + b) y_{n+1} + \bigl[n(n - 1) + n + a^2\bigr] y_n = 0
+\]
+\[
+\implies (b + x)^2 y_{n+2} + (2n + 1)(x + b) y_{n+1} + (n^2 + a^2) y_n = 0. \qquad \square
+\]
+\finalans{$(b + x)^2 y_{n+2} + (2n + 1)(x + b) y_{n+1} + (n^2 + a^2) y_n = 0$ \quad (Proved).}
+
+% --- Problem 2.12 ---
+\begin{probbox}{Problem 2.12}{BUET 2024--25 Q1(b)}
+If $\cos^{-1}\!\left(\dfrac{y}{a}\right) = \ln\!\left(\dfrac{x}{n}\right)^n$, use Leibniz's theorem to prove that
+\[
+x^2 y_{n+2} + (2n + 1) x y_{n+1} + 2n^2 y_n = 0.
+\]
+\end{probbox}
+\solhead
+Using the logarithm power rule $\ln\!\left(\frac{x}{n}\right)^n = n \ln\!\left(\frac{x}{n}\right)$ (for $x > 0$, $n > 0$) and taking cosine of both sides:
+\[
+\frac{y}{a} = \cos\!\left(n \ln\!\frac{x}{n}\right)
+\implies y = a \cos\!\left(n \ln\!\frac{x}{n}\right).
+\]
+Differentiating with respect to $x$:
+\[
+y_1 = -a \sin\!\left(n \ln\!\frac{x}{n}\right) \cdot \frac{n}{x}
+\implies x y_1 = -a n \sin\!\left(n \ln\!\frac{x}{n}\right).
+\]
+Differentiating a second time with respect to $x$:
+\[
+x y_2 + y_1 = -a n \cos\!\left(n \ln\!\frac{x}{n}\right) \cdot \frac{n}{x} = -\frac{n^2 y}{x}.
+\]
+Multiplying both sides by $x$ gives
+\[
+x^2 y_2 + x y_1 + n^2 y = 0.
+\]
+Applying Leibniz's theorem $n$ times to each term:
+\[
+\left[x^2 y_{n+2} + n(2x) y_{n+1} + \frac{n(n - 1)}{2}(2) y_n\right]
++ \bigl[x y_{n+1} + n y_n\bigr] + n^2 y_n = 0.
+\]
+Combining like terms:
+\[
+x^2 y_{n+2} + (2n + 1) x y_{n+1} + \bigl[n(n - 1) + n + n^2\bigr] y_n = 0
+\implies x^2 y_{n+2} + (2n + 1) x y_{n+1} + 2n^2 y_n = 0. \qquad \square
+\]
+\finalans{$x^2 y_{n+2} + (2n + 1) x y_{n+1} + 2n^2 y_n = 0$ \quad (Proved).}

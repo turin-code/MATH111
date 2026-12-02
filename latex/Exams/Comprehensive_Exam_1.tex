@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{../iam_bw}
+
+% Ensure right-aligned \qmarks stays flush-right even if it wraps to the next line
+\renewcommand{\qmarks}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip0.8em\hbox{}\nobreak\hfill%
+  {\small\sffamily\textbf{[#1]}}%
+}
+
+% Compact display math and list spacing for a clean 2-page exam sheet
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt plus 1pt}%
+}
+
+\setlist[enumerate,1]{topsep=2pt, itemsep=4.5pt, parsep=0.5pt, leftmargin=2.2em, labelwidth=1.8em, labelsep=0.4em, align=left}
+\setlist[enumerate,2]{topsep=1.5pt, itemsep=2.2pt, parsep=0pt, leftmargin=1.9em}
+
+\begin{document}
+
+\iamtitlebw{Comprehensive Examination --- Set I}{Time: 3 Hours \quad|\quad Full Marks: 210}
+
+\noindent\textbf{Instructions:} \textit{There are two sections. Answer any \textbf{THREE} questions from \textbf{Section~A} and any \textbf{THREE} questions from \textbf{Section~B}. All questions carry equal marks ($35$ each). Show all essential steps clearly.}
+
+\vspace{0.25em}\hrule height 0.5pt
+
+% ============================================================================
+% SECTION A
+% ============================================================================
+\examsec{Section A: Differential Calculus}{Answer any THREE questions ($3 \times 35 = 105$ marks)}
+
+\begin{enumerate}
+  \item[\textbf{Q1.}]
+  \begin{enumerate}
+    \item[(a)] Consider the piecewise function
+    \[
+      f(x) = \begin{cases}
+        x^2 + x + 1, & x < 1, \\
+        ax + b, & 1 \le x \le 3, \\
+        x^2 - 5x + 15, & x > 3.
+      \end{cases}
+    \]
+    Find the constants $a$ and $b$ so that $f(x)$ is continuous on $(-\infty, \infty)$. With these values of $a$ and $b$, examine the differentiability of $f(x)$ at $x = 1$ and $x = 3$. \qmarks{12}
+
+    \item[(b)] Evaluate the limit $\displaystyle \lim_{x \to 0} \left(\frac{\sin x}{x}\right)^{\!1/x^2}$ using L'H\^{o}pital's rule. \qmarks{10}
+
+    \item[(c)] If $y = \cos(m\sin^{-1} x)$ ($|x| < 1$), show that $(1 - x^2)y_2 - xy_1 + m^2 y = 0$. Apply Leibniz's theorem to deduce $(1 - x^2)y_{n+2} - (2n + 1)xy_{n+1} + (m^2 - n^2)y_n = 0$, and hence evaluate $y_n(0)$ for all $n \ge 1$. \qmarks{13}
+  \end{enumerate}
+
+  \item[\textbf{Q2.}]
+  \begin{enumerate}
+    \item[(a)] State Rolle's theorem and verify it for $f(x) = e^{-x}\sin x$ on $[0, \pi]$. \qmarks{11}
+
+    \item[(b)] State Cauchy's Mean Value Theorem and determine the guaranteed value $c \in (1, 4)$ for $f(x) = \sqrt{x}$ and $g(x) = \dfrac{1}{\sqrt{x}}$ on $[1, 4]$. \qmarks{12}
+
+    \item[(c)] State Maclaurin's theorem with Lagrange's form of the remainder after $n$ terms. Expand $\ln(1 + x)$ up to the $x^4$ term with Lagrange's remainder $R_5(x)$, approximate $\ln(1.1)$, and prove that the error of this approximation does not exceed $2 \times 10^{-6}$. \qmarks{12}
+  \end{enumerate}
+
+  \item[\textbf{Q3.}]
+  \begin{enumerate}
+    \item[(a)] If $u = \sin^{-1}\!\left(\dfrac{x^2 + y^2}{x + y}\right)$ ($x, y > 0$, $x^2 + y^2 < x + y$), apply Euler's theorem on homogeneous functions to $\sin u$ to prove that
+    \[
+      x\pdv{u}{x} + y\pdv{u}{y} = \tan u
+      \qquad \text{and} \qquad
+      x^2\ppdv{u}{x} + 2xy\mpdv{u}{x}{y} + y^2\ppdv{u}{y} = \tan^3 u.
+    \] \qmarks{12}
+
+    \item[(b)] Let $r = \sqrt{x^2 + y^2 + z^2} > 0$ and $u = r^m$. Prove that
+    \[
+      \ppdv{u}{x} + \ppdv{u}{y} + \ppdv{u}{z} = m(m + 1)r^{m - 2},
+    \]
+    and deduce that $u = \dfrac{1}{r}$ satisfies Laplace's equation $\nabla^2 u = 0$ away from the origin. \qmarks{11}
+
+    \item[(c)] A closed right-circular cylindrical tank of capacity $256\pi\text{ ft}^3$ is to be constructed. The material for the circular top and bottom costs $\$8/\text{ft}^2$, while the material for the curved lateral wall costs $\$4/\text{ft}^2$. Find the radius and height of the tank that minimize total material cost, together with the minimum cost. \qmarks{12}
+  \end{enumerate}
+
+  \item[\textbf{Q4.}]
+  \begin{enumerate}
+    \item[(a)] For $f(x) = 3x^4 - 8x^3 + 6x^2 + 1$, determine all intervals of increase/decrease, intervals of concavity, local extrema, and points of inflection. \qmarks{12}
+
+    \item[(b)] Derive the necessary and sufficient condition for the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ ($a > b$) and the hyperbola $\dfrac{x^2}{a_1^2} - \dfrac{y^2}{b_1^2} = 1$ to intersect orthogonally. \qmarks{11}
+
+    \item[(c)] Find the radius of curvature, centre of curvature, and equation of the circle of curvature of the curve $y = x^3 + x^2 + x + 2$ at the point $(0, 2)$. \qmarks{12}
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+
+% ============================================================================
+% SECTION B
+% ============================================================================
+\examsec{Section B: Integral Calculus}{Answer any THREE questions ($3 \times 35 = 105$ marks)}
+
+\begin{enumerate}
+  \item[\textbf{Q5.}]
+  \begin{enumerate}
+    \item[(a)] Evaluate the indefinite integral $\displaystyle \int \frac{2x + 5}{\sqrt{x^2 + 4x + 13}}\dd x$. \qmarks{11}
+
+    \item[(b)] Prove the definite integral identity $\displaystyle \int_0^a f(x)\dd x = \int_0^a f(a - x)\dd x$, and use it to evaluate $\displaystyle \int_0^\pi \frac{x}{1 + \sin^2 x}\dd x$. \qmarks{12}
+
+    \item[(c)] Express the following limit as a definite integral and evaluate it:
+    \[
+      \lim_{n \to \infty} \left[ \frac{(n + 1)(n + 2)\cdots(2n)}{n^n} \right]^{\!1/n}.
+    \] \qmarks{12}
+  \end{enumerate}
+
+  \item[\textbf{Q6.}]
+  \begin{enumerate}
+    \item[(a)] Derive the reduction formula for $I_n = \displaystyle \int \sec^n x\dd x$ ($n \ge 2$), and hence evaluate $\displaystyle \int \sec^5 x\dd x$. \qmarks{12}
+
+    \item[(b)] Using Wallis's formula, evaluate:
+    \begin{enumerate}
+      \item[(i)] $\displaystyle \int_0^{\pi/2} \sin^6 x\cos^4 x\dd x$, \qquad
+      (ii) $\displaystyle \int_0^{2a} x^2\sqrt{2ax - x^2}\dd x \;\;(a > 0)$.
+    \end{enumerate} \qmarks{12}
+
+    \item[(c)] Classify the improper integral $\displaystyle \int_0^\infty \frac{\dd x}{\sqrt{x}(1 + x)}$, test its convergence by splitting at $x = 1$, and compute its exact value. \qmarks{11}
+  \end{enumerate}
+
+  \item[\textbf{Q7.}]
+  \begin{enumerate}
+    \item[(a)] Define the first and second Eulerian integrals $\Beta(m, n)$ and $\Gamma(n)$ ($m, n > 0$), prove that $\Beta(m, n) = \dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m + n)}$, and deduce the value of $\displaystyle \int_0^1 x^4 (1 - x^2)^{3/2}\dd x$. \qmarks{13}
+
+    \item[(b)] Sketch and find the area of the plane region lying inside the circle $r = 3\cos\theta$ and outside the cardioid $r = 1 + \cos\theta$. \qmarks{11}
+
+    \item[(c)] Find the total arc length of one complete arch of the cycloid $x = a(t - \sin t)$, $y = a(1 - \cos t)$ for $0 \le t \le 2\pi$ ($a > 0$). \qmarks{11}
+  \end{enumerate}
+
+  \item[\textbf{Q8.}]
+  \begin{enumerate}
+    \item[(a)] Use the method of cylindrical shells to find the volume of the solid generated by revolving the region bounded by $y = 4x - x^2$ and $y = x$ about the $y$-axis. \qmarks{11}
+
+    \item[(b)] Find the area of the surface generated by revolving the parabolic arc $y^2 = 4ax$ ($a > 0$) from $x = 0$ to $x = 3a$ about the $x$-axis. \qmarks{12}
+
+    \item[(c)] Use a triple integral in cylindrical coordinates to find the volume of the solid bounded below by the paraboloid $z = x^2 + y^2$ and above by the cone $z = 6 - \sqrt{x^2 + y^2}$. \qmarks{12}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

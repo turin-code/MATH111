@@ -1,0 +1,455 @@
+\daybanner{3}{Reduction Formulas \& Wallis's Formula}
+
+A \textbf{reduction formula} expresses an integral $I_n$ depending on an integer parameter $n$ (or parameters $m, n$) in terms of a lower-index integral $I_{n-1}$ or $I_{n-2}$, allowing repeated descent to an elementary base case ($I_0$ or $I_1$). Following the BUET \textsf{MATH~141} / A.~K.~Hazra syllabus, this lecture derives all six single trigonometric power reductions, mixed sine--cosine reductions, the algebraic rational reduction $\int (x^2+a^2)^{-n}\dd x$ by two independent methods, non-trigonometric and exponential--trigonometric reductions, and \textbf{Wallis's formula} for definite integrals on $[0, \pi/2]$.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 3 Essential Formulas: Reduction Formulas \& Wallis's Formula]
+\textbf{1. Single Trigonometric Powers} ($n \ge 2$; $+C$ omitted in tables)
+\begin{align*}
+  \int \sin^n x\dd x &= -\frac{\sin^{n-1} x\cos x}{n} + \frac{n-1}{n}\int \sin^{n-2} x\dd x, \\
+  \int \cos^n x\dd x &= \frac{\cos^{n-1} x\sin x}{n} + \frac{n-1}{n}\int \cos^{n-2} x\dd x, \\
+  \int \tan^n x\dd x &= \frac{\tan^{n-1} x}{n-1} - \int \tan^{n-2} x\dd x, \\
+  \int \cot^n x\dd x &= -\frac{\cot^{n-1} x}{n-1} - \int \cot^{n-2} x\dd x, \\
+  \int \sec^n x\dd x &= \frac{\sec^{n-2} x\tan x}{n-1} + \frac{n-2}{n-1}\int \sec^{n-2} x\dd x, \\
+  \int \cosec^n x\dd x &= -\frac{\cosec^{n-2} x\cot x}{n-1} + \frac{n-2}{n-1}\int \cosec^{n-2} x\dd x.
+\end{align*}
+
+\textbf{2. Mixed Sine--Cosine Power} $I_{m,n} = \displaystyle\int \sin^m x\cos^n x\dd x$ ($m+n \neq 0$)
+\begin{align*}
+  I_{m,n} &= -\frac{\sin^{m-1} x\cos^{n+1} x}{m+n} + \frac{m-1}{m+n}\,I_{m-2,\,n} \qquad (\text{$m$-reduction}), \\
+  I_{m,n} &= \frac{\sin^{m+1} x\cos^{n-1} x}{m+n} + \frac{n-1}{m+n}\,I_{m,\,n-2} \qquad (\text{$n$-reduction}).
+\end{align*}
+
+\textbf{3. Algebraic Rational Power} $I_n = \displaystyle\int \frac{\dd x}{(x^2 + a^2)^n}$ ($a \neq 0$, $n \ge 2$)
+\[
+  I_n = \frac{x}{2(n-1)a^2(x^2+a^2)^{n-1}} + \frac{2n-3}{2(n-1)a^2}\,I_{n-1},
+  \qquad I_1 = \frac{1}{a}\tan^{-1}\!\left(\frac{x}{a}\right) + C.
+\]
+
+\textbf{4. Non-Trigonometric \& Mixed Reductions}
+\begin{align*}
+  \int x^n e^{ax}\dd x &= \frac{x^n e^{ax}}{a} - \frac{n}{a}\int x^{n-1}e^{ax}\dd x \quad (a \neq 0), \\
+  \int x^n \sin(mx)\dd x &= -\frac{x^n\cos(mx)}{m} + \frac{n\,x^{n-1}\sin(mx)}{m^2} - \frac{n(n-1)}{m^2}\int x^{n-2}\sin(mx)\dd x, \\
+  \int x^n \cos(mx)\dd x &= \frac{x^n\sin(mx)}{m} + \frac{n\,x^{n-1}\cos(mx)}{m^2} - \frac{n(n-1)}{m^2}\int x^{n-2}\cos(mx)\dd x, \\
+  \int x\sin^n x\dd x &= -\frac{x\sin^{n-1}x\cos x}{n} + \frac{\sin^n x}{n^2} + \frac{n-1}{n}\int x\sin^{n-2} x\dd x, \\
+  \int x\cos^n x\dd x &= \frac{x\cos^{n-1}x\sin x}{n} + \frac{\cos^n x}{n^2} + \frac{n-1}{n}\int x\cos^{n-2} x\dd x, \\
+  \int e^{ax}\sin^n(bx)\dd x &= \frac{e^{ax}\sin^{n-1}(bx)}{a^2+n^2b^2}\bigl(a\sin bx - nb\cos bx\bigr) + \frac{n(n-1)b^2}{a^2+n^2b^2}\int e^{ax}\sin^{n-2}(bx)\dd x, \\
+  \int e^{ax}\cos^n(bx)\dd x &= \frac{e^{ax}\cos^{n-1}(bx)}{a^2+n^2b^2}\bigl(a\cos bx + nb\sin bx\bigr) + \frac{n(n-1)b^2}{a^2+n^2b^2}\int e^{ax}\cos^{n-2}(bx)\dd x, \\
+  \int \sin(nx)\sec x\dd x &= -\frac{2\cos\bigl((n-1)x\bigr)}{n-1} - \int \sin\bigl((n-2)x\bigr)\sec x\dd x \quad (n \ge 2).
+\end{align*}
+
+\textbf{5. Wallis's Formula on $[0, \pi/2]$} ($m, n \in \Z_{\ge 0}$)
+\begin{align*}
+  \int_0^{\pi/2}\sin^n x\dd x = \int_0^{\pi/2}\cos^n x\dd x
+  &= \begin{cases}
+       \dfrac{(n-1)(n-3)\cdots 1}{n(n-2)\cdots 2}\cdot\dfrac{\pi}{2} & \text{if $n \ge 2$ is even}, \\[10pt]
+       \dfrac{(n-1)(n-3)\cdots 2}{n(n-2)\cdots 3} & \text{if $n \ge 3$ is odd},
+     \end{cases} \\[6pt]
+  \int_0^{\pi/2}\sin^m x\cos^n x\dd x
+  &= \frac{\bigl[(m-1)(m-3)\cdots\bigr]\bigl[(n-1)(n-3)\cdots\bigr]}{(m+n)(m+n-2)\cdots(2\text{ or }1)}\cdot K, \\
+  &\quad\text{where } K = \begin{cases} \dfrac{\pi}{2} & \text{if BOTH $m$ and $n$ are even}, \\[6pt] 1 & \text{if at least one of $m, n$ is odd}. \end{cases}
+\end{align*}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Derivations of Trigonometric Reduction Formulas}
+
+The trigonometric reduction formulas arise from two elementary mechanisms: \textbf{integration by parts} (for $\sin^n x$, $\cos^n x$, $\sec^n x$, $\cosec^n x$, and $\sin^m x\cos^n x$) and \textbf{Pythagorean identity peeling} (for $\tan^n x$ and $\cot^n x$).
+
+\begin{theorembox}[Theorem 3.1 — Single Trigonometric Power Reductions]
+For integers $n \ge 2$, all six single trigonometric powers satisfy the recursive identities in Section~3.1.
+\end{theorembox}
+
+\begin{proof}
+\textbf{(1) Sine and Cosine Powers:} Let $I_n = \int \sin^n x\dd x$. Split off one factor $\sin x\dd x = -\dd(\cos x)$ and integrate by parts with $u = \sin^{n-1} x$, $\dd v = \sin x\dd x$:
+\begin{align*}
+  I_n &= -\sin^{n-1} x\cos x - \int (-\cos x)\cdot (n-1)\sin^{n-2}x\cos x\dd x \\
+      &= -\sin^{n-1} x\cos x + (n-1)\int \sin^{n-2} x\,(1 - \sin^2 x)\dd x \\
+      &= -\sin^{n-1} x\cos x + (n-1)I_{n-2} - (n-1)I_n.
+\end{align*}
+Adding $(n-1)I_n$ to both sides gives $nI_n = -\sin^{n-1} x\cos x + (n-1)I_{n-2}$, hence
+\[
+  \int \sin^n x\dd x = -\frac{\sin^{n-1} x\cos x}{n} + \frac{n-1}{n}\int \sin^{n-2} x\dd x.
+\]
+For $J_n = \int \cos^n x\dd x$, taking $u = \cos^{n-1} x$, $\dd v = \cos x\dd x$ ($v = \sin x$) gives
+\[
+  J_n = \cos^{n-1} x\sin x + (n-1)\int \cos^{n-2} x\,(1 - \cos^2 x)\dd x
+      = \cos^{n-1} x\sin x + (n-1)J_{n-2} - (n-1)J_n,
+\]
+so $J_n = \dfrac{\cos^{n-1} x\sin x}{n} + \dfrac{n-1}{n}J_{n-2}$.
+
+\textbf{(2) Tangent and Cotangent Powers:} Using $\tan^2 x = \sec^2 x - 1$,
+\begin{align*}
+  \int \tan^n x\dd x &= \int \tan^{n-2} x\,(\sec^2 x - 1)\dd x \\
+                     &= \int \tan^{n-2} x\sec^2 x\dd x - \int \tan^{n-2} x\dd x
+                      = \frac{\tan^{n-1} x}{n-1} - \int \tan^{n-2} x\dd x.
+\end{align*}
+Similarly, using $\cot^2 x = \cosec^2 x - 1$ and $\dd(\cot x) = -\cosec^2 x\dd x$,
+\[
+  \int \cot^n x\dd x = \int \cot^{n-2} x\,(\cosec^2 x - 1)\dd x
+  = -\frac{\cot^{n-1} x}{n-1} - \int \cot^{n-2} x\dd x.
+\]
+
+\textbf{(3) Secant and Cosecant Powers:} For $S_n = \int \sec^n x\dd x$, peel off $\sec^2 x\dd x = \dd(\tan x)$ and integrate by parts with $u = \sec^{n-2} x$, $\dd v = \sec^2 x\dd x$:
+\begin{align*}
+  S_n &= \sec^{n-2} x\tan x - \int \tan x\cdot (n-2)\sec^{n-3} x(\sec x\tan x)\dd x \\
+      &= \sec^{n-2} x\tan x - (n-2)\int \sec^{n-2} x\,(\sec^2 x - 1)\dd x \\
+      &= \sec^{n-2} x\tan x - (n-2)S_n + (n-2)S_{n-2}.
+\end{align*}
+Rearranging $(n-1)S_n = \sec^{n-2} x\tan x + (n-2)S_{n-2}$ gives the $\sec^n x$ formula. Replacing $\sec x$ by $\cosec x$ with $u = \cosec^{n-2} x$, $\dd v = \cosec^2 x\dd x$ ($v = -\cot x$, $\dd u = -(n-2)\cosec^{n-2} x\cot x\dd x$) yields
+\[
+  C_n = -\cosec^{n-2} x\cot x - (n-2)\int \cosec^{n-2} x\,(\cosec^2 x - 1)\dd x,
+\]
+and solving for $C_n$ gives the $\cosec^n x$ reduction.
+\end{proof}
+
+\begin{theorembox}[Theorem 3.2 — Reduction of $I_{m,n} = \int \sin^m x\cos^n x\dd x$]
+For $m, n \in \R$ with $m + n \neq 0$,
+\[
+  I_{m,n} = -\frac{\sin^{m-1} x\cos^{n+1} x}{m+n} + \frac{m-1}{m+n}\,I_{m-2,\,n}
+  \qquad\text{and}\qquad
+  I_{m,n} = \frac{\sin^{m+1} x\cos^{n-1} x}{m+n} + \frac{n-1}{m+n}\,I_{m,\,n-2}.
+\]
+\end{theorembox}
+
+\begin{proof}
+To reduce $m$, write $I_{m,n} = \int \sin^{m-1} x\bigl(\cos^n x\sin x\bigr)\dd x$ and integrate by parts with $u = \sin^{m-1} x$ and $\dd v = \cos^n x\sin x\dd x$ (so $v = -\frac{\cos^{n+1} x}{n+1}$, provided $n \neq -1$):
+\begin{align*}
+  I_{m,n} &= -\frac{\sin^{m-1} x\cos^{n+1} x}{n+1} + \frac{m-1}{n+1}\int \sin^{m-2} x\cos^{n+2} x\dd x \\
+          &= -\frac{\sin^{m-1} x\cos^{n+1} x}{n+1} + \frac{m-1}{n+1}\int \sin^{m-2} x\cos^n x\,(1 - \sin^2 x)\dd x \\
+          &= -\frac{\sin^{m-1} x\cos^{n+1} x}{n+1} + \frac{m-1}{n+1}\,I_{m-2,\,n} - \frac{m-1}{n+1}\,I_{m,n}.
+\end{align*}
+Collecting the $I_{m,n}$ terms on the left gives $\frac{m+n}{n+1}I_{m,n}$, and multiplying by $\frac{n+1}{m+n}$ yields the $m$-reduction formula. (Even if $n = -1$, differentiating $-\sin^{m-1} x\cos^{n+1} x$ directly shows the formula still holds for all $m+n \neq 0$.)
+
+To obtain the $n$-reduction formula symmetrically, set $u = \cos^{n-1} x$ and $\dd v = \sin^m x\cos x\dd x$ ($v = \frac{\sin^{m+1} x}{m+1}$):
+\[
+  I_{m,n} = \frac{\sin^{m+1} x\cos^{n-1} x}{m+1} + \frac{n-1}{m+1}\int \sin^{m+2} x\cos^{n-2} x\dd x
+          = \frac{\sin^{m+1} x\cos^{n-1} x}{m+1} + \frac{n-1}{m+1}\bigl(I_{m,\,n-2} - I_{m,n}\bigr),
+\]
+which rearranges to $\frac{m+n}{m+1}I_{m,n} = \frac{\sin^{m+1} x\cos^{n-1} x}{m+1} + \frac{n-1}{m+1}I_{m,\,n-2}$, proving the second identity.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Algebraic Rational Power and Non-Trigonometric Reductions}
+
+\begin{theorembox}[Theorem 3.3 — Algebraic Rational Power $I_n = \int \frac{\dd x}{(x^2+a^2)^n}$]
+For $a \neq 0$ and any integer $n \ge 2$,
+\[
+  I_n = \int \frac{\dd x}{(x^2+a^2)^n}
+      = \frac{x}{2(n-1)a^2(x^2+a^2)^{n-1}} + \frac{2n-3}{2(n-1)a^2}\,I_{n-1}.
+\]
+\end{theorembox}
+
+\begin{proof}
+We present both standard BUET derivations, as instructors frequently ask for either method.
+
+\textbf{Method 1 (Integration by Parts on $I_{n-1}$):} Begin with the lower-index integral $I_{n-1}$ and integrate by parts taking $u = (x^2+a^2)^{-(n-1)}$ and $\dd v = \dd x$ ($v = x$):
+\begin{align*}
+  I_{n-1} &= \int \frac{1}{(x^2+a^2)^{n-1}}\cdot 1\dd x
+           = \frac{x}{(x^2+a^2)^{n-1}} + 2(n-1)\int \frac{x^2}{(x^2+a^2)^n}\dd x \\
+          &= \frac{x}{(x^2+a^2)^{n-1}} + 2(n-1)\int \frac{(x^2+a^2) - a^2}{(x^2+a^2)^n}\dd x \\
+          &= \frac{x}{(x^2+a^2)^{n-1}} + 2(n-1)I_{n-1} - 2(n-1)a^2 I_n.
+\end{align*}
+Moving $2(n-1)a^2 I_n$ to the left and $(2n-3)I_{n-1}$ to the right gives
+\[
+  2(n-1)a^2 I_n = \frac{x}{(x^2+a^2)^{n-1}} + (2n-3)I_{n-1},
+\]
+and dividing by $2(n-1)a^2$ yields the required reduction formula.
+
+\textbf{Method 2 (Trigonometric Substitution $x = a\tan\theta$):} Without loss of generality take $a > 0$ (as $a$ enters via $a^2$). Substituting $x = a\tan\theta$, $\dd x = a\sec^2\theta\dd\theta$, and $x^2 + a^2 = a^2\sec^2\theta$ transforms $I_n$ into a cosine power:
+\[
+  I_n = \int \frac{a\sec^2\theta\dd\theta}{a^{2n}\sec^{2n}\theta}
+      = \frac{1}{a^{2n-1}}\int \cos^{2n-2}\theta\dd\theta.
+\]
+Applying the $\cos^k\theta$ reduction formula from Theorem~3.1 with $k = 2n-2$:
+\[
+  \int \cos^{2n-2}\theta\dd\theta
+  = \frac{\cos^{2n-3}\theta\sin\theta}{2n-2} + \frac{2n-3}{2n-2}\int \cos^{2n-4}\theta\dd\theta.
+\]
+Multiplying by $\dfrac{1}{a^{2n-1}}$, noting $\dfrac{1}{a^{2n-1}}\int \cos^{2n-4}\theta\dd\theta = \dfrac{1}{a^2}\,I_{n-1}$, and back-substituting $\sin\theta = \dfrac{x}{\sqrt{x^2+a^2}}$ and $\cos\theta = \dfrac{a}{\sqrt{x^2+a^2}}$ gives
+\[
+  \frac{\cos^{2n-3}\theta\sin\theta}{(2n-2)a^{2n-1}}
+  = \frac{a^{2n-3} x}{(2n-2)a^{2n-1}(x^2+a^2)^{n-1}}
+  = \frac{x}{2(n-1)a^2(x^2+a^2)^{n-1}},
+\]
+recovering the identical reduction formula.
+\end{proof}
+
+\subsubsection{Derivations of Non-Trigonometric and Mixed Reductions}
+
+\begin{enumerate}
+  \item \textbf{Polynomial--Exponential} $I_n = \displaystyle\int x^n e^{ax}\dd x$ ($a \neq 0$): Take $u = x^n$, $\dd v = e^{ax}\dd x$:
+  \[
+    I_n = \frac{x^n e^{ax}}{a} - \frac{n}{a}\int x^{n-1} e^{ax}\dd x = \frac{x^n e^{ax}}{a} - \frac{n}{a}\,I_{n-1}.
+  \]
+
+  \item \textbf{Polynomial--Trigonometric (Two-Step Reduction)} $I_n = \displaystyle\int x^n \sin(mx)\dd x$ ($m \neq 0$, $n \ge 2$): Integrate by parts twice, choosing the algebraic factor as $u$ each time:
+  \begin{align*}
+    I_n &= -\frac{x^n\cos(mx)}{m} + \frac{n}{m}\int x^{n-1}\cos(mx)\dd x \\
+        &= -\frac{x^n\cos(mx)}{m} + \frac{n}{m}\left[\frac{x^{n-1}\sin(mx)}{m} - \frac{n-1}{m}\int x^{n-2}\sin(mx)\dd x\right] \\
+        &= -\frac{x^n\cos(mx)}{m} + \frac{n\,x^{n-1}\sin(mx)}{m^2} - \frac{n(n-1)}{m^2}\,I_{n-2}.
+  \end{align*}
+  Replacing $\sin$ with $\cos$ (keeping $u = x^n$ and $u = x^{n-1}$) analogously gives the $x^n\cos(mx)$ reduction.
+
+  \item \textbf{Linear--Trig Power} $J_n = \displaystyle\int x\sin^n x\dd x$ ($n \ge 2$): Peel off $\sin x\dd x$ and set $u = x\sin^{n-1} x$, $\dd v = \sin x\dd x$ ($v = -\cos x$), so $\dd u = \bigl[\sin^{n-1} x + (n-1)x\sin^{n-2} x\cos x\bigr]\dd x$:
+  \begin{align*}
+    J_n &= -x\sin^{n-1}x\cos x + \int \sin^{n-1} x\cos x\dd x + (n-1)\int x\sin^{n-2} x\,(1-\sin^2 x)\dd x \\
+        &= -x\sin^{n-1}x\cos x + \frac{\sin^n x}{n} + (n-1)J_{n-2} - (n-1)J_n.
+  \end{align*}
+  Solving $nJ_n = -x\sin^{n-1} x\cos x + \frac{\sin^n x}{n} + (n-1)J_{n-2}$ yields
+  \[
+    J_n = -\frac{x\sin^{n-1} x\cos x}{n} + \frac{\sin^n x}{n^2} + \frac{n-1}{n}\,J_{n-2}.
+  \]
+  The cosine analogue $K_n = \int x\cos^n x\dd x$ follows identically with $u = x\cos^{n-1} x$, $\dd v = \cos x\dd x$.
+
+  \item \textbf{Exponential--Trig Power} $E_n = \displaystyle\int e^{ax}\sin^n(bx)\dd x$ ($n \ge 2$): First integrate by parts with $u = \sin^n(bx)$, $\dd v = e^{ax}\dd x$:
+  \[
+    E_n = \frac{e^{ax}\sin^n(bx)}{a} - \frac{nb}{a}\int e^{ax}\sin^{n-1}(bx)\cos(bx)\dd x.
+  \]
+  Integrate the remaining integral by parts again with $u = \sin^{n-1}(bx)\cos(bx)$, $\dd v = e^{ax}\dd x$, using
+  \[
+    \dv{}{x}\bigl[\sin^{n-1}(bx)\cos(bx)\bigr] = (n-1)b\sin^{n-2}(bx)\cos^2(bx) - nb\sin^n(bx) + b\sin^n(bx) \dots
+  \]
+  More cleanly, write $\cos^2(bx) = 1 - \sin^2(bx)$, giving
+  \[
+    \dv{}{x}\bigl[\sin^{n-1}(bx)\cos(bx)\bigr] = (n-1)b\sin^{n-2}(bx) - nb\sin^n(bx).
+  \]
+  Substituting this into the second integration by parts yields
+  \begin{align*}
+    E_n = \frac{e^{ax}\sin^n(bx)}{a} - \frac{nb}{a}\biggl[&\frac{e^{ax}\sin^{n-1}(bx)\cos(bx)}{a} \\
+          &- \frac{1}{a}\int e^{ax}\bigl((n-1)b\sin^{n-2}(bx) - nb\sin^n(bx)\bigr)\dd x\biggr].
+  \end{align*}
+  Multiplying through by $a^2$ gives
+  \[
+    (a^2 + n^2 b^2)E_n = e^{ax}\sin^{n-1}(bx)\bigl(a\sin bx - nb\cos bx\bigr) + n(n-1)b^2 E_{n-2},
+  \]
+  which divides to the boxed formula. Replacing $\sin(bx)$ by $\cos(bx)$ (with $\dv{}{x}[\cos^{n-1}(bx)\sin(bx)] = -(n-1)b\cos^{n-2}(bx) + nb\cos^n(bx)$) produces the $\int e^{ax}\cos^n(bx)\dd x$ reduction.
+
+  \item \textbf{Multiple-Angle Secant Product} $L_n = \displaystyle\int \sin(nx)\sec x\dd x$ ($n \ge 2$): Apply the sum-to-product identity $\sin(nx) + \sin\bigl((n-2)x\bigr) = 2\sin\bigl((n-1)x\bigr)\cos x$. Dividing by $\cos x$ gives
+  \[
+    \sin(nx)\sec x + \sin\bigl((n-2)x\bigr)\sec x = 2\sin\bigl((n-1)x\bigr).
+  \]
+  Integrating both sides immediately yields
+  \[
+    L_n + L_{n-2} = -\frac{2\cos\bigl((n-1)x\bigr)}{n-1} + C \implies L_n = -\frac{2\cos\bigl((n-1)x\bigr)}{n-1} - L_{n-2},
+  \]
+  with base cases $L_0 = 0$ and $L_1 = \int \tan x\dd x = \ln\abs{\sec x} + C$.
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\subsection{Definite Reduction and Wallis's Formula}
+
+\begin{theorembox}[Theorem 3.4 — Wallis's Formula]
+For non-negative integers $m, n$, let $W_n = \int_0^{\pi/2}\sin^n x\dd x = \int_0^{\pi/2}\cos^n x\dd x$ and $W_{m,n} = \int_0^{\pi/2}\sin^m x\cos^n x\dd x$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $W_0 = \dfrac{\pi}{2}$, $W_1 = 1$, and $W_n = \dfrac{n-1}{n}W_{n-2}$ ($n \ge 2$), yielding the even/odd product formulas in Section~3.1.
+  \item $W_{m,n} = \dfrac{(m-1)(m-3)\cdots}{(m+n)(m+n-2)\cdots}\cdot\dfrac{(n-1)(n-3)\cdots}{1}\cdot K$, where $K = \dfrac{\pi}{2}$ if both $m,n$ are even, and $K = 1$ if at least one of $m,n$ is odd.
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+\textbf{(a)} By King's property (Day~2), $\int_0^{\pi/2}\sin^n x\dd x = \int_0^{\pi/2}\cos^n x\dd x$. Evaluating the boundary term $-\frac{1}{n}\sin^{n-1} x\cos x\Big|_0^{\pi/2} = 0$ (for $n \ge 2$) in Theorem~3.1 gives $W_n = \frac{n-1}{n}W_{n-2}$. Iterating down by twos:
+\begin{itemize}
+  \item If $n = 2k$ is even: $W_{2k} = \frac{2k-1}{2k}\cdot\frac{2k-3}{2k-2}\cdots\frac{1}{2}\,W_0$, with $W_0 = \int_0^{\pi/2}1\dd x = \frac{\pi}{2}$.
+  \item If $n = 2k+1$ is odd: $W_{2k+1} = \frac{2k}{2k+1}\cdot\frac{2k-2}{2k-1}\cdots\frac{2}{3}\,W_1$, with $W_1 = \int_0^{\pi/2}\sin x\dd x = 1$.
+\end{itemize}
+
+\textbf{(b)} For $m, n \ge 2$, the boundary terms $-\frac{\sin^{m-1}x\cos^{n+1}x}{m+n}\Big|_0^{\pi/2}$ and $\frac{\sin^{m+1}x\cos^{n-1}x}{m+n}\Big|_0^{\pi/2}$ in Theorem~3.2 vanish, giving
+\[
+  W_{m,n} = \frac{m-1}{m+n}\,W_{m-2,\,n} \qquad\text{and}\qquad W_{m,n} = \frac{n-1}{m+n}\,W_{m,\,n-2}.
+\]
+Repeatedly reducing $m$ down to $0$ (if $m$ is even) or $1$ (if $m$ is odd), and then reducing $n$ down to $0$ or $1$, yields the product of $(m-1)(m-3)\cdots$ and $(n-1)(n-3)\cdots$ over $(m+n)(m+n-2)\cdots$ times one of four terminal integrals:
+\begin{align*}
+  W_{0,0} &= \int_0^{\pi/2} 1\dd x = \frac{\pi}{2}, &
+  W_{1,0} &= \int_0^{\pi/2}\sin x\dd x = 1, \\
+  W_{0,1} &= \int_0^{\pi/2}\cos x\dd x = 1, &
+  W_{1,1} &= \int_0^{\pi/2}\sin x\cos x\dd x = \frac{1}{2}.
+\end{align*}
+Notice that in the $(m,n) = (\text{odd},\text{odd})$ case, reducing $m$ to $1$ stops at $W_{1,n}$; then reducing $n$ stops at $W_{1,1} = \frac{1}{2}$, which supplies the final factor $2$ in the denominator $(m+n)(m+n-2)\cdots 2$ times $K = 1$! Hence $K = \frac{\pi}{2}$ solely when both $m,n$ are even, and $K = 1$ whenever either $m$ or $n$ is odd.
+\end{proof}
+
+\begin{remarkbox}[BUET Exam Convention on Wallis's Formula]
+In \textsf{MATH~141} / \textsf{MATH~111} examinations (per Mr.~Md.~Nahid Hasan's course convention), watch the mark allocation when evaluating $\int_0^{\pi/2}\sin^n x\dd x$ or $\int_0^{\pi/2}\sin^m x\cos^n x\dd x$:
+\begin{itemize}
+  \item If the question carries $\le 10$ marks (or appears as a sub-step inside an area/volume problem), state and apply \textbf{Wallis's formula directly}.
+  \item If the question carries $> 10$ marks or explicitly instructs \emph{``using reduction formula''}, \textbf{derive} the reduction relation $I_n = \frac{n-1}{n}I_{n-2}$ first before evaluating the limits.
+\end{itemize}
+\end{remarkbox}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 3.1: Trigonometric Power and Mixed Sine--Cosine Reductions]
+Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I = \int \sec^5 x\dd x$, \qquad
+  \item $\displaystyle J = \int \sin^4 x\cos^2 x\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Apply the $\sec^n x$ reduction formula $S_n = \dfrac{\sec^{n-2} x\tan x}{n-1} + \dfrac{n-2}{n-1}S_{n-2}$ twice ($n=5$, then $n=3$):
+\begin{align*}
+  S_5 &= \frac{\sec^3 x\tan x}{4} + \frac{3}{4}S_3, \\
+  S_3 &= \frac{\sec x\tan x}{2} + \frac{1}{2}S_1
+       = \frac{1}{2}\sec x\tan x + \frac{1}{2}\ln\abs{\sec x + \tan x} + C_1.
+\end{align*}
+Substituting $S_3$ into $S_5$ gives
+\[
+  I = \frac{1}{4}\sec^3 x\tan x + \frac{3}{8}\sec x\tan x + \frac{3}{8}\ln\abs{\sec x + \tan x} + C.
+\]
+
+\textbf{(b)} Apply the $m$-reduction formula for $I_{m,n} = \int \sin^m x\cos^n x\dd x$ to $I_{4,2}$, then $I_{2,2}$:
+\begin{align*}
+  I_{4,2} &= -\frac{\sin^3 x\cos^3 x}{4+2} + \frac{4-1}{4+2}\,I_{2,2}
+           = -\frac{1}{6}\sin^3 x\cos^3 x + \frac{1}{2}I_{2,2}, \\
+  I_{2,2} &= -\frac{\sin x\cos^3 x}{2+2} + \frac{2-1}{2+2}\,I_{0,2}
+           = -\frac{1}{4}\sin x\cos^3 x + \frac{1}{4}\int \cos^2 x\dd x.
+\end{align*}
+Since $\int \cos^2 x\dd x = \frac{1}{2}\int (1 + \cos 2x)\dd x = \frac{x}{2} + \frac{\sin 2x}{4} + C_1$, combining the stages gives
+\[
+  J = -\frac{1}{6}\sin^3 x\cos^3 x - \frac{1}{8}\sin x\cos^3 x + \frac{x}{16} + \frac{\sin 2x}{32} + C.
+\]
+\finalans{$\begin{aligned}
+&\text{(a)}\;\frac{1}{4}\sec^3 x\tan x + \frac{3}{8}\sec x\tan x + \frac{3}{8}\ln\abs{\sec x + \tan x} + C; \\
+&\text{(b)}\;-\frac{1}{6}\sin^3 x\cos^3 x - \frac{1}{8}\sin x\cos^3 x + \frac{x}{16} + \frac{\sin 2x}{32} + C.
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.2: Algebraic Rational Reduction $I_n = \int (x^2+a^2)^{-n}\dd x$]
+\begin{enumerate}[label=(\alph*)]
+  \item Use the algebraic reduction formula to evaluate $\displaystyle\int \frac{\dd x}{(x^2 + 4)^3}$.
+  \item Evaluate the definite integral $\displaystyle\int_0^\infty \frac{\dd x}{(x^2 + a^2)^n}$ ($a > 0$, $n \in \Z_{\ge 1}$) via $x = a\tan\theta$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Here $a^2 = 4$ ($a = 2$). Using $I_n = \dfrac{x}{2(n-1)a^2(x^2+a^2)^{n-1}} + \dfrac{2n-3}{2(n-1)a^2}I_{n-1}$ for $n=3$ and $n=2$:
+\begin{align*}
+  I_3 &= \frac{x}{4\cdot 4\,(x^2+4)^2} + \frac{3}{4\cdot 4}\,I_2
+       = \frac{x}{16(x^2+4)^2} + \frac{3}{16}I_2, \\
+  I_2 &= \frac{x}{2\cdot 4\,(x^2+4)} + \frac{1}{2\cdot 4}\,I_1
+       = \frac{x}{8(x^2+4)} + \frac{1}{8}\cdot\frac{1}{2}\tan^{-1}\!\left(\frac{x}{2}\right) + C_1.
+\end{align*}
+Substituting $I_2$ into $I_3$ gives
+\[
+  \int \frac{\dd x}{(x^2+4)^3}
+  = \frac{x}{16(x^2+4)^2} + \frac{3x}{128(x^2+4)} + \frac{3}{256}\tan^{-1}\!\left(\frac{x}{2}\right) + C.
+\]
+
+\textbf{(b)} Setting $x = a\tan\theta$, $\dd x = a\sec^2\theta\dd\theta$, as $x$ runs from $0$ to $\infty$, $\theta$ runs from $0$ to $\pi/2$:
+\[
+  \int_0^\infty \frac{\dd x}{(x^2+a^2)^n}
+  = \frac{1}{a^{2n-1}}\int_0^{\pi/2}\cos^{2n-2}\theta\dd\theta.
+\]
+For $n = 1$, this gives $\frac{1}{a}\cdot\frac{\pi}{2} = \frac{\pi}{2a}$. For $n \ge 2$, the exponent $2n-2$ is even and positive, so Wallis's formula gives
+\[
+  \int_0^\infty \frac{\dd x}{(x^2+a^2)^n}
+  = \frac{1}{a^{2n-1}}\cdot\frac{(2n-3)(2n-5)\cdots 1}{(2n-2)(2n-4)\cdots 2}\cdot\frac{\pi}{2}.
+\]
+(For example, when $a=2, n=3$, evaluating $I_3\Big|_0^\infty$ from part~(a) gives $\frac{3}{256}\cdot\frac{\pi}{2} = \frac{3\pi}{512}$, matching $\frac{1}{2^5}\cdot\frac{3\cdot 1}{4\cdot 2}\cdot\frac{\pi}{2}$.)
+\finalans{$\begin{aligned}
+&\text{(a)}\;\frac{x}{16(x^2+4)^2} + \frac{3x}{128(x^2+4)} + \frac{3}{256}\tan^{-1}\!\left(\frac{x}{2}\right) + C; \\
+&\text{(b)}\;\frac{\pi}{2a}\;\;(n=1), \quad \text{and} \quad \frac{(2n-3)(2n-5)\cdots 1}{(2n-2)(2n-4)\cdots 2}\cdot\frac{\pi}{2a^{2n-1}}\;\;(n \ge 2).
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.3: Non-Trigonometric and Mixed Reductions]
+Evaluate using reduction formulas:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle\int x^3 \sin(2x)\dd x$, \qquad
+  \item $\displaystyle\int x \sin^4 x\dd x$, \qquad
+  \item $\displaystyle\int \sin(5x)\sec x\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Apply the two-step reduction $I_n = -\dfrac{x^n\cos(mx)}{m} + \dfrac{n\,x^{n-1}\sin(mx)}{m^2} - \dfrac{n(n-1)}{m^2}I_{n-2}$ with $m=2, n=3$:
+\[
+  I_3 = -\frac{x^3\cos 2x}{2} + \frac{3x^2\sin 2x}{4} - \frac{3\cdot 2}{4}I_1,
+\]
+where $I_1 = \int x\sin 2x\dd x = -\frac{x\cos 2x}{2} + \frac{\sin 2x}{4} + C_1$ (by parts). Combining gives
+\[
+  I_3 = \left(-\frac{x^3}{2} + \frac{3x}{4}\right)\cos 2x + \left(\frac{3x^2}{4} - \frac{3}{8}\right)\sin 2x + C.
+\]
+
+\textbf{(b)} Use $J_n = -\dfrac{x\sin^{n-1}x\cos x}{n} + \dfrac{\sin^n x}{n^2} + \dfrac{n-1}{n}J_{n-2}$ with $n=4$ and $n=2$:
+\begin{align*}
+  J_4 &= -\frac{x\sin^3 x\cos x}{4} + \frac{\sin^4 x}{16} + \frac{3}{4}J_2, \\
+  J_2 &= -\frac{x\sin x\cos x}{2} + \frac{\sin^2 x}{4} + \frac{1}{2}J_0,
+\end{align*}
+where $J_0 = \int x\dd x = \frac{x^2}{2} + C_1$. Substituting $J_0 \to J_2 \to J_4$ gives
+\[
+  \int x\sin^4 x\dd x = -\frac{x\sin^3 x\cos x}{4} + \frac{\sin^4 x}{16} - \frac{3x\sin x\cos x}{8} + \frac{3\sin^2 x}{16} + \frac{3x^2}{16} + C.
+\]
+
+\textbf{(c)} Using $L_n = -\dfrac{2\cos\bigl((n-1)x\bigr)}{n-1} - L_{n-2}$ for $n=5$ and $n=3$:
+\[
+  L_5 = -\frac{2\cos 4x}{4} - L_3 = -\frac{\cos 4x}{2} - \left(-\frac{2\cos 2x}{2} - L_1\right) = -\frac{\cos 4x}{2} + \cos 2x + L_1.
+\]
+Since $L_1 = \int \sin x\sec x\dd x = \int \tan x\dd x = \ln\abs{\sec x} + C$, we obtain
+\[
+  \int \sin(5x)\sec x\dd x = -\frac{\cos 4x}{2} + \cos 2x + \ln\abs{\sec x} + C.
+\]
+\finalans{$\begin{aligned}
+&\text{(a)}\;\left(-\frac{x^3}{2}+\frac{3x}{4}\right)\cos 2x + \left(\frac{3x^2}{4}-\frac{3}{8}\right)\sin 2x + C; \\
+&\text{(b)}\;-\frac{x\sin^3 x\cos x}{4} + \frac{\sin^4 x}{16} - \frac{3x\sin x\cos x}{8} + \frac{3\sin^2 x}{16} + \frac{3x^2}{16} + C; \\
+&\text{(c)}\;-\frac{\cos 4x}{2} + \cos 2x + \ln\abs{\sec x} + C.
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.4: Exponential--Trigonometric Power Reduction]
+Evaluate $\displaystyle I = \int e^{2x}\sin^3 x\dd x$ using the reduction formula for $E_n = \int e^{ax}\sin^n(bx)\dd x$.
+\solhead
+Here $a = 2$, $b = 1$, and $n = 3$. Substituting into
+\[
+  E_n = \frac{e^{ax}\sin^{n-1}(bx)}{a^2 + n^2 b^2}\bigl(a\sin bx - nb\cos bx\bigr) + \frac{n(n-1)b^2}{a^2 + n^2 b^2}\,E_{n-2}
+\]
+for $n = 3$ gives $a^2 + 9b^2 = 4 + 9 = 13$, so
+\[
+  E_3 = \frac{e^{2x}\sin^2 x}{13}\bigl(2\sin x - 3\cos x\bigr) + \frac{6}{13}\,E_1.
+\]
+The base case $E_1 = \int e^{2x}\sin x\dd x$ is evaluated by the cyclic formula (Day~1):
+\[
+  E_1 = \frac{e^{2x}}{2^2 + 1^2}\bigl(2\sin x - \cos x\bigr) + C_1 = \frac{e^{2x}}{5}\bigl(2\sin x - \cos x\bigr) + C_1.
+\]
+Combining both expressions yields
+\[
+  I = \frac{e^{2x}\sin^2 x}{13}\bigl(2\sin x - 3\cos x\bigr) + \frac{6e^{2x}}{65}\bigl(2\sin x - \cos x\bigr) + C.
+\]
+\finalans{$\dfrac{e^{2x}\sin^2 x}{13}(2\sin x - 3\cos x) + \dfrac{6e^{2x}}{65}(2\sin x - \cos x) + C$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 3.5: Wallis's Formula with Trigonometric and Algebraic Substitutions]
+Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int_0^{\pi/2} \sin^6 x\cos^4 x\dd x$, \qquad
+  \item $\displaystyle I_2 = \int_0^{2a} x^{3/2}\sqrt{2a - x}\dd x$ ($a > 0$), \qquad
+  \item $\displaystyle I_3 = \int_0^\infty \frac{x^2}{(a^2 + x^2)^{7/2}}\dd x$ ($a > 0$).
+\end{enumerate}
+\solhead
+\textbf{(a)} Both $m = 6$ and $n = 4$ are even, so $K = \frac{\pi}{2}$ in Wallis's formula:
+\[
+  I_1 = \frac{(5\cdot 3\cdot 1)(3\cdot 1)}{10\cdot 8\cdot 6\cdot 4\cdot 2}\cdot\frac{\pi}{2}
+      = \frac{45}{3840}\cdot\frac{\pi}{2}
+      = \frac{3\pi}{512}.
+\]
+
+\textbf{(b)} Substitute $x = 2a\sin^2\theta$, so $\dd x = 4a\sin\theta\cos\theta\dd\theta$ and $\sqrt{2a-x} = \sqrt{2a}\cos\theta$. As $x: 0 \to 2a$, $\theta: 0 \to \pi/2$:
+\begin{align*}
+  I_2 &= \int_0^{\pi/2} (2a)^{3/2}\sin^3\theta\cdot (2a)^{1/2}\cos\theta\cdot 4a\sin\theta\cos\theta\dd\theta \\
+      &= 16a^3 \int_0^{\pi/2}\sin^4\theta\cos^2\theta\dd\theta.
+\end{align*}
+Since both powers $4$ and $2$ are even, Wallis's formula gives
+\[
+  I_2 = 16a^3\cdot\frac{(3\cdot 1)(1)}{6\cdot 4\cdot 2}\cdot\frac{\pi}{2}
+      = 16a^3\cdot\frac{\pi}{32}
+      = \frac{\pi a^3}{2}.
+\]
+
+\textbf{(c)} Substitute $x = a\tan\theta$, so $\dd x = a\sec^2\theta\dd\theta$ and $(a^2+x^2)^{7/2} = a^7\sec^7\theta$, with $\theta: 0 \to \pi/2$:
+\[
+  I_3 = \int_0^{\pi/2} \frac{a^2\tan^2\theta\cdot a\sec^2\theta}{a^7\sec^7\theta}\dd\theta
+      = \frac{1}{a^4}\int_0^{\pi/2}\sin^2\theta\cos^3\theta\dd\theta.
+\]
+Here $n = 3$ is odd, so $K = 1$ in Wallis's formula:
+\[
+  I_3 = \frac{1}{a^4}\cdot\frac{(1)(2)}{5\cdot 3\cdot 1}\cdot 1 = \frac{2}{15a^4}.
+\]
+\finalans{(a) $\dfrac{3\pi}{512}$, \qquad (b) $\dfrac{\pi a^3}{2}$, \qquad (c) $\dfrac{2}{15a^4}$.}
+\end{examplebox}

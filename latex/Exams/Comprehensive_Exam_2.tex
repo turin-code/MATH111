@@ -1,0 +1,141 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{../iam_bw}
+
+% Ensure right-aligned \qmarks stays flush-right even if it wraps to the next line
+\renewcommand{\qmarks}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip0.8em\hbox{}\nobreak\hfill%
+  {\small\sffamily\textbf{[#1]}}%
+}
+
+% Compact display math and list spacing for a clean 2-page exam sheet
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.2pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3.2pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt plus 1pt}%
+}
+
+\setlist[enumerate,1]{topsep=1.5pt, itemsep=3.8pt, parsep=0.5pt, leftmargin=2.2em, labelwidth=1.8em, labelsep=0.4em, align=left}
+\setlist[enumerate,2]{topsep=1pt, itemsep=1.8pt, parsep=0pt, leftmargin=1.9em}
+
+\begin{document}
+
+\iamtitlebw{Comprehensive Examination --- Set II}{Time: 3 Hours \quad|\quad Full Marks: 210}
+
+\noindent\textbf{Instructions:} \textit{There are two sections. Answer any \textbf{THREE} questions from \textbf{Section~A} and any \textbf{THREE} questions from \textbf{Section~B}. All questions carry equal marks ($35$ each). Show all essential steps clearly.}
+
+\vspace{0.2em}\hrule height 0.5pt
+
+% ============================================================================
+% SECTION A
+% ============================================================================
+\examsec{Section A: Differential Calculus}{Answer any THREE questions ($3 \times 35 = 105$ marks)}
+
+\begin{enumerate}
+  \item[\textbf{Q1.}]
+  \begin{enumerate}
+    \item[(a)] (i) Using the formal $\varepsilon$--$\delta$ definition of a limit, prove that $\displaystyle \lim_{x \to 3} (x^2 - 2x + 4) = 7$. \\
+    (ii) Let $g(x) = x^2\sin(1/x)$ for $x \ne 0$ and $g(0) = 0$. Prove that $g$ is continuous and differentiable at $x = 0$ with $g'(0) = 0$, yet $g'(x)$ is discontinuous at $x = 0$. \qmarks{11}
+
+    \item[(b)] Determine the constants $a, b, c$ such that $\displaystyle \lim_{x \to 0} \frac{a\sin 2x + bx\cos 2x + cx}{x^5} = 8$. \qmarks{11}
+
+    \item[(c)] (i) Use De Moivre's theorem to find the $n$-th derivative of $\dfrac{1}{x^2 + a^2}$ ($a > 0$). \\
+    (ii) If $y = \ln\!\bigl(x + \sqrt{x^2 + a^2}\bigr)$, prove that $(x^2 + a^2)y_2 + xy_1 = 0$, apply Leibniz's theorem to deduce $(x^2 + a^2)y_{n+2} + (2n + 1)xy_{n+1} + n^2 y_n = 0$, and find $y_n(0)$ for all $n \ge 0$. \qmarks{13}
+  \end{enumerate}
+
+  \item[\textbf{Q2.}]
+  \begin{enumerate}
+    \item[(a)] State Lagrange's Mean Value Theorem. \\
+    (i) A car travels $120\text{ km}$ in $1.5\text{ hours}$ along a straight highway; prove that at some instant its speedometer reads $80\text{ km/h}$. \\
+    (ii) Using Cauchy's or Lagrange's Mean Value Theorem, prove that $\displaystyle \sqrt{\frac{1 - x}{1 + x}} < \frac{\ln(1 + x)}{\sin^{-1} x} < 1$ for $0 < x < 1$. \qmarks{12}
+
+    \item[(b)] State finite Taylor's theorem with Cauchy's form of the remainder. Expand $\ln(1 + \sin x)$ up to $x^2$ together with Cauchy's remainder $R_3(x)$. Also, in the expansion of $f(x) = x^3$ about $0$ with Cauchy's remainder after $2$ terms ($R_2$), solve explicitly for the parameter $\theta \in (0, 1)$. \qmarks{12}
+
+    \item[(c)] State the higher-order derivative parity test for extrema. Find and classify all stationary points of $f(x) = 5x^6 - 18x^5 + 15x^4 - 10$, and show that $g(x) = x^3 - 3x^2 + 3x + 4$ has an inflection point with no extremum at $x = 1$. \qmarks{11}
+  \end{enumerate}
+
+  \item[\textbf{Q3.}]
+  \begin{enumerate}
+    \item[(a)] Under the hyperbolic transformation $x = e^r \cosh\theta$, $y = e^r \sinh\theta$, prove for any twice continuously differentiable function $u(x, y)$ that
+    \[
+      \left(\pdv{u}{r}\right)^2 - \left(\pdv{u}{\theta}\right)^2 = (x^2 - y^2)\!\left[\left(\pdv{u}{x}\right)^2 - \left(\pdv{u}{y}\right)^2\right]
+      \quad\text{and}\quad
+      \ppdv{u}{r} - \ppdv{u}{\theta} = e^{2r}\!\left(\ppdv{u}{x} - \ppdv{u}{y}\right).
+    \] \qmarks{12}
+
+    \item[(b)] If $u = \ln(x^3 + y^3 + z^3 - 3xyz)$ ($x + y + z > 0$), prove that
+    \[
+      \left(\pdv{}{x} + \pdv{}{y} + \pdv{}{z}\right)u = \frac{3}{x + y + z},
+      \qquad
+      \left(\pdv{}{x} + \pdv{}{y} + \pdv{}{z}\right)^{\!2} u = -\frac{9}{(x + y + z)^2},
+    \]
+    and verify using Euler's theorem that $x u_x + y u_y + z u_z = 3$. \qmarks{12}
+
+    \item[(c)] Find the height, base radius, and maximum volume of the largest right-circular cone that can be inscribed in a sphere of radius $R$. \qmarks{11}
+  \end{enumerate}
+
+  \item[\textbf{Q4.}]
+  \begin{enumerate}
+    \item[(a)] Derive $\tan\phi = r\dv{\theta}{r}$ for the angle $\phi$ between the radius vector and the tangent to $r = f(\theta)$, and prove that the cardioids $r = a(1 + \cos\theta)$ and $r = b(1 - \cos\theta)$ ($a, b > 0$) intersect orthogonally. \qmarks{12}
+
+    \item[(b)] Derive the polar pedal formula $\dfrac{1}{p^2} = \dfrac{1}{r^2} + \dfrac{1}{r^4}\left(\dv{r}{\theta}\right)^2$, and obtain the pedal ($p$--$r$) equation of the lemniscate $r^2 = a^2\cos 2\theta$. \qmarks{11}
+
+    \item[(c)] Find all asymptotes of the cubic curve $y^3 - x^2 y - x^2 + 2xy - 3y^2 + 2x - y + 5 = 0$, and compute the area of the triangle formed by them. \qmarks{12}
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+
+% ============================================================================
+% SECTION B
+% ============================================================================
+\examsec{Section B: Integral Calculus}{Answer any THREE questions ($3 \times 35 = 105$ marks)}
+
+\begin{enumerate}
+  \item[\textbf{Q5.}]
+  \begin{enumerate}
+    \item[(a)] Evaluate: \quad (i) $\displaystyle \int \frac{\dd x}{(x^2 + 4)\sqrt{x^2 + 13}}$, \qquad (ii) $\displaystyle \int \frac{\dd x}{5 + 4\cos x}$. \qmarks{13}
+
+    \item[(b)] Evaluate the definite integral $\displaystyle \int_0^1 x^3\sqrt{\frac{1 - x^2}{1 + x^2}}\dd x$. \qmarks{11}
+
+    \item[(c)] Using the definition of the definite integral as the limit of a Riemann sum, evaluate
+    \[
+      \lim_{n \to \infty} \sum_{r=1}^{n} \frac{1}{\sqrt{4n^2 - r^2}}.
+    \] \qmarks{11}
+  \end{enumerate}
+
+  \item[\textbf{Q6.}]
+  \begin{enumerate}
+    \item[(a)] Derive the reduction formula for $I_n = \displaystyle \int \frac{\dd x}{(x^2 + a^2)^n}$ ($n \ge 2$, $a > 0$) by integration by parts, verify it via the substitution $x = a\tan\theta$, and hence evaluate $\displaystyle \int \frac{\dd x}{(x^2 + 4)^3}$. \qmarks{12}
+
+    \item[(b)] State Dirichlet's test for improper integrals and prove that the Fresnel integral $\displaystyle \int_0^\infty \sin(x^2)\dd x$ converges. \qmarks{11}
+
+    \item[(c)] Prove that $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$ via the 2D polar Jacobian transformation (non-circular proof), and prove Legendre's duplication formula $\Gamma(m)\Gamma\!\left(m + \frac{1}{2}\right) = \dfrac{\sqrt{\pi}}{2^{2m-1}}\Gamma(2m)$ ($m > 0$). \qmarks{12}
+  \end{enumerate}
+
+  \item[\textbf{Q7.}]
+  \begin{enumerate}
+    \item[(a)] Trace the right strophoid $y^2(a + x) = x^2(a - x)$ ($a > 0$) and find the area of its loop. \qmarks{12}
+
+    \item[(b)] Find the total arc length of the polar curve $r = a\sin^3(\theta/3)$ for $0 \le \theta \le 3\pi$ ($a > 0$). \qmarks{11}
+
+    \item[(c)] A solid has as its base the elliptical region $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1$ ($a, b > 0$). Every cross section of the solid perpendicular to the $x$-axis is an isosceles right triangle with its hypotenuse lying in the base. Find the volume of the solid. \qmarks{12}
+  \end{enumerate}
+
+  \item[\textbf{Q8.}]
+  \begin{enumerate}
+    \item[(a)] Find the surface area of the solid generated by revolving the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ ($a > 0$) about the $x$-axis. \qmarks{11}
+
+    \item[(b)] Sketch the region of integration, reverse the order of integration, and evaluate
+    \[
+      \int_0^4 \int_{\sqrt{y}}^2 \sqrt{x^3 + 1}\dd x\dd y.
+    \] \qmarks{12}
+
+    \item[(c)] Use a triple integral in spherical coordinates to find the volume of the solid bounded below by the cone $z = \sqrt{x^2 + y^2}$ and above by the sphere $x^2 + y^2 + z^2 = 4z$. \qmarks{12}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

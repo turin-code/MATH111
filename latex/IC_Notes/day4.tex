@@ -1,0 +1,445 @@
+\daybanner{4}{Improper Integrals, Beta \& Gamma Functions}
+
+Proper Riemann integrals require a bounded interval $[a, b]$ and a bounded integrand. Relaxing either hypothesis yields \textbf{improper integrals}, whose convergence is governed by limit definitions, the $p$- and $\mu$-tests, and oscillatory criteria (Abel's and Dirichlet's tests). Two parameter-dependent improper integrals---the \textbf{Beta} and \textbf{Gamma} functions (Eulerian integrals)---turn non-elementary algebraic and trigonometric definite integrals into closed factorial and $\pi$-expressions.
+
+\subsection{Formula Reference}
+
+\begin{formulabox}[Day 4 Essential Formulas: Improper Integrals, Beta \& Gamma Functions]
+\textbf{1. Classification of Improper Integrals \& Convergence}
+\begin{itemize}
+  \item \textbf{Type~I (Unbounded Domain):} $\displaystyle\int_a^\infty f(x)\dd x = \lim_{b\to\infty}\int_a^b f(x)\dd x$; \quad $\displaystyle\int_{-\infty}^\infty f(x)\dd x = \int_{-\infty}^c f(x)\dd x + \int_c^\infty f(x)\dd x$ (both limits must exist \emph{independently}; do not confuse with $\mathrm{PV}\int_{-\infty}^\infty f = \lim_{R\to\infty}\int_{-R}^R f$).
+  \item \textbf{Type~II (Unbounded Integrand):} If $f$ blows up at $a^+$, $\displaystyle\int_a^b f(x)\dd x = \lim_{\varepsilon\to 0^+}\int_{a+\varepsilon}^b f(x)\dd x$; at interior $c \in (a,b)$, split $\int_a^c + \int_c^b$ with \emph{independent} limits.
+  \item \textbf{Type~III (Mixed Type~I + II):} Both an infinite limit and a finite singularity (e.g., $\int_0^\infty$ blowing up at $0$); split at an interior point $c > 0$ into $\int_0^c$ (Type~II) $+$ $\int_c^\infty$ (Type~I).
+\end{itemize}
+
+\textbf{2. Convergence Tests Summary}
+\begin{itemize}
+  \item \textbf{$p$-Tests:} $\displaystyle\int_a^\infty \frac{\dd x}{x^p}$ ($a>0$) converges $\iff p > 1$; \qquad $\displaystyle\int_a^b \frac{\dd x}{(x-a)^p}$ converges $\iff p < 1$.
+  \item \textbf{$\mu$-Test (Type~I, $x\to\infty$):} Find $\mu$ such that $\lim_{x\to\infty} x^\mu f(x) = A$. Converges if $\mu > 1$ and $A$ is finite; diverges if $\mu \le 1$ and $A \neq 0$ (or $\pm\infty$).
+  \item \textbf{$\mu$-Test (Type~II, $x\to a^+$):} Find $\mu$ such that $\lim_{x\to a^+} (x-a)^\mu f(x) = A$. Converges if $\mu < 1$ and $A$ is finite; diverges if $\mu \ge 1$ and $A \neq 0$ (or $\pm\infty$).
+  \item \textbf{Comparison \& Limit Comparison:} For $0 \le f \le g$, $\int g$ conv.\ $\implies \int f$ conv.; $\int f$ div.\ $\implies \int g$ div. If $\lim f/g = L \in (0,\infty)$, both share the same convergence behavior.
+  \item \textbf{Abel's Test:} $\int_a^\infty f(x)\dd x$ converges and $\phi(x)$ is monotonic and bounded on $[a,\infty) \implies \int_a^\infty f(x)\phi(x)\dd x$ converges.
+  \item \textbf{Dirichlet's Test:} $\abs{\int_a^X \phi(x)\dd x} \le M$ for all $X \ge a$ and $f(x)$ is monotonic with $\lim_{x\to\infty} f(x) = 0 \implies \int_a^\infty f(x)\phi(x)\dd x$ converges.
+  \item \textbf{Absolute Convergence:} $\int_a^\infty \abs{f(x)}\dd x < \infty \implies \int_a^\infty f(x)\dd x$ converges.
+\end{itemize}
+
+\textbf{3. Eulerian Integrals: Definitions \& Equivalent Forms}
+\begin{align*}
+  \Beta(m, n) &= \int_0^1 x^{m-1}(1-x)^{n-1}\dd x
+               = \Beta(n, m)
+               = \int_0^\infty \frac{x^{m-1}}{(1+x)^{m+n}}\dd x \\
+              &= 2\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\dd\theta \qquad (m,n > 0), \\
+  \Gamma(n)   &= \int_0^\infty e^{-x} x^{n-1}\dd x
+               = z^n\int_0^\infty e^{-zx} x^{n-1}\dd x
+               = \int_0^1 \left(\ln\frac{1}{y}\right)^{n-1}\dd y \\
+              &= 2\int_0^\infty e^{-t^2}t^{2n-1}\dd t \qquad (n, z > 0).
+\end{align*}
+
+\textbf{4. Core Gamma--Beta Identities}
+\begin{align*}
+  \Gamma(n+1) &= n\Gamma(n), \qquad
+  \Gamma(n+1) = n!\;\;(n \in \Z_{\ge 0}), \qquad
+  \Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}, \\
+  \Beta(m, n) &= \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}, \qquad
+  \Gamma(n)\Gamma(1-n) = \frac{\pi}{\sin(n\pi)} \quad (0 < n < 1), \\
+  \int_0^{\pi/2}\sin^p\theta\cos^q\theta\dd\theta &= \frac{\Gamma\!\left(\frac{p+1}{2}\right)\Gamma\!\left(\frac{q+1}{2}\right)}{2\,\Gamma\!\left(\frac{p+q+2}{2}\right)} \quad (p,q > -1), \\
+  \int_a^b (x-a)^{m-1}(b-x)^{n-1}\dd x &= (b-a)^{m+n-1}\Beta(m,n), \\
+  \Gamma(m)\Gamma\!\left(m+\frac{1}{2}\right) &= \frac{\sqrt{\pi}}{2^{2m-1}}\Gamma(2m) \qquad \text{(Legendre's Duplication Formula)}.
+\end{align*}
+\end{formulabox}
+
+%----------------------------------------------------------------------
+\subsection{Improper Integrals: Types I, II, III and Convergence Tests}
+
+\subsubsection{Definitions, Splitting Rules, and Cauchy Principal Value}
+\begin{enumerate}
+  \item \textbf{Type~I (Infinite Interval):} On $[a,\infty)$, $\int_a^\infty f(x)\dd x := \lim_{b\to\infty}\int_a^b f(x)\dd x$. On $(-\infty,\infty)$, choose any $c\in\R$ and require \emph{both} $\int_{-\infty}^c f(x)\dd x$ and $\int_c^\infty f(x)\dd x$ to converge independently. The \textbf{Cauchy Principal Value} $\mathrm{PV}\int_{-\infty}^\infty f(x)\dd x := \lim_{R\to\infty}\int_{-R}^R f(x)\dd x$ may exist even when the integral diverges (e.g., $\mathrm{PV}\int_{-\infty}^\infty x\dd x = 0$, yet $\int_0^\infty x\dd x = +\infty$).
+  \item \textbf{Type~II (Infinite Discontinuity):} If $f$ is continuous on $(a, b]$ and unbounded near $a^+$, then $\int_a^b f(x)\dd x := \lim_{\varepsilon\to 0^+}\int_{a+\varepsilon}^b f(x)\dd x$. If $f$ blows up at an interior point $c \in (a, b)$, we must split
+  \[
+    \int_a^b f(x)\dd x = \lim_{\varepsilon_1\to 0^+}\int_a^{c-\varepsilon_1} f(x)\dd x + \lim_{\varepsilon_2\to 0^+}\int_{c+\varepsilon_2}^b f(x)\dd x,
+  \]
+  requiring both limits to exist independently. (Taking the symmetric limit $\lim_{\varepsilon\to 0^+}\bigl(\int_a^{c-\varepsilon}+\int_{c+\varepsilon}^b\bigr)$ yields only the Principal Value, not convergence!)
+  \item \textbf{Type~III (Mixed Type~I + II):} An integral such as $\int_0^\infty \frac{\dd x}{\sqrt{x}(x+1)}$ has both an infinite upper limit and a singularity at $x = 0$. Split at any $c > 0$ (typically $c = 1$) into $\int_0^c f(x)\dd x + \int_c^\infty f(x)\dd x$; the integral converges iff both pieces converge.
+\end{enumerate}
+
+\subsubsection{The $p$-Test, Comparison, and the $\mu$-Test}
+
+\begin{theorembox}[Theorem 4.1 — The $p$-Tests (Type~I and Type~II)]
+\begin{enumerate}[label=(\alph*)]
+  \item For $a > 0$, $\displaystyle\int_a^\infty \frac{\dd x}{x^p}$ converges if and only if $p > 1$ (value $\frac{a^{1-p}}{p-1}$), and diverges if $p \le 1$.
+  \item For $a < b$, $\displaystyle\int_a^b \frac{\dd x}{(x-a)^p}$ converges if and only if $p < 1$ (value $\frac{(b-a)^{1-p}}{1-p}$), and diverges if $p \ge 1$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+For (a), if $p \neq 1$, $\int_a^b x^{-p}\dd x = \frac{b^{1-p} - a^{1-p}}{1-p}$; as $b \to \infty$, $b^{1-p} \to 0$ iff $1-p < 0$ ($p > 1$), whereas $b^{1-p} \to \infty$ for $p < 1$. If $p = 1$, $\int_a^b \frac{\dd x}{x} = \ln(b/a) \to \infty$.
+
+For (b), if $p \neq 1$, $\int_{a+\varepsilon}^b (x-a)^{-p}\dd x = \frac{(b-a)^{1-p} - \varepsilon^{1-p}}{1-p}$; as $\varepsilon \to 0^+$, $\varepsilon^{1-p} \to 0$ iff $1-p > 0$ ($p < 1$). If $p = 1$, $\ln(b-a) - \ln\varepsilon \to +\infty$.
+\end{proof}
+
+Combining the $p$-test with Limit Comparison yields the BUET workhorse \textbf{$\mu$-test}:
+\begin{itemize}
+  \item \textbf{Type~I ($\int_a^\infty f(x)\dd x$, $f \ge 0$):} Choose $\mu$ (for rational/algebraic functions, $\mu = \deg(\text{denom}) - \deg(\text{num})$) such that $\lim_{x\to\infty} x^\mu f(x) = A$. Comparing with $g(x) = x^{-\mu}$:
+  \begin{itemize}
+    \item If $\mu > 1$ and $A$ is finite (including $0$), $\int_a^\infty f(x)\dd x$ \textbf{converges}.
+    \item If $\mu \le 1$ and $A \neq 0$ (or $A = \pm\infty$), $\int_a^\infty f(x)\dd x$ \textbf{diverges}.
+  \end{itemize}
+  \item \textbf{Type~II ($\int_a^b f(x)\dd x$, $f \ge 0$, singularity at $a^+$):} Choose $\mu$ such that $\lim_{x\to a^+} (x-a)^\mu f(x) = A$. Comparing with $g(x) = (x-a)^{-\mu}$:
+  \begin{itemize}
+    \item If $\mu < 1$ and $A$ is finite, $\int_a^b f(x)\dd x$ \textbf{converges}.
+    \item If $\mu \ge 1$ and $A \neq 0$ (or $A = \pm\infty$), $\int_a^b f(x)\dd x$ \textbf{diverges}.
+  \end{itemize}
+\end{itemize}
+
+\begin{remarkbox}[Critical Inequality Reversal: Type~I $\mu > 1$ vs.\ Type~II $\mu < 1$]
+Always check which kind of improperness you are testing before applying the $\mu$-test! At $x \to \infty$ (Type~I), a larger exponent $\mu > 1$ gives faster decay and \textbf{convergence}. At a finite singularity $x \to a^+$ (Type~II), a smaller exponent $\mu < 1$ gives a milder blow-up and \textbf{convergence}, while $\mu \ge 1$ \textbf{diverges}. Confusing the two directions is one of the most common exam errors.
+\end{remarkbox}
+
+\subsubsection{Abel's Test, Dirichlet's Test, and Absolute Convergence}
+
+When an integrand changes sign infinitely often (e.g., $\sin x$, $\cos x$, $\sin(x^2)$), positivity tests do not apply directly.
+\begin{itemize}
+  \item \textbf{Absolute vs.\ Conditional Convergence:} If $\int_a^\infty \abs{f(x)}\dd x$ converges, we say $\int_a^\infty f(x)\dd x$ is \textbf{absolutely convergent} (which implies ordinary convergence, since $-\abs{f} \le f \le \abs{f}$ and $0 \le f + \abs{f} \le 2\abs{f}$). If $\int_a^\infty f(x)\dd x$ converges while $\int_a^\infty \abs{f(x)}\dd x = \infty$, it is \textbf{conditionally convergent}.
+  \item \textbf{Abel's Test:} Suppose $\int_a^\infty f(x)\dd x$ converges and $\phi(x)$ is monotonic and bounded on $[a,\infty)$. Then $\int_a^\infty f(x)\phi(x)\dd x$ converges.
+  \item \textbf{Dirichlet's Test:} Suppose $\phi$ is continuous with bounded antiderivatives, i.e., there exists $M > 0$ such that $\abs{\int_a^X \phi(x)\dd x} \le M$ for all $X \ge a$, and suppose $f(x)$ is monotonic on $[a,\infty)$ with $\lim_{x\to\infty} f(x) = 0$. Then $\int_a^\infty f(x)\phi(x)\dd x$ converges.
+\end{itemize}
+\emph{Mechanism (Second MVT / Integration by Parts):} Writing $\Phi(x) = \int_a^x \phi(t)\dd t$ when $f \in C^1$ gives $\int_a^X f(x)\phi(x)\dd x = f(X)\Phi(X) - \int_a^X f'(x)\Phi(x)\dd x$. Under Dirichlet's hypotheses, $f(X)\Phi(X) \to 0$ and $\int_a^\infty \abs{f'(x)\Phi(x)}\dd x \le M\int_a^\infty \abs{f'(x)}\dd x = M\abs{f(a)} < \infty$.
+
+%----------------------------------------------------------------------
+\subsection{First and Second Eulerian Integrals (Beta \& Gamma Functions)}
+
+\begin{theorembox}[Theorem 4.2 — Recurrence and Equivalent Forms of $\Gamma(n)$ and $\Beta(m,n)$]
+\begin{enumerate}[label=(\alph*)]
+  \item For $n > 0$, $\Gamma(n) = \int_0^\infty e^{-x} x^{n-1}\dd x$ converges, $\Gamma(1) = 1$, and $\Gamma(n+1) = n\Gamma(n)$. In particular, $\Gamma(n+1) = n!$ for $n \in \Z_{\ge 0}$.
+  \item For $m, n > 0$, $\Beta(m, n) = \int_0^1 x^{m-1}(1-x)^{n-1}\dd x$ converges and equals:
+  \[
+    \Beta(m, n) = \Beta(n, m)
+    = \int_0^\infty \frac{x^{m-1}}{(1+x)^{m+n}}\dd x
+    = 2\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\dd\theta.
+  \]
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+\textbf{(a)} Convergence at $0^+$ holds since $e^{-x} x^{n-1} \sim x^{-(1-n)}$ has Type~II $\mu = 1 - n < 1$ for $n > 0$; at $\infty$, $e^{-x} x^{n-1} = o(x^{-2})$ has Type~I $\mu = 2 > 1$. Direct computation gives $\Gamma(1) = \int_0^\infty e^{-x}\dd x = 1$. Integrating $\Gamma(n+1)$ by parts with $u = x^n$, $\dd v = e^{-x}\dd x$:
+\[
+  \Gamma(n+1) = \Big[-x^n e^{-x}\Big]_0^\infty + n\int_0^\infty e^{-x} x^{n-1}\dd x = 0 + n\Gamma(n).
+\]
+For equivalent forms: substituting $x = zt$ ($z>0$) gives $\Gamma(n) = z^n \int_0^\infty e^{-zt} t^{n-1}\dd t$; substituting $y = e^{-x}$ ($x = \ln(1/y)$, $\dd x = -\dd y/y$) gives $\Gamma(n) = \int_0^1 (\ln(1/y))^{n-1}\dd y$; substituting $x = t^2$ gives $\Gamma(n) = 2\int_0^\infty e^{-t^2} t^{2n-1}\dd t$; and substituting $x = y^{1/n}$ into $\Gamma(n+1)$ gives $\Gamma(n+1) = \int_0^\infty e^{-y^{1/n}}\dd y$.
+
+\textbf{(b)} Substituting $t = 1 - x$ in $\int_0^1 x^{m-1}(1-x)^{n-1}\dd x$ gives $\Beta(m,n) = \Beta(n,m)$. Next, set $x = \frac{u}{1+u}$ ($u \in (0,\infty)$), so $1-x = \frac{1}{1+u}$ and $\dd x = \frac{\dd u}{(1+u)^2}$:
+\[
+  \Beta(m, n) = \int_0^\infty \left(\frac{u}{1+u}\right)^{m-1}\left(\frac{1}{1+u}\right)^{n-1}\frac{\dd u}{(1+u)^2}
+              = \int_0^\infty \frac{u^{m-1}}{(1+u)^{m+n}}\dd u.
+\]
+Finally, setting $x = \sin^2\theta$ ($\dd x = 2\sin\theta\cos\theta\dd\theta$, $1-x = \cos^2\theta$, $\theta \in [0,\pi/2]$) yields
+\[
+  \Beta(m, n) = \int_0^{\pi/2} (\sin^2\theta)^{m-1}(\cos^2\theta)^{n-1}\cdot 2\sin\theta\cos\theta\dd\theta
+              = 2\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\dd\theta. \qedhere
+\]
+\end{proof}
+
+\subsubsection{Analytic Extension to Negative Non-Integers}
+Rearranging $\Gamma(n+1) = n\Gamma(n)$ as
+\[
+  \Gamma(n) = \frac{\Gamma(n+1)}{n} \qquad (n \neq 0, -1, -2, \dots)
+\]
+extends $\Gamma(n)$ recursively to all non-integer negative real numbers (while $\Gamma(0), \Gamma(-1), \Gamma(-2), \dots$ blow up). For example, using $\Gamma(1/2) = \sqrt{\pi}$ (proved below):
+\[
+  \Gamma\!\left(-\frac{1}{2}\right) = \frac{\Gamma(1/2)}{-1/2} = -2\sqrt{\pi}, \qquad
+  \Gamma\!\left(-\frac{3}{2}\right) = \frac{\Gamma(-1/2)}{-3/2} = \frac{-2\sqrt{\pi}}{-3/2} = \frac{4}{3}\sqrt{\pi}.
+\]
+
+\begin{theorembox}[Theorem 4.3 — Non-Circular 2D Polar Jacobian Proof of $\Gamma(1/2) = \sqrt{\pi}$]
+\[
+  \Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}, \qquad \text{and equivalently}\qquad \int_0^\infty e^{-x^2}\dd x = \frac{\sqrt{\pi}}{2}.
+\]
+\end{theorembox}
+
+\begin{proof}
+Setting $n = \frac{1}{2}$ in $\Gamma(n) = 2\int_0^\infty e^{-x^2} x^{2n-1}\dd x$ gives
+\[
+  \Gamma\!\left(\frac{1}{2}\right) = 2\int_0^\infty e^{-x^2}\dd x.
+\]
+Let $I = \int_0^\infty e^{-x^2}\dd x > 0$. Writing the square of $I$ with dummy variables $x$ and $y$ over the first quadrant $Q_1 = \{(x,y) : x \ge 0,\, y \ge 0\}$ (justified by Tonelli's theorem since $e^{-(x^2+y^2)} > 0$):
+\[
+  I^2 = \left(\int_0^\infty e^{-x^2}\dd x\right)\left(\int_0^\infty e^{-y^2}\dd y\right)
+      = \iint_{Q_1} e^{-(x^2+y^2)}\dd x\dd y.
+\]
+Transform to polar coordinates $x = r\cos\theta$, $y = r\sin\theta$, where $Q_1$ corresponds to $r \in [0,\infty)$ and $\theta \in [0,\pi/2]$. The 2D Jacobian determinant is
+\[
+  J = \abs{\pdv{(x,y)}{(r,\theta)}}
+    = \abs{\begin{vmatrix} \pdv{x}{r} & \pdv{x}{\theta} \\[4pt] \pdv{y}{r} & \pdv{y}{\theta} \end{vmatrix}}
+    = \abs{\begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix}}
+    = r(\cos^2\theta + \sin^2\theta) = r,
+\]
+so $\dd x\dd y = r\dd r\dd\theta$. Integrating in polar coordinates (setting $u = r^2$, $\dd u = 2r\dd r$):
+\[
+  I^2 = \int_0^{\pi/2}\int_0^\infty e^{-r^2} r\dd r\dd\theta
+      = \left(\int_0^{\pi/2}\dd\theta\right)\left(\frac{1}{2}\int_0^\infty e^{-u}\dd u\right)
+      = \frac{\pi}{2}\cdot\frac{1}{2} = \frac{\pi}{4}.
+\]
+Since $I > 0$, $I = \frac{\sqrt{\pi}}{2}$, and hence $\Gamma(1/2) = 2I = \sqrt{\pi}$.
+\end{proof}
+
+\begin{remarkbox}[Consistency Check via $\Beta(1/2, 1/2)$]
+Once the Beta--Gamma relation $\Beta(m,n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$ is established (Theorem~4.4 below), setting $m = n = \frac{1}{2}$ yields $\frac{[\Gamma(1/2)]^2}{\Gamma(1)} = \Beta(1/2, 1/2) = 2\int_0^{\pi/2}\sin^0\theta\cos^0\theta\dd\theta = \pi$, giving an independent check that $\Gamma(1/2) = \sqrt{\pi}$. In BUET exams, Nahid Sir explicitly prefers the 2D polar Jacobian proof above because it is completely self-contained and avoids relying on the double-integral Beta--Gamma theorem.
+\end{remarkbox}
+
+\begin{theorembox}[Theorem 4.4 — Fundamental Relation Between Beta and Gamma Functions]
+For all $m > 0$ and $n > 0$,
+\[
+  \Beta(m, n) = \frac{\Gamma(m)\,\Gamma(n)}{\Gamma(m+n)}.
+\]
+\end{theorembox}
+
+\begin{proof}
+Recall from Theorem~4.2(a) that for any $z > 0$ and $k > 0$, $\frac{\Gamma(k)}{z^k} = \int_0^\infty e^{-zx} x^{k-1}\dd x$. Setting $k = m + n$ and $z = 1 + y$ (with $y > 0$) gives
+\[
+  \frac{\Gamma(m+n)}{(1+y)^{m+n}} = \int_0^\infty e^{-(1+y)x} x^{m+n-1}\dd x.
+\]
+Multiply both sides by $y^{n-1}$ and integrate $y$ from $0$ to $\infty$:
+\[
+  \Gamma(m+n)\int_0^\infty \frac{y^{n-1}}{(1+y)^{m+n}}\dd y
+  = \int_0^\infty y^{n-1}\left(\int_0^\infty e^{-x} e^{-xy} x^{m+n-1}\dd x\right)\dd y.
+\]
+By Theorem~4.2(b), the left-hand side equals $\Gamma(m+n)\Beta(n,m) = \Gamma(m+n)\Beta(m,n)$. Because the integrand $e^{-x} e^{-xy} x^{m+n-1} y^{n-1}$ is strictly positive on $(0,\infty)^2$, Tonelli's theorem permits reversing the order of integration on the right-hand side:
+\begin{align*}
+  \Gamma(m+n)\Beta(m,n)
+  &= \int_0^\infty e^{-x} x^{m+n-1}\left(\int_0^\infty e^{-xy} y^{n-1}\dd y\right)\dd x \\
+  &= \int_0^\infty e^{-x} x^{m+n-1}\cdot\frac{\Gamma(n)}{x^n}\dd x
+   = \Gamma(n)\int_0^\infty e^{-x} x^{m-1}\dd x
+   = \Gamma(m)\,\Gamma(n).
+\end{align*}
+Dividing by $\Gamma(m+n) > 0$ completes the proof.
+\end{proof}
+
+\subsubsection{Trigonometric Beta, Shifted Beta, Duplication, and Reflection Formulas}
+\begin{itemize}
+  \item \textbf{Trigonometric Beta Form:} Setting $2m-1 = p$ ($m = \frac{p+1}{2}$) and $2n-1 = q$ ($n = \frac{q+1}{2}$) in Theorem~4.2(b) and applying Theorem~4.4 yields, for all $p > -1$, $q > -1$,
+  \[
+    \int_0^{\pi/2}\sin^p\theta\cos^q\theta\dd\theta
+    = \frac{1}{2}\Beta\!\left(\frac{p+1}{2},\frac{q+1}{2}\right)
+    = \frac{\Gamma\!\left(\frac{p+1}{2}\right)\Gamma\!\left(\frac{q+1}{2}\right)}{2\,\Gamma\!\left(\frac{p+q+2}{2}\right)}.
+  \]
+  \item \textbf{Shifted Beta Integral:} For $a < b$ and $m, n > 0$, substituting $x = a + (b-a)t$ ($\dd x = (b-a)\dd t$, $x-a = (b-a)t$, $b-x = (b-a)(1-t)$) gives
+  \[
+    \int_a^b (x-a)^{m-1}(b-x)^{n-1}\dd x
+    = (b-a)^{m+n-1}\int_0^1 t^{m-1}(1-t)^{n-1}\dd t
+    = (b-a)^{m+n-1}\Beta(m, n).
+  \]
+\end{itemize}
+
+\begin{theorembox}[Theorem 4.5 — Legendre's Duplication Formula and Euler's Reflection Formula]
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{(Legendre's Duplication Formula)} For $m > 0$, $\displaystyle \Gamma(m)\,\Gamma\!\left(m+\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2^{2m-1}}\,\Gamma(2m)$.
+  \item \textbf{(Euler's Reflection Formula)} For $0 < n < 1$, $\displaystyle \Gamma(n)\,\Gamma(1-n) = \frac{\pi}{\sin(n\pi)}$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{proof}
+\textbf{(a)} By Theorem~4.4 and the trigonometric Beta form with $m = n$,
+\[
+  \frac{[\Gamma(m)]^2}{\Gamma(2m)} = \Beta(m, m) = 2\int_0^{\pi/2}(\sin\theta\cos\theta)^{2m-1}\dd\theta
+  = \frac{2}{2^{2m-1}}\int_0^{\pi/2}(\sin 2\theta)^{2m-1}\dd\theta.
+\]
+Substitute $u = 2\theta$ ($\dd\theta = \frac{1}{2}\dd u$, $u \in [0,\pi]$). Since $\sin(\pi - u) = \sin u$, Property~P6 (Day~2) splits the integral into twice the integral over $[0,\pi/2]$:
+\[
+  \Beta(m, m) = \frac{1}{2^{2m-1}}\int_0^{\pi}\sin^{2m-1} u\dd u
+              = \frac{2}{2^{2m-1}}\int_0^{\pi/2}\sin^{2m-1} u\cos^0 u\dd u
+              = \frac{1}{2^{2m-1}}\,\Beta\!\left(m, \frac{1}{2}\right).
+\]
+Applying Theorem~4.4 to both sides gives
+\[
+  \frac{[\Gamma(m)]^2}{\Gamma(2m)} = \frac{1}{2^{2m-1}}\cdot\frac{\Gamma(m)\,\Gamma(1/2)}{\Gamma(m + 1/2)}.
+\]
+Canceling $\Gamma(m) > 0$, substituting $\Gamma(1/2) = \sqrt{\pi}$, and cross-multiplying yields $\Gamma(m)\Gamma(m+\frac{1}{2}) = \frac{\sqrt{\pi}}{2^{2m-1}}\Gamma(2m)$.
+
+\textbf{(b)} Setting $m = n$ and replacing $n$ by $1-n$ in Theorem~4.4 and Theorem~4.2(b) gives
+\[
+  \Gamma(n)\,\Gamma(1-n) = \Gamma(1)\,\Beta(n, 1-n) = \int_0^\infty \frac{x^{n-1}}{1+x}\dd x \qquad (0 < n < 1).
+\]
+Splitting $\int_0^\infty = \int_0^1 + \int_1^\infty$ and substituting $x = 1/t$ in the second integral ($\dd x = -\dd t/t^2$) gives $\int_0^1 \frac{x^{n-1} + x^{-n}}{1+x}\dd x$. Expanding $(1+x)^{-1} = \sum_{k=0}^\infty (-1)^k x^k$ and integrating termwise produces the classic Mittag--Leffler series of $\pi\cosec(n\pi)$:
+\[
+  \int_0^1 \frac{x^{n-1}+x^{-n}}{1+x}\dd x
+  = \sum_{k=0}^\infty (-1)^k\left(\frac{1}{k+n} + \frac{1}{k+1-n}\right)
+  = \frac{1}{n} + \sum_{k=1}^\infty (-1)^k\frac{2n}{n^2 - k^2}
+  = \frac{\pi}{\sin(n\pi)}. \qedhere
+\]
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Worked Examples}
+
+\begin{examplebox}[Example 4.1: Evaluating Types I, II, III and Principal Value vs.\ Convergence]
+Determine convergence and evaluate where convergent:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int_0^\infty \frac{\dd x}{\sqrt{x}(x+1)}$, \qquad
+  \item $\displaystyle I_2 = \int_0^3 \frac{\dd x}{(x-1)^{2/3}}$, \qquad
+  \item $\displaystyle I_3 = \int_{-\infty}^\infty \frac{x}{1+x^2}\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} $I_1$ is of \textbf{Type~III} (blows up at $x = 0^+$ and has upper limit $\infty$). Split at $x = 1$:
+\begin{align*}
+  \int_0^1 \frac{\dd x}{\sqrt{x}(x+1)} &= \lim_{\varepsilon\to 0^+}\Big[2\tan^{-1}\sqrt{x}\Big]_\varepsilon^1 = 2\left(\frac{\pi}{4} - 0\right) = \frac{\pi}{2}, \\
+  \int_1^\infty \frac{\dd x}{\sqrt{x}(x+1)} &= \lim_{b\to\infty}\Big[2\tan^{-1}\sqrt{x}\Big]_1^b = 2\left(\frac{\pi}{2} - \frac{\pi}{4}\right) = \frac{\pi}{2}.
+\end{align*}
+Both independent pieces converge, so $I_1 = \frac{\pi}{2} + \frac{\pi}{2} = \pi$.
+
+\textbf{(b)} $I_2$ is of \textbf{Type~II} with an \emph{interior} singularity at $x = 1 \in (0,3)$. Split at $x = 1$ with independent limits $\varepsilon_1, \varepsilon_2 \to 0^+$:
+\begin{align*}
+  \int_0^1 \frac{\dd x}{(x-1)^{2/3}} &= \lim_{\varepsilon_1\to 0^+}\Big[3(x-1)^{1/3}\Big]_0^{1-\varepsilon_1} = 0 - 3(-1)^{1/3} = 3, \\
+  \int_1^3 \frac{\dd x}{(x-1)^{2/3}} &= \lim_{\varepsilon_2\to 0^+}\Big[3(x-1)^{1/3}\Big]_{1+\varepsilon_2}^3 = 3\cdot 2^{1/3} - 0 = 3\cdot 2^{1/3}.
+\end{align*}
+Hence $I_2$ converges to $3 + 3\cdot 2^{1/3}$.
+
+\textbf{(c)} Split $I_3$ at $c = 0$:
+\[
+  \int_0^\infty \frac{x}{1+x^2}\dd x = \lim_{b\to\infty}\frac{1}{2}\ln(1+b^2) = +\infty.
+\]
+Since the right half diverges, $I_3$ \textbf{diverges}, even though its Cauchy Principal Value is $\lim_{R\to\infty}\int_{-R}^R \frac{x}{1+x^2}\dd x = 0$.
+\finalans{(a) Converges to $\pi$; \qquad (b) Converges to $3 + 3\cdot 2^{1/3}$; \qquad (c) Diverges ($\mathrm{PV}=0$).}
+\end{examplebox}
+
+\begin{examplebox}[Example 4.2: Applying the $\mu$-Test to Types I, II, and III]
+Test the convergence of:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle \int_0^\infty \frac{\dd x}{x^{1/3}(1 + x^{1/2})}$, \qquad
+  \item $\displaystyle \int_1^\infty \frac{x}{3x^4 + 5x^2 + 1}\dd x$, \qquad
+  \item $\displaystyle \int_0^1 \frac{\dd x}{\sqrt{1 - x^4}}$.
+\end{enumerate}
+\solhead
+\textbf{(a)} The integral is Type~III (singularity at $x = 0^+$ and infinite interval). Split at $x = 1$:
+\begin{itemize}
+  \item On $(0,1]$ (Type~II at $0^+$): take $\mu = \frac{1}{3} < 1$, giving $\lim_{x\to 0^+} x^{1/3}\frac{1}{x^{1/3}(1+x^{1/2})} = 1$. So $\int_0^1$ converges.
+  \item On $[1,\infty)$ (Type~I at $\infty$): the denominator behaves as $x^{1/3}\cdot x^{1/2} = x^{5/6}$, so take $\mu = \frac{5}{6} \le 1$:
+  \[
+    \lim_{x\to\infty} x^{5/6}\cdot\frac{1}{x^{1/3}(1+x^{1/2})}
+    = \lim_{x\to\infty}\frac{x^{1/2}}{1+x^{1/2}} = 1 \neq 0.
+  \]
+  Hence $\int_1^\infty$ diverges by the Type~I $\mu$-test. Because one piece diverges, the entire integral \textbf{diverges}.
+\end{itemize}
+
+\textbf{(b)} Type~I on $[1,\infty)$ with positive integrand. Take $\mu = 4 - 1 = 3 > 1$:
+\[
+  \lim_{x\to\infty} x^3\cdot\frac{x}{3x^4 + 5x^2 + 1} = \frac{1}{3} \quad (\text{finite}).
+\]
+Since $\mu = 3 > 1$, the integral \textbf{converges}.
+
+\textbf{(c)} Type~II on $[0,1)$ with singularity at $x = 1^-$, since $1 - x^4 = (1-x)(1+x)(1+x^2)$. Take $\mu = \frac{1}{2} < 1$:
+\[
+  \lim_{x\to 1^-} (1-x)^{1/2}\cdot\frac{1}{\sqrt{(1-x)(1+x)(1+x^2)}}
+  = \frac{1}{\sqrt{2\cdot 2}} = \frac{1}{2} \quad (\text{finite}).
+\]
+Since $\mu = \frac{1}{2} < 1$, the integral \textbf{converges}.
+\finalans{(a) Diverges; \qquad (b) Converges ($\mu = 3 > 1$); \qquad (c) Converges ($\mu = \tfrac{1}{2} < 1$).}
+\end{examplebox}
+
+\begin{examplebox}[Example 4.3: Abel's Test, Dirichlet's Test (Fresnel Integral), and Absolute Convergence]
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that $\displaystyle\int_1^\infty e^{-x}\frac{\sin x}{x^2}\dd x$ converges using \textbf{Abel's test}.
+  \item Prove that the \textbf{Fresnel integral} $\displaystyle\int_0^\infty \sin(x^2)\dd x$ converges using \textbf{Dirichlet's test}.
+  \item Contrast the absolute/conditional convergence of $\displaystyle\int_1^\infty \frac{\sin x}{x^4}\dd x$ and $\displaystyle\int_1^\infty \frac{\sin x}{x}\dd x$.
+\end{enumerate}
+\solhead
+\textbf{(a)} Let $f(x) = \frac{\sin x}{x^2}$ and $\phi(x) = e^{-x}$ on $[1,\infty)$. First, $\abs{f(x)} \le \frac{1}{x^2}$, and $\int_1^\infty \frac{\dd x}{x^2} = 1 < \infty$, so $\int_1^\infty f(x)\dd x$ converges absolutely (hence converges). Second, $\phi(x) = e^{-x}$ is strictly decreasing and bounded ($0 < e^{-x} \le e^{-1}$) on $[1,\infty)$. By \textbf{Abel's test}, $\int_1^\infty e^{-x}\frac{\sin x}{x^2}\dd x$ converges.
+
+\textbf{(b)} Split $\int_0^\infty \sin(x^2)\dd x = \int_0^1 \sin(x^2)\dd x + \int_1^\infty \sin(x^2)\dd x$. The integral on $[0,1]$ is proper and finite. On $[1,\infty)$, rewrite
+\[
+  \sin(x^2) = \left(\frac{1}{2x}\right)\cdot \bigl(2x\sin(x^2)\bigr) = f(x)\,\phi(x).
+\]
+Here $f(x) = \frac{1}{2x}$ is monotonically decreasing on $[1,\infty)$ with $\lim_{x\to\infty} f(x) = 0$. Meanwhile, for every $X \ge 1$,
+\[
+  \abs{\int_1^X 2x\sin(x^2)\dd x} = \abs{\Big[-\cos(x^2)\Big]_1^X} = \abs{\cos 1 - \cos(X^2)} \le 2.
+\]
+By \textbf{Dirichlet's test}, $\int_1^\infty \sin(x^2)\dd x$ converges, so $\int_0^\infty \sin(x^2)\dd x$ converges.
+
+\textbf{(c)} For $\int_1^\infty \frac{\sin x}{x^4}\dd x$, $\abs{\frac{\sin x}{x^4}} \le \frac{1}{x^4}$ and $\int_1^\infty \frac{\dd x}{x^4} = \frac{1}{3} < \infty$, so it is \textbf{absolutely convergent}. For $\int_1^\infty \frac{\sin x}{x}\dd x$, Dirichlet's test ($f(x) = \frac{1}{x} \downarrow 0$, $\abs{\int_1^X \sin x\dd x} \le 2$) proves convergence; however, $\frac{\abs{\sin x}}{x} \ge \frac{\sin^2 x}{x} = \frac{1}{2x} - \frac{\cos 2x}{2x}$, where $\int_1^\infty \frac{\cos 2x}{2x}\dd x$ converges by Dirichlet's test while $\int_1^\infty \frac{\dd x}{2x} = \infty$, so $\int_1^\infty \frac{\abs{\sin x}}{x}\dd x = \infty$. Thus $\int_1^\infty \frac{\sin x}{x}\dd x$ is \textbf{conditionally convergent}.
+\finalans{$\begin{aligned}
+&\text{(a) Converges (Abel);} \qquad \text{(b) Converges (Dirichlet);} \\
+&\text{(c) }\int_1^\infty \frac{\sin x}{x^4}\dd x\text{ is abs.\ convergent, while }\int_1^\infty \frac{\sin x}{x}\dd x\text{ is cond.\ convergent.}
+\end{aligned}$}
+\end{examplebox}
+
+\begin{examplebox}[Example 4.4: Evaluating Integrals via Beta and Gamma Reductions]
+Evaluate in closed form:
+\begin{enumerate}[label=(\alph*)]
+  \item $\displaystyle I_1 = \int_0^1 x^4 (1-x^2)^{3/2}\dd x$, \qquad
+  \item $\displaystyle I_2 = \int_a^b \sqrt{(x-a)(b-x)}\dd x$ ($a < b$), \qquad
+  \item $\displaystyle I_3 = \int_0^\infty \frac{x^c}{c^x}\dd x$ ($c > 1$), \qquad
+  \item $\displaystyle I_4 = \int_0^{2a} x^3\sqrt{2ax - x^2}\dd x$ ($a > 0$).
+\end{enumerate}
+\solhead
+\textbf{(a)} Substitute $x^2 = t$, so $x = t^{1/2}$ and $\dd x = \frac{1}{2}t^{-1/2}\dd t$:
+\[
+  I_1 = \frac{1}{2}\int_0^1 t^2 (1-t)^{3/2} t^{-1/2}\dd t
+      = \frac{1}{2}\int_0^1 t^{5/2 - 1}(1-t)^{5/2 - 1}\dd t
+      = \frac{1}{2}\Beta\!\left(\frac{5}{2},\frac{5}{2}\right).
+\]
+Using $\Gamma(5/2) = \frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi} = \frac{3\sqrt{\pi}}{4}$ and $\Gamma(5) = 4! = 24$:
+\[
+  I_1 = \frac{1}{2}\cdot\frac{\Gamma(5/2)\Gamma(5/2)}{\Gamma(5)}
+      = \frac{1}{2}\cdot\frac{(3\sqrt{\pi}/4)^2}{24}
+      = \frac{9\pi}{32\cdot 24} = \frac{3\pi}{256}.
+\]
+
+\textbf{(b)} Use the shifted Beta formula with $m - 1 = \frac{1}{2}$, $n - 1 = \frac{1}{2}$ ($m = n = \frac{3}{2}$):
+\[
+  I_2 = (b-a)^2 \Beta\!\left(\frac{3}{2},\frac{3}{2}\right)
+      = (b-a)^2\frac{\Gamma(3/2)\Gamma(3/2)}{\Gamma(3)}
+      = (b-a)^2\frac{(\sqrt{\pi}/2)^2}{2!}
+      = \frac{\pi(b-a)^2}{8}.
+\]
+
+\textbf{(c)} Write $c^{-x} = e^{-(\ln c)x}$ (where $\ln c > 0$ since $c > 1$). Applying $\int_0^\infty e^{-zx} x^{n-1}\dd x = \frac{\Gamma(n)}{z^n}$ with $z = \ln c$ and $n = c + 1$:
+\[
+  I_3 = \int_0^\infty e^{-(\ln c)x} x^{(c+1)-1}\dd x = \frac{\Gamma(c+1)}{(\ln c)^{c+1}}.
+\]
+
+\textbf{(d)} Factor $2ax - x^2 = x(2a - x)$, so $I_4 = \int_0^{2a} x^{7/2}(2a - x)^{1/2}\dd x$. By the shifted Beta formula on $[0, 2a]$ with $m = \frac{9}{2}$ and $n = \frac{3}{2}$:
+\begin{align*}
+  I_4 &= (2a)^5\Beta\!\left(\frac{9}{2},\frac{3}{2}\right)
+       = 32a^5\frac{\Gamma(9/2)\Gamma(3/2)}{\Gamma(6)} \\
+      &= 32a^5\frac{\left(\frac{7}{2}\cdot\frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi}\right)\left(\frac{1}{2}\sqrt{\pi}\right)}{120}
+       = 32a^5\cdot\frac{105\pi}{32\cdot 120} = \frac{7\pi a^5}{8}.
+\end{align*}
+\finalans{(a) $\dfrac{3\pi}{256}$, \quad (b) $\dfrac{\pi(b-a)^2}{8}$, \quad (c) $\dfrac{\Gamma(c+1)}{(\ln c)^{c+1}}$, \quad (d) $\dfrac{7\pi a^5}{8}$.}
+\end{examplebox}
+
+\begin{examplebox}[Example 4.5: Euler's Reflection Formula and Legendre's Duplication Formula]
+\begin{enumerate}[label=(\alph*)]
+  \item Evaluate $\displaystyle I = \int_0^\infty \frac{t^2}{1 + t^4}\dd t$.
+  \item Evaluate the product $\displaystyle P = \left(\int_0^{\pi/2}\sqrt{\sin x}\dd x\right)\left(\int_0^{\pi/2}\frac{\dd x}{\sqrt{\sin x}}\right)$ and check $\Gamma\!\left(\frac{1}{4}\right)\Gamma\!\left(\frac{3}{4}\right)$ using \textbf{both} Reflection and Duplication formulas.
+\end{enumerate}
+\solhead
+\textbf{(a)} Substitute $t^4 = x$, so $t = x^{1/4}$ and $\dd t = \frac{1}{4}x^{-3/4}\dd x$:
+\[
+  I = \frac{1}{4}\int_0^\infty \frac{x^{1/2}\cdot x^{-3/4}}{1+x}\dd x
+    = \frac{1}{4}\int_0^\infty \frac{x^{3/4 - 1}}{(1+x)^{3/4 + 1/4}}\dd x
+    = \frac{1}{4}\Beta\!\left(\frac{3}{4},\frac{1}{4}\right)
+    = \frac{1}{4}\Gamma\!\left(\frac{3}{4}\right)\Gamma\!\left(\frac{1}{4}\right).
+\]
+By Euler's Reflection Formula with $n = \frac{1}{4}$, $\Gamma(1/4)\Gamma(3/4) = \dfrac{\pi}{\sin(\pi/4)} = \pi\sqrt{2}$. Thus
+\[
+  I = \frac{\pi\sqrt{2}}{4} = \frac{\pi}{2\sqrt{2}}.
+\]
+
+\textbf{(b)} Applying the trigonometric Beta formula to each factor ($p = 1/2, q = 0$ and $p = -1/2, q = 0$):
+\[
+  \int_0^{\pi/2}\sin^{1/2} x\dd x = \frac{\Gamma(3/4)\Gamma(1/2)}{2\,\Gamma(5/4)}, \qquad
+  \int_0^{\pi/2}\sin^{-1/2} x\dd x = \frac{\Gamma(1/4)\Gamma(1/2)}{2\,\Gamma(3/4)}.
+\]
+Multiplying both expressions and using $\Gamma(5/4) = \frac{1}{4}\Gamma(1/4)$ and $[\Gamma(1/2)]^2 = \pi$:
+\[
+  P = \frac{\cancel{\Gamma(3/4)}\,\Gamma(1/4)\,\pi}{4\cdot\frac{1}{4}\Gamma(1/4)\,\cancel{\Gamma(3/4)}} = \pi.
+\]
+Notice also how Legendre's Duplication Formula at $m = \frac{1}{4}$ independently yields $\Gamma(1/4)\Gamma(3/4)$:
+\[
+  \Gamma\!\left(\frac{1}{4}\right)\Gamma\!\left(\frac{1}{4}+\frac{1}{2}\right)
+  = \frac{\sqrt{\pi}}{2^{2(1/4)-1}}\Gamma\!\left(\frac{1}{2}\right)
+  = \frac{\sqrt{\pi}}{2^{-1/2}}\sqrt{\pi}
+  = \pi\sqrt{2},
+\]
+confirming the Reflection Formula value used in part~(a).
+\finalans{(a) $\dfrac{\pi}{2\sqrt{2}}$; \qquad (b) $P = \pi$, with $\Gamma(1/4)\Gamma(3/4) = \pi\sqrt{2}$.}
+\end{examplebox}

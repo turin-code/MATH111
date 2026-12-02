@@ -1,0 +1,183 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{iam_notes}[2026/12/02 IAM MATH 111 Notes and Solutions Style]
+
+\RequirePackage[a4paper, top=2.0cm, bottom=2.0cm, left=2.0cm, right=2.0cm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{mathpazo}
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{microtype}
+\RequirePackage{amsmath, amssymb, amsthm, mathtools, bm, cancel}
+\RequirePackage{booktabs, array, tabularx, multirow, multicol}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[dvipsnames, svgnames]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage[colorlinks=true, linkcolor=iamNavy, urlcolor=iamTeal, citecolor=iamNavy]{hyperref}
+
+% Academic Color Palette
+\definecolor{iamNavy}{HTML}{1B365D}
+\definecolor{iamTeal}{HTML}{0E6B74}
+\definecolor{iamCrimson}{HTML}{8B2635}
+\definecolor{iamSlate}{HTML}{3D4F5F}
+\definecolor{iamBgNavy}{HTML}{F4F7FA}
+\definecolor{iamBgTeal}{HTML}{F2F8F8}
+\definecolor{iamBgWarm}{HTML}{FBF6F4}
+\definecolor{iamRule}{HTML}{C7D3DF}
+
+% Minimal Header & Footer (Page Number Only)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{\small\color{iamSlate}\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \cfoot{\small\color{iamSlate}\thepage}
+}
+
+% Clean Typography & Spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[itemize]{nosep, topsep=3pt, leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt, itemsep=2pt, leftmargin=1.8em}
+\allowdisplaybreaks
+
+% Section Styling
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{iamNavy}}
+  {\thesection}{0.6em}{}[\vspace{-0.3em}\color{iamRule}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{iamTeal}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.35em}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{iamSlate}}
+  {\thesubsubsection}{0.4em}{}
+\titlespacing*{\subsubsection}{0pt}{0.7em}{0.25em}
+
+% Minimal Document Title Block
+\newcommand{\iamtitle}[2]{%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\small\sffamily\textsc{\color{iamSlate}Institute of Analytical Machines}}\\[0.25em]
+    {\normalsize\sffamily\bfseries\color{iamNavy}MATH 111: Differential Calculus and Integral Calculus}\\[0.55em]
+    {\LARGE\bfseries\sffamily\color{iamNavy}#1}\\[0.25em]
+    \if\relax\detokenize{#2}\relax\else
+      {\normalsize\sffamily\color{iamTeal}#2}\\[0.25em]
+    \fi
+  \end{center}
+  \vspace{-0.3em}
+  {\color{iamNavy}\hrule height 1.1pt}
+  \vspace{0.9em}
+}
+
+% Day Header Banner
+\newcommand{\daybanner}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{Day #1: #2}
+  \begin{tcolorbox}[
+    enhanced,
+    colback=iamNavy,
+    colframe=iamNavy,
+    coltext=white,
+    arc=2pt,
+    boxrule=0pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=0pt, after skip=10pt
+  ]
+    {\small\sffamily\bfseries DAY #1}\\[-0.1em]
+    {\Large\sffamily\bfseries #2}
+  \end{tcolorbox}
+  \setcounter{section}{#1}
+  \setcounter{subsection}{0}
+}
+
+% Callout Boxes (all breakable to prevent awkward page gaps)
+\newtcolorbox{formulabox}[1][Formula Reference]{%
+  enhanced, breakable,
+  colback=iamBgTeal, colframe=iamTeal,
+  coltitle=white, colbacktitle=iamTeal,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.6pt, leftrule=2.5pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=8pt
+}
+
+\newtcolorbox{theorembox}[1][Theorem]{%
+  enhanced, breakable,
+  colback=iamBgNavy, colframe=iamNavy,
+  coltitle=iamNavy, colbacktitle=iamBgNavy,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.5pt, leftrule=2.5pt, arc=2pt,
+  attach title to upper={\par\vspace{2pt}},
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=7pt, after skip=7pt
+}
+
+\newtcolorbox{examplebox}[1][Worked Example]{%
+  enhanced, breakable,
+  colback=white, colframe=iamRule,
+  coltitle=iamCrimson, colbacktitle=iamBgWarm,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.6pt, leftrule=2.5pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=7pt, after skip=8pt
+}
+
+\newtcolorbox{remarkbox}[1][Key Note]{%
+  enhanced, breakable,
+  colback=iamBgWarm, colframe=iamCrimson,
+  coltitle=iamCrimson, colbacktitle=iamBgWarm,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.4pt, leftrule=2pt, arc=1.5pt,
+  attach title to upper={:\ },
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=6pt, after skip=6pt
+}
+
+% Problem Statement Box in Solution Manuals
+\newtcolorbox{probbox}[2]{%
+  enhanced, breakable,
+  colback=iamBgNavy, colframe=iamNavy,
+  boxrule=0.4pt, leftrule=2.5pt, arc=1.5pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=10pt, after skip=4pt,
+  title={\sffamily\bfseries\small #1 \hfill \normalfont\footnotesize\sffamily #2},
+  coltitle=white, colbacktitle=iamNavy
+}
+
+\newcommand{\solhead}{\par\noindent{\sffamily\bfseries\color{iamTeal}Solution.}\hspace{0.4em}}
+\newcommand{\finalans}[1]{\par\smallskip\noindent\tcbox[colback=iamBgTeal, colframe=iamTeal, boxrule=0.6pt, arc=1.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt]{\textbf{Answer:}\; #1}\par\smallskip}
+
+% Math Macros
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\ddv}[2]{\frac{\mathrm{d}^2#1}{\mathrm{d}#2^2}}
+\newcommand{\ndv}[3]{\frac{\mathrm{d}^{#3}#1}{\mathrm{d}#2^{#3}}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ppdv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\mpdv}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Beta}{\mathrm{B}}
+\DeclareMathOperator{\cosec}{cosec}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+\DeclareMathOperator{\sgn}{sgn}
